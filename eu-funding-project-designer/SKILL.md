@@ -44,7 +44,7 @@ Il metodo si adatta a programmi e cicli diversi (Horizon Europe, Digital Europe,
 
 - `DOSSIER_COMPLETO`: elementi minimi impostati con stati e fonti; non attesta la qualità del progetto né l'ammissibilità.
 - `DOSSIER_PARZIALE`: dati o fonti ancora mancanti; segnaposto e alternative conservati.
-- `BLOCCATA_DA_FONTI`: assenza di base documentale verificabile o conflitto decisivo segnalato, senza fine progettazione affidabile.
+- `BLOCCATO_DA_FONTI`: assenza di base documentale verificabile o conflitto decisivo segnalato, senza fine progettazione affidabile.
 
 ## Verifiche e limiti
 

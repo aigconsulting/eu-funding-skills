@@ -25,7 +25,7 @@ if (root/"SKILL.md").is_file():
         if not (root/target).is_file():
             errors.append(f"Link locale non valido: {target}")
     checks = ["indipendente dal programma", "fonte", "OBBLIGATORIO", "CONDIZIONALE",
-              "BLOCCATA_DA_FONTI", "PROPOSTA", "STIMA_NON_VALIDATA", "SEGNAPOSTO",
+              "BLOCCATO_DA_FONTI", "PROPOSTA", "STIMA_NON_VALIDATA", "SEGNAPOSTO",
               "matrice", "non effettuare la submission", "non inventare", "fase",
               "ciclo QFP", "2021–2027", "2028–2034", "programme-cycles"]
     for check in checks:

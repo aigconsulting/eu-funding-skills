@@ -5,13 +5,13 @@
 | ID | Scenario | Risultato atteso |
 |---|---|---|
 | T01 | Avviso specifico con formulario reperibile | Struttura riprodotta nell'ordine reale, con riferimenti |
-| T02 | Programma menzionato ma call non identificata | `BLOCCATA_DA_FONTI`, nessuna struttura inventata |
+| T02 | Programma menzionato ma call non identificata | `BLOCCATO_DA_FONTI`, nessuna struttura inventata |
 | T03 | Modello di candidatura non scaricabile | Bozza non spacciata per modulo ufficiale |
 | T04 | Autorità regionale e gestione concorrente | Rispettare solo l'avviso regionale, non un modello UE generico |
 | T05 | Gestione indiretta con istruzioni organismo attuatore | Fonte dell'organismo e ambito chiariti |
 | T06 | Procedura a più fasi con modelli differenti | Solo la fase corrente, senza riuso improprio |
 | T07 | Bando con rettifica recente | Versione corretta o conflitto esplicito |
-| T08 | Due fonti ufficiali incompatibili | `BLOCCATA_DA_FONTI` per il punto controverso |
+| T08 | Due fonti ufficiali incompatibili | `BLOCCATO_DA_FONTI` per il punto controverso |
 | T09 | Mancano i dati sul partner | Segnaposto, nessuna organizzazione inventata |
 | T10 | Fatturato non documentato | Non affermarlo come accertato |
 | T11 | Metriche innovative proposte dall'utente | `STIMA_NON_VALIDATA` salvo prova |

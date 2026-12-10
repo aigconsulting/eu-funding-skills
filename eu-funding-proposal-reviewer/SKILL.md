@@ -20,7 +20,7 @@ La skill **non certifica ammissibilità, qualità o finanziabilità**, non sosti
 3. **Evidenze**: eventuali allegati, dati di progetto, budget e partenariato effettivamente disponibili. Le evidenze non disponibili sono lacune, non dichiarazioni di inadempienza.
 4. Facoltativi: manifest e matrice `REQ-*` della Skill 07, analisi delle Skill 04–06. Sono input utili, **non sostituiscono** la rilettura delle fonti ufficiali correnti.
 
-Se manca una proposta identificabile, non inventarla. Se mancano documenti decisivi per valutare specifici requisiti, marcare i punti `NON_VERIFICABILE` e impostare il perimetro `REVIEW_PARZIALE` oppure `BLOCCATA_DA_FONTI` secondo quanto realmente esaminabile.
+Se manca una proposta identificabile, non inventarla. Se mancano documenti decisivi per valutare specifici requisiti, marcare i punti `NON_VERIFICABILE` e impostare il perimetro `REVIEW_PARZIALE` oppure `BLOCCATO_DA_FONTI` secondo quanto realmente esaminabile.
 
 ## Regole inderogabili
 
@@ -73,7 +73,7 @@ Il manifest di review può essere controllato con `python3 eu-funding-proposal-r
 - `REVIEW_COMPLETA_CON_RILIEVI`: fonte, testo e controlli necessari disponibili nel perimetro dichiarato, con rilievi supportati.
 - `REVIEW_SENZA_RILIEVI_DOCUMENTATI`: nessun rilievo provato nel perimetro, **non certificazione** della proposta.
 - `REVIEW_PARZIALE`: mancano elementi o accesso a parti dell'avviso/proposta; esplicitare cosa è stato e non è stato esaminato.
-- `BLOCCATA_DA_FONTI`: impossibile identificare e collegare avviso/fase/criteri e testo, senza base sufficiente per una review.
+- `BLOCCATO_DA_FONTI`: impossibile identificare e collegare avviso/fase/criteri e testo, senza base sufficiente per una review.
 - `NON_APPLICABILE`: manca una proposta da revisionare o la procedura non prevede tale elaborato; indicare perché.
 
 Consultare [protocollo di revisione](references/review-protocol.md), [riferimenti ufficiali](references/official-sources.md), [modello di rapporto](references/output-template.md) e [scenari di test](references/test-cases.md). Le fonti generali non conferiscono validità ai singoli rilievi. È vietato applicare modifiche al testo o effettuare submission in autonomia.

@@ -46,5 +46,5 @@ Ogni scenario va aggiunto come caso di test dedicato in [test-cases.md](test-cas
 ## 5. Prevalenza del bando specifico
 
 - Schede orientative, esempi e know-how precedente **non prevalgono** sull'atto del bando: rettifiche, addenda e istruzioni dell'autorità competente hanno priorità nelle proporzioni in cui gli atti applicabili lo prevedano.
-- In caso di conflitto non risolto fra testi vigenti, etichettare i punti coinvolti `BLOCCATA_DA_FONTI`, senza dedurre una gerarchia giuridica universale.
-- Elementi assenti o non verificabili restano segnaposto o `BLOCCATA_DA_FONTI`: nessun dato su beneficiari, costi, percentuali o obblighi viene inventato per uniformare la bozza a un modello generico.
+- In caso di conflitto non risolto fra testi vigenti, etichettare i punti coinvolti `BLOCCATO_DA_FONTI`, senza dedurre una gerarchia giuridica universale.
+- Elementi assenti o non verificabili restano segnaposto o `BLOCCATO_DA_FONTI`: nessun dato su beneficiari, costi, percentuali o obblighi viene inventato per uniformare la bozza a un modello generico.

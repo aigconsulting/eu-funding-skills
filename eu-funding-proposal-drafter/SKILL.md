@@ -19,7 +19,7 @@ Non equivale alla validazione dell'ammissibilità (Skill 04), alla certificazion
 - Se disponibili: schede Skill 04–06, con relativa data e provenienza. Riesaminare ciò che è decisivo rispetto alla versione corrente dell'avviso.
 - Lingua e formato richiesti dall'avviso o, in assenza, preferenza dell'utente. Non attribuire preferenze dell'utente all'ente finanziatore.
 
-**Se manca l'avviso identificabile o il suo formulario applicabile:** stato `BLOCCATA_DA_FONTI`, recuperare soltanto l'elenco dei documenti da ottenere; non inventare sezioni ufficiali. **Se mancano contenuti progettuali:** produrre una bozza parziale con segnaposto espliciti, non riempimenti congetturali.
+**Se manca l'avviso identificabile o il suo formulario applicabile:** stato `BLOCCATO_DA_FONTI`, recuperare soltanto l'elenco dei documenti da ottenere; non inventare sezioni ufficiali. **Se mancano contenuti progettuali:** produrre una bozza parziale con segnaposto espliciti, non riempimenti congetturali.
 
 ## Principi inderogabili
 
@@ -36,7 +36,7 @@ Non equivale alla validazione dell'ammissibilità (Skill 04), alla certificazion
 
 ### 1 — Identificazione dell'opportunità
 
-Registrare ID, titolo, ente/autorità, tipo di strumento, URL ufficiale, fase, data di consultazione, versione e rettifiche. Separare la documentazione **ufficiale** (regole) da schede divulgative (contesto). In caso di conflitto non risolto fra testi vigenti, classificare i punti coinvolti `BLOCCATA_DA_FONTI`, senza decidere autonomamente la gerarchia giuridica delle fonti.
+Registrare ID, titolo, ente/autorità, tipo di strumento, URL ufficiale, fase, data di consultazione, versione e rettifiche. Separare la documentazione **ufficiale** (regole) da schede divulgative (contesto). In caso di conflitto non risolto fra testi vigenti, classificare i punti coinvolti `BLOCCATO_DA_FONTI`, senza decidere autonomamente la gerarchia giuridica delle fonti.
 
 ### 2 — Estrarre il modello reale di candidatura
 
@@ -66,7 +66,7 @@ Consegnare: (a) **bozza** nel formato consentito/chiesto; (b) registro delle fon
 
 - `BOZZA_DOCUMENTATA`: formulario e fonti identificati, testo redatto con evidenze e lacune visibili; non significa ready-to-submit.
 - `BOZZA_PARZIALE`: alcuni campi o dati non disponibili; preservare segnaposto e note.
-- `BLOCCATA_DA_FONTI`: avviso/formulario/versione/fase non identificati o conflitti decisivi non risolti.
+- `BLOCCATO_DA_FONTI`: avviso/formulario/versione/fase non identificati o conflitti decisivi non risolti.
 - `NON_APPLICABILE`: l'opportunità non richiede una proposta narrativa oppure lo strumento è incompatibile con questa skill (es. procedura esclusivamente creditizia senza formulario progettuale); indicare il canale corretto senza inventare un proposal.
 
 La scelta fra questi esiti è **informativa**, non un provvedimento dell'autorità. Per campi e sequenze di output seguire il [modello di consegna](references/output-template.md); per fonti generali consultare [riferimenti istituzionali](references/official-sources.md), per esempi di comportamento consultare [scenari di test](references/test-cases.md).

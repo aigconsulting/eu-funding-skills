@@ -171,7 +171,7 @@
     },
     {
       "name": "eu-funding-logical-framework",
-      "version": "91eedc93cc01",
+      "version": "de1190723580",
       "files": [
         "SKILL.md",
         "references/official-sources.md",
@@ -216,7 +216,7 @@
     },
     {
       "name": "eu-funding-post-submission-tracker",
-      "version": "edef5e2b3443",
+      "version": "55b9bc6c86e6",
       "files": [
         "SKILL.md",
         "references/evidence-protocol.md",
@@ -249,7 +249,7 @@
     },
     {
       "name": "eu-funding-project-designer",
-      "version": "aeaec8e1e409",
+      "version": "27bf8f5dd54e",
       "files": [
         "SKILL.md",
         "references/design-method.md",
@@ -276,7 +276,7 @@
     },
     {
       "name": "eu-funding-proposal-drafter",
-      "version": "0a0ac1f29ca4",
+      "version": "f92d6d2659d7",
       "files": [
         "SKILL.md",
         "references/evidence-protocol.md",
@@ -291,7 +291,7 @@
     },
     {
       "name": "eu-funding-proposal-reviewer",
-      "version": "e5c892cd7022",
+      "version": "2dfb38231340",
       "files": [
         "SKILL.md",
         "references/official-sources.md",

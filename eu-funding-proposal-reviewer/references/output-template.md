@@ -10,7 +10,7 @@
 - Proposta esaminata (file, versione e/o hash; allegati):
 - Tipo di revisione: auto-revisione / revisione separata / esterna (solo se provato):
 - Parti o documenti non letti:
-- Stato: `REVIEW_COMPLETA_CON_RILIEVI` / `REVIEW_SENZA_RILIEVI_DOCUMENTATI` / `REVIEW_PARZIALE` / `BLOCCATA_DA_FONTI` / `NON_APPLICABILE`.
+- Stato: `REVIEW_COMPLETA_CON_RILIEVI` / `REVIEW_SENZA_RILIEVI_DOCUMENTATI` / `REVIEW_PARZIALE` / `BLOCCATO_DA_FONTI` / `NON_APPLICABILE`.
 
 ## 2. Quadro delle fonti
 

@@ -12,7 +12,7 @@
 | Fonte ufficiale del formulario | [URL/documento e locator] |
 | Lingua e formato richiesti | [DA VERIFICARE] |
 | Data consultazione | [AAAA-MM-GG] |
-| Stato della redazione | BOZZA_DOCUMENTATA / BOZZA_PARZIALE / BLOCCATA_DA_FONTI / NON_APPLICABILE |
+| Stato della redazione | BOZZA_DOCUMENTATA / BOZZA_PARZIALE / BLOCCATO_DA_FONTI / NON_APPLICABILE |
 
 ## B. Registro delle fonti
 
