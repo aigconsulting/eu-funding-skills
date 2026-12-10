@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 REVIEW_MODES = {"AUTO_REVISIONE", "REVISIONE_SEPARATA", "REVISIONE_ESTERNA"}
-REVIEW_STATUSES = {"REVIEW_COMPLETA_CON_RILIEVI", "REVIEW_SENZA_RILIEVI_DOCUMENTATI", "REVIEW_PARZIALE", "BLOCCATA_DA_FONTI", "NON_APPLICABILE"}
+REVIEW_STATUSES = {"REVIEW_COMPLETA_CON_RILIEVI", "REVIEW_SENZA_RILIEVI_DOCUMENTATI", "REVIEW_PARZIALE", "BLOCCATO_DA_FONTI", "NON_APPLICABILE"}
 FINDING_KINDS = {"REQUISITO_UFFICIALE", "COERENZA_INTERNA", "OSSERVAZIONE_REDAZIONALE"}
 SEVERITIES = {"CRITICO", "MAGGIORE", "MINORE", "OSSERVAZIONE"}
 EVIDENCE_STATUSES = {"ACCERTATO", "POTENZIALE", "NON_VERIFICABILE", "RISOLTO_VERIFICATO"}
@@ -80,7 +80,7 @@ def validate(data):
         if not nonempty(opportunity.get(key)):
             errors.append(f"opportunity.{key}: mancante")
     if not nonempty(opportunity.get("official_url")):
-        if status not in {"BLOCCATA_DA_FONTI", "NON_APPLICABILE"}:
+        if status not in {"BLOCCATO_DA_FONTI", "NON_APPLICABILE"}:
             errors.append("opportunity.official_url: mancante")
         else:
             warnings.append("opportunity.official_url: URL non disponibile, documentare il blocco")
@@ -180,10 +180,10 @@ def validate(data):
         errors.append("review.status: dichiarati rilievi senza findings attivi")
     if status == "REVIEW_SENZA_RILIEVI_DOCUMENTATI" and active:
         errors.append("review.status: senza rilievi ma findings attivi presenti")
-    if status in {"BLOCCATA_DA_FONTI", "REVIEW_PARZIALE", "NON_APPLICABILE"}:
+    if status in {"BLOCCATO_DA_FONTI", "REVIEW_PARZIALE", "NON_APPLICABILE"}:
         if not nonempty(review.get("limitations")):
             errors.append(f"review.limitations: obbligatorio per {status}")
-    if status == "BLOCCATA_DA_FONTI" and active:
+    if status == "BLOCCATO_DA_FONTI" and active:
         warnings.append("review.status: relazione bloccata ma rilievi attivi; verificare la portata")
     if status in {"REVIEW_COMPLETA_CON_RILIEVI", "REVIEW_SENZA_RILIEVI_DOCUMENTATI"} and not sources:
         errors.append("sources: review dichiarata completa senza fonti")

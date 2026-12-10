@@ -17,7 +17,7 @@ Ogni fonte ha `official` e `verified` booleani, provenienza e localizzatore; tal
 
 Non ridurre il post-invio a un'unica macchina a stati europea. Registrare eventi datati e una `observed_state` che riporti l'etichetta originale del sistema e l'evento di riferimento. In caso di contraddizione, usare `CONFLITTO_FONTI`, conservando entrambi gli atti. Distinguere esito della valutazione, ammissione a graduatoria, prenotazione di fondi, concessione, invito a firma, firma dell'accordo, liquidazione ed effettivo pagamento.
 
-Le scadenze devono contenere testo originale, fonte, localizzatore, fase e stato: `VERIFICATA`, `DA_VERIFICARE` o `CONFLITTO_FONTI`. Se la scadenza contiene un'ora ma il fuso è indeterminato, l'istante ISO UTC è vietato e lo stato è `DA_VERIFICARE`. Una scadenza scritta solo come data può essere documentata senza un istante di fine preciso. I termini condizionati a notifiche o ricevute richiedono la prova della data iniziale.
+Le scadenze devono contenere testo originale, fonte, localizzatore, fase e stato: `VERIFICATO`, `DA_VERIFICARE` o `CONFLITTO_FONTI`. Se la scadenza contiene un'ora ma il fuso è indeterminato, l'istante ISO UTC è vietato e lo stato è `DA_VERIFICARE`. Una scadenza scritta solo come data può essere documentata senza un istante di fine preciso. I termini condizionati a notifiche o ricevute richiedono la prova della data iniziale.
 
 ## Azioni senza automatismi
 

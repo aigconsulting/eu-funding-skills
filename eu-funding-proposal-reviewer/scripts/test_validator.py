@@ -92,7 +92,7 @@ class TestReviewValidator(unittest.TestCase):
 
     def test_blocked_allows_missing_url(self):
         data = fixture()
-        data["review"]["status"] = "BLOCCATA_DA_FONTI"
+        data["review"]["status"] = "BLOCCATO_DA_FONTI"
         data["review"]["limitations"] = "avviso non recuperabile"
         del data["opportunity"]["official_url"]
         self.assertEqual(validate(data)[0], [])

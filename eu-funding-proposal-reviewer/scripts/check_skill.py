@@ -24,7 +24,7 @@ if (root/"SKILL.md").is_file():
     for link in re.findall(r"\]\((references/[^)]+\.md)\)", content):
         if not (root/link).is_file():
             errors.append(f"Link locale mancante: {link}")
-    guardrails = ["indipendente dal programma", "AUTO_REVISIONE", "fonte", "BLOCCATA_DA_FONTI",
+    guardrails = ["indipendente dal programma", "AUTO_REVISIONE", "fonte", "BLOCCATO_DA_FONTI",
                   "ACCERTATO", "NON_VERIFICABILE", "REVIEW_PARZIALE", "non invia",
                   "punteggi", "proposta", "criteri", "submission", "autorizzazione",
                   "qualitative-review", "valutazione simulata", "CRITERI_NON_DISPONIBIL"]

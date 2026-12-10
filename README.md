@@ -180,6 +180,9 @@ La CI attesta **solo struttura, metadati, coerenza locale e validità aritmetica
 
 La cartella [`dossier/`](dossier/) contiene una proposta di **formato di scambio** fra le skill: schema minimo versionato ( [`dossier.schema.json`](dossier/dossier.schema.json) ), esempio [sintetico](dossier/example-dossier.json), validatore deterministico ( `python3 dossier/check_dossier.py <file.json>` ) e [test unitari](dossier/test_dossier.py). Il dossier è **opzionale**, funziona su file locali senza persistenza remota e consegna l'evidenza dei passaggi fra le skill (`opportunita`, `evidenze`, `requisiti`, `progetto`, `finanza`, `revisioni`) con gli stati `VERIFICATO`, `DA_CONFERMARE`, `IPOTESI`, `PROPOSTA`, `DECISIONE_APPROVATA`, `MANCANTE`, `NON_APPLICABILE`; una rettifica del bando **non conferma** automaticamente osservazioni precedenti (sistema del `ultima_verifica` — [README dossier](dossier/README.md)). Non è un servizio né un archivio di dati personali.
 
+## Stati ed esiti (vocabolario comune)
+Le sigle di stato seguono progressivamente il [vocabolario comune](https://github.com/aigconsulting/skills-core/blob/main/status-vocabulary.md) di skills-core (bozza 0.2.0). Migrazione in corso, per fasi: `BLOCCATA_DA_FONTI` è ora `BLOCCATO_DA_FONTI` (anche nello stato di review di `validate_review.py`); restano da migrare `NON_VERIFICATO` e `DATI_INSUFFICIENTI`, che richiedono una revisione caso per caso. Controllo: `python3 <skills-core>/scripts/check_status_vocabulary.py .`
+
 ## Versioni
 
 - Catalogo: 43 skill; le 26 aggiunte sono bozze operative, non validazioni agentiche.

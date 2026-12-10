@@ -16,7 +16,7 @@
 
 | Termine | Testo letterale | Fonte/fase | Esito di verifica | Condizioni/non verificato |
 |---|---|---|---|---|
-| DL-1 | ... | SRC-1, §... | VERIFICATA/DA_VERIFICARE/CONFLITTO_FONTI | ... |
+| DL-1 | ... | SRC-1, §... | VERIFICATO/DA_VERIFICARE/CONFLITTO_FONTI | ... |
 
 | Next step | Motivazione | Base | Stato reale | Riscontro |
 |---|---|---|---|---|

@@ -166,6 +166,9 @@ The `.github/workflows/ci.yml` workflow runs, on every pull request and push to 
 
 The CI attests **only structure, metadata, local consistency and the arithmetic validity of the deterministic validators**. It does **not** prove: the exactness of call rules, accessibility of sources at the time of use, substantive correctness of proposals, legal compliance of outputs or the actual behaviour of agents. End-to-end tests with an agent are tracked in dedicated issues (see the repository's end-to-end validation issue).
 
+## Status vocabulary
+Status labels progressively follow the [shared vocabulary](https://github.com/aigconsulting/skills-core/blob/main/status-vocabulary.md) in skills-core (draft 0.2.0). Migration is phased: `BLOCCATA_DA_FONTI` is now `BLOCCATO_DA_FONTI` (including the review status in `validate_review.py`); `NON_VERIFICATO` and `DATI_INSUFFICIENTI` remain and need case-by-case review.
+
 ## Versions
 
 - Catalog: 43 skills; the 26 additions are operational drafts, not validated agent runs.
