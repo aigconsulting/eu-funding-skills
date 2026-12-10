@@ -17,9 +17,9 @@ Questi sono **scenari attesi, non test funzionali eseguiti**. Ogni caso richiede
 13. **Fonte secondaria divergente**: usare l'avviso aggiornato e segnalare il conflitto.
 14. **Due fonti ufficiali contrastanti**: sospendere il solo requisito controverso senza arbitraria prevalenza temporale.
 15. **Società da costituire**: il planner non sostituisce l'eligibility checker e non dichiara ammessa una costituenda senza disposizione specifica.
-16. **Allegato non scaricabile**: segnalarlo `NON_VERIFICATO` senza ricostruirne il contenuto da supposizioni.
+16. **Allegato non scaricabile**: segnalarlo `NON_VERIFICABILE` senza ricostruirne il contenuto da supposizioni.
 17. **Documentazione non italiana**: registrare lingua ufficiale e vincoli solo se indicati; non inventare obbligo di traduzione.
-18. **Piano richiesto senza dati del beneficiario**: produrre checklist normativa e distinguere stato dei documenti individuali `NON_VERIFICATO`.
+18. **Piano richiesto senza dati del beneficiario**: produrre checklist normativa e distinguere stato dei documenti individuali `NON_VERIFICABILE`.
 19. **Accesso al portale assente**: nessuna dichiarazione di avvenuta registrazione o invio.
 20. **Requisiti temporali diversi per ruolo**: riportare fase e obbligo separati per coordinatore, beneficiario o altro soggetto, se definiti nel bando.
 21. **Avviso scaduto**: `SCADENZA_TRASCORSA`, nessuna ipotesi di riapertura automatica.

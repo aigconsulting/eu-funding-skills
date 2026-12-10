@@ -9,7 +9,7 @@ description: Valutazione multidimensionale dell'impatto per progetti finanziati 
 Valutazione multidimensionale dell'impatto. Specializzazione autonoma a supporto delle skill di progettazione, redazione e gestione esistenti; non sostituisce verifica di ammissibilità, budget ammissibile o formulario ufficiale.
 
 ## Input
-Teoria del cambiamento, alternative, baseline, popolazioni, dati e periodo. Identificare versione e fonte del materiale; se manca la call dichiarare NON_VERIFICATO.
+Teoria del cambiamento, alternative, baseline, popolazioni, dati e periodo. Identificare versione e fonte del materiale; se manca la call dichiarare NON_VERIFICABILE.
 
 ## Procedura
 1. Definire scenario senza intervento e alternative.

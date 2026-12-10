@@ -32,7 +32,7 @@ if skill.exists():
         if not (root / rel).is_file():
             errors.append(f"Link locale non risolvibile: {rel}")
     for token in (
-        "VERIFICATO", "PARZIALE", "NON_VERIFICATO", "NON_APPLICABILE",
+        "VERIFICATO", "PARZIALE", "NON_VERIFICABILE", "NON_APPLICABILE",
         "Consiglio europeo", "Consiglio dell'Unione europea",
         "direzioni generali", "agenzia esecutiva", "agenzia decentralizzata",
         "gestione diretta", "gestione indiretta", "Whoiswho", "ricerca dinamica",

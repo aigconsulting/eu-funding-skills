@@ -29,8 +29,8 @@ if main.is_file():
             errors.append(f"Riferimento non risolvibile: {local}")
     for token in (
         "PARTECIPAZIONE", "FINANZIABILITA", "AMMISSIBILITA", "COERENTE_PRELIMINARE",
-        "CONDIZIONATO", "INCOMPATIBILE_DOCUMENTATO", "DATI_INSUFFICIENTI",
-        "NON_VERIFICATO", "NON_APPLICABILE", "due fasi", "costituzione",
+        "CONDIZIONATO", "INCOMPATIBILE_DOCUMENTATO", "BLOCCATO_DA_DATI",
+        "NON_VERIFICABILE", "NON_APPLICABILE", "due fasi", "costituzione",
     ):
         if token.casefold() not in content.casefold():
             errors.append(f"Guardrail testuale mancante: {token}")

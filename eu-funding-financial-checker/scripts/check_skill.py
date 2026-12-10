@@ -28,7 +28,7 @@ if main.is_file():
     for link in re.findall(r"\]\((references/[^)]+\.md)\)", content):
         if not (root / link).is_file():
             errors.append(f"Riferimento non risolvibile: {link}")
-    for token in ("GRANT_ACTUAL_COST", "GRANT_LUMP_SUM", "NON_VERIFICATO", "CALCOLATO_SU_INPUT",
+    for token in ("GRANT_ACTUAL_COST", "GRANT_LUMP_SUM", "NON_VERIFICABILE", "CALCOLATO_SU_INPUT",
                   "non ammissibili", "fabbisogno", "prefinancing", "MIM", "grant_cap", "costs", "equity"):
         if token.casefold() not in content.casefold():
             errors.append(f"Guardrail mancante: {token}")

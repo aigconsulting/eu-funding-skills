@@ -9,7 +9,7 @@ description: Modello causale del cambiamento per progetti finanziati dall'UE; pr
 Modello causale del cambiamento. Specializzazione autonoma a supporto delle skill di progettazione, redazione e gestione esistenti; non sostituisce verifica di ammissibilità, budget ammissibile o formulario ufficiale.
 
 ## Input
-Fabbisogni, destinatari, intervento, evidenze e contesto. Identificare versione e fonte del materiale; se manca la call dichiarare NON_VERIFICATO.
+Fabbisogni, destinatari, intervento, evidenze e contesto. Identificare versione e fonte del materiale; se manca la call dichiarare NON_VERIFICABILE.
 
 ## Procedura
 1. Partire dal cambiamento finale e ricostruire a ritroso outcome intermedi, precondizioni e meccanismi.

@@ -22,7 +22,7 @@ Accettare come punto di partenza uno dei seguenti: nome di un'istituzione, organ
 1. **Classificare il soggetto** con la [mappa](references/institutional-map.md): istituzione, organo consultivo, altro organismo, direzione generale (DG), agenzia esecutiva, agenzia decentralizzata/organismo di Unione. Non qualificare impropriamente come «istituzioni» gli organi consultivi o le agenzie.
 2. **Separare gli assi**: stabili (ruoli previsti dai Trattati), variabili (portafogli del collegio dei commissari, commissari in carica, organigrammi, deleghe, mandati) e interpretazioni o collegamenti strategici. Dagli assi variabili sempre i periodi di riferimento e le fonti.
 3. **Reperire le fonti primarie** indicate in [official-sources.md](references/official-sources.md): portali istituzionali, EUR-Lex (atti istitutivi e mandati), EU Whoiswho, organigrammi ufficiali. Non usare una fonte generica come prova di un mandato specifico.
-4. **Costruire la risposta** secondo [output-template.md](references/output-template.md) con stati `VERIFICATO`, `PARZIALE`, `NON_VERIFICATO`, `NON_APPLICABILE`. Rendere visibili i nessi non documentati, senza riempirli per analogia.
+4. **Costruire la risposta** secondo [output-template.md](references/output-template.md) con stati `VERIFICATO`, `PARZIALE`, `NON_VERIFICABILE`, `NON_APPLICABILE`. Rendere visibili i nessi non documentati, senza riempirli per analogia.
 
 ### B — Ricerca istituzionale dinamica (su richiesta, per soggetti non nella mappa)
 
@@ -48,7 +48,7 @@ Su richiesta, ricostruire: orientamenti politici; iniziativa normativa della Com
 
 - Ogni soggetto classificato correttamente (istituzione, organo, DG, agenzia), con fonte primaria per ogni asserzione materiale.
 - Ruoli legislativi ed esecutivi tenuti distinti; nessi documentati con URL diretto, data di verifica e periodo.
-- Le informazioni organizzative variabili (portafogli, organigrammi, mandati) riportano sempre fonte e periodo; quelle non verificabili restano `PARZIALE` o `NON_VERIFICATO`, mai presentate come fatti.
+- Le informazioni organizzative variabili (portafogli, organigrammi, mandati) riportano sempre fonte e periodo; quelle non verificabili restano `PARZIALE` o `NON_VERIFICABILE`, mai presentate come fatti.
 - Nessun rapporto inventato fra soggetti non collegati da fonte documentata.
 
 ## Verifiche e limiti

@@ -16,4 +16,4 @@ Fonti per la verifica dei documenti applicabili e delle regole della specifica o
 
 1. Ogni asserzione su requisiti, criteri o struttura del formulario cita **l'atto o il documento specifico** consultato, con versione e data.
 2. I documenti degli avvisi (in particolare FESR/FSE+) possono intrecciarsi con atti programmatici statali e regionali: verificare l'azione alla versione del singolo avviso.
-3. Una fonte generalista non prova mai l'obbligo per una opportunità specifica: se il nesso non è riscontrabile, lo stato è `NON_VERIFICATO`.
+3. Una fonte generalista non prova mai l'obbligo per una opportunità specifica: se il nesso non è riscontrabile, lo stato è `NON_VERIFICABILE`.

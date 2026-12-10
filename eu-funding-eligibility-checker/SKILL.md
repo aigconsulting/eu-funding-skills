@@ -28,11 +28,11 @@ Usare la [matrice decisionale](references/decision-model.md) e il [modello di ou
 
 Informazioni aggiuntive da richiedere **solo se materialmente necessarie** a un requisito trovato nei documenti: indipendenza dei partner, rapporto di controllo/affiliazione, dimensione PMI, anzianità dell'impresa, sede operativa, TRL, capacità finanziaria, costi, durata, settori esclusi, requisiti territoriali. Non chiedere tutte queste informazioni preventivamente e non presumere valori mancanti.
 
-Se manca l'ID/link, individuare l'avviso dalla descrizione con la Skill 03 o chiedere **una sola informazione determinante** quando non è individuabile in modo univoco. Se il richiedente è solo parzialmente descritto, fornire l'analisi delle condizioni documentate e i controlli `NON_VERIFICATO`, non inventare dati.
+Se manca l'ID/link, individuare l'avviso dalla descrizione con la Skill 03 o chiedere **una sola informazione determinante** quando non è individuabile in modo univoco. Se il richiedente è solo parzialmente descritto, fornire l'analisi delle condizioni documentate e i controlli `NON_VERIFICABILE`, non inventare dati.
 
 ## Processo: sette passaggi
 
-1. **Identificare la fonte primaria applicabile.** Aprire il topic/avviso corrente, annotare ID, ente concedente, programma, call, data di consultazione e stato. Individuare `call document`, work programme, allegati generali applicabili, FAQ, rettifiche, amendments e modulistica ufficiale. Per gestione concorrente/indiretta privilegiare l'autorità competente dell'avviso. Consultare [fonti ufficiali](references/official-sources.md). Se non sono disponibili documenti determinanti, dichiarare `DATI_INSUFFICIENTI`.
+1. **Identificare la fonte primaria applicabile.** Aprire il topic/avviso corrente, annotare ID, ente concedente, programma, call, data di consultazione e stato. Individuare `call document`, work programme, allegati generali applicabili, FAQ, rettifiche, amendments e modulistica ufficiale. Per gestione concorrente/indiretta privilegiare l'autorità competente dell'avviso. Consultare [fonti ufficiali](references/official-sources.md). Se non sono disponibili documenti determinanti, dichiarare `BLOCCATO_DA_DATI`.
 2. **Separare le regole, non le parole chiave.** Estrarre requisiti *obbligatori* e distinguerli da `expected outcomes`, raccomandazioni, criteri di merito e istruzioni operative. Registrare per ciascuno testo sintetico, tipo di condizione, ruolo/soggetto cui si applica, data di riferimento, fonte diretta e sezione. Quando il testo è ambiguo, riportare l'ambiguità e l'eventuale chiarimento ufficiale: nessuna deduzione normativa automatica.
 3. **Verificare soggetto e finanziabilità.** Natura giuridica, Paese di stabilimento, localizzazione, data di costituzione quando prescritta, dimensione PMI/età di impresa solo se documentate, eventuali restrizioni su proprietari e paese di controllo, settore e forma giuridica. Verificare *separatamente* partecipazione e diritto a contributo. Registrazione/PIC o validazione legale richiesta alla candidatura vs prima del grant **secondo l'avviso**; non considerare automaticamente il PIC una condizione di ammissibilità al giorno della ricerca.
 4. **Verificare partenariato.** Requisiti minimi e massimi, indipendenza, Paesi, ruoli ammessi, capacità del coordinatore, categorie obbligatorie (es. end-user, enti pubblici) ed eventuali restrizioni per Paese finanziatore. **Non trasferire** la regola tipica di tre partner di alcune call Horizon Europe a ERC, EIC, altre action, o ai bandi regionali: leggere l'eccezione del topic.
@@ -55,7 +55,7 @@ Se manca l'ID/link, individuare l'avviso dalla descrizione con la Skill 03 o chi
 
 - `SODDISFATTO`: evidenza concreta del profilo coerente con una regola ufficiale specifica.
 - `NON_SODDISFATTO`: evidenza concreta incompatibile con la condizione richiesta. Specificare *quando* deve essere soddisfatta e se può essere rimediata prima di tale istante.
-- `NON_VERIFICATO`: condizione o evidenza incerta, documentazione ufficiale assente o dato del richiedente non disponibile.
+- `NON_VERIFICABILE`: condizione o evidenza incerta, documentazione ufficiale assente o dato del richiedente non disponibile.
 - `NON_APPLICABILE`: la regola non si applica al ruolo/azione, **con motivazione**.
 
 ### Esito preliminare (quattro dimensioni separate)
@@ -63,7 +63,7 @@ Se manca l'ID/link, individuare l'avviso dalla descrizione con la Skill 03 o chi
 - `COERENTE_PRELIMINARE`: tutte le condizioni decisive applicabili per quella dimensione sono fondate e soddisfatte; non equivale ad ammissione.
 - `CONDIZIONATO`: vi sono condizioni **esplicitamente note**, attualmente non soddisfatte ma documentatamente soddisfacibili entro il termine utile; indicare condizioni, prova e termine. Non assegnarlo se non è possibile dimostrare la rimediabilità.
 - `INCOMPATIBILE_DOCUMENTATO`: almeno una condizione obbligatoria risulta incompatibile e non vi è evidenza di una via ammissibile per soddisfarla entro il termine rilevante.
-- `DATI_INSUFFICIENTI`: mancano fonti o evidenze per pronunciarsi o esiste conflitto documentale irrisolto. Questo stato prevale sul sospetto di compatibilità; eventuali incompatibilità **già documentate** restano riportate come blocchi e non sono cancellate da altri dati mancanti.
+- `BLOCCATO_DA_DATI`: mancano fonti o evidenze per pronunciarsi o esiste conflitto documentale irrisolto. Questo stato prevale sul sospetto di compatibilità; eventuali incompatibilità **già documentate** restano riportate come blocchi e non sono cancellate da altri dati mancanti.
 
 Un esito globale può essere formulato **solo** con tutte le dimensioni chiaramente coperte e condizionate; in caso contrario riportare i quattro esiti, non un `SI`/`NO` unico. Niente punteggi, percentuali di probabilità, semafori arbitrarî o classifiche di ammissione.
 

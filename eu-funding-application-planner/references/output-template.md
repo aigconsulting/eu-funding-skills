@@ -2,10 +2,10 @@
 
 ## 1. Identificazione e stato delle fonti
 
-- **Avviso / ID / URL ufficiale**: ... / `NON_VERIFICATO`
-- **Programma/fondo e autorità competente**: ... / `NON_VERIFICATO`
-- **Modalità di gestione e canale**: ... / `NON_VERIFICATO`
-- **Fase attuale, apertura, termine (con ora/fuso)**: ... / `NON_VERIFICATO`
+- **Avviso / ID / URL ufficiale**: ... / `NON_VERIFICABILE`
+- **Programma/fondo e autorità competente**: ... / `NON_VERIFICABILE`
+- **Modalità di gestione e canale**: ... / `NON_VERIFICABILE`
+- **Fase attuale, apertura, termine (con ora/fuso)**: ... / `NON_VERIFICABILE`
 - **Data della ricognizione**: ...
 - **Esito documentale**: `PIANO_DOCUMENTATO` / `PIANO_PARZIALE` / `BLOCCATO_DA_FONTI` / `SCADENZA_TRASCORSA`
 
@@ -13,17 +13,17 @@
 
 | ID | Documento ufficiale e versione | Fonte/URL | Sezione | Fase applicabile | Stato |
 |---|---|---|---|---|---|
-| F01 | ... | ... | ... | ... | VERIFICATO / NON_VERIFICATO / CONFLITTO |
+| F01 | ... | ... | ... | ... | VERIFICATO / NON_VERIFICABILE / CONFLITTO |
 
 ## 2. Struttura richiesta della candidatura
 
-Descrivere **soltanto** le sezioni/moduli documentati: nome ufficiale, formato, fase, limite, fonte. Se non identificati: `NON_VERIFICATO`.
+Descrivere **soltanto** le sezioni/moduli documentati: nome ufficiale, formato, fase, limite, fonte. Se non identificati: `NON_VERIFICABILE`.
 
 ## 3. Checklist dei documenti
 
 | ID | Documento/campo ufficiale | Natura | Ruolo/condizione | Fase e termine | Evidenza disponibile | Fonte e sezione |
 |---|---|---|---|---|---|---|
-| R01 | ... | OBBLIGATORIO / CONDIZIONALE / FACOLTATIVO / NON_VERIFICATO | ... | ... | VERIFICATO_PRESENTE / MANCANTE / NON_VERIFICATO / NON_APPLICABILE | F01 §... |
+| R01 | ... | OBBLIGATORIO / CONDIZIONALE / FACOLTATIVO / NON_VERIFICATO | ... | ... | VERIFICATO_PRESENTE / MANCANTE / NON_VERIFICABILE / NON_APPLICABILE | F01 §... |
 
 Non aggiungere documenti a questa tabella senza prova ufficiale; i documenti eventualmente utili ma non obbligatori vanno distinti con `SUGGERIMENTO`.
 
@@ -31,7 +31,7 @@ Non aggiungere documenti a questa tabella senza prova ufficiale; i documenti eve
 
 | Criterio ufficiale | Peso/soglia, se indicati | Evidenze richieste o pertinenti | Fonte |
 |---|---|---|---|
-| ... | ... / NON_VERIFICATO | ... | F... |
+| ... | ... / NON_VERIFICABILE | ... | F... |
 
 I suggerimenti redazionali dell'assistente vanno in una sezione chiaramente separata da requisiti e criteri.
 
@@ -39,7 +39,7 @@ I suggerimenti redazionali dell'assistente vanno in una sezione chiaramente sepa
 
 | Deliverable | Riferimento obbligo | Dipendenza accertata | Termine esterno verificato | Stato di preparazione | Nota |
 |---|---|---|---|---|---|
-| ... | R... / suggerimento | ... / nessuna verificata | ... / NON_VERIFICATO | DISPONIBILE / DA_ACQUISIRE / DA_REDARE / DA_CONFERMARE | ... |
+| ... | R... / suggerimento | ... / nessuna verificata | ... / NON_VERIFICABILE | DISPONIBILE / DA_ACQUISIRE / DA_REDARE / DA_CONFERMARE | ... |
 
 Non attribuire automaticamente responsabili o date interne.
 

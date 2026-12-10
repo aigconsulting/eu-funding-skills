@@ -6,14 +6,14 @@
 
 | Grandezza | Valore | Significato e perimetro | Provenienza, sezione | Stato |
 |---|---:|---|---|---|
-| Budget programma | — | Dotazione programmatica | — | NON_VERIFICATO |
-| Budget call | — | Intera call | — | NON_VERIFICATO |
-| Budget topic | — | Somma destinata al topic | — | NON_VERIFICATO |
-| Contributo atteso/progetto | — | Indicativo, non massimale salvo testo espresso | — | NON_VERIFICATO |
-| Massimale vincolante/progetto | — | Solo se prescritto | — | NON_VERIFICATO |
-| Massimale/beneficiario | — | Se diverso dal progetto | — | NON_VERIFICATO |
+| Budget programma | — | Dotazione programmatica | — | NON_VERIFICABILE |
+| Budget call | — | Intera call | — | NON_VERIFICABILE |
+| Budget topic | — | Somma destinata al topic | — | NON_VERIFICABILE |
+| Contributo atteso/progetto | — | Indicativo, non massimale salvo testo espresso | — | NON_VERIFICABILE |
+| Massimale vincolante/progetto | — | Solo se prescritto | — | NON_VERIFICABILE |
+| Massimale/beneficiario | — | Se diverso dal progetto | — | NON_VERIFICABILE |
 
-La colonna `Stato` ammette: `VERIFICATO_DA_FONTE`, `IPOTESI_ILLUSTRATIVA`, `NON_VERIFICATO`, `NON_APPLICABILE`.
+La colonna `Stato` ammette: `VERIFICATO_DA_FONTE`, `IPOTESI_ILLUSTRATIVA`, `NON_VERIFICABILE`, `NON_APPLICABILE`.
 
 ## 2. Struttura del finanziamento
 
@@ -43,10 +43,10 @@ La colonna `Stato` ammette: `VERIFICATO_DA_FONTE`, `IPOTESI_ILLUSTRATIVA`, `NON_
 
 | Voce | Importo / scadenza | Fonte o lacuna |
 |---|---|---|
-| Prefinancing | NON_VERIFICATO | Grant agreement / avviso |
-| Trattenuta o garanzia | NON_VERIFICATO | Data Sheet / condizioni |
-| Interim payments | NON_VERIFICATO | Date/milestone e reporting |
-| Saldo | NON_VERIFICATO | Contratto |
+| Prefinancing | NON_VERIFICABILE | Grant agreement / avviso |
+| Trattenuta o garanzia | NON_VERIFICABILE | Data Sheet / condizioni |
+| Interim payments | NON_VERIFICABILE | Date/milestone e reporting |
+| Saldo | NON_VERIFICABILE | Contratto |
 | Fabbisogno di cassa temporaneo | NON_CALCOLABILE senza flussi | Non coincide con cofinanziamento |
 
 ## 5. Conclusione leggibile

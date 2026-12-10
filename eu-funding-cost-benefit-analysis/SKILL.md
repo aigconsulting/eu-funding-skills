@@ -9,7 +9,7 @@ description: Analisi costi-benefici e sensitività per progetti finanziati dall'
 Analisi costi-benefici e sensitività. Specializzazione autonoma a supporto delle skill di progettazione, redazione e gestione esistenti; non sostituisce verifica di ammissibilità, budget ammissibile o formulario ufficiale.
 
 ## Input
-Orizzonte, flussi incrementali, alternative, prezzi, tasso e prospettiva. Identificare versione e fonte del materiale; se manca la call dichiarare NON_VERIFICATO.
+Orizzonte, flussi incrementali, alternative, prezzi, tasso e prospettiva. Identificare versione e fonte del materiale; se manca la call dichiarare NON_VERIFICABILE.
 
 ## Procedura
 1. Separare analisi finanziaria e socioeconomica.

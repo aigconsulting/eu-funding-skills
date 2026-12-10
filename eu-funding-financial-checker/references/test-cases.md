@@ -16,7 +16,7 @@
 14. **Anticipo 80%**: non sommarlo al grant massimo; controllare data sheet e trattenute.
 15. **MIM Horizon 2026–2027**: non utilizzare 5% in modo automatico; Annexes menzionano 5–8%, contratto determina il tasso del caso.
 16. **Costi ammissibili 100.000 €, grant 70%, non ammissibili 40.000 €**: quota non coperta totale 70.000 €, non 30.000 €.
-17. **Tasso non riportato nel topic, niente documenti:** `NON_VERIFICATO`, nessun tasso supposto.
+17. **Tasso non riportato nel topic, niente documenti:** `NON_VERIFICABILE`, nessun tasso supposto.
 18. **Topic regionale PR FESR**: usare avviso regionale e regime aiuti, non il 25% HE.
 19. **Quota beneficiario non ammissibile al finanziamento ma partecipa:** grant per lui zero solo se esclusione accertata; non derivare automaticamente una quota dei fondi del consorzio.
 20. **Stesso costo imputato a due grant:** segnalare possibile doppio finanziamento salvo sinergia formalmente prevista e documentata.

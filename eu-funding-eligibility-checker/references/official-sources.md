@@ -13,4 +13,4 @@
 
 ## Principio documentale
 
-Per ogni caso concreto citare **prima** la pagina e il documento dell'avviso con ID, data e sezione; aggiungere queste fonti per contesto. Se una fonte non è stata aperta o è inaccessibile, marcare `NON_VERIFICATO`, non fingere una verifica. Distinguere l'atto, la versione, la pagina del portale e la data effettiva dell'accertamento.
+Per ogni caso concreto citare **prima** la pagina e il documento dell'avviso con ID, data e sezione; aggiungere queste fonti per contesto. Se una fonte non è stata aperta o è inaccessibile, marcare `NON_VERIFICABILE`, non fingere una verifica. Distinguere l'atto, la versione, la pagina del portale e la data effettiva dell'accertamento.

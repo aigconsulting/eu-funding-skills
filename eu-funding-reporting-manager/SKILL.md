@@ -20,4 +20,4 @@ Accompagnare la fase successiva alla selezione di una specifica opportunità UE 
 - Verificare la specifica convenzione/Grant Agreement e gli amendment realmente applicabili, la versione del programma, gli allegati e le istruzioni ufficiali del finanziatore. Non importare regole automaticamente da un'altra call o ciclo QFP.
 - Etichettare fatti con riferimento a documento, versione, clausola e data di consultazione; distinguere `VERIFICATO`, `DA_CONFERMARE`, `IPOTESI`, `PROPOSTA`, `DECISIONE_APPROVATA`, `MANCANTE`, `NON_APPLICABILE` come nel dossier v1.
 - Nessuna firma, modifica di contratto, presentazione di report, invio a portali, richiesta di pagamento o contatto con il finanziatore senza richiesta e autorizzazione esplicite. Non inventare ricevute, approvazioni, pagamenti o contratti.
-- La verifica è documentale e preliminare, non certificazione contabile o parere legale; in assenza di atti chiave restituire `DATI_INSUFFICIENTI`.
+- La verifica è documentale e preliminare, non certificazione contabile o parere legale; in assenza di atti chiave restituire `BLOCCATO_DA_DATI`.
