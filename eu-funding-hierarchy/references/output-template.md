@@ -3,7 +3,7 @@
 ## Sintesi
 
 - **Oggetto della ricerca:** ...
-- **Modalità di gestione:** DIRETTA / CONCORRENTE / INDIRETTA / NON VERIFICATA.
+- **Modalità di gestione:** DIRETTA / CONCORRENTE / INDIRETTA / NON_VERIFICABILE.
 - **Periodo considerato:** ...
 - **Data di verifica:** AAAA-MM-GG.
 - **Conclusione:** una frase su dove si colloca la richiesta nella struttura dei finanziamenti.
@@ -12,7 +12,7 @@
 
 | Ordine | Livello | Denominazione / codice | Relazione con il livello precedente | Evidenza primaria | Stato |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Priorità politica | ... | — | URL ufficiale | VERIFICATO / PARZIALE / NON VERIFICATO / NON APPLICABILE |
+| 1 | Priorità politica | ... | — | URL ufficiale | VERIFICATO / PARZIALE / NON_VERIFICABILE / NON APPLICABILE |
 | 2 | QFP / fondo | ... | allineamento / collocazione formale | URL ufficiale | ... |
 | 3 | Programma | ... | finanziato nell'ambito di | URL ufficiale | ... |
 | 4 | Piano strategico (ove previsto) | ... | orienta | URL ufficiale | ... |

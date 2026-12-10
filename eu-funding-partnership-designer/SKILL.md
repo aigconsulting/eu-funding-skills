@@ -15,14 +15,14 @@ Non duplica le skill adiacenti: usa la progettazione (Skill 11 od i dati del pro
 
 - **Opportunità**: identificativo della call/topic/avviso e documenti ufficiali correnti (requisiti di partecipazione, composizione del consorzio, ruoli).
 - **Progettazione corrente**: obiettivi, attività, risultati (Skill 11 o dati del proponente) da cui derivare le competenze necessarie.
-- **Soggetti già coinvolti**: con la fonte della relazione (dichiarazione dell'utente o documenti condivisi); senza conferma, restano `DA_VERIFICARE`.
+- **Soggetti già coinvolti**: con la fonte della relazione (dichiarazione dell'utente o documenti condivisi); senza conferma, restano `DA_CONFERMARE`.
 
 ## Procedure
 
 1. **Recuperare i requisiti di partenariato dal bando** sulla fonte ufficiale della specifica call/topic/avviso: numero e tipologia di partecipanti, Paesi eleggibili, ruolo del coordinatore, ammissibilità della candidatura individuale, partner associati, entità terze e vincoli eventuali. **Non presumere** che tutti i bandi richiedano un consorzio: dove la candidatura individuale è ammessa, dichiararlo con la fonte.
 2. **Mappa delle competenze**: partire da obiettivi, attività e risultati del progetto; distinguere le competenze documentate dei soggetti già coinvolti (con evidenza) dalle competenze mancanti o **da verificare**; ogni lacuna porta a un requisito di ricerca, non a un soggetto inventato.
 3. **Ricerca dei soggetti potenzialmente pertinenti** (su richiesta): usare le fonti ufficiali pertinenti ([official-sources.md](references/official-sources.md)), fra cui **CORDIS** e il partner search ufficiale dove disponibile; separare la **partecipazione a progetti passati** (evidenza documentata) dalla **disponibilità reale a collaborare**, che richiede conferma del soggetto e non si deduce da un database.
-4. **Valutazione comparativa**: per ogni candidato registrare denominazione verificata, ambito, evidenze ufficiali, pertinenza proposta, lacune e stato `NON_CONTATTATO` o `DA_VERIFICARE`, salvo dati effettivamente comunicati dall'utente (che restano dichiarati come provenienti dall'utente).
+4. **Valutazione comparativa**: per ogni candidato registrare denominazione verificata, ambito, evidenze ufficiali, pertinenza proposta, lacune e stato `NON_CONTATTATO` o `DA_CONFERMARE`, salvo dati effettivamente comunicati dall'utente (che restano dichiarati come provenienti dall'utente).
 5. **Proposta di copertura dei ruoli**: senza assegnare responsabilità, budget o quote di lavoro come decisioni già adottate; l'adesione di ogni soggetto resta una decisione dell'utente in attesa di conferma.
 6. **Integrazione**: consegna compatibile con la sezione `partenariato` del [dossier condiviso](../dossier/README.md) e con gli input di pianificazione (06), redazione (07) e review (08).
 

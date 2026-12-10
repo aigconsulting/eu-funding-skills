@@ -84,11 +84,11 @@ class ValidatorTests(unittest.TestCase):
     def test_complete_with_block(self):
         a=sample(); a["checks"][0].update(status="BLOCCO_ACCERTATO", recommended_fix="Correggere"); self.bad(a,"incompatibile")
     def test_partial_with_gap(self):
-        a=sample(); a["precheck"]["status"]="PRECHECK_PARZIALE"; a["checks"][0].update(status="DA_VERIFICARE",reason="Allegato non accessibile"); self.good(a)
+        a=sample(); a["precheck"]["status"]="PRECHECK_PARZIALE"; a["checks"][0].update(status="DA_CONFERMARE",reason="Allegato non accessibile"); self.good(a)
     def test_gap_reason_required(self):
-        a=sample(); a["checks"][0]["status"]="DA_VERIFICARE"; self.bad(a,"senza motivazione")
+        a=sample(); a["checks"][0]["status"]="DA_CONFERMARE"; self.bad(a,"senza motivazione")
     def test_complete_with_gap(self):
-        a=sample(); a["checks"][0].update(status="DA_VERIFICARE",reason="Da leggere"); self.bad(a,"incompatibile")
+        a=sample(); a["checks"][0].update(status="DA_CONFERMARE",reason="Da leggere"); self.bad(a,"incompatibile")
     def test_partial_without_gap(self):
         a=sample(); a["precheck"]["status"]="PRECHECK_PARZIALE"; self.bad(a,"senza lacune")
     def test_not_applicable_requires_justification(self):

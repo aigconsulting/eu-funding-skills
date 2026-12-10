@@ -6,7 +6,7 @@
 - Data e ora dell'analisi, con fuso: `[...]`
 - Periodo analizzato e canali consultati: `[...]`
 - Canali/documenti non consultati: `[...]`
-- Prova di presentazione: `[riferimento e data verificati | DA_VERIFICARE]`
+- Prova di presentazione: `[riferimento e data verificati | DA_CONFERMARE]`
 - **Stato osservato nel canale** (testo letterale + data + fonte): `[...]` — non dedurre la fase successiva.
 - **Esito del rapporto**: `AGGIORNATO_CON_EVIDENZE | NESSUN_NUOVO_EVENTO_DOCUMENTATO | MONITORAGGIO_PARZIALE | BLOCCATO_DA_FONTI | NON_APPLICABILE`.
 
@@ -16,11 +16,11 @@
 
 | Termine | Testo letterale | Fonte/fase | Esito di verifica | Condizioni/non verificato |
 |---|---|---|---|---|
-| DL-1 | ... | SRC-1, §... | VERIFICATO/DA_VERIFICARE/CONFLITTO_FONTI | ... |
+| DL-1 | ... | SRC-1, §... | VERIFICATO/DA_CONFERMARE/CONFLITTO_FONTI | ... |
 
 | Next step | Motivazione | Base | Stato reale | Riscontro |
 |---|---|---|---|---|
-| NEXT-1 | ... | OBBLIGO_DOCUMENTATO / RACCOMANDAZIONE_INTERNA / DA_VERIFICARE | PROPOSTA/APPROVATA/ESEGUITA/DA_VERIFICARE | ... |
+| NEXT-1 | ... | OBBLIGO_DOCUMENTATO / RACCOMANDAZIONE_INTERNA / DA_CONFERMARE | PROPOSTA/APPROVATA/ESEGUITA/DA_CONFERMARE | ... |
 
 **Limiti:** specificare che un evento verificato riguarda il documento letto, non una certificazione dell'intero stato della procedura; indicare periodi o canali privi di accesso. Non includere un punteggio di successo o una previsione inventata. Non inviare comunicazioni né creare monitoraggi automatici.
 
@@ -40,7 +40,7 @@
     "call_or_notice": "AVVISO-FITTIZIO",
     "phase": "valutazione",
     "authority": "Autorita dimostrativa",
-    "management_mode": "DA_VERIFICARE"
+    "management_mode": "DA_CONFERMARE"
   },
   "sources": [
     {

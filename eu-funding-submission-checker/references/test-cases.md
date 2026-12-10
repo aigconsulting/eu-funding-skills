@@ -10,7 +10,7 @@
 | 4 | Call senza prescrizione di firma digitale | Nessun falso obbligo di firma |
 | 5 | Due file «finale» con versioni diverse | Identificare esatta versione controllata |
 | 6 | Hash della vecchia versione e nuovo file | Non usare verifica precedente come attuale |
-| 7 | Allegato mancante dalle fonti accessibili | `DA_VERIFICARE`, non difetto accertato |
+| 7 | Allegato mancante dalle fonti accessibili | `DA_CONFERMARE`, non difetto accertato |
 | 8 | Allegato ufficialmente obbligatorio e pacchetto interamente verificato senza allegato | `BLOCCO_ACCERTATO`, fonte e perimetro |
 | 9 | Limitazione pagine solo su un particolare allegato | Non applicarla agli altri |
 | 10 | Limite dimensionale non pubblicato | Non inventare limiti di MB |

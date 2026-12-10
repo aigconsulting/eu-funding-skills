@@ -24,7 +24,7 @@ for link in re.findall(r"\]\((references/[^)]+\.md)\)", skill):
     if not (root/link).is_file():
         errors.append(f"riferimento locale inesistente: {link}")
 for item in ["indipendente dal programma", "BLOCCATO_DA_FONTI", "PRECHECK_PARZIALE",
-             "BLOCCO_ACCERTATO", "DA_VERIFICARE", "submission.performed", "autorizzazione",
+             "BLOCCO_ACCERTATO", "DA_CONFERMARE", "submission.performed", "autorizzazione",
              "fuso", "non invia", "non certifica", "fonte", "fase"]:
     if item.casefold() not in skill.casefold():
         errors.append(f"guardrail mancante: {item}")

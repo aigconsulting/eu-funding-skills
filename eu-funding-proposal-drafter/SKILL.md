@@ -40,7 +40,7 @@ Registrare ID, titolo, ente/autorità, tipo di strumento, URL ufficiale, fase, d
 
 ### 2 — Estrarre il modello reale di candidatura
 
-Ricostruire solo ciò che è presente nelle istruzioni e nel formulario della fase corretta: identificativi dei campi, denominazioni, ordine, limiti, sezioni, formati e criteri collegati. Classificare ciascuna richiesta come `OBBLIGATORIO`, `CONDIZIONALE`, `FACOLTATIVO`, `NON_VERIFICATO`, con citazione puntuale (URL, documento, sezione/pagina, versione). Se un formato non è recuperabile, esplicitare che l'output è un **documento di lavoro**, non il modello ufficiale compilato.
+Ricostruire solo ciò che è presente nelle istruzioni e nel formulario della fase corretta: identificativi dei campi, denominazioni, ordine, limiti, sezioni, formati e criteri collegati. Classificare ciascuna richiesta come `OBBLIGATORIO`, `CONDIZIONALE`, `FACOLTATIVO`, `NON_VERIFICABILE`, con citazione puntuale (URL, documento, sezione/pagina, versione). Se un formato non è recuperabile, esplicitare che l'output è un **documento di lavoro**, non il modello ufficiale compilato.
 
 ### 3 — Inventario di fatti, intenzioni e lacune
 

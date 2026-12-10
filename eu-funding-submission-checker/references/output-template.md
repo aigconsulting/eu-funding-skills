@@ -22,7 +22,7 @@
 
 | ID | Categoria | Condizione effettiva | Fonte e punto | File/versione o stato letto | Evidenza osservata | Esito |
 |---|---|---|---|---|---|---|
-| CHK-001 | [Categoria] | [Condizione, se presente] | SRC-001 §... | [Riferimento] | [Osservazione] | `VERIFICATO` / `BLOCCO_ACCERTATO` / `DA_VERIFICARE` / `NON_APPLICABILE` |
+| CHK-001 | [Categoria] | [Condizione, se presente] | SRC-001 §... | [Riferimento] | [Osservazione] | `VERIFICATO` / `BLOCCO_ACCERTATO` / `DA_CONFERMARE` / `NON_APPLICABILE` |
 
 ## 4. Blocchi e limiti
 

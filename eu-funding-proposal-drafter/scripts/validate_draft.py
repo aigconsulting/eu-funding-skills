@@ -7,7 +7,7 @@ import json
 import sys
 from pathlib import Path
 
-REQUIREMENT_KINDS = {"OBBLIGATORIO", "CONDIZIONALE", "FACOLTATIVO", "NON_VERIFICATO"}
+REQUIREMENT_KINDS = {"OBBLIGATORIO", "CONDIZIONALE", "FACOLTATIVO", "NON_VERIFICABILE"}
 COVERAGE = {"COPERTO_DA_TESTO", "DA_INTEGRARE", "DA_CONFERMARE", "NON_APPLICABILE"}
 CLAIM_STATES = {"VERIFICATA_DA_DOCUMENTO", "DICHIARAZIONE_UTENTE_DA_CONFERMARE", "PROPOSTA", "STIMA_NON_VALIDATA", "SEGNAPOSTO"}
 
@@ -89,7 +89,7 @@ def validate(data):
         src_id = req.get("source_id")
         if src_id not in srcs:
             errors.append(f"requirements.{req_id}: source_id inesistente")
-        elif kind != "NON_VERIFICATO" and (srcs[src_id].get("official") is not True or srcs[src_id].get("verified") is not True):
+        elif kind != "NON_VERIFICABILE" and (srcs[src_id].get("official") is not True or srcs[src_id].get("verified") is not True):
             errors.append(f"requirements.{req_id}: requisito senza fonte ufficiale verificata")
         if not _nonempty(req.get("locator")):
             errors.append(f"requirements.{req_id}: locator mancante")

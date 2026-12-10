@@ -32,7 +32,7 @@ if skill.exists():
         if not (root / rel).is_file():
             errors.append(f"Link locale non risolvibile: {rel}")
     for token in (
-        "NON_CONTATTATO", "DA_VERIFICARE", "PROPOSTA", "CORDIS",
+        "NON_CONTATTATO", "DA_CONFERMARE", "PROPOSTA", "CORDIS",
         "candidatura individuale", "consorzio", "coordinatore", "partner associati",
         "nessun contatto", "dossier condiviso",
     ):

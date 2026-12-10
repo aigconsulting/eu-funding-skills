@@ -18,7 +18,7 @@ Guida alle **tipologie** di vincoli riscontrabili nei documenti di call/avviso; 
 | Competenza necessaria (progetto) | Soggetto già coinvolto | Copertura documentata | Lacuna? Candidati da valutare (fonte, stato) |
 | --- | --- | --- | --- |
 
-La matrice si compila partendo dalla progettazione (Skill 11 o dati utente): ogni riga "copertura documentata" esige un'evidenza (documento passato, rapporto di progetto CORDIS, dichiarazione), altrimenti lo resta `DA_VERIFICARE`.
+La matrice si compila partendo dalla progettazione (Skill 11 o dati utente): ogni riga "copertura documentata" esige un'evidenza (documento passato, rapporto di progetto CORDIS, dichiarazione), altrimenti lo resta `DA_CONFERMARE`.
 
 ## Cosa NON fare
 

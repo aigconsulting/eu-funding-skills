@@ -23,7 +23,7 @@ Descrivere **soltanto** le sezioni/moduli documentati: nome ufficiale, formato, 
 
 | ID | Documento/campo ufficiale | Natura | Ruolo/condizione | Fase e termine | Evidenza disponibile | Fonte e sezione |
 |---|---|---|---|---|---|---|
-| R01 | ... | OBBLIGATORIO / CONDIZIONALE / FACOLTATIVO / NON_VERIFICATO | ... | ... | VERIFICATO_PRESENTE / MANCANTE / NON_VERIFICABILE / NON_APPLICABILE | F01 §... |
+| R01 | ... | OBBLIGATORIO / CONDIZIONALE / FACOLTATIVO / NON_VERIFICABILE | ... | ... | VERIFICATO_PRESENTE / MANCANTE / NON_VERIFICABILE / NON_APPLICABILE | F01 §... |
 
 Non aggiungere documenti a questa tabella senza prova ufficiale; i documenti eventualmente utili ma non obbligatori vanno distinti con `SUGGERIMENTO`.
 

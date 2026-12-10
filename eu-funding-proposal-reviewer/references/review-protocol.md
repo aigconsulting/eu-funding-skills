@@ -12,7 +12,7 @@ Conservare identificativo di avviso/fase, elenco e versione dei documenti uffici
 | `SRC-*` | Emittente, titolo, versione, URL o file, pagina/sezione, data consultazione, status verificato |
 | `proposal_locator` | File, sezione, pagina, paragrafo o campo del formulario esaminato |
 | `proposal_excerpt` | Breve estratto fedele, se disponibile, oppure esito documentato della ricerca dell'elemento |
-| `review_status` | `SODDISFATTO_DOCUMENTALMENTE`, `CARENZA_ACCERTATA`, `DA_VERIFICARE`, `NON_APPLICABILE` motivato |
+| `review_status` | `SODDISFATTO_DOCUMENTALMENTE`, `CARENZA_ACCERTATA`, `DA_CONFERMARE`, `NON_APPLICABILE` motivato |
 
 Distinguere una **carenza certa** (testo e criterio controllati) da una **mancanza di documenti** (non è possibile concludere). Un campo obbligatorio non trovato in un documento *parziale* non è automaticamente assente nella candidatura completa.
 
