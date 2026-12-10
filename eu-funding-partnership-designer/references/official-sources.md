@@ -18,5 +18,5 @@ Fonti **ufficiali** per la ricerca di soggetti potenzialmente pertinenti e per l
 ## Regole d'uso
 
 1. Ogni requisito citato riferisce al documento della call/avviso, con versione e localizzatore (sezione/pagina).
-2. Le schede di partner raccolte da CORDIS o partner search riportano dati **autodichiarati dai soggetti**: etichettarli sempre `DA_VERIFICARE`. La disponibilità reale a collaborare si ottiene solo dalla conferma del soggetto, comunicata dall'utente.
+2. Le schede di partner raccolte da CORDIS o partner search riportano dati **autodichiarati dai soggetti**: etichettarli sempre `DA_CONFERMARE`. La disponibilità reale a collaborare si ottiene solo dalla conferma del soggetto, comunicata dall'utente.
 3. Non usare calendari di scadenze di terzi per stabilire l'apertura delle call; tornare alla fonte primaria (sezione gestione scadenze Skill 03).

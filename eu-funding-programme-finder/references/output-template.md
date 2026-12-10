@@ -29,6 +29,6 @@ Per ciascuno dei programmi interessanti, verificare la linea/azione specifica, i
 
 | Affermazione materiale | Stato | Fonte e data | Nota |
 | --- | --- | --- | --- |
-| Esempio: «Il programma X tratta il tema Y» | VERIFICATO / IPOTESI / NON VERIFICATO | URL specifico, data di accesso | Estratto o ragionamento verificabile |
+| Esempio: «Il programma X tratta il tema Y» | VERIFICATO / IPOTESI / NON_VERIFICABILE | URL specifico, data di accesso | Estratto o ragionamento verificabile |
 
 Non utilizzare etichette come «ammissibile» o «aperto» senza l'atto della specifica misura. Non scrivere percentuali, cifre, scadenze o codici inventati.

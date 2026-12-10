@@ -18,7 +18,7 @@
         "fondo": { "type": "string" },
         "ciclo_QFP": { "type": "string" },
         "autorita": { "type": "string" },
-        "modalita_gestione": { "enum": ["diretta", "concorrente", "indiretta", "NON_VERIFICATO"] },
+        "modalita_gestione": { "enum": ["diretta", "concorrente", "indiretta", "NON_VERIFICABILE"] },
         "fase": { "type": "string" },
         "call_id": { "type": ["string", "null"] },
         "topic_id": { "type": ["string", "null"] },

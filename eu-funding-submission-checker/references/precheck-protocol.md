@@ -9,7 +9,7 @@ Questo protocollo è una metodologia interna **indipendente dal programma**. Le 
 - `SRC-*`: documento o pagina, soggetto responsabile, URL o file, versione/data, data consultazione, sezione/pagina, `official` e `verified` espliciti. `verified=true` è un'affermazione dell'analista, **non** verificata dal codice.
 - `CHK-*`: descrizione esatta della condizione, categoria, `source_id`, `source_locator`, fase e caso d'applicazione. Per `NON_APPLICABILE` indicare `justification` e fonte/condizione quando verificabile.
 - `item_ref` ed `evidence`: file/identificativo/versione o area verificata e osservazione concreta. Gli estratti non devono contenere segreti.
-- Rilievi accertati: requisito documentato + fonte verificata + prova del difetto nel pacchetto identificato. Informazioni mancanti: `DA_VERIFICARE` con motivazione, non non-conformità automatica.
+- Rilievi accertati: requisito documentato + fonte verificata + prova del difetto nel pacchetto identificato. Informazioni mancanti: `DA_CONFERMARE` con motivazione, non non-conformità automatica.
 - `CONFLITTO_FONTI` è una limitazione che impedisce di chiudere positivamente il controllo; non inventare prevalenza o cronologia giuridica.
 
 ## Tempo, cut-off e scadenze

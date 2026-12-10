@@ -2,7 +2,7 @@
   "skills": [
     {
       "name": "eu-funding-application-planner",
-      "version": "4ca83889f076",
+      "version": "72d64b92cf97",
       "files": [
         "SKILL.md",
         "references/official-sources.md",
@@ -30,7 +30,7 @@
     },
     {
       "name": "eu-funding-call-finder",
-      "version": "00f610aa91ed",
+      "version": "5846ee3cfc18",
       "files": [
         "SKILL.md",
         "references/change-log-protocol.md",
@@ -137,7 +137,7 @@
     },
     {
       "name": "eu-funding-hierarchy",
-      "version": "96870f1cf6db",
+      "version": "3e3a9e43cc9d",
       "files": [
         "SKILL.md",
         "references/official-sources.md",
@@ -196,7 +196,7 @@
     },
     {
       "name": "eu-funding-partnership-designer",
-      "version": "05466ed82dfe",
+      "version": "25e5e4b7c435",
       "files": [
         "SKILL.md",
         "references/official-sources.md",
@@ -216,7 +216,7 @@
     },
     {
       "name": "eu-funding-post-submission-tracker",
-      "version": "55b9bc6c86e6",
+      "version": "405591e86773",
       "files": [
         "SKILL.md",
         "references/evidence-protocol.md",
@@ -238,7 +238,7 @@
     },
     {
       "name": "eu-funding-programme-finder",
-      "version": "046e903889b8",
+      "version": "f7f1b8c73305",
       "files": [
         "SKILL.md",
         "references/official-sources.md",
@@ -276,7 +276,7 @@
     },
     {
       "name": "eu-funding-proposal-drafter",
-      "version": "f92d6d2659d7",
+      "version": "64190a5e1c93",
       "files": [
         "SKILL.md",
         "references/evidence-protocol.md",
@@ -291,7 +291,7 @@
     },
     {
       "name": "eu-funding-proposal-reviewer",
-      "version": "2dfb38231340",
+      "version": "994946a21241",
       "files": [
         "SKILL.md",
         "references/official-sources.md",
@@ -346,7 +346,7 @@
     },
     {
       "name": "eu-funding-submission-checker",
-      "version": "eb42114e613a",
+      "version": "4bad7873736e",
       "files": [
         "SKILL.md",
         "references/official-sources.md",

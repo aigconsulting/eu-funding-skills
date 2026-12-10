@@ -1,0 +1,8 @@
+{
+  "exceptions": [
+    {
+      "path": "README*.md",
+      "reason": "Le note di migrazione citano le vecchie sigle per documentare il cambio"
+    }
+  ]
+}

@@ -9,8 +9,8 @@ from datetime import datetime
 from pathlib import Path
 
 STATUSES = {"AGGIORNATO_CON_EVIDENZE", "NESSUN_NUOVO_EVENTO_DOCUMENTATO", "MONITORAGGIO_PARZIALE", "BLOCCATO_DA_FONTI", "NON_APPLICABILE"}
-MODES = {"DIRETTA", "CONCORRENTE", "INDIRETTA", "DA_VERIFICARE"}
-VERIFICATIONS = {"VERIFICATO", "DA_VERIFICARE", "CONFLITTO_FONTI"}
+MODES = {"DIRETTA", "CONCORRENTE", "INDIRETTA", "DA_CONFERMARE"}
+VERIFICATIONS = {"VERIFICATO", "DA_CONFERMARE", "CONFLITTO_FONTI"}
 KINDS = {
     "PRESENTAZIONE_CONFERMATA", "CAMBIO_STATO_PORTALE", "RICHIESTA_CHIARIMENTI",
     "RICHIESTA_INTEGRAZIONE", "INVITO_COLLOQUIO", "NOTIFICA_ESITO",
@@ -19,8 +19,8 @@ KINDS = {
     "PAGAMENTO_DOCUMENTATO",
 }
 FORMAL_KINDS = {"PRESENTAZIONE_CONFERMATA", "RICHIESTA_CHIARIMENTI", "RICHIESTA_INTEGRAZIONE", "NOTIFICA_ESITO", "INVITO_ACCORDO", "ACCORDO_FIRMATO", "PAGAMENTO_DOCUMENTATO"}
-ACTION_BASES = {"OBBLIGO_DOCUMENTATO", "RACCOMANDAZIONE_INTERNA", "DA_VERIFICARE"}
-ACTION_STATES = {"PROPOSTA", "APPROVATA", "ESEGUITA", "DA_VERIFICARE"}
+ACTION_BASES = {"OBBLIGO_DOCUMENTATO", "RACCOMANDAZIONE_INTERNA", "DA_CONFERMARE"}
+ACTION_STATES = {"PROPOSTA", "APPROVATA", "ESEGUITA", "DA_CONFERMARE"}
 FORBIDDEN_KEYS = {"approval_probability", "success_probability", "automatic_submission", "official_certification", "auto_submission", "auto_monitoring"}
 _TIME = re.compile(r"\b(?:[01]?\d|2[0-3]):[0-5]\d\b")
 
@@ -208,7 +208,7 @@ def validate(data):
             src = sources.get(ev.get("source_id"), {})
             if ev.get("kind") not in {"RISPOSTA_PRESENTATA", "ALTRO_ATTO_ESEGUITO"} or ev.get("verification") != "VERIFICATO" or src.get("verified") is not True:
                 errs.append(f"next_steps.{aid}: esecuzione non documentata da evento verificato")
-        if act.get("basis") == "DA_VERIFICARE" and not nonempty(act.get("uncertainty")):
+        if act.get("basis") == "DA_CONFERMARE" and not nonempty(act.get("uncertainty")):
             errs.append(f"next_steps.{aid}.uncertainty: motivazione necessaria")
 
     state = data.get("observed_state")

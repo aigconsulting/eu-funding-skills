@@ -48,7 +48,7 @@ Ulteriori dati se disponibili: Paese e Regione, tipo di soggetto (persona fisica
 
 - Citare **fonti istituzionali dirette** e date delle verifiche; le fonti secondarie possono servire solo per scoprire candidati.
 - Usare terminologia ufficiale e identificatori testuali senza dedurre codici non visti.
-- Distinguere almeno: `VERIFICATO`, `IPOTESI DI COMPATIBILITÀ`, `NON VERIFICATO`, `ESCLUSO CON MOTIVO DOCUMENTATO`.
+- Distinguere almeno: `VERIFICATO`, `IPOTESI DI COMPATIBILITÀ`, `NON_VERIFICABILE`, `ESCLUSO CON MOTIVO DOCUMENTATO`.
 - Ordinare la presentazione per pertinenza spiegata (non per importi ipotetici); riportare almeno un'alternativa quando il bisogno ha natura ambivalente, ad esempio ricerca **vs** acquisizione di tecnologia.
 - Per ogni proposta riportare **il sito/portale su cui continuare la verifica**. Se una fonte non è accessibile, non fingere di averla consultata.
 - Non inventare procedure, nuove categorie, invii, automazioni, assegnazioni, repository né attività non richieste.

@@ -13,13 +13,13 @@ STATUSES = {
     "PRECHECK_COMPLETO_SENZA_BLOCCHI_DOCUMENTATI", "PRECHECK_CON_BLOCCHI",
     "PRECHECK_PARZIALE", "BLOCCATO_DA_FONTI", "NON_APPLICABILE",
 }
-CHECK_STATUSES = {"VERIFICATO", "BLOCCO_ACCERTATO", "DA_VERIFICARE", "NON_APPLICABILE"}
+CHECK_STATUSES = {"VERIFICATO", "BLOCCO_ACCERTATO", "DA_CONFERMARE", "NON_APPLICABILE"}
 CATEGORIES = {
     "SCADENZA_FASE", "CANALE_MODALITA", "FORMULARIO_ALLEGATI", "FORMATO_LIMITI",
     "DICHIARAZIONI_FIRME", "SOGGETTI_RUOLI", "COERENZA_VERSIONI",
     "VALIDAZIONE_SISTEMA", "ALTRO",
 }
-MODES = {"DIRETTA", "CONCORRENTE", "INDIRETTA", "DA_VERIFICARE"}
+MODES = {"DIRETTA", "CONCORRENTE", "INDIRETTA", "DA_CONFERMARE"}
 FORBIDDEN_CERTIFICATIONS = {"approval_probability", "predicted_score", "official_score", "success_probability", "submission_confirmation"}
 SHA256 = re.compile(r"^[0-9a-fA-F]{64}$")
 
@@ -102,7 +102,7 @@ def validate(data):
         errors.append("opportunity.official_url: mancante")
     elif present(url) and not url.startswith("https://"):
         warnings.append("opportunity.official_url: usare preferibilmente URL HTTPS ufficiale")
-    if mode == "DA_VERIFICARE" and status == "PRECHECK_COMPLETO_SENZA_BLOCCHI_DOCUMENTATI":
+    if mode == "DA_CONFERMARE" and status == "PRECHECK_COMPLETO_SENZA_BLOCCHI_DOCUMENTATI":
         warnings.append("opportunity.management_mode: non verificata; documentare se incide sul canale")
 
     package = data.get("package")
@@ -159,8 +159,8 @@ def validate(data):
                 errors.append(f"checks.{cid}: {cstatus} senza evidenza osservata")
         if cstatus == "BLOCCO_ACCERTATO" and not present(check.get("recommended_fix")):
             errors.append(f"checks.{cid}: recommended_fix mancante; indicare correzione proposta")
-        if cstatus == "DA_VERIFICARE" and not present(check.get("reason")):
-            errors.append(f"checks.{cid}: DA_VERIFICARE senza motivazione")
+        if cstatus == "DA_CONFERMARE" and not present(check.get("reason")):
+            errors.append(f"checks.{cid}: DA_CONFERMARE senza motivazione")
         if cstatus == "NON_APPLICABILE" and not present(check.get("justification")):
             errors.append(f"checks.{cid}: NON_APPLICABILE senza giustificazione")
         if isinstance(check.get("item_ref"), str) and check["item_ref"].startswith("FILE-") and check["item_ref"] not in files:
@@ -207,7 +207,7 @@ def validate(data):
     if status == "PRECHECK_COMPLETO_SENZA_BLOCCHI_DOCUMENTATI":
         if not checks:
             errors.append("precheck.status: completo ma senza controlli")
-        if any(c.get("status") in {"BLOCCO_ACCERTATO", "DA_VERIFICARE"} for c in checks.values()):
+        if any(c.get("status") in {"BLOCCO_ACCERTATO", "DA_CONFERMARE"} for c in checks.values()):
             errors.append("precheck.status: completo incompatibile con blocchi o controlli aperti")
         if not any(s.get("official") is True and s.get("verified") is True for s in sources.values()):
             errors.append("precheck.status: completo senza fonti ufficiali verificate")
@@ -217,7 +217,7 @@ def validate(data):
         errors.append("precheck.status: blocchi dichiarati ma non documentati nei checks")
     if status == "PRECHECK_PARZIALE" and any(c.get("status") == "BLOCCO_ACCERTATO" for c in checks.values()):
         errors.append("precheck.status: parziale con blocco accertato; usare PRECHECK_CON_BLOCCHI e segnalare le altre lacune")
-    if status == "PRECHECK_PARZIALE" and not (present(summary.get("limitations")) or any(c.get("status") == "DA_VERIFICARE" for c in checks.values())):
+    if status == "PRECHECK_PARZIALE" and not (present(summary.get("limitations")) or any(c.get("status") == "DA_CONFERMARE" for c in checks.values())):
         errors.append("precheck.status: parziale senza lacune o limiti dichiarati")
     if status in {"BLOCCATO_DA_FONTI", "NON_APPLICABILE"} and not present(summary.get("limitations")):
         errors.append(f"precheck.limitations: richiesto per {status}")

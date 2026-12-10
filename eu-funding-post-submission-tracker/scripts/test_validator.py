@@ -14,7 +14,7 @@ def sample():
         "tracking": {"status": "AGGIORNATO_CON_EVIDENZE", "as_of": "2026-11-10T16:00:00+01:00",
                      "since": "2026-11-01T00:00:00+01:00", "scope": "Atto fittizio disponibile", "limitations": "Non consultato il portale"},
         "application": {"reference": "TEST-001", "call_or_notice": "CALL-TEST", "phase": "Valutazione",
-                        "authority": "Ente test", "management_mode": "DA_VERIFICARE"},
+                        "authority": "Ente test", "management_mode": "DA_CONFERMARE"},
         "sources": [{"id": "SRC-1", "title": "Richiesta fittizia", "authority": "Ente test",
                      "file_ref": "fixture.txt", "locator": "§2", "observed_at": "2026-11-10T16:00:00+01:00",
                      "official": True, "verified": True}],
@@ -79,9 +79,9 @@ class TrackerTests(unittest.TestCase):
     def test_verified_needs_verified_source(self):
         a=sample();a["sources"][0]["verified"]=False;self.bad(a,"VERIFICATO richiede fonte verificata")
     def test_event_unverified_needs_reason(self):
-        a=sample();a["events"][0]["verification"]="DA_VERIFICARE";self.bad(a,"events.EV-1.uncertainty")
+        a=sample();a["events"][0]["verification"]="DA_CONFERMARE";self.bad(a,"events.EV-1.uncertainty")
     def test_event_unverified_with_reason(self):
-        a=sample();a["tracking"]["status"]="MONITORAGGIO_PARZIALE";a["events"][0].update(verification="DA_VERIFICARE",uncertainty="Mittente non verificato");self.good(a)
+        a=sample();a["tracking"]["status"]="MONITORAGGIO_PARZIALE";a["events"][0].update(verification="DA_CONFERMARE",uncertainty="Mittente non verificato");self.good(a)
     def test_event_received_timestamp(self):
         a=sample();a["events"][0]["received_at"]="2026-11-08";self.bad(a,"received_at")
     def test_event_future(self):
@@ -91,7 +91,7 @@ class TrackerTests(unittest.TestCase):
     def test_deadline_with_clock_requires_timezone(self):
         a=sample();a["deadlines"]=[{"id":"DL-1","literal":"30 novembre ore 17:00","phase":"valutazione","source_id":"SRC-1","source_locator":"§2","status":"VERIFICATO","timezone_verified":False}];self.bad(a,"fuso non verificato")
     def test_deadline_instant_no_zone(self):
-        a=sample();a["deadlines"]=[{"id":"DL-1","literal":"30 novembre 17:00","phase":"valutazione","source_id":"SRC-1","source_locator":"§2","status":"DA_VERIFICARE","timezone_verified":False,"uncertainty":"Fuso ignoto","instant":"2026-11-30T17:00:00+01:00"}];self.bad(a,"conversione non autorizzata")
+        a=sample();a["deadlines"]=[{"id":"DL-1","literal":"30 novembre 17:00","phase":"valutazione","source_id":"SRC-1","source_locator":"§2","status":"DA_CONFERMARE","timezone_verified":False,"uncertainty":"Fuso ignoto","instant":"2026-11-30T17:00:00+01:00"}];self.bad(a,"conversione non autorizzata")
     def test_deadline_instant_aware(self):
         a=sample();a["deadlines"]=[{"id":"DL-1","literal":"30 novembre 17:00 CET","phase":"valutazione","source_id":"SRC-1","source_locator":"§2","status":"VERIFICATO","timezone_verified":True,"instant":"2026-11-30T17:00:00"}];self.bad(a,"instant: ISO")
     def test_deadline_instant_valid(self):
@@ -99,7 +99,7 @@ class TrackerTests(unittest.TestCase):
     def test_deadline_unknown_event(self):
         a=sample();a["deadlines"]=[{"id":"DL-1","literal":"30 novembre 2026","phase":"valutazione","source_id":"SRC-1","source_locator":"§2","status":"VERIFICATO","timezone_verified":False,"event_id":"EV-99"}];self.bad(a,"deadlines.DL-1.event_id")
     def test_deadline_uncertain_needs_reason(self):
-        a=sample();a["deadlines"]=[{"id":"DL-1","literal":"30 novembre 17:00","phase":"valutazione","source_id":"SRC-1","source_locator":"§2","status":"DA_VERIFICARE","timezone_verified":False}];self.bad(a,"deadlines.DL-1.uncertainty")
+        a=sample();a["deadlines"]=[{"id":"DL-1","literal":"30 novembre 17:00","phase":"valutazione","source_id":"SRC-1","source_locator":"§2","status":"DA_CONFERMARE","timezone_verified":False}];self.bad(a,"deadlines.DL-1.uncertainty")
     def test_deadline_not_official(self):
         a=sample();a["sources"][0]["official"]=False;a["deadlines"]=[{"id":"DL-1","literal":"30 novembre 2026","phase":"valutazione","source_id":"SRC-1","source_locator":"§2","status":"VERIFICATO","timezone_verified":False}];self.bad(a,"deadlines.DL-1: VERIFICATO")
     def test_action_obligation_needs_official_source(self):
@@ -117,7 +117,7 @@ class TrackerTests(unittest.TestCase):
     def test_action_performed_valid(self):
         a=sample();a["events"].append({"id":"EV-2","kind":"RISPOSTA_PRESENTATA","description":"Ricevuta da pratica di test", "source_id":"SRC-1","source_locator":"§3","observed_at":"2026-11-10T16:00:00+01:00","verification":"VERIFICATO"});a["next_steps"][0].update(state="ESEGUITA",execution_event_id="EV-2");self.good(a)
     def test_action_uncertain_needs_reason(self):
-        a=sample();a["next_steps"][0]["basis"]="DA_VERIFICARE";self.bad(a,"next_steps.NEXT-1.uncertainty")
+        a=sample();a["next_steps"][0]["basis"]="DA_CONFERMARE";self.bad(a,"next_steps.NEXT-1.uncertainty")
     def test_observed_state_must_reference_event(self):
         a=sample();a["observed_state"]={"external_label":"valutazione","verification":"VERIFICATO","event_id":"EV-9"};self.bad(a,"observed_state.event_id")
     def test_observed_state_valid(self):
@@ -147,7 +147,7 @@ class TrackerTests(unittest.TestCase):
     def test_forbidden_probability(self):
         a=sample();a["approval_probability"]=0.9;self.bad(a,"campo di pretesa")
     def test_unverified_state_reason(self):
-        a=sample();a["observed_state"]={"external_label":"In attesa","verification":"DA_VERIFICARE","event_id":"EV-1"};self.bad(a,"observed_state.uncertainty")
+        a=sample();a["observed_state"]={"external_label":"In attesa","verification":"DA_CONFERMARE","event_id":"EV-1"};self.bad(a,"observed_state.uncertainty")
 
 
 if __name__ == "__main__":

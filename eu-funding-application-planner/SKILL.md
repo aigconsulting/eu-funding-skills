@@ -26,7 +26,7 @@ Se manca una fonte primaria identificabile, produrre solo una **scheda di docume
 1. **Identificare prima** programma/fondo, autorità competente, modalità di gestione (diretta, concorrente, indiretta), procedura, fase, identificativo dell'opportunità e canale ufficiale.
 2. Consultare **la documentazione del singolo avviso**: testo, documenti allegati, application guidance, schemi di domanda, moduli economici, criteri, addenda, rettifiche/corrigenda e FAQ ufficiali quando applicabili. Verificare la versione e l'ambito di efficacia di ogni documento.
 3. Non imporre **parti A/B, PIC, consorzi, work package, Gantt, budget per categoria, limiti di pagina, criteri o pesi, lettere di impegno, firme digitali o regole di lingua**: registrarli solo se richiesti o ammessi dalla fonte del caso.
-4. Distinguere con precisione `OBBLIGATORIO`, `CONDIZIONALE`, `FACOLTATIVO`, `SUGGERIMENTO` e `NON_VERIFICATO`. Una buona pratica redazionale **non diventa** obbligo del bando.
+4. Distinguere con precisione `OBBLIGATORIO`, `CONDIZIONALE`, `FACOLTATIVO`, `SUGGERIMENTO` e `NON_VERIFICABILE`. Una buona pratica redazionale **non diventa** obbligo del bando.
 5. Ogni requisito, allegato, fase e scadenza determinante ha **citazione diretta** a fonte ufficiale, sezione/pagina, data di consultazione e ambito; in mancanza, stato `NON_VERIFICABILE`.
 6. Le scadenze delle **diverse fasi** possono essere differenti; registrare data, ora, fuso, cut-off e regole di caricamento soltanto se verificati, senza fissare scadenze interne inventate.
 7. Se una fonte ufficiale è contraddittoria o non è chiara la versione applicabile, riportare il conflitto, classificare `BLOCCATO_DA_FONTI` per i passaggi coinvolti e indicare la richiesta di chiarimento come **proposta**, non azione eseguita.

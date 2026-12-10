@@ -24,7 +24,7 @@ Accettare come punto di partenza almeno uno dei seguenti: priorità/obiettivo po
 5. **Costruire la catena degli elementi verificati.** Per ogni nodo registrare: `livello`, `denominazione`, `identificativo` se esiste, `periodo`, `fonte_ufficiale`, `data_documento/versione` se disponibile, `stato_verifica`. Per ogni passaggio tra due nodi annotare la fonte che ne dimostra la relazione.
 6. **Raccogliere i dati delle opportunità**, solo se pertinenti e verificati: identificativo call/topic, oggetto, expected outcome, scope, tipo di azione, autorità, budget call, budget topic, contributo previsto per progetto, percentuale di cofinanziamento, beneficiari, partenariato, apertura, scadenza, stato, condizioni particolari. Separare nettamente i diversi importi e le condizioni generali dalle deroghe del topic.
 7. **Verificare attualità e coerenza.** Per le opportunità usare una pagina/record ufficiale aggiornato, verificando eventuali corrigenda o aggiornamenti. Non chiamare «aperta» una call basandosi soltanto sul work programme, che può riportare calendari indicativi. Non dedurre ammissibilità da appartenenza a un settore.
-8. **Presentare il risultato** con il modello in [references/output-template.md](references/output-template.md), distinguendo elementi `VERIFICATO`, `PARZIALE`, `NON VERIFICATO` e `NON APPLICABILE`. Evidenziare i collegamenti mancanti, senza riempirli per analogia.
+8. **Presentare il risultato** con il modello in [references/output-template.md](references/output-template.md), distinguendo elementi `VERIFICATO`, `PARZIALE`, `NON_VERIFICABILE` e `NON APPLICABILE`. Evidenziare i collegamenti mancanti, senza riempirli per analogia.
 
 ## Regole di classificazione
 
@@ -37,7 +37,7 @@ Accettare come punto di partenza almeno uno dei seguenti: priorità/obiettivo po
 - Per la **gestione indiretta**, ricostruire l'ente attuatore/intermediario e le sue regole. Non assumere che ogni opportunità appaia sul Funding & Tenders Portal.
 - Un **appalto pubblico UE** (`call for tenders`) non è un **contributo** (`call for proposals`). Segnalare e tenere distinta questa fattispecie.
 - Separare sovvenzioni, strumenti finanziari (prestiti/garanzie), investimenti in capitale e misure miste. Non definire ogni opportunità «fondo perduto».
-- **Nessuna invenzione:** codici, URL, budget, beneficiari, scadenze, stato, relazioni e condizioni devono risultare da fonte primaria. In mancanza, indicare `NON VERIFICATO`.
+- **Nessuna invenzione:** codici, URL, budget, beneficiari, scadenze, stato, relazioni e condizioni devono risultare da fonte primaria. In mancanza, indicare `NON_VERIFICABILE`.
 - **Nessuna azione esterna:** non registrare organizzazioni, presentare domande, contattare soggetti, inviare messaggi o modificare repository senza richiesta e autorizzazione specifiche.
 
 ## Criteri di qualità dell'output
