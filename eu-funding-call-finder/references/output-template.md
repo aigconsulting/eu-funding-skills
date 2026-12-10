@@ -15,7 +15,7 @@
 
 | Programma / fonte | Call e topic / avviso | Stato verificato | Apertura e deadline (fasi, ora, fuso) | Attività/risultati richiesti | Requisiti beneficiario e partenariato | Importi e forma sostegno | Compatibilità preliminare | Link diretto + data |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| … | Identificativi esatti, se presenti | OPEN_VERIFICATO / FORTHCOMING_VERIFICATO / CLOSED_VERIFICATO / STATO_NON_VERIFICATO | … / non verificato | … | … / non verificato | Budget CALL: …; TOPIC: …; per PROGETTO: …; TASSO: … | COERENTE_IN_VIA_PRELIMINARE / CONDIZIONATO / INCOMPATIBILE_DOCUMENTATO / NON_VERIFICATO | URL record, data/ora |
+| … | Identificativi esatti, se presenti | OPEN_VERIFICATO / FORTHCOMING_VERIFICATO / CLOSED_VERIFICATO / STATO_NON_VERIFICATO | … / non verificato | … | … / non verificato | Budget CALL: …; TOPIC: …; per PROGETTO: …; TASSO: … | COERENTE_IN_VIA_PRELIMINARE / CONDIZIONATO / INCOMPATIBILE_DOCUMENTATO / NON_VERIFICABILE | URL record, data/ora |
 
 > Non attribuire automaticamente un unico importo al progetto. La presenza di «budget indicativo» nella call non dimostra l'ammontare a disposizione di ogni beneficiario.
 
@@ -47,6 +47,6 @@
 
 | Affermazione materiale | Stato della prova | Documento/record ufficiale e punto | Data/ora |
 | --- | --- | --- | --- |
-| … | VERIFICATO / NON_VERIFICATO / CONTRADDITTORIO | URL, sezione, numero di pagina o campo | … |
+| … | VERIFICATO / NON_VERIFICABILE / CONTRADDITTORIO | URL, sezione, numero di pagina o campo | … |
 
 **Conclusione:** opportunità identificate, differenze sostanziali, dati mancanti prima di valutare una candidatura. Nessuna domanda o azione esterna eseguita.

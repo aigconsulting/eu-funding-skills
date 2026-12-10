@@ -9,7 +9,7 @@ description: Analisi dei fabbisogni e gap per progetti finanziati dall'UE; produ
 Analisi dei fabbisogni e gap. Specializzazione autonoma a supporto delle skill di progettazione, redazione e gestione esistenti; non sostituisce verifica di ammissibilità, budget ammissibile o formulario ufficiale.
 
 ## Input
-Popolazione, territorio, problema, dati disponibili, stakeholder. Identificare versione e fonte del materiale; se manca la call dichiarare NON_VERIFICATO.
+Popolazione, territorio, problema, dati disponibili, stakeholder. Identificare versione e fonte del materiale; se manca la call dichiarare NON_VERIFICABILE.
 
 ## Procedura
 1. Definire unità, perimetro, periodo e gruppi interessati.

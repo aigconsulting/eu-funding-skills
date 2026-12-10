@@ -9,7 +9,7 @@ description: WBS, task, deliverable e milestone per progetti finanziati dall'UE;
 WBS, task, deliverable e milestone. Specializzazione autonoma a supporto delle skill di progettazione, redazione e gestione esistenti; non sostituisce verifica di ammissibilità, budget ammissibile o formulario ufficiale.
 
 ## Input
-Obiettivi, risultati, durata, risorse, partner e template call. Identificare versione e fonte del materiale; se manca la call dichiarare NON_VERIFICATO.
+Obiettivi, risultati, durata, risorse, partner e template call. Identificare versione e fonte del materiale; se manca la call dichiarare NON_VERIFICABILE.
 
 ## Procedura
 1. Scomporre scope in WP e task con ID e risultati.

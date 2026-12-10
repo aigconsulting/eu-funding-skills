@@ -9,7 +9,7 @@ description: Comunicazione, disseminazione e sfruttamento per progetti finanziat
 Comunicazione, disseminazione e sfruttamento. Specializzazione autonoma a supporto delle skill di progettazione, redazione e gestione esistenti; non sostituisce verifica di ammissibilità, budget ammissibile o formulario ufficiale.
 
 ## Input
-Risultati, destinatari, canali, vincoli IP e regole call. Identificare versione e fonte del materiale; se manca la call dichiarare NON_VERIFICATO.
+Risultati, destinatari, canali, vincoli IP e regole call. Identificare versione e fonte del materiale; se manca la call dichiarare NON_VERIFICABILE.
 
 ## Procedura
 1. Separare comunicazione sul progetto, disseminazione dei risultati e sfruttamento tramite adozione o valorizzazione.

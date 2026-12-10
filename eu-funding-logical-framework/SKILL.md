@@ -9,7 +9,7 @@ description: Costruisce e revisiona il Logical Framework (LFA, logframe, quadro 
 Specializzare la logica d'intervento prodotta da eu-funding-project-designer in una matrice verificabile, utilizzabile anche autonomamente per progettazione, revisione e monitoraggio. Il Logical Framework Approach è un metodo analitico; la matrice è uno dei suoi prodotti. Non presumere che sia obbligatoria per ogni programma UE.
 
 ## Input
-Idea o dossier progettuale, call/topic e versione del formulario, analisi dei bisogni, stakeholder, risorse, dati e fonti disponibili. Se manca la call, dichiarare NON_VERIFICATO e produrre soltanto un modello metodologico.
+Idea o dossier progettuale, call/topic e versione del formulario, analisi dei bisogni, stakeholder, risorse, dati e fonti disponibili. Se manca la call, dichiarare NON_VERIFICABILE e produrre soltanto un modello metodologico.
 
 ## Procedura
 1. Identificare fonte applicabile e formato richiesto; distinguere requisiti del bando da suggerimenti metodologici. Consultare [fonti](references/official-sources.md).

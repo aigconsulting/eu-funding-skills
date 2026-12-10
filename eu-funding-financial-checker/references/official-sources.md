@@ -19,4 +19,4 @@ Per misure nazionali/regionali cofinanziate dall'UE, identificare autorità di g
 
 ## Regole probatorie
 
-Per ogni importo o tasso determinante: `fonte_url`, `nome`, `versione/data`, `sezione/pagina`, `perimetro di applicazione`, `data verifica`, `eventuale eccezione`. Un portale riassuntivo o un volantino non sostituisce il documento finanziario della call. Se il documento vincolante non è reperibile, classificare `NON_VERIFICATO`.
+Per ogni importo o tasso determinante: `fonte_url`, `nome`, `versione/data`, `sezione/pagina`, `perimetro di applicazione`, `data verifica`, `eventuale eccezione`. Un portale riassuntivo o un volantino non sostituisce il documento finanziario della call. Se il documento vincolante non è reperibile, classificare `NON_VERIFICABILE`.

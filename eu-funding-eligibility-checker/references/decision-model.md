@@ -18,7 +18,7 @@ Se cambiano ruolo, fase o fonte, **rifare il controllo**, senza ereditare automa
 | termine | Presentazione, prima fase, seconda fase, grant agreement, durante esecuzione, non determinato |
 | fonte | URL primario, titolo/versione/data, sezione, data verifica |
 | evidenza | Fatto dichiarato dall'utente o documento verificato, distinguendo la provenienza |
-| stato | `SODDISFATTO`, `NON_SODDISFATTO`, `NON_VERIFICATO`, `NON_APPLICABILE` |
+| stato | `SODDISFATTO`, `NON_SODDISFATTO`, `NON_VERIFICABILE`, `NON_APPLICABILE` |
 | rimediabilita | Solo se supportata da fonte + data; altrimenti `NON_DETERMINATA` |
 | impatto | Blocco, condizione, lacuna documentale o informazione |
 
@@ -26,7 +26,7 @@ Se cambiano ruolo, fase o fonte, **rifare il controllo**, senza ereditare automa
 
 1. Filtrare le condizioni `OBBLIGATORIO` applicabili al ruolo, alla data e alla fase. Non trasformare i criteri `MERITO` in veto.
 2. Se un requisito obbligatorio è documentalmente **non soddisfatto e non rimediabile nei termini**, dichiarare `INCOMPATIBILE_DOCUMENTATO` per la dimensione interessata; continuare a elencare i restanti non verificati senza occultarli.
-3. Se non vi sono incompatibilità documentate ma fonti decisive, profilo o condizioni temporali sono insufficienti, assegnare `DATI_INSUFFICIENTI` alla relativa dimensione. Non usare `CONDIZIONATO` come sinonimo di sconosciuto.
+3. Se non vi sono incompatibilità documentate ma fonti decisive, profilo o condizioni temporali sono insufficienti, assegnare `BLOCCATO_DA_DATI` alla relativa dimensione. Non usare `CONDIZIONATO` come sinonimo di sconosciuto.
 4. Solo se l'insieme dei requisiti è coperto e l'unico ostacolo è una o più condizioni **esplicitamente rimediabili** entro una data documentata, assegnare `CONDIZIONATO`, elencando l'azione necessaria senza eseguirla.
 5. Se tutti i requisiti obbligatori di una dimensione sono soddisfatti e verificati, usare `COERENTE_PRELIMINARE` con la precisazione che l'autorità svolge la decisione formale.
 6. Non creare una decisione unica quando partecipazione, finanziabilità, progetto o ammissibilità formale differiscono. Un partner può essere ammesso a partecipare **senza** ricevere finanziamento.

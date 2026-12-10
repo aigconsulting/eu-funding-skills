@@ -17,7 +17,7 @@ Non è una seconda `eu-funding-proposal-drafter`: la progettazione dell'interven
 - **Materiali del proponente**: idea, contesto, destinatari, dati e fonti disponibili, risorse, partner, vincoli; ogni informazione riporta provenienza e stato di conferma.
 - **Eventuali output** della pianificazione (Skill 06) o un dossier condiviso esistente, con fonti e versioni.
 
-Se non è noto l'avviso applicabile, dichiararlo con `NON_VERIFICATO` e proseguire la progettazione senza regole del bando; non applicare una regola per analogia.
+Se non è noto l'avviso applicabile, dichiararlo con `NON_VERIFICABILE` e proseguire la progettazione senza regole del bando; non applicare una regola per analogia.
 
 ## Procedure
 

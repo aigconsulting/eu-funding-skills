@@ -32,7 +32,7 @@ if skill.exists():
         if not (root / rel).is_file():
             errors.append(f"Link locale non risolvibile: {rel}")
     for token in (
-        "VERIFICATO", "PARZIALE", "NON_VERIFICATO", "NON_APPLICABILE",
+        "VERIFICATO", "PARZIALE", "NON_VERIFICABILE", "NON_APPLICABILE",
         "STIMA_NON_VALIDATA", "PROPOSTA", "BLOCCATO_DA_FONTI",
         "logica", "baseline", "indicatori", "rischi", "dossier condiviso",
         "non inventare", "nessuna azione esterna",

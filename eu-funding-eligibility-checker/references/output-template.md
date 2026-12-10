@@ -16,7 +16,7 @@
 
 | Ambito | Esito | Motivo determinante | Prova / documento |
 |---|---|---|---|
-| Partecipazione | `COERENTE_PRELIMINARE` / `CONDIZIONATO` / `INCOMPATIBILE_DOCUMENTATO` / `DATI_INSUFFICIENTI` | … | … |
+| Partecipazione | `COERENTE_PRELIMINARE` / `CONDIZIONATO` / `INCOMPATIBILE_DOCUMENTATO` / `BLOCCATO_DA_DATI` | … | … |
 | Diritto a ricevere fondi | … | … | … |
 | Progetto e attività | … | … | … |
 | Ammissibilità formale | … | … | … |
@@ -29,7 +29,7 @@
 
 | ID | Requisito ufficiale e ruolo | Termine di possesso | Evidenza disponibile | Stato | Fonte precisa |
 |---|---|---|---|---|---|
-| R01 | … | … | … | `SODDISFATTO` / `NON_SODDISFATTO` / `NON_VERIFICATO` / `NON_APPLICABILE` | URL + sezione + versione |
+| R01 | … | … | … | `SODDISFATTO` / `NON_SODDISFATTO` / `NON_VERIFICABILE` / `NON_APPLICABILE` | URL + sezione + versione |
 | R02 | … | … | … | … | … |
 
 ## 4. Blocchi, condizioni e lacune

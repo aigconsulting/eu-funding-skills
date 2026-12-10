@@ -28,7 +28,7 @@ if main.is_file():
             errors.append(f"Link interno non risolto: {link}")
     required = [
         "nessun programma", "gestione", "OBBLIGATORIO", "CONDIZIONALE",
-        "NON_VERIFICATO", "BLOCCATO_DA_FONTI", "scadenze", "rettifiche",
+        "NON_VERIFICABILE", "BLOCCATO_DA_FONTI", "scadenze", "rettifiche",
         "responsabili", "non presentare una domanda", "fonte", "fase",
     ]
     for term in required:

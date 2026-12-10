@@ -1,6 +1,6 @@
 # Mappa istituzionale — Skill 00
 
-Mappa dei soggetti e delle competenze, con **assi stabili e assi variabili separati**. Le righe «assi variabili» richiedono sempre fonte e periodo di riferimento; ciò che non si riesce a riscontrare all'uso resta `PARZIALE` o `NON_VERIFICATO`.
+Mappa dei soggetti e delle competenze, con **assi stabili e assi variabili separati**. Le righe «assi variabili» richiedono sempre fonte e periodo di riferimento; ciò che non si riesce a riscontrare all'uso resta `PARZIALE` o `NON_VERIFICABILE`.
 
 ## Istituzioni (ruoli stabili previsti dai Trattati)
 

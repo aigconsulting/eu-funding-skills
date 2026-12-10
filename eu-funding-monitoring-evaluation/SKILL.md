@@ -9,7 +9,7 @@ description: Piano di monitoraggio e valutazione per progetti finanziati dall'UE
 Piano di monitoraggio e valutazione. Specializzazione autonoma a supporto delle skill di progettazione, redazione e gestione esistenti; non sostituisce verifica di ammissibilità, budget ammissibile o formulario ufficiale.
 
 ## Input
-Indicatori, baseline, target, fonti, teoria del cambiamento e obblighi. Identificare versione e fonte del materiale; se manca la call dichiarare NON_VERIFICATO.
+Indicatori, baseline, target, fonti, teoria del cambiamento e obblighi. Identificare versione e fonte del materiale; se manca la call dichiarare NON_VERIFICABILE.
 
 ## Procedura
 1. Definire domande valutative e criteri applicabili.

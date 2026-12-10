@@ -16,7 +16,7 @@ Questa skill segue logicamente `eu-funding-eligibility-checker`, ma può essere 
 - **Per una verifica di un bando reale:** URL/ID della pagina ufficiale del topic/avviso, regime/azione applicabile e fonte vigente (call document, Annex, Grant Agreement o base normativa); data del controllo.
 - **Per una simulazione numerica:** importi dei costi per categoria, ruolo del beneficiario, percentuale di finanziamento **esplicitamente attribuita alla fonte o dichiarata come ipotesi**, eventuale massimale per progetto/beneficiario (`grant_cap` nella simulazione), forma di finanziamento, metodo di costo, quota non ammissibile, calendario pagamenti se noto.
 - Se l'utente chiede solo «quanto finanzia?» ma non fornisce il proprio budget, restituisci i **parametri documentati** senza inventare un progetto o importi per beneficiario.
-- Se manca la fonte decisiva, segnala `NON_VERIFICATO`; non adottare il tasso Horizon per default, né il 25% indiretto per altri programmi. Se manca un input, puoi mostrare una simulazione **esplicitamente illustrativa** soltanto se utile.
+- Se manca la fonte decisiva, segnala `NON_VERIFICABILE`; non adottare il tasso Horizon per default, né il 25% indiretto per altri programmi. Se manca un input, puoi mostrare una simulazione **esplicitamente illustrativa** soltanto se utile.
 
 ## Gerarchia delle fonti e verifica
 
@@ -50,7 +50,7 @@ Individua regime a **costi effettivi**, **unit costs**, **flat rate**, **lump su
 
 ### 4 — Classificare i costi
 
-Per ogni voce riportare: categoria, importo, ente che lo sostiene, ammissibilità `AMMISSIBILE`/`NON_AMMISSIBILE`/`CONDIZIONATO`/`NON_VERIFICATO`, eventuale quota imputabile e fonte. Verificare espressamente personale, subappalti, acquisti, viaggi, attrezzature e ammortamento, servizi, supporto a terzi, IVA, costi indiretti, eventuali massimali e costi anteriori all'avvio. Non assimilare «costo utile al progetto» a «costo ammissibile». Non conteggiare due volte diretti/indiretti né costi coperti da più grant in violazione delle regole di cumulo.
+Per ogni voce riportare: categoria, importo, ente che lo sostiene, ammissibilità `AMMISSIBILE`/`NON_AMMISSIBILE`/`CONDIZIONATO`/`NON_VERIFICABILE`, eventuale quota imputabile e fonte. Verificare espressamente personale, subappalti, acquisti, viaggi, attrezzature e ammortamento, servizi, supporto a terzi, IVA, costi indiretti, eventuali massimali e costi anteriori all'avvio. Non assimilare «costo utile al progetto» a «costo ammissibile». Non conteggiare due volte diretti/indiretti né costi coperti da più grant in violazione delle regole di cumulo.
 
 ### 5 — Determinare l'intensità e l'eventuale massimale
 
@@ -91,7 +91,7 @@ Compila [scheda risultato](references/output-template.md) e chiudi con:
 - `VERIFICATO_DA_FONTE`: parametro esatto e fonte;
 - `CALCOLATO_SU_INPUT`: formula, importi, tasso e assunzioni dichiarate;
 - `IPOTESI_ILLUSTRATIVA`: variabile introdotta **solo** a scopo didattico;
-- `NON_VERIFICATO` o `NON_CALCOLABILE`: dati mancanti o contraddizioni;
+- `NON_VERIFICABILE` o `NON_CALCOLABILE`: dati mancanti o contraddizioni;
 - `NON_APPLICABILE`: forma finanziaria differente;
 - `DECISIONE_AUTORITA`: concessione effettiva e liquidazione riservate all'ente competente.
 

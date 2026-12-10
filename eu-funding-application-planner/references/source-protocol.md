@@ -19,7 +19,7 @@
 | `retrieved_at` | Data della verifica |
 | `applicability` | Programma, avviso, finestra, fase, soggetto/ruolo |
 | `section` | Sezione/pagina a supporto |
-| `verification_status` | `VERIFICATO`, `NON_VERIFICATO`, `CONFLITTO` |
+| `verification_status` | `VERIFICATO`, `NON_VERIFICABILE`, `CONFLITTO` |
 
 ## Regole non valide per inferenza
 

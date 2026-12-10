@@ -9,7 +9,7 @@ description: Simulazione motivata del giudizio di valutazione per progetti finan
 Simulazione motivata del giudizio di valutazione. Specializzazione autonoma a supporto delle skill di progettazione, redazione e gestione esistenti; non sostituisce verifica di ammissibilità, budget ammissibile o formulario ufficiale.
 
 ## Input
-Versione proposta, call, criteri, pesi, soglie e istruzioni ufficiali. Identificare versione e fonte del materiale; se manca la call dichiarare NON_VERIFICATO.
+Versione proposta, call, criteri, pesi, soglie e istruzioni ufficiali. Identificare versione e fonte del materiale; se manca la call dichiarare NON_VERIFICABILE.
 
 ## Procedura
 1. Estrarre rubriche e scale dalla fonte applicabile, senza usare criteri di altri programmi.
