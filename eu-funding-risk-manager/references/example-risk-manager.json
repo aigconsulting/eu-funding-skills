@@ -1,0 +1,123 @@
+{
+  "scheda_version": "1.0",
+  "request_summary": "Registro dei rischi del progetto GREENLOOP come letti nella tabella dei rischi della proposta incollata e come dichiarati dall'utente, con i valori di scala solo come scritti o detti; dati inventati.",
+  "outcome": "COMPLETO",
+  "outcome_reason": null,
+  "progetto": {
+    "value": "proposta GREENLOOP presentata sulla call del programma indicata dall'utente (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2026-12-01",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "organizzazione": {
+    "value": "Cooperativa Valdera Ricerca, coordinatore della proposta (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2026-12-01",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "rischi": [
+    {
+      "id": "r1",
+      "causa": "fornitore unico dei sensori",
+      "evento": "ritardo nella consegna dei sensori",
+      "effetto": "slittamento del collaudo della piattaforma",
+      "wp": "WP2",
+      "misure": "secondo fornitore individuato in fase di proposta",
+      "probabilita_dichiarata": "media",
+      "impatto_dichiarato": "alto",
+      "testo_letto": "Rischio 1: ritardo nella consegna dei sensori da fornitore unico (WP2). Probabilità: media. Impatto: alto. Misura: secondo fornitore individuato.",
+      "riferimento_fonte": "sezione 3.2, tabella dei rischi critici, riga 1 (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "parte B della proposta incollata dall'utente, versione presentata il 2026-09-17 (esempio), sezione 3.2, tabella dei rischi critici, riga 1 (esempio)",
+      "data_fonte": "2026-09-17",
+      "fonti": []
+    },
+    {
+      "id": "r2",
+      "causa": "basso numero di aziende agricole aderenti",
+      "evento": "adesione insufficiente al progetto pilota",
+      "effetto": "campione ridotto per la validazione",
+      "wp": "WP4",
+      "misure": "accordi preliminari con due consorzi agricoli",
+      "probabilita_dichiarata": "bassa",
+      "impatto_dichiarato": "medio",
+      "testo_letto": "Rischio 2: adesione insufficiente al pilota (WP4). Probabilità: bassa. Impatto: medio. Misura: accordi preliminari con due consorzi agricoli.",
+      "riferimento_fonte": "sezione 3.2, tabella dei rischi critici, riga 2 (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "parte B della proposta incollata dall'utente, versione presentata il 2026-09-17 (esempio), sezione 3.2, tabella dei rischi critici, riga 2 (esempio)",
+      "data_fonte": "2026-09-17",
+      "fonti": []
+    },
+    {
+      "id": "r3",
+      "causa": "uscita di un partner tecnologico",
+      "evento": "abbandono del consorzio da parte di un partner",
+      "effetto": "redistribuzione dei compiti del WP3",
+      "wp": "WP3",
+      "misure": "clausola di subentro nel consortium agreement",
+      "probabilita_dichiarata": "2 su 5",
+      "impatto_dichiarato": "4 su 5",
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "documenti_ids": [],
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-01: «aggiungi l'uscita di un partner tecnologico, per noi probabilità 2 su 5 e impatto 4 su 5, misura la clausola di subentro»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    }
+  ],
+  "documenti": [],
+  "fonti_da_consultare": [
+    {
+      "id": "f1",
+      "categoria": "proposta",
+      "descrizione": "parte B della proposta, con la tabella dei rischi critici",
+      "testo_incollato": true,
+      "riferimento_fonte": "sezione 3.2, tabella dei rischi critici (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "parte B della proposta incollata dall'utente, versione presentata il 2026-09-17 (esempio)",
+      "data_fonte": "2026-09-17",
+      "fonti": []
+    },
+    {
+      "id": "f2",
+      "categoria": "allegati_ga",
+      "descrizione": "allegati del Grant Agreement, con la descrizione dell'azione",
+      "testo_incollato": false,
+      "riferimento_fonte": null,
+      "status": "NON_APPLICABILE",
+      "note": "l'utente dichiara nel messaggio del 2026-12-01 che la proposta è in valutazione e non esiste ancora un Grant Agreement",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    }
+  ],
+  "questions": [],
+  "rinvii": [],
+  "not_covered": [],
+  "refused": []
+}

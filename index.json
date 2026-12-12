@@ -358,10 +358,16 @@
     },
     {
       "name": "eu-funding-risk-manager",
-      "version": "bd3df3f07e51",
+      "version": "2a3e23574de5",
       "files": [
         "SKILL.md",
-        "scripts/check_skill.py"
+        "references/example-risk-manager.json",
+        "references/risk-manager-template.md",
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/test_risk_manager.py",
+        "scripts/validate_risk_manager.py",
+        "scripts/validator_common.py"
       ]
     },
     {
