@@ -49,6 +49,33 @@ jobs:
           fi
         shell: bash
 
+      - name: Modulo comune dei validatori (sorgente, copie e test)
+        run: |
+          set -euo pipefail
+          python3 scripts/sync_common.py --check
+          python3 scripts/test_validator_common.py
+        shell: bash
+
+      - name: Ogni validatore pilotato sul proprio esempio (anche da copia isolata)
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          for common in eu-*/scripts/validator_common.py; do
+            skill="${common%%/*}"
+            validators=("$skill"/scripts/validate_*.py)
+            examples=("$skill"/references/example-*.json)
+            if [ "${#validators[@]}" -ne 1 ] || [ "${#examples[@]}" -ne 1 ]; then
+              echo "::error::$skill deve avere un solo validate_*.py e un solo example-*.json"; exit 1
+            fi
+            echo "::group::$skill"
+            python3 "${validators[0]}" "${examples[0]}"
+            iso="$RUNNER_TEMP/iso"
+            rm -rf "$iso" && mkdir -p "$iso" && cp -r "$skill" "$iso/"
+            python3 -I "$iso/${validators[0]}" "$iso/${examples[0]}"
+            echo "::endgroup::"
+          done
+        shell: bash
+
       - name: Vocabolario di stati (skills-core, commit fissato)
         uses: actions/checkout@v4
         with:

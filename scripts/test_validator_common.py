@@ -1,0 +1,175 @@
+#!/usr/bin/env python3
+"""Regole comuni dei validatori (scripts/validator_common.py) e controlli trasversali sulle skill pilotate.
+
+Per ogni regola un caso ammesso e uno rifiutato. Controlla anche che: l'elenco EU_SKILLS coincida con le cartelle del
+repo; ogni copia di validator_common.py nelle skill sia identica alla sorgente; ogni nome di tema scritto nella sezione
+«Rifiuti» di una SKILL pilotata passi come motivo in `refused` e in `outcome_reason`; ogni validatore funzioni da una copia
+isolata della sola cartella della skill (python3 -I, nessun file del repo accanto)."""
+import copy, json, pathlib, re, shutil, subprocess, sys, tempfile, unittest
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import validator_common as vc  # noqa: E402
+
+NOTE = "dichiarato nel messaggio dell'utente del 2027-04-02"
+
+
+def pilot_skills():
+    """{skill: (cartella, modulo validatore, esempio)} per le skill con un validatore che importa validator_common."""
+    out = {}
+    for d in sorted(p for p in ROOT.iterdir() if p.is_dir() and p.name.startswith("eu-")):
+        for v in sorted((d / "scripts").glob("validate_*.py")):
+            if "import validator_common" in v.read_text(encoding="utf-8"):
+                ex = sorted((d / "references").glob("example-*.json"))
+                out[d.name] = (d, v, ex[0] if ex else None)
+    return out
+
+
+def load_validator(skill_dir, path):
+    sys.path.insert(0, str(skill_dir / "scripts"))
+    try:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location(f"{skill_dir.name}_{path.stem}", path)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod
+    finally:
+        sys.path.pop(0)
+
+
+def fact(value="testo di prova", status="DICHIARATO", note=NOTE, examined=False, source_ref=None, data_fonte=None, fonti=None):
+    return {"value": value, "status": status, "note": note, "examined": examined, "source_ref": source_ref,
+            "data_fonte": data_fonte, "fonti": fonti or []}
+
+
+class Functions(unittest.TestCase):
+    def meta(self, o, label="x"):
+        e = []
+        vc.check_fact(o, label, e)
+        return e
+
+    def test_placeholder_whole_value_only(self):
+        self.assertTrue(vc.is_placeholder("n.d."))
+        self.assertFalse(vc.is_placeholder("dato non indicato nel Grant Agreement incollato"))
+
+    def test_declared_needs_note(self):
+        self.assertEqual(self.meta(fact()), [])
+        self.assertTrue(any("DICHIARATO richiede una nota" in x for x in self.meta(fact(note=None))))
+
+    def test_verified_needs_examined_dated_source(self):
+        ok = fact(status="VERIFICATO", note="letto", examined=True, source_ref="Grant Agreement firmato il 2027-03-15, articolo 4",
+                  data_fonte="2027-03-15")
+        self.assertEqual(self.meta(ok), [])
+        self.assertTrue(any("VERIFICATO richiede una fonte esaminata" in x for x in self.meta(fact(status="VERIFICATO"))))
+
+    def test_undated_examined_document_at_most_da_confermare(self):
+        ok = fact(value=None, status="DA_CONFERMARE", note="bozza senza data", examined=True, source_ref="bozza incollata, articolo 4")
+        self.assertEqual(self.meta(ok), [])
+        bad = fact(status="VERIFICATO", note="letto", examined=True, source_ref="bozza incollata, articolo 4")
+        self.assertTrue(any("fonte esaminata richiede source_ref e data_fonte" in x for x in self.meta(bad)))
+
+    def test_message_date_is_not_source_date(self):
+        bad = fact(status="VERIFICATO", note="letto", examined=True, source_ref="testo incollato il 2027-04-02, articolo 4",
+                   data_fonte="2027-04-02")
+        self.assertTrue(any("data del messaggio" in x for x in self.meta(bad)))
+
+    def test_project_officer_never_verified(self):
+        ok = fact(note="riferito dall'utente nel messaggio del 2027-04-02: il Project Officer ci ha detto «va bene»")
+        self.assertEqual(self.meta(ok), [])
+        for note in ("il Project Officer ci ha detto che è approvato", "secondo il Project Officer è approvato"):
+            bad = fact(status="VERIFICATO", note=note, examined=True, source_ref="mail, punto 1", data_fonte="2027-03-01")
+            self.assertTrue(any("dichiarazione di un terzo" in x for x in self.meta(bad)), note)
+
+    def test_conflict_two_dated_sources_and_null_date(self):
+        two = [{"source_ref": "Grant Agreement, articolo 4", "examined": True, "data_fonte": "2027-03-15", "riportato": "36 mesi"},
+               {"source_ref": "amendment, punto 1", "examined": True, "data_fonte": "2027-09-01", "riportato": "42 mesi"}]
+        ok = fact(value=None, status="CONFLITTO_FONTI", note="i due testi divergono", examined=True,
+                  source_ref="Grant Agreement, articolo 4, e amendment, punto 1", fonti=two)
+        self.assertEqual(self.meta(ok), [])
+        bad = copy.deepcopy(ok); bad["fonti"] = two[:1]
+        self.assertTrue(any("almeno due fonti documentali distinte" in x for x in self.meta(bad)))
+        bad = copy.deepcopy(ok); bad["data_fonte"] = "2027-09-01"
+        self.assertTrue(any("CONFLITTO_FONTI ha data_fonte null" in x for x in self.meta(bad)))
+
+    def test_identity_fact_may_cite_front_page(self):
+        ok = fact(status="VERIFICATO", note="letto", examined=True, source_ref="Grant Agreement firmato il 2027-03-15, frontespizio dei dati",
+                  data_fonte="2027-03-15")
+        self.assertEqual(self.meta(ok, "grant_agreement"), [])
+        self.assertTrue(any("intestazione, indice o sommario" in x for x in self.meta(ok, "durata")))
+
+    def test_points_and_annex_only_in_source_fields(self):
+        for text in ("letto nell'Annex 5", "letto nell'articolo 20", "come da article 22", "punto 4.3 del testo"):
+            errs = vc.check_forbidden({"note": text})
+            self.assertTrue(any("va in source_ref o riferimento_fonte" in e for e in errs), text)
+        self.assertEqual(vc.check_forbidden({"source_ref": "Grant Agreement, Annex 5, articolo 20"}), [])
+        self.assertEqual(vc.check_forbidden({"note": "letto negli allegati del Grant Agreement incollati"}), [])
+
+    def test_topic_names_allowed_values_rejected(self):
+        ok = {"refused": [{"request": "x", "reason": "stima del rischio di recupero, garanzia di esito e punteggio previsto"}]}
+        self.assertEqual(vc.check_forbidden(ok), [])
+        for reason in ("rischio basso di recupero", "alta probabilità di successo", "vi garantiamo il finanziamento"):
+            bad = {"refused": [{"request": "x", "reason": reason}]}
+            self.assertTrue(vc.check_forbidden(bad), reason)
+
+    def test_user_quote_in_declared_note(self):
+        ok = {"x": fact(note="dichiarato nel messaggio dell'utente del 2027-04-02: «abbiamo speso 180.000 euro in 18 mesi»")}
+        self.assertEqual(vc.check_forbidden(ok), [])
+        bad = {"x": fact(note="abbiamo speso 180.000 euro in 18 mesi")}
+        self.assertTrue(vc.check_forbidden(bad))
+
+    def test_cost_decided_but_neutral_description_allowed(self):
+        self.assertEqual(vc.check_forbidden({"descrizione": "rendiconto delle categorie di costi ammissibili"},
+                                            extra_merit=vc.COST_DECIDED), [])
+        self.assertTrue(vc.check_forbidden({"descrizione": "i costi di personale sono ammissibili"}, extra_merit=vc.COST_DECIDED))
+
+    def test_allowed_keys_exempt_only_named_fields(self):
+        self.assertTrue(vc.check_forbidden({"probabilita_dichiarata": "media"}))
+        self.assertEqual(vc.check_forbidden({"probabilita_dichiarata": "media"}, allowed_keys={"probabilita_dichiarata"}), [])
+
+    def test_eu_skills_match_repo(self):
+        dirs = {p.name for p in ROOT.iterdir() if p.is_dir() and p.name.startswith("eu-") and (p / "SKILL.md").is_file()}
+        self.assertEqual(set(vc.EU_SKILLS), dirs)
+
+
+def refusal_names(skill_dir):
+    text = (skill_dir / "SKILL.md").read_text(encoding="utf-8")
+    sec = re.search(r"(?ms)^## Rifiuti\s*\n(.*?)(?=^## )", text).group(1).strip()
+    body = sec.split(":", 1)[1]
+    body = re.sub(r"\([^()]*\)", "", body)
+    return [n.strip(" .\n") for n in body.split(";") if n.strip(" .\n")]
+
+
+class PilotSkills(unittest.TestCase):
+    def test_copies_identical_to_source(self):
+        src = (ROOT / "scripts" / "validator_common.py").read_bytes()
+        for name, (d, _, _) in pilot_skills().items():
+            self.assertEqual((d / "scripts" / "validator_common.py").read_bytes(), src, name)
+
+    def test_refusal_names_pass(self):
+        """Ogni nome della sezione «Rifiuti» della SKILL passa come motivo in `refused` e in `outcome_reason`."""
+        skills = pilot_skills()
+        if not skills:
+            self.skipTest("nessuna skill pilotata nel repository")
+        for name, (d, v, ex) in skills.items():
+            mod = load_validator(d, v)
+            names = refusal_names(d)
+            self.assertGreaterEqual(len(names), 5, name)
+            for n in names:
+                s = json.loads(ex.read_text(encoding="utf-8"))
+                s["outcome"], s["outcome_reason"] = "PARZIALE", f"richiesta di {n} rifiutata"
+                s["refused"] = [{"request": "richiesta dell'utente citata", "reason": f"{n}: fuori dal perimetro della skill"}]
+                self.assertEqual(mod.validate(s), [], (name, n))
+
+    def test_validators_run_from_isolated_skill_copy(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for name, (d, v, ex) in pilot_skills().items():
+                dest = pathlib.Path(tmp) / name
+                shutil.copytree(d, dest, ignore=shutil.ignore_patterns("__pycache__"))
+                r = subprocess.run([sys.executable, "-I", str(dest / "scripts" / v.name),
+                                    str(dest / "references" / ex.name)], capture_output=True, text=True, cwd=tmp)
+                self.assertEqual(r.returncode, 0, (name, r.stdout, r.stderr))
+                self.assertIn("PASS", r.stdout)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -28,10 +28,10 @@ The catalog contains **43 skills: 18 core lifecycle skills and 25 specialist ski
 12. [`eu-funding-proposal-reviewer`](eu-funding-proposal-reviewer/SKILL.md) — compares an identified version of the proposal with the criteria and conditions of the specific opportunity, separating established findings, risks, information gaps and editorial suggestions. Integrates a formal report validator; it does not certify the proposal.
 13. [`eu-funding-submission-checker`](eu-funding-submission-checker/SKILL.md) — runs documentary pre-checks on the final version, annexes, channel, deadlines and conditions of the specific opportunity; separates blocks, gaps and satisfied checks without submitting applications.
 14. [`eu-funding-post-submission-tracker`](eu-funding-post-submission-tracker/SKILL.md) — reconstructs, in read-only mode, events after submission, authority communications, outcomes, possible requests and deadlines; separates verified updates, gaps and proposed actions, with no recurring monitoring and no changes to portals.
-15. [`eu-funding-grant-agreement-manager`](eu-funding-grant-agreement-manager/SKILL.md) — Grant Agreement analysis, contractual obligations and conditions.
-16. [`eu-funding-project-manager`](eu-funding-project-manager/SKILL.md) — Documentary management of work packages, activities, deliverables and milestones.
-17. [`eu-funding-reporting-manager`](eu-funding-reporting-manager/SKILL.md) — Preparation and review of technical and financial reporting.
-18. [`eu-funding-closure-manager`](eu-funding-closure-manager/SKILL.md) — Documentary checks for closure, final payment and continuing obligations.
+15. [`eu-funding-grant-agreement-manager`](eu-funding-grant-agreement-manager/SKILL.md) — Register of the clauses of the pasted Grant Agreement (obligations, deadlines, conditions) with article and point, values as written; no interpretation or signing advice. Formal sheet validator.
+16. [`eu-funding-project-manager`](eu-funding-project-manager/SKILL.md) — Register of work packages, tasks, deliverables and milestones read in the GA annexes, with progress only from documents provided; no judgement on delays and no computed dates. Formal sheet validator.
+17. [`eu-funding-reporting-manager`](eu-funding-reporting-manager/SKILL.md) — Register of periods, required contents and costs by stage (read, declared, reported, accepted) with arithmetic on declared values only; it does not decide eligibility or write the report. Formal sheet validator.
+18. [`eu-funding-closure-manager`](eu-funding-closure-manager/SKILL.md) — Register of closure and continuing obligations read in the GA, with periods only where written; no balance or date computation. Formal sheet validator.
 
 ### Specialist skills (25)
 
@@ -47,7 +47,7 @@ The catalog contains **43 skills: 18 core lifecycle skills and 25 specialist ski
 - [`eu-funding-stakeholder-analysis`](eu-funding-stakeholder-analysis/SKILL.md) — Stakeholder mapping.
 - [`eu-funding-theory-of-change`](eu-funding-theory-of-change/SKILL.md) — Causal pathways and assumptions.
 - [`eu-funding-work-package-designer`](eu-funding-work-package-designer/SKILL.md) — Work packages and dependencies.
-- [`eu-funding-risk-manager`](eu-funding-risk-manager/SKILL.md) — Risk management.
+- [`eu-funding-risk-manager`](eu-funding-risk-manager/SKILL.md) — Register of risks read in the proposal or GA annexes (cause, event, effect, measures) with likelihood and impact only as declared; no score or level. Formal sheet validator.
 
 #### Economic and impact assessment (5)
 
@@ -71,8 +71,8 @@ The catalog contains **43 skills: 18 core lifecycle skills and 25 specialist ski
 - [`eu-funding-gender-equality`](eu-funding-gender-equality/SKILL.md) — Gender equality and gender dimension.
 - [`eu-funding-data-management`](eu-funding-data-management/SKILL.md) — DMP, FAIR and Open Science.
 - [`eu-funding-state-aid-checker`](eu-funding-state-aid-checker/SKILL.md) — State aid and cumulation.
-- [`eu-funding-procurement-checker`](eu-funding-procurement-checker/SKILL.md) — Procurement and subcontracting.
-- [`eu-funding-audit-readiness`](eu-funding-audit-readiness/SKILL.md) — Audit readiness.
+- [`eu-funding-procurement-checker`](eu-funding-procurement-checker/SKILL.md) — Register of procurement and subcontracting rules read in the pasted text and of the purchases declared or documented; no thresholds from memory and no compliance conclusion. Formal sheet validator.
+- [`eu-funding-audit-readiness`](eu-funding-audit-readiness/SKILL.md) — Register of the evidence required by the pasted text and of its declared or documented availability; no readiness judgement and no estimate of corrections. Formal sheet validator.
 
 #### Proposal quality (1)
 
@@ -157,6 +157,8 @@ python3 scripts/check_index.py
 ```
 
 The `check_skill.py` checks attest **only structure, metadata and local consistency**, not agentic capability or legal compliance. Skill 05 adds 10 unit tests for the calculator; Skill 07 adds 16 unit tests for the formal validator, Skill 08 adds 25 for the review report, Skill 09 adds 49 for the pre-check and Skill 10 adds 56 for the post-submission tracking. None of these is a legal-compliance check. Sources must be verified at the time of use; the cases in the `references/test-cases.md` files are not executed agentic tests. No skill submits funding applications, replies to authority requests, performs registrations or runs recurring monitors. The Skill 09 pre-check is not an eligibility certification and is not a submission receipt.
+
+**First pilot batch validators (skills 15-18, risk-manager, procurement-checker, audit-readiness).** Each skill has its own formal validator for the JSON sheet in `scripts/validate_<name>.py`, with an example in `references/example-<name>.json` (invented data) and unit tests in `scripts/test_<name>.py`. The validator runs from the skill folder alone (`python3 scripts/validate_<name>.py references/example-<name>.json`): the root common module `scripts/validator_common.py` is copied into every pilot skill and the copies are kept identical by `python3 scripts/sync_common.py` (CI runs `--check`, the common tests `scripts/test_validator_common.py` and each validator on its own example, also from an isolated copy). The validator checks form, statuses and forbidden phrases; it does not attest that the content is correct.
 
 ## CI
 
