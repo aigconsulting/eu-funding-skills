@@ -42,10 +42,16 @@
     },
     {
       "name": "eu-funding-closure-manager",
-      "version": "c18bd56db5be",
+      "version": "bb07fbfbaf5e",
       "files": [
         "SKILL.md",
-        "scripts/check_skill.py"
+        "references/closure-manager-template.md",
+        "references/example-closure-manager.json",
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/test_closure_manager.py",
+        "scripts/validate_closure_manager.py",
+        "scripts/validator_common.py"
       ]
     },
     {

@@ -1,0 +1,202 @@
+{
+  "scheda_version": "1.0",
+  "request_summary": "Obblighi di chiusura e dopo la chiusura del progetto GREENLOOP letti nel Grant Agreement e negli allegati incollati, con l'evento di chiusura letto nella lettera dell'agenzia; dati inventati.",
+  "outcome": "COMPLETO",
+  "outcome_reason": null,
+  "progetto": {
+    "value": "progetto GREENLOOP, Grant Agreement numero 101999999 (esempio inventato)",
+    "status": "VERIFICATO",
+    "note": "acronimo e numero letti nel frontespizio dei dati del testo incollato",
+    "examined": true,
+    "source_ref": "Grant Agreement incollato dall'utente, firmato il 2027-03-15 (esempio), frontespizio dei dati",
+    "data_fonte": "2027-03-15",
+    "fonti": []
+  },
+  "beneficiario": {
+    "value": "Cooperativa Valdera Ricerca, coordinatore del consorzio (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2030-10-08",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "evento_di_chiusura": {
+    "value": "pagamento del saldo comunicato dall'agenzia",
+    "status": "VERIFICATO",
+    "note": "letto nella lettera dell'agenzia fornita dall'utente",
+    "examined": true,
+    "source_ref": "lettera dell'agenzia sul pagamento del saldo, inviata il 2030-09-20 (esempio), paragrafo 1",
+    "data_fonte": "2030-09-20",
+    "fonti": []
+  },
+  "obblighi": [
+    {
+      "id": "o1",
+      "tipo_obbligo": "rapporto_finale",
+      "descrizione": "relazione finale al termine dell'azione",
+      "testo_letto": "Il coordinatore presenta la relazione finale entro 60 giorni dalla fine dell'ultimo periodo di reporting.",
+      "riferimento_fonte": "articolo 21, paragrafo 6 del Grant Agreement (esempio)",
+      "periodo": "entro 60 giorni dalla fine dell'ultimo periodo di reporting",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "Grant Agreement incollato dall'utente, firmato il 2027-03-15 (esempio), articolo 21, paragrafo 6 del Grant Agreement (esempio)",
+      "data_fonte": "2027-03-15",
+      "fonti": []
+    },
+    {
+      "id": "o2",
+      "tipo_obbligo": "pagamento_del_saldo",
+      "descrizione": "pagamento del saldo dopo l'approvazione della relazione finale",
+      "testo_letto": "Il saldo è versato entro 90 giorni dalla ricezione della relazione finale, salvo sospensione del termine.",
+      "riferimento_fonte": "articolo 22, paragrafo 4 del Grant Agreement (esempio)",
+      "periodo": "entro 90 giorni dalla ricezione della relazione finale",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "Grant Agreement incollato dall'utente, firmato il 2027-03-15 (esempio), articolo 22, paragrafo 4 del Grant Agreement (esempio)",
+      "data_fonte": "2027-03-15",
+      "fonti": []
+    },
+    {
+      "id": "o3",
+      "tipo_obbligo": "conservazione_documenti",
+      "descrizione": "conservazione dei documenti giustificativi",
+      "testo_letto": "I beneficiari conservano i documenti giustificativi per 5 anni dopo il pagamento del saldo.",
+      "riferimento_fonte": "articolo 20 del Grant Agreement (esempio)",
+      "periodo": "per 5 anni dopo il pagamento del saldo",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "Grant Agreement incollato dall'utente, firmato il 2027-03-15 (esempio), articolo 20 del Grant Agreement (esempio)",
+      "data_fonte": "2027-03-15",
+      "fonti": []
+    },
+    {
+      "id": "o4",
+      "tipo_obbligo": "controlli_e_audit",
+      "descrizione": "controlli e audit dopo il pagamento del saldo",
+      "testo_letto": "La Commissione o l'agenzia possono svolgere controlli e audit fino a 2 anni dopo il pagamento del saldo.",
+      "riferimento_fonte": "articolo 25 del Grant Agreement (esempio)",
+      "periodo": "fino a 2 anni dopo il pagamento del saldo",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "Grant Agreement incollato dall'utente, firmato il 2027-03-15 (esempio), articolo 25 del Grant Agreement (esempio)",
+      "data_fonte": "2027-03-15",
+      "fonti": []
+    },
+    {
+      "id": "o5",
+      "tipo_obbligo": "sfruttamento_e_diffusione",
+      "descrizione": "sfruttamento dei risultati dopo la fine dell'azione",
+      "testo_letto": "I beneficiari si adoperano per sfruttare i risultati fino a 4 anni dopo la fine dell'azione, come indicato nelle regole specifiche.",
+      "riferimento_fonte": "allegato 5, regole specifiche (esempio)",
+      "periodo": "fino a 4 anni dopo la fine dell'azione",
+      "fonti_ids": [
+        "f2"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "allegati del Grant Agreement incollati dall'utente, versione del 2027-03-15 (esempio), allegato 5, regole specifiche (esempio)",
+      "data_fonte": "2027-03-15",
+      "fonti": []
+    },
+    {
+      "id": "o6",
+      "tipo_obbligo": "restituzione_o_recupero",
+      "descrizione": "restituzione degli importi in caso di saldo negativo",
+      "testo_letto": "Se l'importo finale della sovvenzione è inferiore ai pagamenti già versati, l'agenzia procede al recupero della differenza.",
+      "riferimento_fonte": "articolo 22, paragrafo 5 del Grant Agreement (esempio)",
+      "periodo": null,
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "NON_APPLICABILE",
+      "note": "l'utente dichiara nel messaggio del 2030-10-08 che la lettera sul saldo indica un pagamento a favore del consorzio e nessun recupero: «nessun recupero, ci hanno pagato il saldo»",
+      "examined": true,
+      "source_ref": "Grant Agreement incollato dall'utente, firmato il 2027-03-15 (esempio), articolo 22, paragrafo 5 del Grant Agreement (esempio)",
+      "data_fonte": "2027-03-15",
+      "fonti": []
+    }
+  ],
+  "documenti": [
+    {
+      "id": "d1",
+      "categoria": "comunicazione_agenzia_o_autorita",
+      "descrizione": "lettera dell'agenzia sul pagamento del saldo",
+      "fornito": true,
+      "status": "VERIFICATO",
+      "note": "lettera fornita dall'utente ed esaminata",
+      "examined": true,
+      "source_ref": "lettera dell'agenzia sul pagamento del saldo, inviata il 2030-09-20 (esempio)",
+      "data_fonte": "2030-09-20",
+      "fonti": []
+    }
+  ],
+  "fonti_da_consultare": [
+    {
+      "id": "f1",
+      "categoria": "grant_agreement",
+      "descrizione": "testo del Grant Agreement firmato, con il frontespizio dei dati",
+      "testo_incollato": true,
+      "riferimento_fonte": "articoli 20, 21, 22 e 25 del Grant Agreement (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "Grant Agreement incollato dall'utente, firmato il 2027-03-15 (esempio)",
+      "data_fonte": "2027-03-15",
+      "fonti": []
+    },
+    {
+      "id": "f2",
+      "categoria": "allegati_ga",
+      "descrizione": "allegati del Grant Agreement, con le regole specifiche",
+      "testo_incollato": true,
+      "riferimento_fonte": "allegato 5, regole specifiche (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "allegati del Grant Agreement incollati dall'utente, versione del 2027-03-15 (esempio)",
+      "data_fonte": "2027-03-15",
+      "fonti": []
+    },
+    {
+      "id": "f3",
+      "categoria": "amendment",
+      "descrizione": "modifiche firmate del Grant Agreement",
+      "testo_incollato": false,
+      "riferimento_fonte": null,
+      "status": "NON_APPLICABILE",
+      "note": "l'utente dichiara nel messaggio del 2030-10-08 che non è stato firmato alcun amendment",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    }
+  ],
+  "questions": [],
+  "rinvii": [],
+  "not_covered": [],
+  "refused": []
+}

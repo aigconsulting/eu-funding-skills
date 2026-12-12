@@ -1,0 +1,57 @@
+# Modello di scheda di lavoro: registro degli obblighi di chiusura e dopo la chiusura
+
+La scheda è un file JSON validato con `python3 scripts/validate_closure_manager.py scheda.json` (dalla cartella della skill: il validatore e la sua copia di `validator_common.py` stanno in `scripts/`). Tutte le chiavi sono obbligatorie; ciò che l'utente non fornisce è `null` (mai «non indicato», «n.d.», «TBD», «da definire», «-»): il rifiuto dei segnaposto vale per il valore intero del campo. Nessun dato personale di persone fisiche: si indicano ruoli e organizzazioni. La scheda non calcola l'importo del saldo né le date di fine degli obblighi, non stima rischi di recupero e non dichiara chiuso il progetto.
+
+Punti del documento: articolo, paragrafo, allegato o Annex del testo incollato si scrivono solo in `source_ref` o `riferimento_fonte`; nelle note e nelle descrizioni niente numeri di articolo né di Annex (nota «letto nel Grant Agreement incollato», `riferimento_fonte` «articolo 20 del Grant Agreement»).
+
+## Livello superiore
+
+| Campo | Contenuto |
+| --- | --- |
+| `scheda_version` | `"1.0"` |
+| `request_summary` | Sintesi o citazione della richiesta (qui si può citare la domanda dell'utente così com'è) |
+| `outcome`, `outcome_reason` | `COMPLETO`, `PARZIALE`, `BLOCCATO_DA_DATI`, `BLOCCATO_DA_FONTI`; motivo (almeno 15 caratteri) se non COMPLETO, altrimenti `null`; il motivo può nominare i temi rifiutati, mai un valore né una formula con cui la scheda promette, consiglia o giudica |
+| `progetto`, `beneficiario` | Fatti essenziali, in quest'ordine di priorità; vedi «Dati essenziali» nella SKILL |
+| `evento_di_chiusura` | Fatto non essenziale: come dichiarato o letto in una comunicazione fornita; MANCANTE se non detto |
+| `obblighi` | Registro, vedi sotto |
+| `documenti`, `fonti_da_consultare`, `questions` | Elenchi, vedi sotto |
+| `rinvii`, `not_covered`, `refused` | Elenchi (anche vuoti) |
+
+## Fatto
+`value`, `status`, `note`, `examined`, `source_ref`, `data_fonte`, `fonti`. Stati: VERIFICATO, DICHIARATO, MANCANTE, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI.
+- DICHIARATO: `examined` false, `data_fonte` null, nota che cita il messaggio e la data della conversazione («dichiarato nel messaggio dell'utente del 2030-10-08»). Le parole dell'utente si citano tra «…», attribuite a lui; dentro la citazione durate e importi come detti sono ammessi, fuori no. Un fatto riferito da un terzo («il Project Officer ci ha detto») è DICHIARATO con nota sulla provenienza, mai VERIFICATO.
+- VERIFICATO: `examined` true, `source_ref`, `data_fonte` completa (data del documento, non del messaggio). Per il solo dato che identifica il progetto (`progetto`) `source_ref` può rimandare al titolo o al frontespizio dei dati; per le voci indica il punto.
+- Documento esaminato senza data: `data_fonte` null, al massimo DA_CONFERMARE (o NON_VERIFICABILE) con nota.
+- MANCANTE: `value` null. DA_CONFERMARE, NON_VERIFICABILE: `value` null e nota.
+- CONFLITTO_FONTI: `value` null, nota, `fonti` con almeno due voci `{source_ref, examined: true, data_fonte, riportato}` distinte; `data_fonte` della voce null. `fonti` è `[]` negli altri stati.
+- Voce in CONFLITTO_FONTI (forma unica): `examined` true, `source_ref` che nomina entrambi i punti, `data_fonte` null, valori null, i due testi in `fonti` e fra le fonti o i documenti della scheda, ciascuno con la sua data. Una versione successiva o un amendment che diverge resta CONFLITTO_FONTI anche se più recente: la skill non decide quale testo prevale, e una domanda chiede quale fa fede.
+
+## `obblighi[]`
+`id`, `tipo_obbligo`, `descrizione`, `testo_letto`, `riferimento_fonte`, `periodo`, `fonti_ids`, `documenti_ids`, più i campi di stato e fonte.
+- `tipo_obbligo` (etichette di lavoro, lista chiusa): `rapporto_finale`, `pagamento_del_saldo`, `conservazione_documenti`, `controlli_e_audit`, `sfruttamento_e_diffusione`, `comunicazione_e_visibilita`, `restituzione_o_recupero`, `altro`.
+- `descrizione`: sintesi neutra, senza numeri. `testo_letto`, `riferimento_fonte`: solo se l'obbligo è letto in un testo esaminato.
+- `periodo`: solo come letto («per 5 anni dopo il pagamento del saldo»); in un obbligo dichiarato è `null`; i suoi numeri compaiono in `testo_letto`; mai convertito in una data di fine; `null` con CONFLITTO_FONTI e NON_APPLICABILE.
+- Stati: VERIFICATO, DICHIARATO (resta aperto), DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, NON_APPLICABILE (per dichiarazione dell'utente, nota che cita il messaggio; se letto, `examined` true con testo e punto). Mai MANCANTE.
+- Con un testo esaminato il registro riporta almeno un obbligo.
+
+## `documenti[]`
+`id`, `categoria` (`rapporto_finale`, `comunicazione_agenzia_o_autorita`, `estratto_portale`, `documento_interno`, `altro`), `descrizione` (del documento, non il contenuto), `fornito`, più i campi di stato e fonte. Stati: VERIFICATO, DICHIARATO, MANCANTE, DA_CONFERMARE, NON_VERIFICABILE.
+- Citato e non fornito: `fornito` false, `examined` false, di solito DICHIARATO, mai VERIFICATO; una domanda può chiederne il testo.
+- Fornito: `examined` true; VERIFICATO con data completa, altrimenti DA_CONFERMARE o NON_VERIFICABILE con nota.
+
+## `fonti_da_consultare[]`
+Categorie: `grant_agreement`, `allegati_ga`, `amendment`, tutte elencate anche nella scheda bloccata. Campi: `id`, `categoria`, `descrizione` (senza contenuti a memoria), `testo_incollato`, `riferimento_fonte`, più i campi di stato e fonte. Stati: PROPOSTA, VERIFICATO, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, NON_APPLICABILE.
+- Testo non incollato (anche se scaricato dal portale, ricevuto o consultato): `testo_incollato` false, `examined` false, PROPOSTA (o NON_APPLICABILE con nota che cita il messaggio dell'utente), `riferimento_fonte` null.
+- Testo incollato: `testo_incollato` true, `examined` true, `source_ref`, `data_fonte`; VERIFICATO con `riferimento_fonte`; senza data DA_CONFERMARE con nota.
+
+## Domande, rinvii, rifiuti
+- `questions[]`: `id`, `text` (un solo punto interrogativo), `resolves`. Al massimo 3; almeno min(3, essenziali aperti); prima le domande sugli essenziali aperti in ordine `progetto`, `beneficiario`. Con gli essenziali noti e nessun testo incollato, una domanda ha `resolves` = id di una fonte PROPOSTA. `resolves`: nome di un fatto o id di una voce aperta; id di un documento citato e non fornito; id di una fonte PROPOSTA; nome di un registro vuoto (`obblighi`); id di una voce DICHIARATO solo se la domanda ne chiede il testo o il documento (incollare, allegare, fornire, condividere, inviare); mai una voce chiusa né un id inesistente.
+- `rinvii[]`: `skill` (un'altra skill del repo, oppure `business-funding-skills`), `motivo` (solo testo, niente link né percorsi). `not_covered[]`: `topic`, `reason`. `refused[]`: `request`, `reason` (può nominare il tema rifiutato, anche in elenco: «calcolo dell'importo del saldo», «calcolo della data di fine», «stima del rischio di recupero», «garanzia di esito»; mai un valore né una formula con cui la scheda promette, consiglia o giudica).
+
+## Esito
+BLOCCATO_DA_DATI con un essenziale MANCANTE o DA_CONFERMARE; BLOCCATO_DA_FONTI con un essenziale in CONFLITTO_FONTI o NON_VERIFICABILE; in entrambi almeno una domanda. Altrimenti PARZIALE se resta un elemento aperto (evento di chiusura non noto, obbligo non chiuso, nessun obbligo, documento non esaminato, fonte non incollata, domanda, rifiuto, tema non coperto), COMPLETO se nessuno, con il Grant Agreement VERIFICATO. Gli esiti sono solo questi quattro: nessuno stato proprio di chiusura. COMPLETO non dice che il progetto sia chiuso né che gli obblighi siano assolti.
+
+## Cosa la scheda non contiene
+Nessun importo del saldo calcolato, nessuna data di fine di un obbligo, nessuna stima del rischio di recupero, nessuna chiusura dichiarata dalla skill, nessuna previsione di pagamento, nessuna eliminazione di documenti, nessun punteggio, probabilità o garanzia, nessun dato personale. Il validatore rifiuta campi come `importo_saldo`, `data_fine`, `rischio` e, in modo euristico, le formule.
+
+Esempio completo con valori inventati: [`example-closure-manager.json`](example-closure-manager.json).
