@@ -129,10 +129,16 @@
     },
     {
       "name": "eu-funding-grant-agreement-manager",
-      "version": "4da8ba8c6e03",
+      "version": "f9c8e95ff3cb",
       "files": [
         "SKILL.md",
-        "scripts/check_skill.py"
+        "references/example-grant-agreement-manager.json",
+        "references/grant-agreement-manager-template.md",
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/test_grant_agreement_manager.py",
+        "scripts/validate_grant_agreement_manager.py",
+        "scripts/validator_common.py"
       ]
     },
     {
