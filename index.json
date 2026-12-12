@@ -14,10 +14,16 @@
     },
     {
       "name": "eu-funding-audit-readiness",
-      "version": "73c79778c582",
+      "version": "8abfff9ebcc6",
       "files": [
         "SKILL.md",
-        "scripts/check_skill.py"
+        "references/audit-readiness-template.md",
+        "references/example-audit-readiness.json",
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/test_audit_readiness.py",
+        "scripts/validate_audit_readiness.py",
+        "scripts/validator_common.py"
       ]
     },
     {
