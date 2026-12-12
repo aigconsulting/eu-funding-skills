@@ -326,10 +326,16 @@
     },
     {
       "name": "eu-funding-reporting-manager",
-      "version": "36a655ccbc9b",
+      "version": "17e92060f7e2",
       "files": [
         "SKILL.md",
-        "scripts/check_skill.py"
+        "references/example-reporting-manager.json",
+        "references/reporting-manager-template.md",
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/test_reporting_manager.py",
+        "scripts/validate_reporting_manager.py",
+        "scripts/validator_common.py"
       ]
     },
     {

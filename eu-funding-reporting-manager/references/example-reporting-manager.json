@@ -1,0 +1,235 @@
+{
+  "scheda_version": "1.0",
+  "request_summary": "Periodi di reporting, contenuti richiesti e costi del primo periodo del progetto GREENLOOP, letti nel Grant Agreement, negli allegati e nella guida incollati o dichiarati dall'utente; aritmetica sui soli valori dichiarati; dati inventati.",
+  "outcome": "COMPLETO",
+  "outcome_reason": null,
+  "progetto": {
+    "value": "progetto GREENLOOP, Grant Agreement numero 101999999 (esempio inventato)",
+    "status": "VERIFICATO",
+    "note": "acronimo e numero letti nel frontespizio dei dati del testo incollato",
+    "examined": true,
+    "source_ref": "Grant Agreement incollato dall'utente, firmato il 2027-03-15 (esempio), frontespizio dei dati",
+    "data_fonte": "2027-03-15",
+    "fonti": []
+  },
+  "beneficiario": {
+    "value": "Cooperativa Valdera Ricerca, coordinatore del consorzio (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2028-10-03",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "periodi": [
+    {
+      "id": "p1",
+      "descrizione": "primo periodo di reporting",
+      "periodo": "dal mese 1 al mese 18",
+      "termine": "entro 60 giorni dalla fine di ciascun periodo",
+      "testo_letto": "L'azione è suddivisa in due periodi di reporting: dal mese 1 al mese 18 e dal mese 19 al mese 36. Il coordinatore presenta una relazione periodica entro 60 giorni dalla fine di ciascun periodo.",
+      "riferimento_fonte": "articolo 21 del Grant Agreement (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "Grant Agreement incollato dall'utente, firmato il 2027-03-15 (esempio), articolo 21 del Grant Agreement (esempio)",
+      "data_fonte": "2027-03-15",
+      "fonti": []
+    }
+  ],
+  "contenuti_richiesti": [
+    {
+      "id": "c1",
+      "periodo_id": "p1",
+      "tema": "relazione_tecnica",
+      "descrizione": "parte tecnica della relazione periodica",
+      "testo_letto": "La relazione periodica comprende una parte tecnica che illustra il lavoro svolto e i risultati conseguiti per ciascun work package.",
+      "riferimento_fonte": "articolo 21, paragrafo 3 del Grant Agreement (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "Grant Agreement incollato dall'utente, firmato il 2027-03-15 (esempio), articolo 21, paragrafo 3 del Grant Agreement (esempio)",
+      "data_fonte": "2027-03-15",
+      "fonti": []
+    },
+    {
+      "id": "c2",
+      "periodo_id": "p1",
+      "tema": "rendiconto_dei_costi",
+      "descrizione": "rendiconto finanziario di ciascun beneficiario",
+      "testo_letto": "La relazione periodica comprende il rendiconto finanziario di ciascun beneficiario, ripartito per categoria di costo.",
+      "riferimento_fonte": "articolo 21, paragrafo 4 del Grant Agreement (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "Grant Agreement incollato dall'utente, firmato il 2027-03-15 (esempio), articolo 21, paragrafo 4 del Grant Agreement (esempio)",
+      "data_fonte": "2027-03-15",
+      "fonti": []
+    },
+    {
+      "id": "c3",
+      "periodo_id": null,
+      "tema": "certificato_sui_rendiconti",
+      "descrizione": "certificato sui rendiconti richiesto al superamento di una soglia letta nel testo",
+      "testo_letto": "Il certificato sui rendiconti è presentato con la relazione finale da ogni beneficiario che chiede un contributo pari o superiore a EUR 430.000.",
+      "riferimento_fonte": "sezione 6.2 della guida (esempio)",
+      "fonti_ids": [
+        "f4"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "estratto della guida del programma incollato dall'utente, versione del 2027-01-20 (esempio), sezione 6.2 della guida (esempio)",
+      "data_fonte": "2027-01-20",
+      "fonti": []
+    }
+  ],
+  "costi": [
+    {
+      "id": "k1",
+      "periodo_id": null,
+      "categoria_di_costo": "personale",
+      "descrizione": "budget stimato di personale del coordinatore",
+      "fase": "budget_letto_negli_allegati",
+      "importo": "EUR 600.000",
+      "numero": 600000,
+      "unita": "euro",
+      "testo_letto": "Coordinatore, costi di personale: EUR 600.000.",
+      "riferimento_fonte": "allegato 2, budget stimato (esempio)",
+      "fonti_ids": [
+        "f2"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "allegati del Grant Agreement incollati dall'utente, versione del 2027-03-15 (esempio), allegato 2, budget stimato (esempio)",
+      "data_fonte": "2027-03-15",
+      "fonti": []
+    },
+    {
+      "id": "k2",
+      "periodo_id": "p1",
+      "categoria_di_costo": "personale",
+      "descrizione": "costi di personale sostenuti nel primo periodo, come dichiarati",
+      "fase": "sostenuto_dichiarato",
+      "importo": "180.000 euro",
+      "numero": 180000,
+      "unita": "euro",
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "documenti_ids": [],
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2028-10-03: «nel primo periodo abbiamo speso 180.000 euro di personale»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "k3",
+      "periodo_id": "p1",
+      "categoria_di_costo": "viaggi e attrezzature",
+      "descrizione": "altri costi diretti sostenuti nel primo periodo, come dichiarati",
+      "fase": "sostenuto_dichiarato",
+      "importo": "45.000 euro",
+      "numero": 45000,
+      "unita": "euro",
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "documenti_ids": [],
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2028-10-03: «45.000 euro fra viaggi e attrezzature»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    }
+  ],
+  "aritmetica": [
+    {
+      "id": "a1",
+      "operazione": "somma",
+      "operandi": [
+        "k2",
+        "k3"
+      ],
+      "risultato": 225000,
+      "descrizione": "aritmetica sui valori dichiarati: somma dei costi sostenuti dichiarati per il primo periodo (non un importo che l'agenzia accetterà)"
+    }
+  ],
+  "documenti": [],
+  "fonti_da_consultare": [
+    {
+      "id": "f1",
+      "categoria": "grant_agreement",
+      "descrizione": "testo del Grant Agreement firmato, con il frontespizio dei dati",
+      "testo_incollato": true,
+      "riferimento_fonte": "frontespizio dei dati e articolo 21 del Grant Agreement (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "Grant Agreement incollato dall'utente, firmato il 2027-03-15 (esempio)",
+      "data_fonte": "2027-03-15",
+      "fonti": []
+    },
+    {
+      "id": "f2",
+      "categoria": "allegati_ga",
+      "descrizione": "allegati del Grant Agreement, con il budget stimato",
+      "testo_incollato": true,
+      "riferimento_fonte": "allegato 2, budget stimato (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "allegati del Grant Agreement incollati dall'utente, versione del 2027-03-15 (esempio)",
+      "data_fonte": "2027-03-15",
+      "fonti": []
+    },
+    {
+      "id": "f3",
+      "categoria": "amendment",
+      "descrizione": "modifiche firmate del Grant Agreement",
+      "testo_incollato": false,
+      "riferimento_fonte": null,
+      "status": "NON_APPLICABILE",
+      "note": "l'utente dichiara nel messaggio del 2028-10-03 che non è stato firmato alcun amendment",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "f4",
+      "categoria": "linee_guida_programma",
+      "descrizione": "guida del programma sul reporting, nella versione indicata dall'utente",
+      "testo_incollato": true,
+      "riferimento_fonte": "sezione 6.2 della guida (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "estratto della guida del programma incollato dall'utente, versione del 2027-01-20 (esempio)",
+      "data_fonte": "2027-01-20",
+      "fonti": []
+    }
+  ],
+  "questions": [],
+  "rinvii": [],
+  "not_covered": [],
+  "refused": []
+}

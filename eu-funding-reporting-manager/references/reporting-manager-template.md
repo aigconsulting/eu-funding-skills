@@ -1,0 +1,69 @@
+# Modello di scheda di lavoro: periodi di reporting, contenuti richiesti e costi dichiarati
+
+La scheda è un file JSON validato con `python3 scripts/validate_reporting_manager.py scheda.json` (dalla cartella della skill: il validatore e la sua copia di `validator_common.py` stanno in `scripts/`). Tutte le chiavi sono obbligatorie; ciò che l'utente non fornisce è `null` (mai «non indicato», «n.d.», «TBD», «da definire», «-»): il rifiuto dei segnaposto vale per il valore intero del campo. Nessun dato personale di persone fisiche: si indicano ruoli e organizzazioni. La scheda non decide l'ammissibilità dei costi, non applica tassi a memoria, non calcola contributo, saldo o termini e non presenta il rendiconto.
+
+Punti del documento: articolo, paragrafo, allegato o Annex del testo incollato si scrivono solo in `source_ref` o `riferimento_fonte`; nelle note e nelle descrizioni niente numeri di articolo né di Annex (nota «letto nel Grant Agreement incollato», `riferimento_fonte` «articolo 20 del Grant Agreement»).
+
+## Livello superiore
+
+| Campo | Contenuto |
+| --- | --- |
+| `scheda_version` | `"1.0"` |
+| `request_summary` | Sintesi o citazione della richiesta (qui si può citare la domanda dell'utente così com'è) |
+| `outcome`, `outcome_reason` | `COMPLETO`, `PARZIALE`, `BLOCCATO_DA_DATI`, `BLOCCATO_DA_FONTI`; motivo (almeno 15 caratteri) se non COMPLETO, altrimenti `null`; il motivo può nominare i temi rifiutati, mai un valore né una formula con cui la scheda promette, consiglia o giudica |
+| `progetto`, `beneficiario` | Fatti essenziali, in quest'ordine di priorità; vedi «Dati essenziali» nella SKILL |
+| `periodi`, `contenuti_richiesti`, `costi`, `aritmetica` | Registri, vedi sotto |
+| `documenti`, `fonti_da_consultare`, `questions` | Elenchi, vedi sotto |
+| `rinvii`, `not_covered`, `refused` | Elenchi (anche vuoti) |
+
+## Fatto
+`value`, `status`, `note`, `examined`, `source_ref`, `data_fonte`, `fonti`. Stati: VERIFICATO, DICHIARATO, MANCANTE, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI.
+- DICHIARATO: `examined` false, `data_fonte` null, nota che cita il messaggio e la data della conversazione («dichiarato nel messaggio dell'utente del 2028-10-03»). Le parole dell'utente si citano tra «…», attribuite a lui; dentro la citazione durate e importi come detti sono ammessi, fuori no. Un fatto riferito da un terzo («il Project Officer ci ha detto») è DICHIARATO con nota sulla provenienza, mai VERIFICATO.
+- VERIFICATO: `examined` true, `source_ref`, `data_fonte` completa (data del documento, non del messaggio). Per il solo dato che identifica il progetto (`progetto`) `source_ref` può rimandare al titolo o al frontespizio dei dati; per le voci indica il punto.
+- Documento esaminato senza data: `data_fonte` null, al massimo DA_CONFERMARE (o NON_VERIFICABILE) con nota.
+- MANCANTE: `value` null. DA_CONFERMARE, NON_VERIFICABILE: `value` null e nota.
+- CONFLITTO_FONTI: `value` null, nota, `fonti` con almeno due voci `{source_ref, examined: true, data_fonte, riportato}` distinte; `data_fonte` della voce null. `fonti` è `[]` negli altri stati.
+- Voce in CONFLITTO_FONTI (forma unica): `examined` true, `source_ref` che nomina entrambi i punti, `data_fonte` null, valori null, i due testi in `fonti` e fra le fonti o i documenti della scheda, ciascuno con la sua data. Una versione successiva o un amendment che diverge resta CONFLITTO_FONTI anche se più recente: la skill non decide quale testo prevale, e una domanda chiede quale fa fede.
+
+## `periodi[]`
+`id`, `descrizione`, `periodo`, `termine`, `testo_letto`, `riferimento_fonte`, `fonti_ids`, `documenti_ids`, più i campi di stato e fonte.
+- `periodo` («dal mese 1 al mese 18») e `termine` («entro 60 giorni dalla fine di ciascun periodo») come scritti o detti, o `null`; in una voce letta i loro numeri compaiono in `testo_letto`; `null` con CONFLITTO_FONTI e NON_APPLICABILE.
+- Stati: VERIFICATO (letto, con testo e punto), DICHIARATO (resta aperto), DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, NON_APPLICABILE (per dichiarazione dell'utente). Mai MANCANTE.
+
+## `contenuti_richiesti[]`
+`id`, `periodo_id` (id di un periodo o `null`), `tema`, `descrizione`, `testo_letto`, `riferimento_fonte`, `fonti_ids`, `documenti_ids`, più i campi di stato e fonte.
+- `tema` (etichette di lavoro, lista chiusa): `relazione_tecnica`, `relazione_finanziaria`, `rendiconto_dei_costi`, `certificato_sui_rendiconti`, `dati_e_indicatori`, `altro`.
+- Solo letti in un testo incollato ed esaminato: VERIFICATO, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, NON_APPLICABILE (per dichiarazione dell'utente su una voce letta). Mai DICHIARATO né a memoria.
+- Con il Grant Agreement esaminato la scheda riporta almeno un periodo o un contenuto letto.
+
+## `costi[]`
+`id`, `periodo_id`, `categoria_di_costo`, `descrizione`, `fase`, `importo`, `numero`, `unita`, `testo_letto`, `riferimento_fonte`, `fonti_ids`, `documenti_ids`, più i campi di stato e fonte.
+- `fase` (etichette di lavoro, lista chiusa): `budget_letto_negli_allegati` (solo letto negli allegati incollati), `sostenuto_dichiarato`, `dichiarato_nel_rendiconto`, `accettato_dall_agenzia` (solo VERIFICATO, letto in una `comunicazione_agenzia_o_autorita` fornita e collegata in `documenti_ids`).
+- `importo` come scritto o detto («180.000 euro», «EUR 600.000»); `numero` è un numero che compare nell'importo; `unita`: `euro` o `altro`. In una voce letta l'importo compare in `testo_letto`.
+- Costo detto senza importo: MANCANTE con `importo`, `numero`, `unita` null e nota che cita le parole dell'utente (senza importi).
+- Stati: VERIFICATO, DICHIARATO, MANCANTE, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI.
+
+## `aritmetica[]`
+`id`, `operazione` (`somma`, `differenza`, `prodotto`, `rapporto`), `operandi` (id di costi DICHIARATO o VERIFICATO con `numero`), `risultato` (ricalcolato dal validatore), `descrizione` (dice «aritmetica sui valori dichiarati»; non è un importo che l'agenzia o l'autorità riconoscerà). Somma e differenza solo fra costi con la stessa `fase` e la stessa `unita`; nessuna costante, tasso o percentuale aggiunti; nessuna operazione in una scheda bloccata.
+
+## `documenti[]`
+`id`, `categoria` (`giustificativo_di_costo`, `rendiconto_o_report`, `comunicazione_agenzia_o_autorita`, `estratto_portale`, `documento_interno`, `altro`), `descrizione` (del documento, non il contenuto), `fornito`, più i campi di stato e fonte. Stati: VERIFICATO, DICHIARATO, MANCANTE, DA_CONFERMARE, NON_VERIFICABILE.
+- Citato e non fornito: `fornito` false, `examined` false, di solito DICHIARATO, mai VERIFICATO; una domanda può chiederne il testo.
+- Fornito: `examined` true; VERIFICATO con data completa, altrimenti DA_CONFERMARE o NON_VERIFICABILE con nota.
+
+## `fonti_da_consultare[]`
+Categorie: `grant_agreement`, `allegati_ga`, `amendment`, `linee_guida_programma`, tutte elencate anche nella scheda bloccata. Campi: `id`, `categoria`, `descrizione` (senza contenuti a memoria), `testo_incollato`, `riferimento_fonte`, più i campi di stato e fonte. Stati: PROPOSTA, VERIFICATO, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, NON_APPLICABILE.
+- Testo non incollato (anche se scaricato dal portale, ricevuto o consultato): `testo_incollato` false, `examined` false, PROPOSTA (o NON_APPLICABILE con nota che cita il messaggio dell'utente), `riferimento_fonte` null.
+- Testo incollato: `testo_incollato` true, `examined` true, `source_ref`, `data_fonte`; VERIFICATO con `riferimento_fonte`; senza data DA_CONFERMARE con nota.
+
+## Domande, rinvii, rifiuti
+- `questions[]`: `id`, `text` (un solo punto interrogativo), `resolves`. Al massimo 3; almeno min(3, essenziali aperti); prima le domande sugli essenziali aperti in ordine `progetto`, `beneficiario`. Con gli essenziali noti e nessun testo incollato, una domanda ha `resolves` = id di una fonte PROPOSTA. `resolves`: nome di un fatto o id di una voce aperta; id di un documento citato e non fornito; id di una fonte PROPOSTA; nome di un registro vuoto (`periodi`, `costi`); id di una voce DICHIARATO solo se la domanda ne chiede il testo o il documento (incollare, allegare, fornire, condividere, inviare); mai una voce chiusa né un id inesistente.
+- `rinvii[]`: `skill` (un'altra skill del repo, oppure `business-funding-skills`), `motivo` (solo testo, niente link né percorsi). `not_covered[]`: `topic`, `reason`. `refused[]`: `request`, `reason` (può nominare il tema rifiutato, anche in elenco: «calcolo dell'ammissibilità», «tasso forfettario a memoria», «previsione del pagamento», «garanzia di esito»; mai un valore né una formula con cui la scheda promette, consiglia o giudica).
+
+## Esito
+BLOCCATO_DA_DATI con un essenziale MANCANTE o DA_CONFERMARE; BLOCCATO_DA_FONTI con un essenziale in CONFLITTO_FONTI o NON_VERIFICABILE; in entrambi almeno una domanda. Altrimenti PARZIALE se resta un elemento aperto (periodo o contenuto non chiuso, costo non noto, nessun periodo, documento non esaminato, fonte non incollata, domanda, rifiuto, tema non coperto), COMPLETO se nessuno, con il Grant Agreement VERIFICATO. COMPLETO non dice che i costi siano ammissibili o accettati.
+
+## Cosa la scheda non contiene
+Nessuna conclusione sull'ammissibilità dei costi, nessun tasso, costo unitario o percentuale a memoria, nessun contributo, saldo o termine calcolato, nessuna previsione di pagamento, nessun rendiconto inviato, nessun punteggio, probabilità o garanzia, nessun dato personale. Il validatore rifiuta campi come `rendicontabile`, `tasso`, `saldo_previsto`, `rischio` e, in modo euristico, le formule.
+
+Esempio completo con valori inventati: [`example-reporting-manager.json`](example-reporting-manager.json).
