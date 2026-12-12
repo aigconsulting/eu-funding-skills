@@ -248,10 +248,16 @@
     },
     {
       "name": "eu-funding-procurement-checker",
-      "version": "e46e5ef79277",
+      "version": "4032522f923c",
       "files": [
         "SKILL.md",
-        "scripts/check_skill.py"
+        "references/example-procurement-checker.json",
+        "references/procurement-checker-template.md",
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/test_procurement_checker.py",
+        "scripts/validate_procurement_checker.py",
+        "scripts/validator_common.py"
       ]
     },
     {

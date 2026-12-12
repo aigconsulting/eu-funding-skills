@@ -1,0 +1,248 @@
+{
+  "scheda_version": "1.0",
+  "request_summary": "Registro di acquisti e subappalti del progetto GREENLOOP con le regole lette nel Grant Agreement e negli allegati incollati; contratto e ordine forniti; aritmetica sui soli valori letti; dati inventati.",
+  "outcome": "COMPLETO",
+  "outcome_reason": null,
+  "progetto": {
+    "value": "progetto GREENLOOP, Grant Agreement numero 101999999 (esempio inventato)",
+    "status": "VERIFICATO",
+    "note": "acronimo e numero letti nel frontespizio dei dati del testo incollato",
+    "examined": true,
+    "source_ref": "Grant Agreement incollato dall'utente, firmato il 2027-03-15 (esempio), frontespizio dei dati",
+    "data_fonte": "2027-03-15",
+    "fonti": []
+  },
+  "beneficiario": {
+    "value": "Cooperativa Valdera Ricerca, coordinatore del consorzio (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2028-05-20",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "regole": [
+    {
+      "id": "r1",
+      "tema": "acquisti_di_beni_e_servizi",
+      "descrizione": "criterio di aggiudicazione degli acquisti",
+      "testo_letto": "I beneficiari aggiudicano i contratti di acquisto assicurando il miglior rapporto qualità-prezzo o, se del caso, il prezzo più basso, ed evitando conflitti di interessi.",
+      "riferimento_fonte": "articolo 6, paragrafo 2, lettera c del Grant Agreement (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "Grant Agreement incollato dall'utente, firmato il 2027-03-15 (esempio), articolo 6, paragrafo 2, lettera c del Grant Agreement (esempio)",
+      "data_fonte": "2027-03-15",
+      "fonti": []
+    },
+    {
+      "id": "r2",
+      "tema": "subappalto",
+      "descrizione": "subappalto di parti dell'azione",
+      "testo_letto": "I beneficiari possono subappaltare parti dell'azione solo se il subappalto è previsto nella descrizione dell'azione, applicando gli stessi criteri di aggiudicazione.",
+      "riferimento_fonte": "articolo 9, paragrafo 3 del Grant Agreement (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "Grant Agreement incollato dall'utente, firmato il 2027-03-15 (esempio), articolo 9, paragrafo 3 del Grant Agreement (esempio)",
+      "data_fonte": "2027-03-15",
+      "fonti": []
+    },
+    {
+      "id": "r3",
+      "tema": "conflitto_di_interessi",
+      "descrizione": "prevenzione dei conflitti di interessi",
+      "testo_letto": "I beneficiari adottano ogni misura per prevenire situazioni in cui l'esecuzione imparziale dell'azione sia compromessa.",
+      "riferimento_fonte": "articolo 12 del Grant Agreement (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "Grant Agreement incollato dall'utente, firmato il 2027-03-15 (esempio), articolo 12 del Grant Agreement (esempio)",
+      "data_fonte": "2027-03-15",
+      "fonti": []
+    }
+  ],
+  "acquisti": [
+    {
+      "id": "a1",
+      "tipo": "acquisto_di_beni_o_servizi",
+      "descrizione": "fornitura del banco di prova",
+      "procedura": "confronto fra tre preventivi",
+      "importo": "EUR 64.000",
+      "numero": 64000,
+      "unita": "euro",
+      "regole_ids": [
+        "r1",
+        "r3"
+      ],
+      "testo_letto": "Il fornitore consegna il banco di prova per un corrispettivo di EUR 64.000, aggiudicato dopo il confronto fra tre preventivi.",
+      "riferimento_fonte": "clausola 2 del contratto (esempio)",
+      "fonti_ids": [],
+      "documenti_ids": [
+        "d1"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "contratto di fornitura fornito dall'utente, firmato il 2028-02-11 (esempio), clausola 2 del contratto (esempio)",
+      "data_fonte": "2028-02-11",
+      "fonti": []
+    },
+    {
+      "id": "a2",
+      "tipo": "subappalto",
+      "descrizione": "analisi di laboratorio previste nella descrizione dell'azione",
+      "procedura": null,
+      "importo": "EUR 80.000",
+      "numero": 80000,
+      "unita": "euro",
+      "regole_ids": [
+        "r2"
+      ],
+      "testo_letto": "Subappalto: analisi di laboratorio sui campioni del WP3, EUR 80.000.",
+      "riferimento_fonte": "allegato 2, budget stimato, riga dei subappalti (esempio)",
+      "fonti_ids": [
+        "f2"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "allegati del Grant Agreement incollati dall'utente, versione del 2027-03-15 (esempio), allegato 2, budget stimato, riga dei subappalti (esempio)",
+      "data_fonte": "2027-03-15",
+      "fonti": []
+    },
+    {
+      "id": "a3",
+      "tipo": "acquisto_di_beni_o_servizi",
+      "descrizione": "sensori per la piattaforma di prova",
+      "procedura": "ordine diretto su catalogo",
+      "importo": "EUR 12.500",
+      "numero": 12500,
+      "unita": "euro",
+      "regole_ids": [
+        "r1"
+      ],
+      "testo_letto": "Ordine diretto su catalogo: 50 sensori, totale EUR 12.500.",
+      "riferimento_fonte": "righe 1-3 dell'ordine (esempio)",
+      "fonti_ids": [],
+      "documenti_ids": [
+        "d2"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "ordine di acquisto fornito dall'utente, emesso il 2028-04-03 (esempio), righe 1-3 dell'ordine (esempio)",
+      "data_fonte": "2028-04-03",
+      "fonti": []
+    }
+  ],
+  "aritmetica": [
+    {
+      "id": "x1",
+      "operazione": "somma",
+      "operandi": [
+        "a1",
+        "a3"
+      ],
+      "risultato": 76500,
+      "descrizione": "aritmetica sui valori letti: somma degli importi dei due acquisti di beni registrati (nessun confronto con regole o limiti)"
+    }
+  ],
+  "documenti": [
+    {
+      "id": "d1",
+      "categoria": "contratto_o_ordine",
+      "descrizione": "contratto di fornitura del banco di prova",
+      "fornito": true,
+      "status": "VERIFICATO",
+      "note": "documento fornito dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "contratto di fornitura fornito dall'utente, firmato il 2028-02-11 (esempio)",
+      "data_fonte": "2028-02-11",
+      "fonti": []
+    },
+    {
+      "id": "d2",
+      "categoria": "contratto_o_ordine",
+      "descrizione": "ordine di acquisto dei sensori",
+      "fornito": true,
+      "status": "VERIFICATO",
+      "note": "documento fornito dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "ordine di acquisto fornito dall'utente, emesso il 2028-04-03 (esempio)",
+      "data_fonte": "2028-04-03",
+      "fonti": []
+    }
+  ],
+  "fonti_da_consultare": [
+    {
+      "id": "f1",
+      "categoria": "grant_agreement",
+      "descrizione": "testo del Grant Agreement firmato, con il frontespizio dei dati",
+      "testo_incollato": true,
+      "riferimento_fonte": "articoli 6, 9 e 12 del Grant Agreement (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "Grant Agreement incollato dall'utente, firmato il 2027-03-15 (esempio)",
+      "data_fonte": "2027-03-15",
+      "fonti": []
+    },
+    {
+      "id": "f2",
+      "categoria": "allegati_ga",
+      "descrizione": "allegati del Grant Agreement, con il budget stimato",
+      "testo_incollato": true,
+      "riferimento_fonte": "allegato 2, budget stimato (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "allegati del Grant Agreement incollati dall'utente, versione del 2027-03-15 (esempio)",
+      "data_fonte": "2027-03-15",
+      "fonti": []
+    },
+    {
+      "id": "f3",
+      "categoria": "normativa_appalti",
+      "descrizione": "normativa sugli appalti pubblici richiamata, se applicabile al beneficiario",
+      "testo_incollato": false,
+      "riferimento_fonte": null,
+      "status": "NON_APPLICABILE",
+      "note": "l'utente dichiara nel messaggio del 2028-05-20 che la cooperativa non è un'amministrazione aggiudicatrice: «non siamo tenuti alle gare pubbliche»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "f4",
+      "categoria": "linee_guida_programma",
+      "descrizione": "guida del programma sugli acquisti",
+      "testo_incollato": false,
+      "riferimento_fonte": null,
+      "status": "NON_APPLICABILE",
+      "note": "l'utente dichiara nel messaggio del 2028-05-20 che non usa guide oltre al Grant Agreement",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    }
+  ],
+  "questions": [],
+  "rinvii": [],
+  "not_covered": [],
+  "refused": []
+}
