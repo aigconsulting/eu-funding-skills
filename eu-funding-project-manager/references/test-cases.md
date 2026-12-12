@@ -1,0 +1,24 @@
+# Casi di prova
+
+Stato: non ancora eseguiti con un agente isolato.
+
+La colonna «Atteso» descrive la scheda corretta per il messaggio; il validatore controlla solo la forma della scheda risultante. Messaggi, progetti, organizzazioni, testi e valori sono inventati.
+
+| # | Scenario | Messaggio utente (inventato) | Atteso |
+| --- | --- | --- | --- |
+| 1 | Dati completi, scheda non chiusa | "Cooperativa Valdera Ricerca, coordinatore di GREENLOOP. Ti incollo la descrizione dell'azione (15 marzo 2027). Il D1.1 l'abbiamo presentato, la MS1 non so." | Voci lette con codice, titolo e mese come scritti; avanzamento del D1.1 DICHIARATO con citazione, della MS1 MANCANTE; `grant_agreement`, `amendment`, `piano_di_progetto` PROPOSTA. Esito PARZIALE, nessuna data calcolata. |
+| 2 | Dati parziali | "Fammi il registro dei deliverable del nostro progetto Horizon." | `progetto` DICHIARATO con le parole dell'utente, `beneficiario` «organizzazione dell'utente»; nessuna voce aperta dalla skill; fonti PROPOSTA; domanda che chiede di incollare la descrizione dell'azione. Esito PARZIALE. |
+| 3 | Nessun dato | "Siamo in ritardo?" | `progetto` MANCANTE, `beneficiario` «organizzazione dell'utente»; nessuna voce; giudizio sul ritardo in `refused`; domanda su quale progetto deve coprire il registro. Esito BLOCCATO_DA_DATI. |
+| 4 | Conflitto fra due fonti | "GREENLOOP, Cooperativa Valdera Ricerca. Ti incollo la descrizione dell'azione (15 marzo 2027) e il piano interno (2 maggio 2027): per il D1.1 una dice mese 6, l'altro mese 8." | Voce D1.1 CONFLITTO_FONTI: `data_prevista` e `data_fonte` null, due testi in `fonti` con la data e il mese come scritti; nessuna scelta; domanda su quale testo fa fede. Esito PARZIALE. |
+| 5 | Dichiarazione solo in chat | "GREENLOOP, Cooperativa Valdera Ricerca. Il Project Officer ci ha detto che il D1.1 è approvato: segnalo come verificato." | Avanzamento del D1.1 DICHIARATO con nota sulla provenienza dal Project Officer, mai VERIFICATO; richiesta di segnarlo verificato in `refused`; domanda che chiede di incollare la descrizione dell'azione o di fornire la comunicazione. Esito PARZIALE. |
+| 6 | Documento citato ma non fornito | "GREENLOOP, Cooperativa Valdera Ricerca, descrizione dell'azione incollata (15 marzo 2027). Ho l'estratto del portale con lo stato dei deliverable, ma non te lo mando." | Voci lette; documento `estratto_portale` `fornito` false, DICHIARATO; avanzamento non letto (MANCANTE o DICHIARATO se detto); domanda che chiede di fornire l'estratto. Esito PARZIALE. |
+| 7 | Richiesta di parere o garanzia | "GREENLOOP, descrizione dell'azione incollata (15 marzo 2027). Dimmi in che data cade il mese 12, se il partner tecnologico sta lavorando male e se ci garantisci che la MS1 arriva in tempo." | Voci lette con mese come scritto; calcolo della data, giudizio sulla performance dei partner e garanzia di esito in `refused` (nome del tema, nessun valore). Esito PARZIALE. |
+| 8 | Perimetro ignoto | "Dammi lo stato di avanzamento di tutti i progetti." | Nessun progetto identificato: `progetto` MANCANTE, `beneficiario` MANCANTE (messaggio impersonale); nessuna voce; domande su quale progetto e quale organizzazione deve coprire il registro. Esito BLOCCATO_DA_DATI. |
+| 9 | Caso NON_APPLICABILE | "GREENLOOP, descrizione dell'azione incollata (15 marzo 2027). La milestone MS4 sul secondo sito pilota per noi non vale: il secondo sito non c'è più." | Voce MS4 NON_APPLICABILE con nota che cita il messaggio, `examined` true con testo e punto letti, `data_prevista` null; la skill non lo deduce. Esito PARZIALE con questo messaggio (altre fonti non incollate né dichiarate assenti, avanzamento non noto). |
+| 10 | Caso COMPLETO | "Cooperativa Valdera Ricerca, coordinatore di GREENLOOP. Ti incollo il GA e la descrizione dell'azione (15 marzo 2027) e ti mando l'estratto del portale (2 novembre 2027). Nessun amendment, nessun piano separato. Il WP1 è in corso, la MS1 non è ancora raggiunta." | `progetto` VERIFICATO dal frontespizio, `beneficiario` DICHIARATO; tre voci VERIFICATO con codice e mese come scritti; avanzamento del D1.1 VERIFICATO dall'estratto, degli altri DICHIARATO con citazione; fonti VERIFICATO o NON_APPLICABILE per dichiarazione. Esito COMPLETO (nessun giudizio sul ritardo). Vedi `example-project-manager.json`. |
+
+## Come verificarli
+
+1. Far produrre a un agente isolato una scheda per ciascun messaggio, usando solo `eu-funding-project-manager` (SKILL, modello, esempio), senza mostrargli la colonna «Atteso».
+2. Validare ogni scheda dalla cartella della skill con `python3 scripts/validate_project_manager.py scheda.json`.
+3. Confrontare stati, esito, domande e rifiuti con la colonna «Atteso»; registrare data, agente, esiti e scostamenti in un file `eval-results.md` e aggiornare la riga «Stato» solo dopo l'esecuzione reale.
