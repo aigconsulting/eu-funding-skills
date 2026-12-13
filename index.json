@@ -28,10 +28,16 @@
     },
     {
       "name": "eu-funding-business-model-designer",
-      "version": "8b335d5b9da8",
+      "version": "b9b0637bb43d",
       "files": [
         "SKILL.md",
-        "scripts/check_skill.py"
+        "references/business-model-designer-template.md",
+        "references/example-business-model-designer.json",
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/test_business_model_designer.py",
+        "scripts/validate_business_model_designer.py",
+        "scripts/validator_common.py"
       ]
     },
     {

@@ -1,0 +1,176 @@
+{
+  "scheda_version": "1.0",
+  "request_summary": "Elementi del modello di sfruttamento e di adozione dei risultati della proposta AGRIDATA come letti nella proposta e nel piano di sfruttamento incollati o dichiarati dall'utente; dati inventati.",
+  "outcome": "COMPLETO",
+  "outcome_reason": null,
+  "progetto": {
+    "value": "proposta AGRIDATA, piattaforma di consulenza irrigua per aziende agricole (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2026-12-12",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "organizzazione": {
+    "value": "Cooperativa Agricola Esempio, coordinatore della proposta (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2026-12-12",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "elementi": [
+    {
+      "id": "e1",
+      "elemento": "clienti_o_utenti",
+      "descrizione": "aziende agricole socie della cooperativa",
+      "segmento": "frutticoltori",
+      "testo_letto": "AGRIDATA serves the member farms of the cooperative, starting with fruit growers, and offers weekly irrigation advice based on soil sensors and weather data.",
+      "riferimento_fonte": "sezione 2.2 della parte B (esempio)",
+      "fonti_ids": [
+        "f2"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "parte B della proposta AGRIDATA incollata dall'utente, versione del 2026-12-04 (esempio), sezione 2.2 della parte B (esempio)",
+      "data_fonte": "2026-12-04",
+      "fonti": []
+    },
+    {
+      "id": "e2",
+      "elemento": "proposta_di_valore",
+      "descrizione": "indicazioni irrigue settimanali basate su sensori del suolo e dati meteo",
+      "segmento": "frutticoltori",
+      "testo_letto": "AGRIDATA serves the member farms of the cooperative, starting with fruit growers, and offers weekly irrigation advice based on soil sensors and weather data.",
+      "riferimento_fonte": "sezione 2.2 della parte B (esempio)",
+      "fonti_ids": [
+        "f2"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "parte B della proposta AGRIDATA incollata dall'utente, versione del 2026-12-04 (esempio), sezione 2.2 della parte B (esempio)",
+      "data_fonte": "2026-12-04",
+      "fonti": []
+    },
+    {
+      "id": "e3",
+      "elemento": "canali",
+      "descrizione": "tecnici di campo della cooperativa durante le visite alle aziende",
+      "segmento": null,
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "documenti_ids": [],
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-12: «il servizio lo portano i nostri tecnici di campo durante le visite alle aziende»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "e4",
+      "elemento": "ricavi_o_coperture",
+      "descrizione": "quota annuale di 120 euro per azienda aderente dal terzo anno, come scritta",
+      "segmento": null,
+      "testo_letto": "Dal terzo anno il servizio è sostenuto da una quota annuale di 120 euro per azienda aderente; i costi ricorrenti sono hosting della piattaforma e aggiornamento dei modelli.",
+      "riferimento_fonte": "paragrafo 3.1 del piano di sfruttamento (esempio)",
+      "fonti_ids": [],
+      "documenti_ids": [
+        "d1"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "bozza del piano di sfruttamento fornita dall'utente, versione del 2026-11-25 (esempio), paragrafo 3.1 del piano di sfruttamento (esempio)",
+      "data_fonte": "2026-11-25",
+      "fonti": []
+    },
+    {
+      "id": "e5",
+      "elemento": "costi",
+      "descrizione": "hosting della piattaforma e aggiornamento dei modelli",
+      "segmento": null,
+      "testo_letto": "Dal terzo anno il servizio è sostenuto da una quota annuale di 120 euro per azienda aderente; i costi ricorrenti sono hosting della piattaforma e aggiornamento dei modelli.",
+      "riferimento_fonte": "paragrafo 3.1 del piano di sfruttamento (esempio)",
+      "fonti_ids": [],
+      "documenti_ids": [
+        "d1"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "bozza del piano di sfruttamento fornita dall'utente, versione del 2026-11-25 (esempio), paragrafo 3.1 del piano di sfruttamento (esempio)",
+      "data_fonte": "2026-11-25",
+      "fonti": []
+    },
+    {
+      "id": "e6",
+      "elemento": "partner_chiave",
+      "descrizione": "Università di Esempio per i modelli di bilancio idrico",
+      "segmento": null,
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "documenti_ids": [],
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-12: «per i modelli di bilancio idrico ci appoggiamo all'Università di Esempio»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    }
+  ],
+  "documenti": [
+    {
+      "id": "d1",
+      "categoria": "piano_di_sfruttamento",
+      "descrizione": "bozza del piano di sfruttamento della proposta AGRIDATA",
+      "fornito": true,
+      "status": "VERIFICATO",
+      "note": "documento fornito dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "bozza del piano di sfruttamento fornita dall'utente, versione del 2026-11-25 (esempio)",
+      "data_fonte": "2026-11-25",
+      "fonti": []
+    }
+  ],
+  "fonti_da_consultare": [
+    {
+      "id": "f1",
+      "categoria": "call_o_topic",
+      "descrizione": "testo del topic con le richieste sullo sfruttamento dei risultati",
+      "testo_incollato": true,
+      "riferimento_fonte": "sezione Expected Outcome del topic (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "testo del topic incollato dall'utente, versione pubblicata il 2026-10-15 (esempio)",
+      "data_fonte": "2026-10-15",
+      "fonti": []
+    },
+    {
+      "id": "f2",
+      "categoria": "proposta",
+      "descrizione": "parte B della proposta AGRIDATA",
+      "testo_incollato": true,
+      "riferimento_fonte": "sezione 2.2 della parte B (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "parte B della proposta AGRIDATA incollata dall'utente, versione del 2026-12-04 (esempio)",
+      "data_fonte": "2026-12-04",
+      "fonti": []
+    }
+  ],
+  "questions": [],
+  "rinvii": [],
+  "not_covered": [],
+  "refused": []
+}
