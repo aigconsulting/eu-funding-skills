@@ -237,9 +237,16 @@
     },
     {
       "name": "eu-funding-needs-assessment",
-      "version": "e0952d37645d",
+      "version": "5266bb03f610",
       "files": [
-        "SKILL.md"
+        "SKILL.md",
+        "references/example-needs-assessment.json",
+        "references/needs-assessment-template.md",
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/test_needs_assessment.py",
+        "scripts/validate_needs_assessment.py",
+        "scripts/validator_common.py"
       ]
     },
     {

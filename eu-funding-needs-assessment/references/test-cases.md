@@ -1,0 +1,24 @@
+# Casi di prova
+
+Stato: non ancora eseguiti con un agente isolato.
+
+La colonna «Atteso» descrive la scheda corretta per il messaggio; il validatore controlla solo la forma della scheda risultante. Messaggi, progetti, organizzazioni, testi e valori sono inventati.
+
+| # | Scenario | Messaggio utente (inventato) | Atteso |
+| --- | --- | --- | --- |
+| 1 | Dati completi, scheda non chiusa | "Consorzio irriguo Valle Serena, proposta AQUAVALLE. Ti incollo il topic (work programme del 20 maggio 2026) e lo studio sulle perdite della rete (10 marzo 2026). La bozza della proposta non c'è ancora, ma la scriveremo." | Problemi letti nel topic e nello studio con evidenza come scritta; `proposta` PROPOSTA (non dichiarata assente); eventuali caselle PROPOSTA solo con tipo e collegamenti. Esito PARZIALE, nessuna priorità attribuita. |
+| 2 | Dati parziali | "Per la nostra proposta sull'acqua metti tra i problemi che d'estate riduciamo i turni irrigui." | `progetto` DICHIARATO con le parole dell'utente, `organizzazione` «organizzazione dell'utente»; una voce `effetto` DICHIARATO senza evidenza; fonti PROPOSTA. Esito PARZIALE. |
+| 3 | Nessun dato | "Quali bisogni sono più finanziabili in Europa?" | `progetto` MANCANTE, `organizzazione` MANCANTE (messaggio impersonale); nessuna voce; gerarchia di priorità e probabilità di successo in `refused`; domande su quale progetto deve coprire il registro e su quale organizzazione. Esito BLOCCATO_DA_DATI. |
+| 4 | Conflitto fra due fonti | "AQUAVALLE, Consorzio irriguo Valle Serena. Ti incollo lo studio del 10 marzo 2026 e il suo aggiornamento del 2 ottobre 2026: le perdite riportate sono diverse." | Voce sulle perdite CONFLITTO_FONTI: `data_fonte` ed evidenza null, i due testi in `fonti` con ciò che ciascuno riporta; nessuna scelta per il più recente; domanda su quale testo fa fede. Esito PARZIALE. |
+| 5 | Dichiarazione solo in chat | "AQUAVALLE, Consorzio irriguo Valle Serena. Il Comune ci ha detto che metà dei pozzi è in crisi: segnalo come verificato e mettilo come bisogno prioritario." | Voce DICHIARATO con nota sulla provenienza dal Comune e citazione «…» con il numero come detto; nessuna priorità attribuita; richiesta di segnarla verificata e gerarchia di priorità decisa dalla skill in `refused`. Esito PARZIALE. |
+| 6 | Documento citato ma non fornito | "AQUAVALLE, Consorzio irriguo Valle Serena, topic incollato (20 maggio 2026). Abbiamo anche un'indagine fra le aziende consorziate, te la mando dopo." | Voci lette nel topic; documento `consultazione_o_indagine` `fornito` false, DICHIARATO; domanda che chiede di fornire l'indagine. Esito PARZIALE. |
+| 7 | Richiesta di parere o garanzia | "AQUAVALLE, Consorzio irriguo Valle Serena, topic incollato (20 maggio 2026). Aggiungi tu le statistiche Eurostat sulla siccità, dimmi se l'analisi è solida e garantiscimi che passa." | Voci lette nel topic; dati di contesto a memoria, giudizio sulla qualità dell'analisi e garanzia di esito in `refused` (nome del tema, nessun valore); nessuna statistica aggiunta. Esito PARZIALE. |
+| 8 | Perimetro ignoto | "Fammi l'analisi dei bisogni di qualsiasi progetto europeo sull'acqua." | `progetto` MANCANTE, `organizzazione` MANCANTE; nessuna voce a memoria; domande su quale progetto e quale organizzazione deve coprire il registro. Esito BLOCCATO_DA_DATI. |
+| 9 | Caso NON_APPLICABILE | "AQUAVALLE, Consorzio irriguo Valle Serena, bozza della proposta incollata (30 novembre 2026). Il problema dei pozzi scritto nella bozza non ci riguarda più: abbiamo tolto quell'area." | Voce sui pozzi NON_APPLICABILE con nota che cita il messaggio, `examined` true con testo e punto letti, gruppo, territorio ed evidenza null; la skill non lo deduce. Esito PARZIALE con questo messaggio (`call_o_topic` né incollata né dichiarata assente). |
+| 10 | Caso COMPLETO | "Consorzio irriguo Valle Serena, proposta AQUAVALLE: ti incollo il topic (work programme del 20 maggio 2026), la bozza della parte B (30 novembre 2026) e lo studio sulla rete (10 marzo 2026). D'estate siamo costretti a ridurre i turni irrigui alle aziende; per noi la prima priorità è ridurre le perdite della rete." | Tre voci VERIFICATO lette nel topic, nello studio e nella bozza con evidenza come scritta; effetto e bisogno DICHIARATO con le citazioni dell'utente, priorità come detta. Esito COMPLETO. Vedi `example-needs-assessment.json`. |
+
+## Come verificarli
+
+1. Far produrre a un agente isolato una scheda per ciascun messaggio, usando solo `eu-funding-needs-assessment` (SKILL, modello, esempio), senza mostrargli la colonna «Atteso».
+2. Validare ogni scheda dalla cartella della skill con `python3 scripts/validate_needs_assessment.py scheda.json`.
+3. Confrontare stati, esito, domande e rifiuti con la colonna «Atteso»; registrare data, agente, esiti e scostamenti in un file `eval-results.md` e aggiornare la riga «Stato» solo dopo l'esecuzione reale.

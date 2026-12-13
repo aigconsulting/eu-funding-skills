@@ -57,7 +57,7 @@ Il catalogo comprende **43 skill: 18 del ciclo principale e 25 specialistiche**,
 
 #### Metodologie di progettazione (5)
 
-- [`eu-funding-needs-assessment`](eu-funding-needs-assessment/SKILL.md) — Analisi dei fabbisogni.
+- [`eu-funding-needs-assessment`](eu-funding-needs-assessment/SKILL.md) — Registro di problemi, cause, effetti e bisogni come dichiarati o letti nei testi incollati (call, proposta, studi e statistiche con data), con evidenza come scritta e priorità solo se dichiarata; nessun dato di contesto a memoria né gerarchia di priorità decisa dalla skill. Validatore formale della scheda.
 - [`eu-funding-stakeholder-analysis`](eu-funding-stakeholder-analysis/SKILL.md) — Analisi degli stakeholder.
 - [`eu-funding-theory-of-change`](eu-funding-theory-of-change/SKILL.md) — Teoria del cambiamento.
 - [`eu-funding-work-package-designer`](eu-funding-work-package-designer/SKILL.md) — WBS, attività e milestone.
