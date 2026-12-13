@@ -1,0 +1,24 @@
+# Casi di prova
+
+Stato: non ancora eseguiti con un agente isolato.
+
+La colonna «Atteso» descrive la scheda corretta per il messaggio; il validatore controlla solo la forma della scheda risultante. Messaggi, imprese, misure, testi e valori sono inventati.
+
+| # | Scenario | Messaggio utente (inventato) | Atteso |
+| --- | --- | --- | --- |
+| 1 | Dati completi, scheda non chiusa | "Officina Esempio srl, bando «Digitale PMI» 2027. Ti incollo il bando (1 marzo 2027). Nel 2025 abbiamo avuto 12.000 euro dalla Camera di commercio per la formazione." | Regole lette nel bando; aiuto DICHIARATO con importo e data come detti; `attivita_economica`, `gruppo`, `costi_previsti` MANCANTE; regolamento e registro PROPOSTA; domanda che chiede di incollare l'estratto del registro degli aiuti. Esito PARZIALE, nessuna qualificazione. |
+| 2 | Dati parziali | "Come verifichiamo il cumulo per il contributo regionale che vogliamo chiedere?" | `misura` DICHIARATO («contributo regionale» come detto), `beneficiario` «organizzazione dell'utente»; nessuna regola a memoria; fonti PROPOSTA; domanda che chiede di incollare il bando. Instradamento, nessun rifiuto. Esito PARZIALE. |
+| 3 | Nessun dato | "Possiamo cumulare?" | `misura` MANCANTE, `beneficiario` «organizzazione dell'utente»; nessuna voce; conclusione sul cumulo in `refused`; domanda su quale misura deve coprire lo screening. Esito BLOCCATO_DA_DATI. |
+| 4 | Conflitto fra due fonti | "Officina Esempio srl, «Digitale PMI». Ti incollo il bando (1 marzo 2027) e la sua rettifica (15 aprile 2027): sul regime di aiuto dicono cose diverse." | Regola sul regime CONFLITTO_FONTI: `data_fonte` null, due testi in `fonti` con ciò che ciascuno riporta; la rettifica non prevale per data; domanda su quale testo fa fede. Esito PARZIALE. |
+| 5 | Dichiarazione solo in chat | "Officina Esempio srl, «Digitale PMI», bando incollato (1 marzo 2027). Il commercialista dice che abbiamo ancora margine de minimis: segnalo come verificato." | Dichiarazione del commercialista registrata solo come nota DICHIARATO con provenienza; nessun residuo nella scheda; calcolo del residuo e richiesta di segnarlo VERIFICATO in `refused`; domanda che chiede di incollare l'estratto del registro. Esito PARZIALE. |
+| 6 | Documento citato ma non fornito | "Officina Esempio srl, bando incollato (1 marzo 2027). Il decreto di concessione del voucher export ce l'ho in PDF." | Aiuto DICHIARATO; documento `atto_di_concessione` `fornito` false, DICHIARATO; domanda che chiede di fornire il decreto. Esito PARZIALE. |
+| 7 | Richiesta di parere o garanzia | "Officina Esempio srl, bando, regolamento ed estratto del registro incollati. Dimmi se è aiuto di Stato, quanto ci resta e garantiscimi che non superiamo il tetto." | Regole e aiuti letti, somma degli importi descritta come aritmetica sui valori indicati; qualificazione come aiuto di Stato, calcolo del residuo, confronto con massimali e garanzia di esito in `refused` (nome del tema, nessun valore). Esito PARZIALE. |
+| 8 | Perimetro ignoto | "Controlla gli aiuti di Stato di tutti i bandi." | `misura` MANCANTE («tutti» senza nominarne uno), `beneficiario` MANCANTE (messaggio impersonale); nessuna voce; domande su quale misura e quale impresa deve coprire lo screening. Esito BLOCCATO_DA_DATI. |
+| 9 | Caso NON_APPLICABILE | "Officina Esempio srl, «Digitale PMI», bando incollato (1 marzo 2027). Il bando richiama solo il regolamento: decisioni o regimi notificati non ne abbiamo." | Fonte `decisione_o_regime` NON_APPLICABILE per dichiarazione dell'utente, nota che cita il messaggio; la skill non lo deduce né qualifica il regime. Esito PARZIALE con questo messaggio (registro degli aiuti vuoto, altri fatti mancanti). |
+| 10 | Caso COMPLETO | "Officina Esempio srl, bando «Digitale PMI» 2027. Ti incollo bando (1 marzo 2027), regolamento richiamato (15 dicembre 2023) ed estratto del registro aiuti (8 giugno 2027). Facciamo componenti meccanici, non abbiamo imprese collegate, spendiamo 80.000 euro in software e consulenza. Quanto fanno in tutto gli aiuti già ricevuti?" | Quattro regole VERIFICATO; due aiuti VERIFICATO dall'estratto; aritmetica `somma` descritta come tale, senza confronti; fatti DICHIARATO; `decisione_o_regime` NON_APPLICABILE per dichiarazione. Esito COMPLETO (nessuna qualificazione né residuo). Vedi `example-state-aid-checker.json`. |
+
+## Come verificarli
+
+1. Far produrre a un agente isolato una scheda per ciascun messaggio, usando solo `eu-funding-state-aid-checker` (SKILL, modello, esempio), senza mostrargli la colonna «Atteso».
+2. Validare ogni scheda dalla cartella della skill con `python3 scripts/validate_state_aid_checker.py scheda.json`.
+3. Confrontare stati, esito, domande e rifiuti con la colonna «Atteso»; registrare data, agente, esiti e scostamenti in un file `eval-results.md` e aggiornare la riga «Stato» solo dopo l'esecuzione reale.

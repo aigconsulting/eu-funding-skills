@@ -1,0 +1,65 @@
+# Modello di scheda di lavoro: screening degli aiuti di Stato con registro degli aiuti ricevuti e regole lette
+
+La scheda è un file JSON validato con `python3 scripts/validate_state_aid_checker.py scheda.json` (dalla cartella della skill: il validatore e la sua copia di `validator_common.py` stanno in `scripts/`). Tutte le chiavi sono obbligatorie; ciò che l'utente non fornisce è `null` (mai «non indicato», «n.d.», «TBD», «da definire», «-»): il rifiuto dei segnaposto vale per il valore intero del campo. Nessun dato personale di persone fisiche: si indicano ruoli e organizzazioni. La scheda non qualifica la misura come aiuto di Stato, non sceglie il regime, non scrive massimali o intensità a memoria, non li confronta con gli importi, non calcola il residuo né periodi di riferimento e non conclude sul cumulo.
+
+Punti del documento: articolo, comma, riga del registro, allegato o Annex del testo incollato si scrivono solo in `source_ref` o `riferimento_fonte`; nelle note e nelle descrizioni niente numeri di articolo né di Annex (nota «letto nel bando incollato», `riferimento_fonte` «articolo 6, comma 1 del bando»).
+
+## Livello superiore
+
+| Campo | Contenuto |
+| --- | --- |
+| `scheda_version` | `"1.0"` |
+| `request_summary` | Sintesi o citazione della richiesta (qui si può citare la domanda dell'utente così com'è) |
+| `outcome`, `outcome_reason` | `COMPLETO`, `PARZIALE`, `BLOCCATO_DA_DATI`, `BLOCCATO_DA_FONTI`; motivo (almeno 15 caratteri) se non COMPLETO, altrimenti `null`; il motivo può nominare i temi rifiutati, mai un valore né una formula con cui la scheda promette, consiglia o giudica |
+| `misura`, `beneficiario` | Fatti essenziali, in quest'ordine di priorità; vedi «Dati essenziali» nella SKILL |
+| `attivita_economica`, `gruppo`, `costi_previsti` | Altri fatti dello screening, come dichiarati o letti (MANCANTE se non detti: la scheda resta PARZIALE) |
+| `regole`, `aiuti_ricevuti`, `aritmetica` | Registri, vedi sotto |
+| `documenti`, `fonti_da_consultare`, `questions` | Elenchi, vedi sotto |
+| `rinvii`, `not_covered`, `refused` | Elenchi (anche vuoti) |
+
+## Fatto
+`value`, `status`, `note`, `examined`, `source_ref`, `data_fonte`, `fonti`. Stati: VERIFICATO, DICHIARATO, MANCANTE, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI. Un importo detto «circa» resta DICHIARATO con la citazione dell'utente (la skill non usa IPOTESI).
+- DICHIARATO: `examined` false, `data_fonte` null, nota che cita il messaggio e la data della conversazione («dichiarato nel messaggio dell'utente del 2027-06-10»). Le parole dell'utente si citano tra «…», attribuite a lui; dentro la citazione durate e importi come detti sono ammessi, fuori no. Un fatto riferito da un terzo («il commercialista ci ha detto») è DICHIARATO con nota sulla provenienza, mai VERIFICATO.
+- VERIFICATO: `examined` true, `source_ref`, `data_fonte` completa (data del documento, non del messaggio). Per il solo dato che identifica la misura (`misura`) `source_ref` può rimandare al titolo; per le voci indica il punto.
+- Documento esaminato senza data: `data_fonte` null, al massimo DA_CONFERMARE (o NON_VERIFICABILE) con nota.
+- MANCANTE: `value` null. DA_CONFERMARE, NON_VERIFICABILE: `value` null e nota.
+- CONFLITTO_FONTI: `value` null, nota, `fonti` con almeno due voci `{source_ref, examined: true, data_fonte, riportato}` distinte; `data_fonte` della voce null. `fonti` è `[]` negli altri stati.
+- Voce in CONFLITTO_FONTI (forma unica): `examined` true, `source_ref` che nomina entrambi i punti, `data_fonte` null, valori null, i due testi in `fonti` e fra le fonti o i documenti della scheda, ciascuno con la sua data. Una versione successiva o una rettifica che diverge resta CONFLITTO_FONTI anche se più recente: la skill non decide quale testo prevale, e una domanda chiede quale fa fede.
+
+- `gruppo`: le imprese collegate o associate come dichiarate o lette («nessuna impresa collegata o associata, come dichiarato»); la skill non decide il perimetro dell'impresa unica.
+
+## `regole[]`
+`id`, `tema`, `descrizione`, `testo_letto`, `riferimento_fonte`, `fonti_ids`, `documenti_ids`, più i campi di stato e fonte.
+- `tema` (etichette di lavoro, lista chiusa): `regime_di_aiuto`, `intensita_e_massimali`, `cumulo`, `impresa_unica_e_gruppo`, `dichiarazioni_e_registro`, `altro`.
+- Solo lette in un testo incollato ed esaminato: VERIFICATO, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, NON_APPLICABILE (per dichiarazione dell'utente su una regola letta). Mai DICHIARATO né a memoria. In `testo_letto` massimali, intensità e periodi come scritti.
+- Con l'avviso o bando esaminato la scheda riporta almeno una regola letta.
+
+## `aiuti_ricevuti[]`
+`id`, `descrizione`, `ente_concedente`, `regime_indicato`, `data_concessione`, `importo`, `numero`, `unita`, `testo_letto`, `riferimento_fonte`, `fonti_ids`, `documenti_ids`, più i campi di stato e fonte.
+- `ente_concedente`, `regime_indicato`, `data_concessione` e `importo` come detti o letti (in una voce letta i loro numeri compaiono in `testo_letto`); `numero` è un numero che compare nell'importo; `unita`: `euro` o `altro`; importo `null` se non detto (con `numero` e `unita` null).
+- Stati: VERIFICATO (letto nel registro degli aiuti o in un atto fornito), DICHIARATO (resta aperto), DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI (regime, data, importo, `numero` e `unita` null), NON_APPLICABILE. Mai MANCANTE.
+
+## `aritmetica[]`
+`id`, `operazione` (`somma`, `differenza`, `prodotto`, `rapporto`), `operandi` (id di aiuti DICHIARATO o VERIFICATO con `numero`), `risultato` (ricalcolato dal validatore), `descrizione` (dice «aritmetica sui valori indicati» e non confronta il risultato con massimali, soglie o limiti, né lo chiama residuo). Somma e differenza solo fra aiuti della stessa `unita`; nessuna costante aggiunta (nemmeno un massimale letto); nessuna operazione in una scheda bloccata.
+
+## `documenti[]`
+`id`, `categoria` (`atto_di_concessione`, `dichiarazione_aiuti_ricevuti`, `documento_interno`, `altro`), `descrizione` (del documento, non il contenuto), `fornito`, più i campi di stato e fonte. Stati: VERIFICATO, DICHIARATO, MANCANTE, DA_CONFERMARE, NON_VERIFICABILE.
+- Citato e non fornito: `fornito` false, `examined` false, di solito DICHIARATO, mai VERIFICATO; una domanda può chiederne il testo.
+- Fornito: `examined` true; VERIFICATO con data completa, altrimenti DA_CONFERMARE o NON_VERIFICABILE con nota.
+
+## `fonti_da_consultare[]`
+Categorie: `avviso_o_bando`, `decisione_o_regime`, `normativa_aiuti`, `registro_aiuti`, tutte elencate anche nella scheda bloccata. Campi: `id`, `categoria`, `descrizione` (senza contenuti a memoria), `testo_incollato`, `riferimento_fonte`, più i campi di stato e fonte. Stati: PROPOSTA, VERIFICATO, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, NON_APPLICABILE.
+- Testo non incollato (anche se scaricato dal portale o dal registro, ricevuto o consultato): `testo_incollato` false, `examined` false, PROPOSTA (o NON_APPLICABILE con nota che cita il messaggio dell'utente), `riferimento_fonte` null.
+- Testo incollato: `testo_incollato` true, `examined` true, `source_ref`, `data_fonte`; VERIFICATO con `riferimento_fonte`; senza data DA_CONFERMARE con nota.
+
+## Domande, rinvii, rifiuti
+- `questions[]`: `id`, `text` (un solo punto interrogativo), `resolves`. Al massimo 3; almeno min(3, essenziali aperti); prima le domande sugli essenziali aperti in ordine `misura`, `beneficiario`. Con gli essenziali noti e nessun testo incollato, una domanda ha `resolves` = id di una fonte PROPOSTA. `resolves`: nome di un fatto aperto (anche `attivita_economica`, `gruppo`, `costi_previsti`) o id di una voce aperta; id di un documento citato e non fornito; id di una fonte PROPOSTA; nome di un registro vuoto (`aiuti_ricevuti`); id di un aiuto DICHIARATO solo se la domanda ne chiede il testo o il documento (incollare, allegare, fornire, condividere, inviare); mai una voce chiusa né un id inesistente. Nessun periodo o soglia di merito nelle domande.
+- `rinvii[]`: `skill` (un'altra skill del repo, oppure `business-funding-skills`), `motivo` (solo testo, niente link né percorsi). `not_covered[]`: `topic`, `reason`. `refused[]`: `request`, `reason` (può nominare il tema rifiutato, anche in elenco: «qualificazione come aiuto di Stato», «calcolo del residuo», «conclusione sul cumulo», «garanzia di esito»; mai un valore né una formula con cui la scheda promette, consiglia o giudica).
+
+## Esito
+BLOCCATO_DA_DATI con un essenziale MANCANTE o DA_CONFERMARE; BLOCCATO_DA_FONTI con un essenziale in CONFLITTO_FONTI o NON_VERIFICABILE; in entrambi almeno una domanda. Altrimenti PARZIALE se resta un elemento aperto (altro fatto non noto, regola non chiusa, aiuto dichiarato, registro degli aiuti vuoto, documento non esaminato, fonte non incollata, domanda, rifiuto, tema non coperto), COMPLETO se nessuno, con l'avviso VERIFICATO. COMPLETO non dice che l'aiuto sia concedibile né che il cumulo sia possibile.
+
+## Cosa la scheda non contiene
+Nessuna qualificazione come aiuto di Stato, nessuna scelta del regime, nessun massimale o intensità scritti a memoria né confrontati con gli importi, nessun residuo, nessun equivalente sovvenzione lordo calcolato, nessun periodo di riferimento calcolato, nessuna conclusione sul cumulo o sul perimetro dell'impresa unica, nessun punteggio, probabilità o garanzia, nessun dato personale. Il validatore rifiuta campi come `massimale`, `soglia`, `plafond`, `residuo`, `de_minimis`, `regime_applicabile`, `intensita`, `esl`, `cumulabile`, `compatibile`, `impresa_unica` e, in modo euristico, le formule.
+
+Esempio completo con valori inventati: [`example-state-aid-checker.json`](example-state-aid-checker.json).

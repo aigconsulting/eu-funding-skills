@@ -398,10 +398,16 @@
     },
     {
       "name": "eu-funding-state-aid-checker",
-      "version": "d8681301ee92",
+      "version": "c89124be11b5",
       "files": [
         "SKILL.md",
-        "scripts/check_skill.py"
+        "references/example-state-aid-checker.json",
+        "references/state-aid-checker-template.md",
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/test_state_aid_checker.py",
+        "scripts/validate_state_aid_checker.py",
+        "scripts/validator_common.py"
       ]
     },
     {
