@@ -110,10 +110,16 @@
     },
     {
       "name": "eu-funding-ethics-assessment",
-      "version": "1f5d8add8baa",
+      "version": "d73f91152dd1",
       "files": [
         "SKILL.md",
-        "scripts/check_skill.py"
+        "references/ethics-assessment-template.md",
+        "references/example-ethics-assessment.json",
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/test_ethics_assessment.py",
+        "scripts/validate_ethics_assessment.py",
+        "scripts/validator_common.py"
       ]
     },
     {

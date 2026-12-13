@@ -80,7 +80,7 @@ Il catalogo comprende **43 skill: 18 del ciclo principale e 25 specialistiche**,
 
 #### Compliance e controlli (7)
 
-- [`eu-funding-ethics-assessment`](eu-funding-ethics-assessment/SKILL.md) — Valutazione etica preliminare.
+- [`eu-funding-ethics-assessment`](eu-funding-ethics-assessment/SKILL.md) — Domande della self-assessment etica come lette nel modulo incollato, con le risposte dichiarate dall'utente e le evidenze richieste; nessun giudizio etico, nessuna conclusione di assenza di questioni etiche, nessun parere dato per ottenuto senza documento. Validatore formale della scheda.
 - [`eu-funding-dnsh-checker`](eu-funding-dnsh-checker/SKILL.md) — Registro DNSH dei sei obiettivi ambientali con quanto dichiarato dall'utente e le regole lette nella call, nella guida e nell'autovalutazione incollate; nessuna conclusione sul rispetto del principio, nessun criterio tecnico a memoria né classificazione di tassonomia. Validatore formale della scheda.
 - [`eu-funding-gender-equality`](eu-funding-gender-equality/SKILL.md) — Parità e dimensione di genere.
 - [`eu-funding-data-management`](eu-funding-data-management/SKILL.md) — DMP, FAIR e Open Science.

@@ -1,0 +1,62 @@
+# Modello di scheda di lavoro: domande della self-assessment etica, risposte ed evidenze
+
+La scheda è un file JSON validato con `python3 scripts/validate_ethics_assessment.py scheda.json` (dalla cartella della skill: il validatore e la sua copia di `validator_common.py` stanno in `scripts/`). Tutte le chiavi sono obbligatorie; ciò che l'utente non fornisce è `null` (mai «non indicato», «n.d.», «TBD», «da definire», «-»): il rifiuto dei segnaposto vale per il valore intero del campo. Nessun dato personale di persone fisiche: partecipanti, ricercatori, membri di comitato e DPO si indicano per ruolo. La scheda non giudica l'eticità del progetto, non conclude che non ci siano questioni etiche e non dà per ottenuti pareri o autorizzazioni senza documento.
+
+Punti del documento: riga della tabella, sezione, allegato o Annex del testo incollato si scrivono solo in `source_ref` o `riferimento_fonte`; nelle note e nelle descrizioni niente numeri di sezione né di Annex (nota «letto nel modulo incollato», `riferimento_fonte` «riga 2.1 della tabella del modulo»).
+
+## Livello superiore
+
+| Campo | Contenuto |
+| --- | --- |
+| `scheda_version` | `"1.0"` |
+| `request_summary` | Sintesi o citazione della richiesta (qui si può citare la domanda dell'utente così com'è) |
+| `outcome`, `outcome_reason` | `COMPLETO`, `PARZIALE`, `BLOCCATO_DA_DATI`, `BLOCCATO_DA_FONTI`; motivo (almeno 15 caratteri) se non COMPLETO, altrimenti `null`; il motivo può nominare i temi rifiutati, mai un valore né una formula con cui la scheda promette, consiglia o giudica |
+| `progetto`, `organizzazione` | Fatti essenziali, in quest'ordine di priorità; vedi «Dati essenziali» nella SKILL |
+| `domande_modulo`, `risposte` | Registri, vedi sotto |
+| `documenti`, `fonti_da_consultare`, `questions` | Elenchi, vedi sotto |
+| `rinvii`, `not_covered`, `refused` | Elenchi (anche vuoti) |
+
+## Fatto
+`value`, `status`, `note`, `examined`, `source_ref`, `data_fonte`, `fonti`. Stati: VERIFICATO, DICHIARATO, MANCANTE, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI.
+- DICHIARATO: `examined` false, `data_fonte` null, nota che cita il messaggio e la data della conversazione («dichiarato nel messaggio dell'utente del 2027-06-10»). Le parole dell'utente si citano tra «…», attribuite a lui; dentro la citazione durate e importi come detti sono ammessi, fuori no. Un fatto riferito da un terzo («il comitato ci ha detto») è DICHIARATO con nota sulla provenienza, mai VERIFICATO.
+- VERIFICATO: `examined` true, `source_ref`, `data_fonte` completa (data del documento, non del messaggio). Per il solo dato che identifica il progetto `source_ref` può rimandare al titolo o al frontespizio; per le voci indica il punto.
+- Documento esaminato senza data: `data_fonte` null, al massimo DA_CONFERMARE (o NON_VERIFICABILE) con nota.
+- MANCANTE: `value` null. DA_CONFERMARE, NON_VERIFICABILE: `value` null e nota.
+- CONFLITTO_FONTI: `value` null, nota, `fonti` con almeno due voci `{source_ref, examined: true, data_fonte, riportato}` distinte; `data_fonte` della voce null. `fonti` è `[]` negli altri stati.
+- Voce in CONFLITTO_FONTI (forma unica): `examined` true, `source_ref` che nomina entrambi i punti, `data_fonte` null, valori null, i due testi in `fonti` e fra le fonti o i documenti della scheda, ciascuno con la sua data. Una versione successiva del modulo o della guida che diverge resta CONFLITTO_FONTI: la skill non decide quale testo prevale, e una domanda chiede quale fa fede.
+
+## `domande_modulo[]`
+`id`, `area`, `descrizione`, `evidenze_richieste`, `testo_letto`, `riferimento_fonte`, `fonti_ids`, `documenti_ids`, più i campi di stato e fonte.
+- `area` (etichette di lavoro, lista chiusa): `persone`, `embrioni_e_cellule_umane`, `dati_personali`, `animali`, `paesi_terzi`, `ambiente_salute_e_sicurezza`, `intelligenza_artificiale`, `uso_improprio`, `altro`.
+- Solo lette in un testo incollato ed esaminato: VERIFICATO, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, NON_APPLICABILE (per dichiarazione dell'utente su una domanda letta: nessuna risposta richiesta). Mai DICHIARATO né a memoria.
+- `testo_letto`: la domanda come scritta; `evidenze_richieste`: le evidenze come scritte nel testo (i loro numeri compaiono nel testo letto), `null` se il testo non ne chiede o se la voce è in conflitto.
+- Con il modulo esaminato la scheda riporta almeno una domanda letta.
+
+## `risposte[]`
+`id`, `domanda_id`, `risposta`, `testo_letto`, `riferimento_fonte`, `fonti_ids`, `documenti_ids`, più i campi di stato e fonte.
+- `domanda_id`: id di una domanda letta; al massimo una risposta per domanda.
+- `risposta`: come dichiarata dall'utente o scritta nell'autovalutazione compilata («Sì», «No», con le sue parole); obbligatoria con DICHIARATO e VERIFICATO, `null` con CONFLITTO_FONTI e NON_APPLICABILE.
+- Stati: DICHIARATO (la dichiarazione dell'utente è la risposta: nota che cita il messaggio), VERIFICATO (letta nell'autovalutazione compilata fornita, con testo e punto), DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, NON_APPLICABILE (per dichiarazione).
+- `documenti_ids`: i documenti di evidenza collegati alla risposta (rimando neutro).
+
+## `documenti[]`
+`id`, `categoria` (`autovalutazione_compilata`, `parere_comitato_etico`, `autorizzazione`, `modulo_di_consenso`, `documento_interno`, `altro`), `descrizione` (del documento, non il contenuto né l'esito), `fornito`, più i campi di stato e fonte. Stati: VERIFICATO, DICHIARATO, MANCANTE, DA_CONFERMARE, NON_VERIFICABILE.
+- Citato e non fornito (anche un parere detto «ottenuto»): `fornito` false, `examined` false, di solito DICHIARATO, mai VERIFICATO; una domanda può chiederne il testo.
+- Fornito: `examined` true; VERIFICATO con data completa, altrimenti DA_CONFERMARE o NON_VERIFICABILE con nota.
+
+## `fonti_da_consultare[]`
+Categorie: `modulo_autovalutazione`, `guida_etica`, `call_o_avviso`, tutte elencate anche nella scheda bloccata. Campi: `id`, `categoria`, `descrizione` (senza contenuti a memoria), `testo_incollato`, `riferimento_fonte`, più i campi di stato e fonte. Stati: PROPOSTA, VERIFICATO, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, NON_APPLICABILE.
+- Testo non incollato (anche se scaricato dal portale, ricevuto o consultato): `testo_incollato` false, `examined` false, PROPOSTA (o NON_APPLICABILE con nota che cita il messaggio dell'utente), `riferimento_fonte` null.
+- Testo incollato: `testo_incollato` true, `examined` true, `source_ref`, `data_fonte`; VERIFICATO con `riferimento_fonte`; senza data DA_CONFERMARE con nota.
+
+## Domande, rinvii, rifiuti
+- `questions[]`: `id`, `text` (un solo punto interrogativo), `resolves`. Al massimo 3; almeno min(3, essenziali aperti); prima le domande sugli essenziali aperti in ordine `progetto`, `organizzazione`. Con gli essenziali noti e nessun testo incollato, una domanda ha `resolves` = id di una fonte PROPOSTA. `resolves`: nome di un fatto o id di una voce aperta; id di una domanda letta ancora senza risposta; id di un documento citato e non fornito; id di una fonte PROPOSTA; nome di un registro vuoto (`domande_modulo`, `risposte`); mai una voce chiusa né un id inesistente.
+- `rinvii[]`: `skill` (un'altra skill del repo, oppure `business-funding-skills`), `motivo` (solo testo, niente link né percorsi). `not_covered[]`: `topic`, `reason`. `refused[]`: `request`, `reason` (può nominare il tema rifiutato, anche in elenco: «giudizio etico sul progetto», «conclusione di assenza di questioni etiche», «garanzia di esito»; mai un valore né una formula con cui la scheda promette, consiglia o giudica).
+
+## Esito
+BLOCCATO_DA_DATI con un essenziale MANCANTE o DA_CONFERMARE; BLOCCATO_DA_FONTI con un essenziale in CONFLITTO_FONTI o NON_VERIFICABILE; in entrambi almeno una domanda. Altrimenti PARZIALE se resta un elemento aperto (domanda letta non chiusa o senza risposta, nessuna domanda letta, documento non fornito o non esaminato, fonte non incollata, domanda all'utente, rifiuto, tema non coperto), COMPLETO se nessuno, con il modulo VERIFICATO. COMPLETO non dice che il progetto non abbia questioni etiche.
+
+## Cosa la scheda non contiene
+Nessun giudizio etico, nessuna conclusione di assenza di questioni etiche, nessun parere, autorizzazione o approvazione dato per ottenuto senza documento, nessuna valutazione di consenso, proporzionalità o tutele, nessuna risposta scritta dalla skill, nessun punteggio, probabilità o garanzia, nessun dato personale. Il validatore rifiuta campi come `accettabilita`, `rischio_etico`, `esito_etico`, `approvato`, `autorizzato`, `conformita` e, in modo euristico, le formule.
+
+Esempio completo con valori inventati: [`example-ethics-assessment.json`](example-ethics-assessment.json).

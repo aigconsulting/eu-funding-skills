@@ -1,0 +1,216 @@
+{
+  "scheda_version": "1.0",
+  "request_summary": "Domande della self-assessment etica della proposta CARE-SENSE come lette nel modulo e nella guida incollati, con le risposte e i documenti di evidenza forniti; dati inventati.",
+  "outcome": "COMPLETO",
+  "outcome_reason": null,
+  "progetto": {
+    "value": "proposta CARE-SENSE, sensori indossabili per persone anziane (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2027-06-10",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "organizzazione": {
+    "value": "Fondazione Ricerca Esempio, coordinatrice della proposta (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2027-06-10",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "domande_modulo": [
+    {
+      "id": "m1",
+      "area": "persone",
+      "descrizione": "domanda sul coinvolgimento di partecipanti umani",
+      "evidenze_richieste": "moduli di informazione e consenso; parere del comitato etico competente",
+      "testo_letto": "La ricerca coinvolge partecipanti umani? Se sì: allegare moduli di informazione e consenso e il parere del comitato etico competente.",
+      "riferimento_fonte": "riga 2.1 della tabella del modulo (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel modulo incollato, come scritto",
+      "examined": true,
+      "source_ref": "modulo di autovalutazione etica della call incollato dall'utente, versione del 2026-11-05 (esempio), riga 2.1 della tabella del modulo (esempio)",
+      "data_fonte": "2026-11-05",
+      "fonti": []
+    },
+    {
+      "id": "m2",
+      "area": "dati_personali",
+      "descrizione": "domanda sul trattamento di dati personali",
+      "evidenze_richieste": "descrizione delle misure tecniche e organizzative",
+      "testo_letto": "La ricerca tratta dati personali? Se sì: descrivere le misure tecniche e organizzative di protezione.",
+      "riferimento_fonte": "riga 4.1 della tabella del modulo (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel modulo incollato, come scritto",
+      "examined": true,
+      "source_ref": "modulo di autovalutazione etica della call incollato dall'utente, versione del 2026-11-05 (esempio), riga 4.1 della tabella del modulo (esempio)",
+      "data_fonte": "2026-11-05",
+      "fonti": []
+    },
+    {
+      "id": "m3",
+      "area": "animali",
+      "descrizione": "domanda sull'uso di animali",
+      "evidenze_richieste": null,
+      "testo_letto": "La ricerca prevede l'uso di animali?",
+      "riferimento_fonte": "riga 5.1 della tabella del modulo (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel modulo incollato, come scritto",
+      "examined": true,
+      "source_ref": "modulo di autovalutazione etica della call incollato dall'utente, versione del 2026-11-05 (esempio), riga 5.1 della tabella del modulo (esempio)",
+      "data_fonte": "2026-11-05",
+      "fonti": []
+    }
+  ],
+  "risposte": [
+    {
+      "id": "a1",
+      "domanda_id": "m1",
+      "risposta": "Sì",
+      "testo_letto": "2.1 Partecipanti umani: Sì. Allegati: moduli di consenso; parere del comitato etico.",
+      "riferimento_fonte": "riga 2.1 dell'autovalutazione compilata (esempio)",
+      "fonti_ids": [],
+      "documenti_ids": [
+        "d1",
+        "d2",
+        "d3"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nell'autovalutazione compilata fornita, come scritto",
+      "examined": true,
+      "source_ref": "autovalutazione etica compilata fornita dall'utente, datata 2027-05-28 (esempio), riga 2.1 dell'autovalutazione compilata (esempio)",
+      "data_fonte": "2027-05-28",
+      "fonti": []
+    },
+    {
+      "id": "a2",
+      "domanda_id": "m2",
+      "risposta": "Sì",
+      "testo_letto": "4.1 Dati personali: Sì. Misure descritte nella sezione 4 della parte B.",
+      "riferimento_fonte": "riga 4.1 dell'autovalutazione compilata (esempio)",
+      "fonti_ids": [],
+      "documenti_ids": [
+        "d1"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nell'autovalutazione compilata fornita, come scritto",
+      "examined": true,
+      "source_ref": "autovalutazione etica compilata fornita dall'utente, datata 2027-05-28 (esempio), riga 4.1 dell'autovalutazione compilata (esempio)",
+      "data_fonte": "2027-05-28",
+      "fonti": []
+    },
+    {
+      "id": "a3",
+      "domanda_id": "m3",
+      "risposta": "No",
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "documenti_ids": [],
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2027-06-10: «non usiamo animali»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    }
+  ],
+  "documenti": [
+    {
+      "id": "d1",
+      "categoria": "autovalutazione_compilata",
+      "descrizione": "autovalutazione etica compilata dalla proponente",
+      "fornito": true,
+      "status": "VERIFICATO",
+      "note": "documento fornito dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "autovalutazione etica compilata fornita dall'utente, datata 2027-05-28 (esempio)",
+      "data_fonte": "2027-05-28",
+      "fonti": []
+    },
+    {
+      "id": "d2",
+      "categoria": "parere_comitato_etico",
+      "descrizione": "parere del comitato etico territoriale sullo studio pilota",
+      "fornito": true,
+      "status": "VERIFICATO",
+      "note": "documento fornito dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "parere del comitato etico fornito dall'utente, datato 2027-04-14 (esempio)",
+      "data_fonte": "2027-04-14",
+      "fonti": []
+    },
+    {
+      "id": "d3",
+      "categoria": "modulo_di_consenso",
+      "descrizione": "modello di informativa e modulo di consenso dei partecipanti",
+      "fornito": true,
+      "status": "VERIFICATO",
+      "note": "documento fornito dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "modulo di consenso fornito dall'utente, versione del 2027-03-30 (esempio)",
+      "data_fonte": "2027-03-30",
+      "fonti": []
+    }
+  ],
+  "fonti_da_consultare": [
+    {
+      "id": "f1",
+      "categoria": "modulo_autovalutazione",
+      "descrizione": "modulo di autovalutazione etica della call (tabella delle domande)",
+      "testo_incollato": true,
+      "riferimento_fonte": "tabella delle domande del modulo (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "modulo di autovalutazione etica della call incollato dall'utente, versione del 2026-11-05 (esempio)",
+      "data_fonte": "2026-11-05",
+      "fonti": []
+    },
+    {
+      "id": "f2",
+      "categoria": "guida_etica",
+      "descrizione": "guida del programma alla self-assessment etica",
+      "testo_incollato": true,
+      "riferimento_fonte": "sezione sui partecipanti umani della guida (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "guida alla self-assessment etica incollata dall'utente, versione del 2026-10-01 (esempio)",
+      "data_fonte": "2026-10-01",
+      "fonti": []
+    },
+    {
+      "id": "f3",
+      "categoria": "call_o_avviso",
+      "descrizione": "testo della call per eventuali condizioni etiche aggiuntive",
+      "testo_incollato": false,
+      "riferimento_fonte": null,
+      "status": "NON_APPLICABILE",
+      "note": "l'utente dichiara nel messaggio del 2027-06-10 che la call non aggiunge altro sull'etica oltre al modulo: «nel bando c'è solo il modulo»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    }
+  ],
+  "questions": [],
+  "rinvii": [],
+  "not_covered": [],
+  "refused": []
+}
