@@ -51,7 +51,7 @@ The catalog contains **43 skills: 18 core lifecycle skills and 25 specialist ski
 
 #### Economic and impact assessment (5)
 
-- [`eu-funding-impact-assessment`](eu-funding-impact-assessment/SKILL.md) — Impact assessment.
+- [`eu-funding-impact-assessment`](eu-funding-impact-assessment/SKILL.md) — Call expected outcomes and impacts read in the pasted text and impact pathways per dimension (scientific, economic-technological, societal) as declared or read; no quantitative estimate or impact judgement by the skill. Formal validator of the sheet.
 - [`eu-funding-cost-benefit-analysis`](eu-funding-cost-benefit-analysis/SKILL.md) — Cost-benefit and sensitivity analysis.
 - [`eu-funding-monitoring-evaluation`](eu-funding-monitoring-evaluation/SKILL.md) — Indicators required as read in the call or programme and project indicators with definition, unit, baseline, target, means of verification and frequency as declared or read; no target or baseline proposed by the skill. Formal validator of the sheet.
 - [`eu-funding-innovation-assessment`](eu-funding-innovation-assessment/SKILL.md) — Innovation and TRL.

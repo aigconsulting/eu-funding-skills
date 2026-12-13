@@ -190,9 +190,16 @@
     },
     {
       "name": "eu-funding-impact-assessment",
-      "version": "dc5ff0cf6bdf",
+      "version": "324f5e17e4cf",
       "files": [
-        "SKILL.md"
+        "SKILL.md",
+        "references/example-impact-assessment.json",
+        "references/impact-assessment-template.md",
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/test_impact_assessment.py",
+        "scripts/validate_impact_assessment.py",
+        "scripts/validator_common.py"
       ]
     },
     {
