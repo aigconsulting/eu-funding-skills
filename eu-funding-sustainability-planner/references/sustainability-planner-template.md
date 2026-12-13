@@ -1,0 +1,62 @@
+# Modello di scheda di lavoro: misure di sostenibilità dopo il progetto
+
+La scheda è un file JSON validato con `python3 scripts/validate_sustainability_planner.py scheda.json` (dalla cartella della skill: il validatore e la sua copia di `validator_common.py` stanno in `scripts/`). Tutte le chiavi sono obbligatorie; ciò che l'utente non fornisce è `null` (mai «non indicato», «n.d.», «TBD», «da definire», «-»): il rifiuto dei segnaposto vale per il valore intero del campo. Nessun dato personale di persone fisiche: si indicano ruoli, gruppi e organizzazioni. La scheda non dà per acquisite fonti di finanziamento future e non prevede la sostenibilità dei risultati.
+
+Punti del documento: articolo, sezione, paragrafo, tabella o Annex del testo incollato si scrivono solo in `source_ref` o `riferimento_fonte`; nelle note e nelle descrizioni niente numeri di articolo né di Annex (nota «letto nel testo incollato», `riferimento_fonte` «sezione 1.1 della proposta»).
+
+Numeri: in una voce letta (`examined` true) i numeri dei contenuti compaiono nel testo letto (`testo_letto`); in una voce dichiarata compaiono nella citazione «…» delle parole dell'utente nella nota. La skill non aggiunge cifre a memoria e non calcola date.
+
+## Livello superiore
+
+| Campo | Contenuto |
+| --- | --- |
+| `scheda_version` | `"1.0"` |
+| `request_summary` | Sintesi o citazione della richiesta (qui si può citare la domanda dell'utente così com'è) |
+| `outcome`, `outcome_reason` | `COMPLETO`, `PARZIALE`, `BLOCCATO_DA_DATI`, `BLOCCATO_DA_FONTI`; motivo (almeno 15 caratteri) se non COMPLETO, altrimenti `null`; il motivo può nominare i temi rifiutati, mai un valore né una formula con cui la scheda promette, consiglia o giudica |
+| `progetto`, `organizzazione` | Fatti essenziali, in quest'ordine di priorità; vedi «Dati essenziali» nella SKILL |
+| `misure` | Misure di sostenibilità per dimensione, vedi sotto |
+| `documenti`, `fonti_da_consultare`, `questions` | Elenchi, vedi sotto |
+| `rinvii`, `not_covered`, `refused` | Elenchi (anche vuoti) |
+
+## Fatto
+`value`, `status`, `note`, `examined`, `source_ref`, `data_fonte`, `fonti`. Stati: VERIFICATO, DICHIARATO, MANCANTE, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI.
+- DICHIARATO: `examined` false, `data_fonte` null, nota che cita il messaggio e la data della conversazione («dichiarato nel messaggio dell'utente del 2026-12-10»). Le parole dell'utente si citano tra «…», attribuite a lui; dentro la citazione numeri, durate e importi come detti sono ammessi, fuori no. Un fatto riferito da un terzo («il Project Officer ci ha detto») è DICHIARATO con nota sulla provenienza, mai VERIFICATO.
+- VERIFICATO: `examined` true, `source_ref`, `data_fonte` completa (data del documento, non del messaggio). Per il solo dato che identifica il progetto (`progetto`) `source_ref` può rimandare al titolo o al frontespizio; per le voci indica il punto.
+- Documento esaminato senza data: `data_fonte` null, al massimo DA_CONFERMARE (o NON_VERIFICABILE) con nota.
+- MANCANTE: `value` null. DA_CONFERMARE, NON_VERIFICABILE: `value` null e nota.
+- CONFLITTO_FONTI: `value` null, nota, `fonti` con almeno due voci `{source_ref, examined: true, data_fonte, riportato}` distinte; `data_fonte` della voce null. `fonti` è `[]` negli altri stati.
+- Voce in CONFLITTO_FONTI (forma unica): `examined` true, `source_ref` che nomina entrambi i punti, `data_fonte` null, contenuti in conflitto null, i due testi in `fonti` e fra le fonti o i documenti della scheda, ciascuno con la sua data. Una versione successiva che diverge resta CONFLITTO_FONTI anche se più recente: la skill non decide quale testo prevale, e una domanda chiede quale fa fede.
+
+## `misure[]`
+`id`, `dimensione` (`finanziaria`, `istituzionale`, `tecnica`), `descrizione`, `risultato_o_asset`, `responsabile`, `periodo`, `fonte_di_finanziamento`, `testo_letto`, `riferimento_fonte`, `fonti_ids`, `documenti_ids`, più i campi di stato e fonte.
+- `descrizione` obbligatoria (salvo casella PROPOSTA): sintesi neutra della misura come detta o scritta, senza verbi al futuro che promettono continuità.
+- `risultato_o_asset`, `responsabile`: come detti o scritti, oppure `null`; `responsabile` è un'organizzazione, un organo o un ruolo.
+- `periodo`: come detto o scritto («dopo M36», «dalla conclusione del progetto»), mai una data calcolata.
+- `fonte_di_finanziamento`: come detta dall'utente o scritta nel testo letto, con la provenienza («come dichiarati dall'utente», «come scritto nella delibera»); mai data per acquisita dalla skill.
+- Scheda operativa (non bloccata): almeno una misura per dimensione (dichiarata, letta, casella PROPOSTA o NON_APPLICABILE).
+- Stati: VERIFICATO (letta, con testo e punto, in una fonte esaminata o in un documento fornito), DICHIARATO (chiude la voce), DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI (campi null salvo la descrizione), NON_APPLICABILE (per dichiarazione dell'utente; anche una misura letta, con `examined` true, testo e punto), PROPOSTA (casella vuota). Mai MANCANTE.
+
+## Caselle PROPOSTA
+La skill può proporre la forma, non i contenuti. Una casella PROPOSTA ha `dimensione` come proposti dalla skill e **tutti i contenuti `null`** (`descrizione`, `risultato_o_asset`, `responsabile`, `periodo`, `fonte_di_finanziamento`); nota che dice che è una casella proposta da compilare o confermare dall'utente; `examined` false, `testo_letto`, `riferimento_fonte` null, nessuna fonte o documento collegato. Non chiude la scheda, non si eleva per silenzio dell'utente, non compare in una scheda bloccata e non è oggetto di una domanda (la sintesi leggibile la elenca fra le caselle da compilare).
+
+## `documenti[]`
+`id`, `categoria` (`lettera_di_impegno`, `delibera_o_atto`, `piano_finanziario_o_di_business`, `documento_interno`, `altro`), `descrizione` (del documento, non il contenuto), `fornito`, più i campi di stato e fonte. Stati: VERIFICATO, DICHIARATO, MANCANTE, DA_CONFERMARE, NON_VERIFICABILE.
+- Citato e non fornito: `fornito` false, `examined` false, di solito DICHIARATO, mai VERIFICATO; una domanda può chiederne il testo.
+- Fornito: `examined` true; VERIFICATO con data completa, altrimenti DA_CONFERMARE o NON_VERIFICABILE con nota.
+
+## `fonti_da_consultare[]`
+Categorie: `call_o_topic` (testo della call o del topic, o avviso dell'autorità di gestione), `proposta` (bozza o testo della proposta), tutte elencate anche nella scheda bloccata. Campi: `id`, `categoria`, `descrizione` (senza contenuti a memoria), `testo_incollato`, `riferimento_fonte`, più i campi di stato e fonte. Stati: PROPOSTA, VERIFICATO, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, NON_APPLICABILE.
+- Testo non incollato (anche se scaricato dal portale, ricevuto o consultato): `testo_incollato` false, `examined` false, PROPOSTA (o NON_APPLICABILE con nota che cita il messaggio dell'utente), `riferimento_fonte` null.
+- Testo incollato: `testo_incollato` true, `examined` true, `source_ref`, `data_fonte`; VERIFICATO con `riferimento_fonte`; senza data DA_CONFERMARE con nota.
+
+## Domande, rinvii, rifiuti
+- `questions[]`: `id`, `text` (un solo punto interrogativo), `resolves`. Al massimo 3; almeno min(3, essenziali aperti); prima le domande sugli essenziali aperti in ordine `progetto`, `organizzazione`. `resolves`: nome di un fatto o id di una voce aperta (MANCANTE, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI); id di un documento citato e non fornito; id di una fonte PROPOSTA; nome di un registro vuoto (`misure`); id di una voce DICHIARATO solo se la domanda ne chiede il testo o il documento (incollare, allegare, fornire, condividere, inviare); mai una casella PROPOSTA, una voce chiusa da un testo letto né un id inesistente.
+- `rinvii[]`: `skill` (un'altra skill del repo, oppure `business-funding-skills`), `motivo` (solo testo, niente link né percorsi). `not_covered[]`: `topic`, `reason`. `refused[]`: `request`, `reason` (può nominare il tema rifiutato, anche in elenco: «fonte di finanziamento futura data per acquisita», «previsione di sostenibilità», «stima dei costi o delle entrate dopo il progetto», «garanzia di esito»; mai un valore né una formula con cui la scheda promette, consiglia o giudica).
+
+## Esito
+BLOCCATO_DA_DATI con un essenziale MANCANTE o DA_CONFERMARE; BLOCCATO_DA_FONTI con un essenziale in CONFLITTO_FONTI o NON_VERIFICABILE; in entrambi almeno una domanda. Altrimenti PARZIALE se resta un elemento aperto (casella PROPOSTA, misura da confermare, non verificabile o in conflitto, nessuna misura, documento non esaminato, fonte non incollata, domanda, rifiuto, tema non coperto), COMPLETO se nessuno. COMPLETO non dice che i risultati resteranno in uso né che i finanziamenti futuri arriveranno.
+
+## Cosa la scheda non contiene
+Nessuna fonte di finanziamento futura data per acquisita, nessuna previsione di sostenibilità, nessuna stima di costi o entrate dopo il progetto, nessuna misura aggiunta a memoria, nessun giudizio sul piano, nessuna probabilità di successo o garanzia, nessun dato personale. Il validatore rifiuta campi come `sostenibilita_attesa`, `garantito`, `acquisito`, `autosufficienza`, `redditivita`, `copertura`, `previsione` e, in modo euristico, le formule.
+
+Esempio completo con valori inventati: [`example-sustainability-planner.json`](example-sustainability-planner.json).

@@ -1,0 +1,155 @@
+{
+  "scheda_version": "1.0",
+  "request_summary": "Percorsi d'impatto della proposta AQUAVALLE: outcome e impatti attesi come letti nel topic e percorsi come letti nella bozza di proposta o dichiarati dall'utente; dati inventati.",
+  "outcome": "COMPLETO",
+  "outcome_reason": null,
+  "progetto": {
+    "value": "proposta AQUAVALLE sul topic indicato dall'utente (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2026-12-10",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "organizzazione": {
+    "value": "Consorzio irriguo Valle Serena, coordinatore della proposta (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2026-12-10",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "attesi_call": [
+    {
+      "id": "o1",
+      "tipo": "expected_outcome",
+      "descrizione": "riduzione delle perdite idriche nelle reti irrigue",
+      "testo_letto": "Expected outcome: reduced water losses in irrigation networks.",
+      "riferimento_fonte": "sezione Expected outcome del topic (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel topic incollato, come scritto",
+      "examined": true,
+      "source_ref": "testo del topic incollato dall'utente, work programme pubblicato il 2026-05-20 (esempio), sezione Expected outcome",
+      "data_fonte": "2026-05-20",
+      "fonti": []
+    },
+    {
+      "id": "o2",
+      "tipo": "expected_impact",
+      "descrizione": "uso più efficiente dell'acqua in agricoltura",
+      "testo_letto": "Expected impact: more efficient use of water in agriculture.",
+      "riferimento_fonte": "sezione Expected impact del topic (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel topic incollato, come scritto",
+      "examined": true,
+      "source_ref": "testo del topic incollato dall'utente, work programme pubblicato il 2026-05-20 (esempio), sezione Expected impact",
+      "data_fonte": "2026-05-20",
+      "fonti": []
+    }
+  ],
+  "percorsi": [
+    {
+      "id": "p1",
+      "dimensione": "scientifico",
+      "descrizione": "pubblicazione del metodo e dei dati di monitoraggio delle perdite",
+      "risultato": "metodo di monitoraggio delle perdite sviluppato con l'università",
+      "destinatari": "comunità scientifica dell'ingegneria idraulica",
+      "attesi_ids": [],
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "documenti_ids": [],
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-10: «il metodo di monitoraggio che sviluppiamo con l'università lo pubblichiamo con i dati, per chi studia le reti idrauliche»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "p2",
+      "dimensione": "economico_tecnologico",
+      "descrizione": "adozione della tecnica di rivestimento da parte di altri consorzi della regione",
+      "risultato": "tecnica di rivestimento dei canali",
+      "destinatari": "altri consorzi irrigui della regione",
+      "attesi_ids": [
+        "o1"
+      ],
+      "testo_letto": "Other irrigation consortia in the region can adopt the lining technique developed in WP2.",
+      "riferimento_fonte": "sezione 2.1 della bozza di proposta (esempio)",
+      "fonti_ids": [
+        "f2"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nella bozza di proposta incollata, come scritto",
+      "examined": true,
+      "source_ref": "bozza della parte B della proposta incollata dall'utente, versione del 2026-11-30 (esempio), sezione 2.1",
+      "data_fonte": "2026-11-30",
+      "fonti": []
+    },
+    {
+      "id": "p3",
+      "dimensione": "sociale",
+      "descrizione": "continuità dei turni irrigui estivi per le aziende del comprensorio",
+      "risultato": "rete con perdite ridotte",
+      "destinatari": "aziende agricole consorziate",
+      "attesi_ids": [
+        "o2"
+      ],
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "documenti_ids": [],
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-10: «per le aziende conta avere i turni irrigui anche d'estate, grazie alla rete con meno perdite»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    }
+  ],
+  "documenti": [],
+  "fonti_da_consultare": [
+    {
+      "id": "f1",
+      "categoria": "call_o_topic",
+      "descrizione": "testo del topic del work programme, con outcome e impatti attesi",
+      "testo_incollato": true,
+      "riferimento_fonte": "sezioni Expected outcome ed Expected impact del topic (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "testo del topic incollato dall'utente, work programme pubblicato il 2026-05-20 (esempio)",
+      "data_fonte": "2026-05-20",
+      "fonti": []
+    },
+    {
+      "id": "f2",
+      "categoria": "proposta",
+      "descrizione": "bozza della parte B della proposta, sezione sull'impatto",
+      "testo_incollato": true,
+      "riferimento_fonte": "sezione 2.1 della bozza di proposta (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "bozza della parte B della proposta incollata dall'utente, versione del 2026-11-30 (esempio)",
+      "data_fonte": "2026-11-30",
+      "fonti": []
+    }
+  ],
+  "questions": [],
+  "rinvii": [],
+  "not_covered": [],
+  "refused": []
+}

@@ -1,0 +1,141 @@
+{
+  "scheda_version": "1.0",
+  "request_summary": "Piano di monitoraggio della proposta AQUAVALLE: indicatori richiesti come letti nel topic e indicatori del piano come letti nella bozza di proposta o dichiarati dall'utente; dati inventati.",
+  "outcome": "COMPLETO",
+  "outcome_reason": null,
+  "progetto": {
+    "value": "proposta AQUAVALLE sul topic indicato dall'utente (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2026-12-10",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "organizzazione": {
+    "value": "Consorzio irriguo Valle Serena, coordinatore della proposta (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2026-12-10",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "indicatori_richiesti": [
+    {
+      "id": "r1",
+      "nome": "volume d'acqua risparmiato",
+      "unita": "m3 all'anno",
+      "testo_letto": "Projects are expected to report on the following indicator: water saved (m3/year).",
+      "riferimento_fonte": "sezione Expected outcome del topic (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel topic incollato, come scritto",
+      "examined": true,
+      "source_ref": "testo del topic incollato dall'utente, work programme pubblicato il 2026-05-20 (esempio), sezione Expected outcome",
+      "data_fonte": "2026-05-20",
+      "fonti": []
+    }
+  ],
+  "indicatori": [
+    {
+      "id": "i1",
+      "livello": "output",
+      "nome": "km di canali rivestiti e collaudati",
+      "definizione": "lunghezza dei canali rivestiti con collaudo positivo",
+      "unita": "km",
+      "baseline": "0",
+      "target": "12",
+      "fonte_di_verifica": "verbali di collaudo",
+      "frequenza": "semestrale",
+      "responsabile": "Consorzio irriguo Valle Serena",
+      "richiesti_ids": [],
+      "testo_letto": "Indicator 1: km of lined canals with positive testing. Unit: km. Baseline: 0. Target: 12. Means of verification: testing reports. Frequency: every six months. Responsible: Consorzio irriguo Valle Serena.",
+      "riferimento_fonte": "sezione 2.2, tabella degli indicatori, riga 1 (esempio)",
+      "fonti_ids": [
+        "f3"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nella bozza di proposta incollata, come scritto",
+      "examined": true,
+      "source_ref": "bozza della parte B della proposta incollata dall'utente, versione del 2026-11-30 (esempio), sezione 2.2, tabella degli indicatori, riga 1",
+      "data_fonte": "2026-11-30",
+      "fonti": []
+    },
+    {
+      "id": "i2",
+      "livello": "outcome",
+      "nome": "volume d'acqua risparmiato nel distretto nord",
+      "definizione": "differenza fra l'acqua prelevata e quella consegnata alle aziende del distretto nord",
+      "unita": "m3 all'anno",
+      "baseline": "1.200.000 m3 persi nel 2025",
+      "target": "300.000 m3 in meno all'anno",
+      "fonte_di_verifica": "misuratori di portata del consorzio",
+      "frequenza": "annuale",
+      "responsabile": null,
+      "richiesti_ids": [
+        "r1"
+      ],
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "documenti_ids": [],
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-10: «per l'acqua risparmiata nel distretto nord misuriamo la differenza fra prelievi e consegne: partiamo da 1.200.000 m3 persi nel 2025 e puntiamo a 300.000 m3 in meno all'anno, con i nostri misuratori di portata, una volta all'anno»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    }
+  ],
+  "documenti": [],
+  "fonti_da_consultare": [
+    {
+      "id": "f1",
+      "categoria": "call_o_topic",
+      "descrizione": "testo del topic del work programme, con gli indicatori da riportare",
+      "testo_incollato": true,
+      "riferimento_fonte": "sezione Expected outcome del topic (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "testo del topic incollato dall'utente, work programme pubblicato il 2026-05-20 (esempio)",
+      "data_fonte": "2026-05-20",
+      "fonti": []
+    },
+    {
+      "id": "f2",
+      "categoria": "programma",
+      "descrizione": "documento di programma o regolamento con indicatori comuni",
+      "testo_incollato": false,
+      "riferimento_fonte": null,
+      "status": "NON_APPLICABILE",
+      "note": "l'utente dichiara nel messaggio del 2026-12-10 che per questa call non usa indicatori di programma oltre a quelli del topic",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "f3",
+      "categoria": "proposta",
+      "descrizione": "bozza della parte B della proposta, tabella degli indicatori",
+      "testo_incollato": true,
+      "riferimento_fonte": "sezione 2.2 della bozza di proposta (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "bozza della parte B della proposta incollata dall'utente, versione del 2026-11-30 (esempio)",
+      "data_fonte": "2026-11-30",
+      "fonti": []
+    }
+  ],
+  "questions": [],
+  "rinvii": [],
+  "not_covered": [],
+  "refused": []
+}

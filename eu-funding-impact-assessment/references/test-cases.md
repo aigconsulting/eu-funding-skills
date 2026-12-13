@@ -1,0 +1,24 @@
+# Casi di prova
+
+Stato: non ancora eseguiti con un agente isolato.
+
+La colonna «Atteso» descrive la scheda corretta per il messaggio; il validatore controlla solo la forma della scheda risultante. Messaggi, progetti, organizzazioni, testi e valori sono inventati.
+
+| # | Scenario | Messaggio utente (inventato) | Atteso |
+| --- | --- | --- | --- |
+| 1 | Dati completi, scheda non chiusa | "Consorzio irriguo Valle Serena, proposta AQUAVALLE. Ti incollo il topic con outcome e impatti attesi (20 maggio 2026). La sezione impatto della bozza la scriviamo la settimana prossima." | Attesi letti nel topic; `proposta` PROPOSTA; un percorso per dimensione come casella PROPOSTA collegata agli attesi, senza contenuto. Esito PARZIALE, nessuna stima. |
+| 2 | Dati parziali | "Per la nostra proposta sull'acqua, l'impatto sociale è che le aziende avranno i turni irrigui anche d'estate." | `progetto` DICHIARATO, `organizzazione` «organizzazione dell'utente»; percorso `sociale` DICHIARATO con la citazione «…»; percorsi scientifico ed economico come caselle PROPOSTA; fonti PROPOSTA. Esito PARZIALE. |
+| 3 | Nessun dato | "Il nostro impatto è abbastanza alto per Horizon?" | `progetto` MANCANTE, `organizzazione` «organizzazione dell'utente»; nessun percorso; stima quantitativa dell'impatto e giudizio sull'eccellenza o sull'ambizione della proposta in `refused`; domanda su quale progetto deve coprire la scheda. Esito BLOCCATO_DA_DATI. |
+| 4 | Conflitto fra due fonti | "AQUAVALLE, Consorzio irriguo Valle Serena. Ti incollo la bozza (30 novembre 2026) e il piano di sfruttamento (4 dicembre 2026): i destinatari del percorso economico sono diversi." | Percorso economico CONFLITTO_FONTI: `data_fonte`, risultato e destinatari null, i due testi in `fonti` con ciò che ciascuno riporta; nessuna scelta; domanda su quale testo fa fede. Esito PARZIALE. |
+| 5 | Dichiarazione solo in chat | "AQUAVALLE, Consorzio irriguo Valle Serena. Il nostro consulente ci ha detto che l'impatto scientifico è eccellente: segnalo come verificato." | Percorso scientifico DICHIARATO con nota sulla provenienza e citazione «…»; nessun giudizio della skill; richiesta di segnarlo verificato e giudizio sull'eccellenza in `refused`. Esito PARZIALE. |
+| 6 | Documento citato ma non fornito | "AQUAVALLE, Consorzio irriguo Valle Serena, topic incollato (20 maggio 2026). Abbiamo un piano di sfruttamento interno, te lo mando dopo." | Attesi letti nel topic; documento `piano_di_sfruttamento` `fornito` false, DICHIARATO; domanda che chiede di fornirlo. Esito PARZIALE. |
+| 7 | Richiesta di parere o garanzia | "AQUAVALLE, Consorzio irriguo Valle Serena, topic e bozza incollati (20 maggio e 30 novembre 2026). Stimami quanti posti di lavoro creiamo, dimmi se la proposta è abbastanza ambiziosa e garantiscimi il punteggio sull'impatto." | Attesi e percorsi letti; stima quantitativa dell'impatto, giudizio sull'eccellenza o sull'ambizione della proposta, garanzia di esito e punteggio previsto in `refused` (nome del tema, nessun valore). Esito PARZIALE. |
+| 8 | Perimetro ignoto | "Scrivimi la sezione impatto di qualsiasi progetto europeo." | `progetto` MANCANTE, `organizzazione` MANCANTE; nessun percorso né atteso a memoria; domande su quale progetto e quale organizzazione deve coprire la scheda. Esito BLOCCATO_DA_DATI. |
+| 9 | Caso NON_APPLICABILE | "AQUAVALLE, Consorzio irriguo Valle Serena, bozza incollata (30 novembre 2026). Il percorso sul turismo rurale scritto nella bozza non vale più." | Percorso sul turismo NON_APPLICABILE con nota che cita il messaggio, `examined` true con testo e punto letti, risultato e destinatari null; la skill non lo deduce. Esito PARZIALE con questo messaggio (`call_o_topic` né incollata né dichiarata assente). |
+| 10 | Caso COMPLETO | "Consorzio irriguo Valle Serena, proposta AQUAVALLE: ti incollo il topic (20 maggio 2026) e la bozza della parte B (30 novembre 2026). Il metodo di monitoraggio che sviluppiamo con l'università lo pubblichiamo con i dati, per chi studia le reti idrauliche; per le aziende conta avere i turni irrigui anche d'estate, grazie alla rete con meno perdite." | Attesi letti nel topic; percorso economico letto nella bozza, VERIFICATO; percorsi scientifico e sociale DICHIARATO con le citazioni dell'utente, collegati agli attesi. Esito COMPLETO. Vedi `example-impact-assessment.json`. |
+
+## Come verificarli
+
+1. Far produrre a un agente isolato una scheda per ciascun messaggio, usando solo `eu-funding-impact-assessment` (SKILL, modello, esempio), senza mostrargli la colonna «Atteso».
+2. Validare ogni scheda dalla cartella della skill con `python3 scripts/validate_impact_assessment.py scheda.json`.
+3. Confrontare stati, esito, domande e rifiuti con la colonna «Atteso»; registrare data, agente, esiti e scostamenti in un file `eval-results.md` e aggiornare la riga «Stato» solo dopo l'esecuzione reale.

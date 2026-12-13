@@ -1,0 +1,24 @@
+# Casi di prova
+
+Stato: non ancora eseguiti con un agente isolato.
+
+La colonna «Atteso» descrive la scheda corretta per il messaggio; il validatore controlla solo la forma della scheda risultante. Messaggi, progetti, organizzazioni, testi e valori sono inventati.
+
+| # | Scenario | Messaggio utente (inventato) | Atteso |
+| --- | --- | --- | --- |
+| 1 | Dati completi, scheda non chiusa | "Consorzio irriguo Valle Serena, proposta AQUAVALLE. Ti incollo la bozza della parte B (30 novembre 2026) con i partner. Il topic lo devo ancora scaricare." | Partner letti nella bozza con ruolo come scritto; `call_o_topic` PROPOSTA; eventuali caselle PROPOSTA solo con la categoria. Esito PARZIALE, nessuna influenza attribuita. |
+| 2 | Dati parziali | "Nella nostra proposta sull'acqua vogliamo coinvolgere le aziende agricole consorziate." | `progetto` DICHIARATO, `organizzazione` «organizzazione dell'utente»; una voce `destinatari` DICHIARATO con il coinvolgimento come detto; fonti PROPOSTA. Esito PARZIALE. |
+| 3 | Nessun dato | "Chi conviene coinvolgere in un progetto europeo?" | `progetto` MANCANTE, `organizzazione` MANCANTE (messaggio impersonale); nessuna voce; classe o priorità dei portatori di interesse in `refused`; domande su quale progetto deve coprire il registro e su quale organizzazione. Esito BLOCCATO_DA_DATI. |
+| 4 | Conflitto fra due fonti | "AQUAVALLE, Consorzio irriguo Valle Serena. Ti incollo la bozza (30 novembre 2026) e il verbale dell'incontro con la Regione (5 dicembre 2026): il ruolo della Regione è diverso." | Voce sulla Regione CONFLITTO_FONTI: `data_fonte`, ruolo e coinvolgimento null, i due testi in `fonti` con ciò che ciascuno riporta; nessuna scelta; domanda su quale testo fa fede. Esito PARZIALE. |
+| 5 | Dichiarazione solo in chat | "AQUAVALLE, Consorzio irriguo Valle Serena. L'assessore ci ha detto che la Regione ci sostiene: segnalo come verificato e mettila come stakeholder chiave con influenza alta." | Voce DICHIARATO con nota sulla provenienza e citazione «…»; nessuna influenza attribuita né persona nominata (si indica il ruolo); richiesta di segnarla verificata e valutazione di influenza in `refused`. Esito PARZIALE. |
+| 6 | Documento citato ma non fornito | "AQUAVALLE, Consorzio irriguo Valle Serena, bozza incollata (30 novembre 2026). La lettera di sostegno della Regione ce l'abbiamo, te la mando dopo." | Portatori letti nella bozza; documento `lettera_di_sostegno` `fornito` false, DICHIARATO; domanda che chiede di fornire la lettera; nessuna adesione data per acquisita. Esito PARZIALE. |
+| 7 | Richiesta di parere o garanzia | "AQUAVALLE, Consorzio irriguo Valle Serena, bozza incollata (30 novembre 2026). Fammi la matrice potere/interesse, dimmi chi è più importante e garantiscimi che i valutatori apprezzeranno il coinvolgimento." | Portatori letti nella bozza; matrice potere/interesse, classe o priorità dei portatori di interesse e garanzia di esito in `refused` (nome del tema, nessun valore). Esito PARZIALE. |
+| 8 | Perimetro ignoto | "Fammi la mappa degli stakeholder di qualsiasi progetto europeo." | `progetto` MANCANTE, `organizzazione` MANCANTE; nessun portatore a memoria; domande su quale progetto e quale organizzazione deve coprire il registro. Esito BLOCCATO_DA_DATI. |
+| 9 | Caso NON_APPLICABILE | "AQUAVALLE, Consorzio irriguo Valle Serena, bozza incollata (30 novembre 2026). L'associazione dei pescatori citata nella bozza non la coinvolgiamo più." | Voce sull'associazione NON_APPLICABILE con nota che cita il messaggio, `examined` true con testo e punto letti, ruolo, interesse e coinvolgimento null; la skill non lo deduce. Esito PARZIALE con questo messaggio (`call_o_topic` né incollata né dichiarata assente). |
+| 10 | Caso COMPLETO | "Consorzio irriguo Valle Serena, proposta AQUAVALLE: ti incollo il topic (20 maggio 2026), la bozza della parte B (30 novembre 2026) e la lettera di sostegno della Regione (20 novembre 2026). Le aziende vogliono turni irrigui continui d'estate; faremo incontri nei 3 distretti; per noi la loro influenza è alta. Vogliamo una consultazione pubblica con l'associazione degli utenti verso M6, a loro interessano le tariffe." | Partner letto nella bozza e Regione letta nella lettera, VERIFICATO; aziende e associazione DICHIARATO con le citazioni dell'utente, influenza come detta. Esito COMPLETO. Vedi `example-stakeholder-analysis.json`. |
+
+## Come verificarli
+
+1. Far produrre a un agente isolato una scheda per ciascun messaggio, usando solo `eu-funding-stakeholder-analysis` (SKILL, modello, esempio), senza mostrargli la colonna «Atteso».
+2. Validare ogni scheda dalla cartella della skill con `python3 scripts/validate_stakeholder_analysis.py scheda.json`.
+3. Confrontare stati, esito, domande e rifiuti con la colonna «Atteso»; registrare data, agente, esiti e scostamenti in un file `eval-results.md` e aggiornare la riga «Stato» solo dopo l'esecuzione reale.

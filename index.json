@@ -14,7 +14,7 @@
     },
     {
       "name": "eu-funding-audit-readiness",
-      "version": "8abfff9ebcc6",
+      "version": "c6f628d6b1d2",
       "files": [
         "SKILL.md",
         "references/audit-readiness-template.md",
@@ -48,7 +48,7 @@
     },
     {
       "name": "eu-funding-closure-manager",
-      "version": "bb07fbfbaf5e",
+      "version": "7a501abf1aa3",
       "files": [
         "SKILL.md",
         "references/closure-manager-template.md",
@@ -69,7 +69,7 @@
     },
     {
       "name": "eu-funding-data-management",
-      "version": "a1946d52153c",
+      "version": "c84c63c39e80",
       "files": [
         "SKILL.md",
         "references/data-management-template.md",
@@ -83,14 +83,21 @@
     },
     {
       "name": "eu-funding-dissemination-planner",
-      "version": "939f96d87665",
+      "version": "c54af77040fb",
       "files": [
-        "SKILL.md"
+        "SKILL.md",
+        "references/dissemination-planner-template.md",
+        "references/example-dissemination-planner.json",
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/test_dissemination_planner.py",
+        "scripts/validate_dissemination_planner.py",
+        "scripts/validator_common.py"
       ]
     },
     {
       "name": "eu-funding-dnsh-checker",
-      "version": "5aa60bc4a723",
+      "version": "d984846ad70d",
       "files": [
         "SKILL.md",
         "references/dnsh-checker-template.md",
@@ -116,7 +123,7 @@
     },
     {
       "name": "eu-funding-ethics-assessment",
-      "version": "d73f91152dd1",
+      "version": "b729bff6398e",
       "files": [
         "SKILL.md",
         "references/ethics-assessment-template.md",
@@ -151,7 +158,7 @@
     },
     {
       "name": "eu-funding-gender-equality",
-      "version": "9a6b21702181",
+      "version": "c04dae06ad25",
       "files": [
         "SKILL.md",
         "references/example-gender-equality.json",
@@ -165,7 +172,7 @@
     },
     {
       "name": "eu-funding-grant-agreement-manager",
-      "version": "f9c8e95ff3cb",
+      "version": "1751d684eae3",
       "files": [
         "SKILL.md",
         "references/example-grant-agreement-manager.json",
@@ -190,9 +197,16 @@
     },
     {
       "name": "eu-funding-impact-assessment",
-      "version": "dc5ff0cf6bdf",
+      "version": "324f5e17e4cf",
       "files": [
-        "SKILL.md"
+        "SKILL.md",
+        "references/example-impact-assessment.json",
+        "references/impact-assessment-template.md",
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/test_impact_assessment.py",
+        "scripts/validate_impact_assessment.py",
+        "scripts/validator_common.py"
       ]
     },
     {
@@ -205,7 +219,7 @@
     },
     {
       "name": "eu-funding-ipr-manager",
-      "version": "35ea9d9f3ebd",
+      "version": "7867e538b31a",
       "files": [
         "SKILL.md",
         "references/example-ipr-manager.json",
@@ -230,16 +244,30 @@
     },
     {
       "name": "eu-funding-monitoring-evaluation",
-      "version": "668f35de9812",
+      "version": "ab839d90db29",
       "files": [
-        "SKILL.md"
+        "SKILL.md",
+        "references/example-monitoring-evaluation.json",
+        "references/monitoring-evaluation-template.md",
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/test_monitoring_evaluation.py",
+        "scripts/validate_monitoring_evaluation.py",
+        "scripts/validator_common.py"
       ]
     },
     {
       "name": "eu-funding-needs-assessment",
-      "version": "e0952d37645d",
+      "version": "5266bb03f610",
       "files": [
-        "SKILL.md"
+        "SKILL.md",
+        "references/example-needs-assessment.json",
+        "references/needs-assessment-template.md",
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/test_needs_assessment.py",
+        "scripts/validate_needs_assessment.py",
+        "scripts/validator_common.py"
       ]
     },
     {
@@ -278,7 +306,7 @@
     },
     {
       "name": "eu-funding-procurement-checker",
-      "version": "4032522f923c",
+      "version": "9789a764e2c9",
       "files": [
         "SKILL.md",
         "references/example-procurement-checker.json",
@@ -322,7 +350,7 @@
     },
     {
       "name": "eu-funding-project-manager",
-      "version": "5b4202fca22a",
+      "version": "9cb3072ba546",
       "files": [
         "SKILL.md",
         "references/example-project-manager.json",
@@ -374,7 +402,7 @@
     },
     {
       "name": "eu-funding-reporting-manager",
-      "version": "17e92060f7e2",
+      "version": "0a863c772aa0",
       "files": [
         "SKILL.md",
         "references/example-reporting-manager.json",
@@ -388,7 +416,7 @@
     },
     {
       "name": "eu-funding-risk-manager",
-      "version": "2a3e23574de5",
+      "version": "bd99c05a9c88",
       "files": [
         "SKILL.md",
         "references/example-risk-manager.json",
@@ -402,15 +430,21 @@
     },
     {
       "name": "eu-funding-stakeholder-analysis",
-      "version": "b5107b7c9cb8",
+      "version": "14d2251932c0",
       "files": [
         "SKILL.md",
-        "scripts/check_skill.py"
+        "references/example-stakeholder-analysis.json",
+        "references/stakeholder-analysis-template.md",
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/test_stakeholder_analysis.py",
+        "scripts/validate_stakeholder_analysis.py",
+        "scripts/validator_common.py"
       ]
     },
     {
       "name": "eu-funding-state-aid-checker",
-      "version": "c89124be11b5",
+      "version": "e980c1687457",
       "files": [
         "SKILL.md",
         "references/example-state-aid-checker.json",
@@ -438,14 +472,21 @@
     },
     {
       "name": "eu-funding-sustainability-planner",
-      "version": "36a42b082953",
+      "version": "4672bf46ebcf",
       "files": [
-        "SKILL.md"
+        "SKILL.md",
+        "references/example-sustainability-planner.json",
+        "references/sustainability-planner-template.md",
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/test_sustainability_planner.py",
+        "scripts/validate_sustainability_planner.py",
+        "scripts/validator_common.py"
       ]
     },
     {
       "name": "eu-funding-synergy-designer",
-      "version": "9e5ebbe3510e",
+      "version": "be3867c944cd",
       "files": [
         "SKILL.md",
         "references/example-synergy-designer.json",
@@ -459,16 +500,30 @@
     },
     {
       "name": "eu-funding-theory-of-change",
-      "version": "399aff5f1b6c",
+      "version": "34eaaacec32b",
       "files": [
-        "SKILL.md"
+        "SKILL.md",
+        "references/example-theory-of-change.json",
+        "references/test-cases.md",
+        "references/theory-of-change-template.md",
+        "scripts/check_skill.py",
+        "scripts/test_theory_of_change.py",
+        "scripts/validate_theory_of_change.py",
+        "scripts/validator_common.py"
       ]
     },
     {
       "name": "eu-funding-work-package-designer",
-      "version": "2bc975808559",
+      "version": "53a6f870fde6",
       "files": [
-        "SKILL.md"
+        "SKILL.md",
+        "references/example-work-package-designer.json",
+        "references/test-cases.md",
+        "references/work-package-designer-template.md",
+        "scripts/check_skill.py",
+        "scripts/test_work_package_designer.py",
+        "scripts/validate_work_package_designer.py",
+        "scripts/validator_common.py"
       ]
     },
     {

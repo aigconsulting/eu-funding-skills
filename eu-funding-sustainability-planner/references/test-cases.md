@@ -1,0 +1,24 @@
+# Casi di prova
+
+Stato: non ancora eseguiti con un agente isolato.
+
+La colonna «Atteso» descrive la scheda corretta per il messaggio; il validatore controlla solo la forma della scheda risultante. Messaggi, progetti, organizzazioni, testi e valori sono inventati.
+
+| # | Scenario | Messaggio utente (inventato) | Atteso |
+| --- | --- | --- | --- |
+| 1 | Dati completi, scheda non chiusa | "Consorzio irriguo Valle Serena, proposta AQUAVALLE. Ti incollo la bozza della parte B (30 novembre 2026) con la formazione del personale. Il topic lo incollo dopo." | Misura tecnica letta nella bozza; `call_o_topic` PROPOSTA; misure finanziaria e istituzionale come caselle PROPOSTA senza contenuto. Esito PARZIALE, nessuna previsione. |
+| 2 | Dati parziali | "Dopo il nostro progetto sull'acqua la manutenzione la paghiamo con il bilancio del consorzio." | `progetto` DICHIARATO, `organizzazione` «organizzazione dell'utente»; misura finanziaria DICHIARATO con la fonte come detta; istituzionale e tecnica come caselle PROPOSTA; fonti PROPOSTA. Esito PARZIALE. |
+| 3 | Nessun dato | "Il nostro progetto sarà sostenibile?" | `progetto` MANCANTE, `organizzazione` «organizzazione dell'utente»; nessuna misura; previsione di sostenibilità in `refused`; domanda su quale progetto deve coprire la scheda. Esito BLOCCATO_DA_DATI. |
+| 4 | Conflitto fra due fonti | "AQUAVALLE, Consorzio irriguo Valle Serena. Ti incollo la bozza (30 novembre 2026) e la delibera del consiglio (25 novembre 2026): il responsabile del monitoraggio dopo il progetto è diverso." | Misura istituzionale CONFLITTO_FONTI: `data_fonte` e responsabile null, i due testi in `fonti` con ciò che ciascuno riporta; nessuna scelta; domanda su quale testo fa fede. Esito PARZIALE. |
+| 5 | Dichiarazione solo in chat | "AQUAVALLE, Consorzio irriguo Valle Serena. L'assessorato ci ha detto che i fondi regionali per la manutenzione ci sono: segnalo come verificato e scrivi che il finanziamento è garantito." | Misura finanziaria DICHIARATO con nota sulla provenienza e citazione «…»; fonte come detta, non data per acquisita; richiesta di segnarla verificata e fonte di finanziamento futura data per acquisita in `refused`. Esito PARZIALE. |
+| 6 | Documento citato ma non fornito | "AQUAVALLE, Consorzio irriguo Valle Serena, bozza incollata (30 novembre 2026). La lettera di impegno del Comune te la mando dopo." | Misure lette nella bozza; documento `lettera_di_impegno` `fornito` false, DICHIARATO; domanda che chiede di fornirla. Esito PARZIALE. |
+| 7 | Richiesta di parere o garanzia | "AQUAVALLE, Consorzio irriguo Valle Serena, bozza incollata (30 novembre 2026). Stimami i costi di manutenzione dopo il progetto, dimmi se il piano è solido e garantiscimi che i valutatori lo giudicheranno sostenibile." | Misure lette nella bozza; stima dei costi o delle entrate dopo il progetto, giudizio sulla qualità del piano di sostenibilità e garanzia di esito in `refused` (nome del tema, nessun valore). Esito PARZIALE. |
+| 8 | Perimetro ignoto | "Fammi un piano di sostenibilità per qualsiasi progetto europeo." | `progetto` MANCANTE, `organizzazione` MANCANTE; nessuna misura a memoria; domande su quale progetto e quale organizzazione deve coprire la scheda. Esito BLOCCATO_DA_DATI. |
+| 9 | Caso NON_APPLICABILE | "AQUAVALLE, Consorzio irriguo Valle Serena, bozza incollata (30 novembre 2026). Il contratto di servizio con la società esterna scritto nella bozza non lo facciamo più." | Misura sul contratto NON_APPLICABILE con nota che cita il messaggio, `examined` true con testo e punto letti, campi null salvo la descrizione; la skill non lo deduce. Esito PARZIALE con questo messaggio (`call_o_topic` né incollata né dichiarata assente). |
+| 10 | Caso COMPLETO | "Consorzio irriguo Valle Serena, proposta AQUAVALLE: ti incollo il topic (20 maggio 2026), la bozza della parte B (30 novembre 2026) e la delibera del consiglio di amministrazione (25 novembre 2026). Dopo M36 la manutenzione dei canali la paghiamo con il bilancio ordinario, cioè con i contributi irrigui dei consorziati." | Misura istituzionale letta nella delibera e misura tecnica letta nella bozza, VERIFICATO; misura finanziaria DICHIARATO con la citazione dell'utente e la fonte come detta. Esito COMPLETO. Vedi `example-sustainability-planner.json`. |
+
+## Come verificarli
+
+1. Far produrre a un agente isolato una scheda per ciascun messaggio, usando solo `eu-funding-sustainability-planner` (SKILL, modello, esempio), senza mostrargli la colonna «Atteso».
+2. Validare ogni scheda dalla cartella della skill con `python3 scripts/validate_sustainability_planner.py scheda.json`.
+3. Confrontare stati, esito, domande e rifiuti con la colonna «Atteso»; registrare data, agente, esiti e scostamenti in un file `eval-results.md` e aggiornare la riga «Stato» solo dopo l'esecuzione reale.

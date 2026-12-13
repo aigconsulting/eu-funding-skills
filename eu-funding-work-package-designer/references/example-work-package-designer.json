@@ -1,0 +1,171 @@
+{
+  "scheda_version": "1.0",
+  "request_summary": "Piano di lavoro della proposta AQUAVALLE (work package, task, deliverable, milestone) come letto nella bozza di proposta incollata e come dichiarato dall'utente, con i mesi di progetto come scritti; dati inventati.",
+  "outcome": "COMPLETO",
+  "outcome_reason": null,
+  "progetto": {
+    "value": "proposta AQUAVALLE sul topic indicato dall'utente (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2026-12-10",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "organizzazione": {
+    "value": "Consorzio irriguo Valle Serena, coordinatore della proposta (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2026-12-10",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "elementi": [
+    {
+      "id": "e1",
+      "tipo": "work_package",
+      "codice": "WP2",
+      "titolo": "rivestimento dei canali",
+      "wp": null,
+      "partner": "Consorzio irriguo Valle Serena",
+      "periodo": "M3-M30",
+      "mesi_persona": "48",
+      "mezzo_di_verifica": null,
+      "collegata_a": [],
+      "testo_letto": "WP2 – Lining of canals. Lead: Consorzio irriguo Valle Serena. Months M3-M30. Person-months: 48.",
+      "riferimento_fonte": "sezione 3.1, tabella dei work package (esempio)",
+      "fonti_ids": [
+        "f2"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nella bozza di proposta incollata, come scritto",
+      "examined": true,
+      "source_ref": "bozza della parte B della proposta incollata dall'utente, versione del 2026-11-30 (esempio), sezione 3.1, tabella dei work package (esempio)",
+      "data_fonte": "2026-11-30",
+      "fonti": []
+    },
+    {
+      "id": "e2",
+      "tipo": "task",
+      "codice": "T2.1",
+      "titolo": "progettazione esecutiva dei rivestimenti",
+      "wp": "WP2",
+      "partner": "Università di Valmora",
+      "periodo": "M3-M8",
+      "mesi_persona": null,
+      "mezzo_di_verifica": null,
+      "collegata_a": [
+        "e1"
+      ],
+      "testo_letto": "WP2, T2.1 Detailed design of linings (M3-M8), led by Università di Valmora.",
+      "riferimento_fonte": "sezione 3.1, descrizione del WP2 (esempio)",
+      "fonti_ids": [
+        "f2"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nella bozza di proposta incollata, come scritto",
+      "examined": true,
+      "source_ref": "bozza della parte B della proposta incollata dall'utente, versione del 2026-11-30 (esempio), sezione 3.1, descrizione del WP2 (esempio)",
+      "data_fonte": "2026-11-30",
+      "fonti": []
+    },
+    {
+      "id": "e3",
+      "tipo": "deliverable",
+      "codice": "D2.1",
+      "titolo": "relazione sul collaudo dei canali rivestiti",
+      "wp": "WP2",
+      "partner": null,
+      "periodo": "M30",
+      "mesi_persona": null,
+      "mezzo_di_verifica": null,
+      "collegata_a": [
+        "e1"
+      ],
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "documenti_ids": [],
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-10: «nel WP2 mettiamo il deliverable D2.1, relazione sul collaudo dei canali, a M30»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "e4",
+      "tipo": "milestone",
+      "codice": "MS3",
+      "titolo": "completamento dei rivestimenti del distretto nord",
+      "wp": null,
+      "partner": null,
+      "periodo": "M24",
+      "mesi_persona": null,
+      "mezzo_di_verifica": "verbale di fine lavori",
+      "collegata_a": [
+        "e1",
+        "e2"
+      ],
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "documenti_ids": [],
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-10: «MS3 a M24: fine dei rivestimenti nel distretto nord, verificata con il verbale di fine lavori»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    }
+  ],
+  "documenti": [],
+  "fonti_da_consultare": [
+    {
+      "id": "f1",
+      "categoria": "call_o_topic",
+      "descrizione": "testo del topic e modello della parte B con le indicazioni sul piano di lavoro",
+      "testo_incollato": true,
+      "riferimento_fonte": "sezione sulle condizioni del topic (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "testo del topic incollato dall'utente, work programme pubblicato il 2026-05-20 (esempio)",
+      "data_fonte": "2026-05-20",
+      "fonti": []
+    },
+    {
+      "id": "f2",
+      "categoria": "proposta",
+      "descrizione": "bozza della parte B della proposta, sezione sul piano di lavoro",
+      "testo_incollato": true,
+      "riferimento_fonte": "sezione 3.1 della bozza di proposta (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "bozza della parte B della proposta incollata dall'utente, versione del 2026-11-30 (esempio)",
+      "data_fonte": "2026-11-30",
+      "fonti": []
+    },
+    {
+      "id": "f3",
+      "categoria": "allegati_ga",
+      "descrizione": "descrizione dell'azione allegata al Grant Agreement",
+      "testo_incollato": false,
+      "riferimento_fonte": null,
+      "status": "NON_APPLICABILE",
+      "note": "l'utente dichiara nel messaggio del 2026-12-10 che la proposta è in preparazione e non esiste un Grant Agreement",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    }
+  ],
+  "questions": [],
+  "rinvii": [],
+  "not_covered": [],
+  "refused": []
+}

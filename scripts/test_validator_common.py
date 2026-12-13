@@ -126,6 +126,49 @@ class Functions(unittest.TestCase):
         self.assertTrue(vc.check_forbidden({"probabilita_dichiarata": "media"}))
         self.assertEqual(vc.check_forbidden({"probabilita_dichiarata": "media"}, allowed_keys={"probabilita_dichiarata"}), [])
 
+    def reg(self, items, **kw):
+        e = []
+        vc.check_register(items, e, label="voce", keys={"id", "tipo", "descrizione", "testo_letto", "riferimento_fonte",
+                                                         "fonti_ids", "documenti_ids"} | vc.META,
+                          by_id={}, docs={}, **kw)
+        return e
+
+    def item(self, **kw):
+        it = {"id": "v1", "tipo": "output", "descrizione": "corsi per gli agricoltori del pilota", "testo_letto": None,
+              "riferimento_fonte": None, "fonti_ids": [], "documenti_ids": [], "status": "DICHIARATO", "note": NOTE,
+              "examined": False, "source_ref": None, "data_fonte": None, "fonti": []}
+        it.update(kw)
+        return it
+
+    def test_proposta_slot_without_content(self):
+        slot = self.item(descrizione=None, status="PROPOSTA", note="casella proposta dalla skill, da compilare")
+        self.assertEqual(self.reg([slot], proposta=("descrizione",)), [])
+        self.assertTrue(any("stato PROPOSTA non ammesso" in x for x in self.reg([slot])))
+        full = dict(slot, descrizione="riduzione dei consumi idrici")
+        self.assertTrue(any("casella vuota" in x for x in self.reg([full], proposta=("descrizione",))))
+        nonote = dict(slot, note=None)
+        self.assertTrue(any("PROPOSTA richiede una nota" in x for x in self.reg([nonote], proposta=("descrizione",))))
+
+    def test_numbers_as_said_in_user_quote(self):
+        ok = self.item(descrizione="12 corsi per 40 aziende agricole",
+                       note=NOTE + ": «faremo 12 corsi per 40 aziende agricole»")
+        self.assertEqual(self.reg([ok], as_said=("descrizione",)), [])
+        bad = self.item(descrizione="12 corsi per 40 aziende agricole")
+        self.assertTrue(any("mai a memoria" in x for x in self.reg([bad], as_said=("descrizione",))))
+
+    def test_quality_and_causal_claims(self):
+        for text in ("l'obiettivo è molto ambizioso", "impatto eccellente", "punto di forza della proposta",
+                     "la formazione porterà a una riduzione dei consumi", "il nesso causale è dimostrato"):
+            self.assertTrue(vc.check_forbidden({"descrizione": text}, extra_merit=vc.QUALITY_JUDGEMENT + vc.CAUSAL_CLAIM), text)
+        for text in ("riduzione dei consumi idrici nelle aziende del pilota", "criterio di eccellenza del modulo di valutazione"):
+            self.assertEqual(vc.check_forbidden({"descrizione": text}, extra_merit=vc.QUALITY_JUDGEMENT + vc.CAUSAL_CLAIM), [], text)
+
+    def test_merit_design_allows_project_savings(self):
+        self.assertTrue(vc.check_forbidden({"descrizione": "volume d'acqua risparmiato nel distretto"}))
+        self.assertEqual(vc.check_forbidden({"descrizione": "volume d'acqua risparmiato nel distretto"}, merit=vc.MERIT_DESIGN), [])
+        self.assertTrue(vc.check_forbidden({"descrizione": "rendimento dell'investimento"}, merit=vc.MERIT_DESIGN))
+        self.assertTrue(vc.check_forbidden({"descrizione": "siete ammissibili"}, merit=vc.MERIT_DESIGN))
+
     def test_eu_skills_match_repo(self):
         dirs = {p.name for p in ROOT.iterdir() if p.is_dir() and p.name.startswith("eu-") and (p / "SKILL.md").is_file()}
         self.assertEqual(set(vc.EU_SKILLS), dirs)

@@ -57,23 +57,23 @@ Il catalogo comprende **43 skill: 18 del ciclo principale e 25 specialistiche**,
 
 #### Metodologie di progettazione (5)
 
-- [`eu-funding-needs-assessment`](eu-funding-needs-assessment/SKILL.md) — Analisi dei fabbisogni.
-- [`eu-funding-stakeholder-analysis`](eu-funding-stakeholder-analysis/SKILL.md) — Analisi degli stakeholder.
-- [`eu-funding-theory-of-change`](eu-funding-theory-of-change/SKILL.md) — Teoria del cambiamento.
-- [`eu-funding-work-package-designer`](eu-funding-work-package-designer/SKILL.md) — WBS, attività e milestone.
+- [`eu-funding-needs-assessment`](eu-funding-needs-assessment/SKILL.md) — Registro di problemi, cause, effetti e bisogni come dichiarati o letti nei testi incollati (call, proposta, studi e statistiche con data), con evidenza come scritta e priorità solo se dichiarata; nessun dato di contesto a memoria né gerarchia di priorità decisa dalla skill. Validatore formale della scheda.
+- [`eu-funding-stakeholder-analysis`](eu-funding-stakeholder-analysis/SKILL.md) — Registro dei portatori di interesse come dichiarati o letti (verbali, lettere di sostegno, accordi), con ruolo, interesse, coinvolgimento previsto e influenza solo se dichiarata; nessuna matrice o punteggio deciso dalla skill e nessun dato personale. Validatore formale della scheda.
+- [`eu-funding-theory-of-change`](eu-funding-theory-of-change/SKILL.md) — Catena di input, attività, output, outcome, impatti e assunzioni come dichiarati o letti, con collegamenti e meccanismi nelle parole della fonte; la skill propone solo caselle vuote e collegamenti, mai nessi causali o efficacia. Validatore formale della scheda.
+- [`eu-funding-work-package-designer`](eu-funding-work-package-designer/SKILL.md) — Registro di work package, task, deliverable e milestone come dichiarati o letti (proposta, allegati, piano di lavoro), con periodi e mesi-persona come scritti; nessuna data calcolata, durata totale o cammino critico. Validatore formale della scheda.
 - [`eu-funding-risk-manager`](eu-funding-risk-manager/SKILL.md) — Registro dei rischi letti nella proposta o negli allegati del GA (causa, evento, effetto, misure) con probabilità e impatto solo come dichiarati; nessun punteggio né livello. Validatore formale della scheda.
 
 #### Valutazione economica e dell'impatto (5)
 
-- [`eu-funding-impact-assessment`](eu-funding-impact-assessment/SKILL.md) — Valutazione dell'impatto.
+- [`eu-funding-impact-assessment`](eu-funding-impact-assessment/SKILL.md) — Attesi della call letti nel testo incollato e percorsi d'impatto per dimensione (scientifica, economico-tecnologica, sociale) come dichiarati o letti; nessuna stima quantitativa né giudizio d'impatto da parte della skill. Validatore formale della scheda.
 - [`eu-funding-cost-benefit-analysis`](eu-funding-cost-benefit-analysis/SKILL.md) — Analisi costi-benefici.
-- [`eu-funding-monitoring-evaluation`](eu-funding-monitoring-evaluation/SKILL.md) — Monitoraggio e valutazione.
+- [`eu-funding-monitoring-evaluation`](eu-funding-monitoring-evaluation/SKILL.md) — Indicatori richiesti letti nella call o nel programma e indicatori del progetto con definizione, unità, baseline, target, fonte di verifica e frequenza come dichiarati o letti; nessun target o baseline proposto dalla skill. Validatore formale della scheda.
 - [`eu-funding-innovation-assessment`](eu-funding-innovation-assessment/SKILL.md) — Innovazione e TRL.
-- [`eu-funding-sustainability-planner`](eu-funding-sustainability-planner/SKILL.md) — Sostenibilità post-finanziamento.
+- [`eu-funding-sustainability-planner`](eu-funding-sustainability-planner/SKILL.md) — Misure di sostenibilità dopo il finanziamento per dimensione (finanziaria, istituzionale, tecnica) come dichiarate o lette (impegni, delibere, piani), con responsabile e fonte di finanziamento come scritti; nessuna stima di costi o entrate dopo il progetto né previsione di sostenibilità. Validatore formale della scheda.
 
 #### Valorizzazione e diffusione (4)
 
-- [`eu-funding-dissemination-planner`](eu-funding-dissemination-planner/SKILL.md) — Comunicazione, disseminazione e sfruttamento.
+- [`eu-funding-dissemination-planner`](eu-funding-dissemination-planner/SKILL.md) — Obblighi letti nel grant agreement o nella call (visibilità, open access, sfruttamento) e azioni di comunicazione, disseminazione e sfruttamento come dichiarate o lette, con pubblico, canale e indicatore solo se dichiarati; nessun indicatore inventato né conclusione sul rispetto degli obblighi. Validatore formale della scheda.
 - [`eu-funding-ipr-manager`](eu-funding-ipr-manager/SKILL.md) — Registro di background e risultati con titolari e condizioni di accesso come dichiarati o letti, e regole lette nel GA e nel consortium agreement incollati; nessuna interpretazione giuridica, nessun giudizio di brevettabilità né ripartizione di titolarità. Validatore formale della scheda.
 - [`eu-funding-business-model-designer`](eu-funding-business-model-designer/SKILL.md) — Modello di business e adozione.
 - [`eu-funding-replication-scaling`](eu-funding-replication-scaling/SKILL.md) — Replicabilità e scalabilità.
@@ -168,7 +168,7 @@ python3 scripts/check_index.py
 
 I controlli `check_skill.py` attestano **solo struttura, metadati e coerenza locale**, non capacità agentiche o conformità giuridica. La Skill 05 aggiunge 10 test unitari aritmetici del calcolatore; la Skill 07 aggiunge 16 test unitari del validatore formale, la Skill 08 ne aggiunge 25 per il rapporto di revisione e la Skill 09 ne aggiunge 49 per il pre-check e la Skill 10 ne aggiunge 56 per il tracciamento post-invio. Nessuno è una verifica di conformità normativa. Le fonti devono essere verificate all'atto dell'uso; i casi nei file `references/test-cases.md` non sono test agentici eseguiti. Nessuna skill presenta domande di finanziamento, risponde a richieste delle autorità, effettua registrazioni o controlli ricorrenti autonomi. Il pre-check della Skill 09 non certifica ammissibilità e non è una ricevuta di invio.
 
-**Validatori dei lotti pilota (primo lotto: skill 15-18, risk-manager, procurement-checker, audit-readiness; secondo lotto: dnsh-checker, ethics-assessment, gender-equality, state-aid-checker, data-management, ipr-manager, synergy-designer).** Ogni skill ha il proprio validatore formale della scheda JSON in `scripts/validate_<nome>.py`, con esempio in `references/example-<nome>.json` (dati inventati) e test unitari in `scripts/test_<nome>.py`. Il validatore funziona dalla sola cartella della skill (`python3 scripts/validate_<nome>.py references/example-<nome>.json`): il modulo comune `scripts/validator_common.py` della radice è copiato in ogni skill pilotata e la copia è tenuta identica da `python3 scripts/sync_common.py` (la CI esegue `--check`, i test comuni `scripts/test_validator_common.py` e ogni validatore sul proprio esempio, anche da copia isolata). Il validatore controlla forma, stati e frasi vietate; non attesta la correttezza del contenuto.
+**Validatori dei lotti pilota (primo lotto: skill 15-18, risk-manager, procurement-checker, audit-readiness; secondo lotto: dnsh-checker, ethics-assessment, gender-equality, state-aid-checker, data-management, ipr-manager, synergy-designer; terzo lotto: needs-assessment, stakeholder-analysis, theory-of-change, work-package-designer, monitoring-evaluation, impact-assessment, dissemination-planner, sustainability-planner).** Ogni skill ha il proprio validatore formale della scheda JSON in `scripts/validate_<nome>.py`, con esempio in `references/example-<nome>.json` (dati inventati) e test unitari in `scripts/test_<nome>.py`. Il validatore funziona dalla sola cartella della skill (`python3 scripts/validate_<nome>.py references/example-<nome>.json`): il modulo comune `scripts/validator_common.py` della radice è copiato in ogni skill pilotata e la copia è tenuta identica da `python3 scripts/sync_common.py` (la CI esegue `--check`, i test comuni `scripts/test_validator_common.py` e ogni validatore sul proprio esempio, anche da copia isolata). Il validatore controlla forma, stati e frasi vietate; non attesta la correttezza del contenuto.
 
 ## CI
 
