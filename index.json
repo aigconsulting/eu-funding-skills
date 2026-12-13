@@ -460,17 +460,19 @@
     },
     {
       "name": "eu-funding-proposal-drafter",
-      "version": "64190a5e1c93",
+      "version": "eb925d23c8fb",
       "files": [
         "SKILL.md",
         "references/evidence-protocol.md",
+        "references/example-proposal-drafter.json",
         "references/official-sources.md",
-        "references/output-template.md",
         "references/programme-cycles.md",
+        "references/proposal-drafter-template.md",
         "references/test-cases.md",
         "scripts/check_skill.py",
-        "scripts/test_validator.py",
-        "scripts/validate_draft.py"
+        "scripts/test_proposal_drafter.py",
+        "scripts/validate_proposal_drafter.py",
+        "scripts/validator_common.py"
       ]
     },
     {

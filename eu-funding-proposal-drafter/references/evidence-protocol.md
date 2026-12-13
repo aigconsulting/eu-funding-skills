@@ -1,42 +1,25 @@
-# Protocollo fonti ed evidenze — Skill 07
+# Protocollo dei fatti e delle frasi
 
-## Distinguere cinque livelli informativi
+Questo protocollo dice **come** una frase della bozza si collega ai fatti; non contiene fatti né regole di una call.
 
-| Classe | Definizione | Impiego nella bozza |
-|---|---|---|
-| Fonte ufficiale dell'avviso | Condizioni, modelli, istruzioni e rettifiche pertinenti e vigenti | Definisce l'obbligo o la richiesta del campo, **non** prova che il beneficiario possieda i requisiti |
-| Evidenza fornita | Documenti del proponente, dati verificabili, materiali approvati o altri documenti disponibili | Supporta affermazioni circoscritte, indicando documento/versione, senza inventare attestazioni |
-| Dichiarazione utente | Informazione fornita dall'utente senza documento probatorio | Usare come dato dichiarato, evidenziando `DA_CONFERMARE` quando servono riscontri |
-| Proposta/stima | Scelta progettuale non ancora approvata oppure previsione non verificata | Presentare in modo condizionale; non spacciarla per decisione presa o risultato ottenuto |
-| Mancanza | Il dato non è noto, la fonte non è disponibile o il campo non è stato coperto | Inserire `[DA CONFERMARE: ...]`, senza sintesi creativa |
+## Tre livelli, separati
 
-## Registro fonti minime
+| Livello | Dove sta nella scheda | Che cosa prova |
+| --- | --- | --- |
+| Testo della call o del topic, modello della proposta | `fonti_da_consultare` (incollato ed esaminato) | quali sezioni chiede il modello e con quale titolo: **non** che il progetto abbia un contenuto |
+| Documento dell'utente (scheda di progetto, studio, dati) | `documenti` e `fatti` VERIFICATO | ciò che il documento incollato scrive, con il punto e la data |
+| Dichiarazione dell'utente o di un terzo riferita dall'utente | `fatti` DICHIARATO, con la citazione «…» | ciò che l'utente ha detto, mai una verifica |
 
-Per ogni fonte: `source_id`, titolo, tipo, emittente, URL o riferimento al documento fornito, `versione`, `data_consultazione`, `fase`, `ambito`, `stato_verifica`. Un riferimento ufficiale generale sulla procedura **non sostituisce** la fonte primaria relativa alla specifica call.
+Un fatto non detto e non letto non esiste nella scheda e non entra nel testo: la skill chiede con una domanda, non riempie.
 
-Una rettifica deve essere applicata solo nel proprio ambito temporale e procedurale. Se l'autorità non chiarisce quale documento prevalga, indicare `CONFLITTO` e bloccare l'asserzione corrispondente. Non inventare ordini di prevalenza.
+## Dal fatto alla frase
 
-## Requisiti e struttura
-
-Per ogni requisito del bando, utilizzare ID stabile `REQ-001` ecc. e conservare testo/descrizione breve, classe, source_id, locator (articolo, pagina o campo), fase, eventuale condizione, elemento del formulario `SEC-001` ecc. e prova. Separare **obbligatorietà del campo** da **qualità del contenuto**. Un campo compilato può essere sostanzialmente non dimostrato.
-
-## Claim e prova
-
-Le affermazioni sostanziali `CLM-*` devono citare origine concreta o essere marcate `PROPOSTA`, `STIMA_NON_VALIDATA`, `SEGNAPOSTO`. Una dichiarazione ricevuta oralmente non deve essere presentata come attestazione ufficiale. Per una metrica citare definizione, base temporale, unità, origine e, se stimata, metodo; senza questi elementi preferire segnaposto.
+- Ogni frase porta `fatti_ids` con almeno un fatto DICHIARATO o VERIFICATO (oppure `opportunita` o `organizzazione`).
+- Ogni numero della frase (quantità, percentuali, date, importi, durate) compare nel contenuto dei fatti collegati; ogni numero del contenuto di un fatto compare nel testo letto o nella citazione dell'utente.
+- Un impegno, un obbligo o una garanzia («si impegna», «garantirà») e un effetto futuro o un nesso dato per dimostrato («porterà», «ridurrà», «dimostra che») stanno nella frase solo se un fatto collegato li dichiara con le parole dell'utente o del testo letto. Altrimenti la frase descrive ciò che il progetto prevede o mira a fare.
+- Nessuna frase di raccordo con contenuti nuovi: partner, risultati precedenti, metriche, livelli di maturità, lettere o accordi non dichiarati né letti non si scrivono.
+- Un fatto aperto (DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI) resta fra i fatti e non regge alcuna frase.
 
 ## Separazione dall'esecuzione
 
-La bozza può utilizzare una struttura di output modificabile ma non compila o invia automaticamente moduli ufficiali; non crea documenti firmati, lettere di adesione, dichiarazioni fiscali, registrazioni su portali o accordi di partenariato.
-
-## Manifest JSON opzionale: campi per il validatore
-
-Il validatore `scripts/validate_draft.py` accetta un oggetto JSON con campi obbligatori:
-
-- `opportunity`: `identifier`, `official_url`, `phase`, `as_of` (stringhe).
-- `sources`: array di `{id,title,locator,official:boolean,verified:boolean}`.
-- `sections`: array di `{id,official_label,source_id,coverage,text}`.
-- `requirements`: array di `{id,kind,source_id,locator,section_ids:[...],coverage,justification?}`.
-- `claims`: array di `{id,section_id,state,text,evidence_ref?}`.
-- `submission`: `{performed:false}` per registrare che la skill non attesta invii.
-
-Gli stati sono quelli indicati nella Skill. `verified:true` e `official:true` nel manifest sono **asserzioni fornite dall'estensore**, non verificate da questo script consultando il portale. È responsabilità dell'analisi umana/agentica verificarle sulle fonti autentiche. Lo script non assegna status `PRONTA`, non certifica la validità di una rettifica e non valuta la qualità del testo.
+La bozza è testo di lavoro con la marcatura fissa «BOZZA DA RIVEDERE: testo di lavoro, non approvato e non presentato». La skill non compila né invia moduli, non crea firme, dichiarazioni, lettere di adesione o accordi, non carica nulla sul portale.
