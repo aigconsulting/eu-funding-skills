@@ -37,7 +37,7 @@ jobs:
         run: |
           set -euo pipefail
           shopt -s nullglob
-          for script in eu-funding-*/scripts/test_*.py; do
+          for script in eu-*/scripts/test_*.py; do
             echo "::group::$script"
             python3 "$script"
             echo "::endgroup::"

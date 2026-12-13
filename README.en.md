@@ -14,7 +14,7 @@ The catalog contains **43 skills: 18 core lifecycle skills and 25 specialist ski
 
 ### Core lifecycle (18)
 
-1. [`eu-institutional-framework`](eu-institutional-framework/SKILL.md) — explains and reconstructs the EU institutional framework: institutions, consultative bodies, the Commission's structure, DGs and agencies, decision-making and budget processes, with a static map and dynamic on-demand research against primary sources; it does not search calls nor assess eligibility.
+1. [`eu-institutional-framework`](eu-institutional-framework/SKILL.md) — Sheet of EU institutional actors (institutions, DGs, agencies, authorities) and of the links between them only as read in the pasted acts and organisation charts or as named by the user, with PROPOSTA slots for the links still to be read; no competence, mandate, legal basis or MFF amount from memory. Formal sheet validator.
 2. [`eu-funding-hierarchy`](eu-funding-hierarchy/SKILL.md) — reconstructs the documented hierarchy and links between priorities, MFF (QFP), programme, work programme, call and topic, taking the funding management modes into account.
 3. [`eu-funding-programme-finder`](eu-funding-programme-finder/SKILL.md) — starts from an objective and identifies plausible EU programmes, funds and instruments, distinguishing purposes, modes and official channels.
 4. [`eu-funding-call-finder`](eu-funding-call-finder/SKILL.md) — searches and verifies specific topics, calls and notices, with status, phases, deadlines, conditions and primary links.
@@ -151,7 +151,7 @@ From the package root:
 ```bash
 set -e
 for script in eu-*/scripts/check_skill.py; do python3 "$script"; done
-for script in eu-funding-*/scripts/test_*.py; do [ ! -f "$script" ] || python3 "$script"; done
+for script in eu-*/scripts/test_*.py; do [ ! -f "$script" ] || python3 "$script"; done
 python3 dossier/test_dossier.py
 python3 scripts/check_index.py
 ```

@@ -1,0 +1,166 @@
+{
+  "scheda_version": "1.0",
+  "request_summary": "Scheda dei soggetti che gestiscono il programma Esempio Digitale e dei nessi fra loro, come letti nella decisione di delega, nell'organigramma e nel regolamento incollati; dati inventati.",
+  "outcome": "COMPLETO",
+  "outcome_reason": null,
+  "oggetto": {
+    "value": "chi gestisce il programma Esempio Digitale e da chi dipende l'agenzia che lo attua (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2027-06-10",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "periodo": {
+    "value": "il programma che parte nel 2027, come detto dall'utente",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2027-06-10: «il programma che parte nel 2027»",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "soggetti": [
+    {
+      "id": "s1",
+      "nome": "Commissione europea",
+      "tipo": "istituzione",
+      "descrizione": "istituzione indicata come attuatrice del programma, come scritto nel regolamento",
+      "testo_letto": "Il programma è attuato dalla Commissione, che può affidarne parti a un'agenzia esecutiva.",
+      "riferimento_fonte": "articolo 12 del regolamento (esempio)",
+      "fonti_ids": [
+        "f3"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "regolamento del programma Esempio Digitale incollato dall'utente, adottato il 2026-03-01 (esempio), articolo 12 del regolamento (esempio)",
+      "data_fonte": "2026-03-01",
+      "fonti": []
+    },
+    {
+      "id": "s2",
+      "nome": "Agenzia esecutiva Esempio (AEE)",
+      "tipo": "agenzia_esecutiva",
+      "descrizione": "agenzia indicata come attuatrice di parti del programma, come scritto nella decisione",
+      "testo_letto": "La Commissione delega all'Agenzia esecutiva Esempio l'attuazione di parti del programma Esempio Digitale.",
+      "riferimento_fonte": "articolo 1 della decisione (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "decisione di delega incollata dall'utente, adottata il 2026-05-10 (esempio), articolo 1 della decisione (esempio)",
+      "data_fonte": "2026-05-10",
+      "fonti": []
+    },
+    {
+      "id": "s3",
+      "nome": "Direzione generale Esempio",
+      "tipo": "direzione_generale",
+      "descrizione": "direzione generale indicata nell'organigramma come servizio di riferimento dell'agenzia",
+      "testo_letto": "Agenzia esecutiva Esempio — DG di riferimento: Direzione generale Esempio.",
+      "riferimento_fonte": "riga Agenzia esecutiva Esempio dell'organigramma (esempio)",
+      "fonti_ids": [
+        "f2"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "organigramma incollato dall'utente, versione aggiornata il 2027-01-15 (esempio), riga Agenzia esecutiva Esempio dell'organigramma (esempio)",
+      "data_fonte": "2027-01-15",
+      "fonti": []
+    }
+  ],
+  "nessi": [
+    {
+      "id": "n1",
+      "da_id": "s1",
+      "a_id": "s2",
+      "relazione": "delega_a",
+      "descrizione": "delega dell'attuazione di parti del programma, come scritto nella decisione",
+      "testo_letto": "La Commissione delega all'Agenzia esecutiva Esempio l'attuazione di parti del programma Esempio Digitale.",
+      "riferimento_fonte": "articolo 1 della decisione (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "decisione di delega incollata dall'utente, adottata il 2026-05-10 (esempio), articolo 1 della decisione (esempio)",
+      "data_fonte": "2026-05-10",
+      "fonti": []
+    },
+    {
+      "id": "n2",
+      "da_id": "s2",
+      "a_id": "s3",
+      "relazione": "dipende_da",
+      "descrizione": "servizio di riferimento dell'agenzia, come scritto nell'organigramma",
+      "testo_letto": "Agenzia esecutiva Esempio — DG di riferimento: Direzione generale Esempio.",
+      "riferimento_fonte": "riga Agenzia esecutiva Esempio dell'organigramma (esempio)",
+      "fonti_ids": [
+        "f2"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "organigramma incollato dall'utente, versione aggiornata il 2027-01-15 (esempio), riga Agenzia esecutiva Esempio dell'organigramma (esempio)",
+      "data_fonte": "2027-01-15",
+      "fonti": []
+    }
+  ],
+  "documenti": [],
+  "fonti_da_consultare": [
+    {
+      "id": "f1",
+      "categoria": "atto_istitutivo",
+      "descrizione": "decisione di delega all'agenzia",
+      "testo_incollato": true,
+      "riferimento_fonte": "articolo 1 della decisione (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "decisione di delega incollata dall'utente, adottata il 2026-05-10 (esempio)",
+      "data_fonte": "2026-05-10",
+      "fonti": []
+    },
+    {
+      "id": "f2",
+      "categoria": "pagina_istituzionale",
+      "descrizione": "organigramma con i servizi di riferimento delle agenzie",
+      "testo_incollato": true,
+      "riferimento_fonte": "riga Agenzia esecutiva Esempio dell'organigramma (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "organigramma incollato dall'utente, versione aggiornata il 2027-01-15 (esempio)",
+      "data_fonte": "2027-01-15",
+      "fonti": []
+    },
+    {
+      "id": "f3",
+      "categoria": "atto_del_programma",
+      "descrizione": "regolamento del programma Esempio Digitale",
+      "testo_incollato": true,
+      "riferimento_fonte": "articolo 12 del regolamento (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "regolamento del programma Esempio Digitale incollato dall'utente, adottato il 2026-03-01 (esempio)",
+      "data_fonte": "2026-03-01",
+      "fonti": []
+    }
+  ],
+  "questions": [],
+  "rinvii": [],
+  "not_covered": [],
+  "refused": []
+}

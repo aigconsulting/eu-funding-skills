@@ -602,14 +602,18 @@
     },
     {
       "name": "eu-institutional-framework",
-      "version": "386de3743bb5",
+      "version": "17bb37238973",
       "files": [
         "SKILL.md",
+        "references/example-institutional-framework.json",
+        "references/institutional-framework-template.md",
         "references/institutional-map.md",
         "references/official-sources.md",
-        "references/output-template.md",
         "references/test-cases.md",
-        "scripts/check_skill.py"
+        "scripts/check_skill.py",
+        "scripts/test_institutional_framework.py",
+        "scripts/validate_institutional_framework.py",
+        "scripts/validator_common.py"
       ]
     }
   ]

@@ -1,39 +1,26 @@
-# Mappa istituzionale — Skill 00
+# Tipi di soggetti e domande di metodo
 
-Mappa dei soggetti e delle competenze, con **assi stabili e assi variabili separati**. Le righe «assi variabili» richiedono sempre fonte e periodo di riferimento; ciò che non si riesce a riscontrare all'uso resta `PARZIALE` o `NON_VERIFICABILE`.
+Struttura di metodo, non mappa dei fatti: i tipi sotto sono le **etichette di lavoro** del campo `tipo` della scheda e, per ciascuno, le domande a cui rispondono i testi da incollare. Nessuna riga dice che cosa fa un soggetto: ruoli, competenze, mandati, basi giuridiche e programmi gestiti si leggono nel testo incollato e datato (`testo_letto`, `riferimento_fonte`), oppure restano DICHIARATO con le parole dell'utente.
 
-## Istituzioni (ruoli stabili previsti dai Trattati)
-
-| Soggetto | Ruolo essenziale (stabile) | Assi variabili da riscontrare all'uso |
+| `tipo` | Che cosa leggere nel testo incollato | Categoria di fonte |
 | --- | --- | --- |
-| **Commissione europea** | Propone la normativa; attua le politiche; gestisce i programmi in gestione diretta; guardiana dei Trattati | Commissari in carica e portafogli; organigramma dei servizi per il periodo |
-| **Parlamento europeo** | Co-legislatore con il Consiglio; adotta il bilancio con il Consiglio; controllo politico; nomina il Presidente della Commissione | Presidente in carica, presidenze delle commissioni, composizione per legislature |
-| **Consiglio europeo** | Indica gli indirizzi politici; definisce le priorità strategiche | Presidente in carica; conclusioni e direzioni per summit |
-| **Consiglio dell'Unione europea** | Co-legislatore con il Parlamento; adotta il bilancio con il Parlamento; coordina le politiche dei governi | Presidenze di rotazione e configurazioni in carica per il periodo |
-| **Corte di giustizia dell'UE** | Esercita la funzione giudiziaria dell'Unione (Corte di giustizia e Tribunale) | Composizione dei giudici per il periodo |
-| **Banca centrale europea** | Autorità monetaria nell'Eurosistema; funzioni istituzionali secondo il proprio mandato | Presidente e comitato esecutivo in carica per il periodo |
-| **Corte dei conti europea** | Controlla la gestione del bilancio dell'Unione (funzione prevista dai Trattati) | Presidente e membri per il periodo |
+| `istituzione` | ruolo nel processo richiesto (proporre, adottare, controllare), come scritto nel Trattato o nell'atto | `atto_istitutivo` |
+| `organo_consultivo` | parere o consultazione previsti nel processo, come scritti | `atto_istitutivo` |
+| `direzione_generale` | servizio di riferimento, programmi indicati nella pagina o nell'organigramma, con la data | `pagina_istituzionale` |
+| `agenzia_esecutiva` | atto di istituzione o di delega, parti del programma delegate, come scritte | `atto_istitutivo`, `atto_del_programma` |
+| `agenzia_decentrata` | atto istitutivo proprio e compiti come scritti | `atto_istitutivo` |
+| `altro_organismo_ue` | atto o pagina che ne descrive il ruolo nel processo richiesto | `atto_istitutivo`, `pagina_istituzionale` |
+| `autorita_nazionale_o_regionale` | programma nazionale o regionale adottato che la indica (gestione concorrente) | `atto_del_programma` |
+| `organismo_attuatore` | accordo o atto che affida l'attuazione (gestione indiretta), come scritto | `atto_del_programma` |
 
-La tabella è un **riassunto indicativo**: le formulazioni giuridiche complete di ciascun ruolo sono nei Trattati (EUR-Lex) e ogni nesso va confermato dai testi applicabili prima dell'uso.
+## Nomi da non confondere (verificare nel testo)
 
-## Organi consultivi e altri organismi (stato da riscontrare)
+Alcune denominazioni si somigliano e indicano soggetti diversi (per esempio le due denominazioni che contengono «Consiglio»; agenzie esecutive e agenzie decentrate). La skill non risolve la somiglianza a memoria: registra il nome come scritto nel testo incollato e, se due testi lo usano in modo diverso, apre una voce in CONFLITTO_FONTI o fa una domanda.
 
-- **Comitato economico e sociale europeo (CESE)** e **Comitato europeo delle regioni (CdR)**: organi consultivi previsti dai Trattati.
-- **Servizio europeo per l'azione esterna (SEAE/EEAS)**: organizzazione guidata dall'Alto rappresentante; rapporto con la Commissione da riscontrare per il periodo.
-- **Banca europea per gli investimenti (BEI)** e **Fondo europeo per gli investimenti (FEI)**: organismi con regolamenti propri; mandato e ruolo da riscontrare con le fonti per il periodo.
+## Nessi da leggere (caselle PROPOSTA)
 
-## Articolazione interna della Commissione
+Per due soggetti del registro senza un nesso letto, la skill può aprire una casella PROPOSTA (`relazione` e `descrizione` null): indica **quale nesso leggere** (per esempio fra un'agenzia e il servizio di riferimento), non quale sia. La casella si chiude solo con il testo che lo dice o con la dichiarazione dell'utente.
 
-- **Collegio dei commissari**: ciascun membro detiene un portafoglio; l'attribuzione dei portafogli è l'asse variabile principale. Fonte: mission letters e organigramma su commission.europa.eu per il periodo in carica.
-- **Direzioni generali (DG) e servizi**: esercitano funzione di preparazione e attuazione dei programmi nei limiti del mandato del collegio; Elenchi aggiornati su pagina "Departments" della Commissione.
-- **Agenzie esecutive**: gestiscono parti dei programmi su delega della Commissione; la base giuridica è il regolamento di fondazione (EUR-Lex). Non presumere che ogni agenzia abbia potere di stipulare contratti di sovvenzione: verificare il singolo mandato documentato.
+## Assi che cambiano nel tempo
 
-## Agenzie e altri organismi dell'Unione
-
-La tassonomia di questi soggetti varia con la base giuridica: riconoscere la categoria usata dai documenti ufficiali del soggetto stesso. Per ciascuno annotare: base giuridica, mandato, DG della Commissione di riferimento e programmi effettivamente gestiti **solo quando documentati**.
-
-## Schema del passaggio istituzione → responsabilità → sovvenzione (da verificare con fonti)
-
-`indirizzo politico (Consiglio europeo / PE) → atto legislativo in vigore (regolamento, da EUR-Lex) → bilancio e QFP → programmazione e gestione (Commissione: DG competente) → attuazione (diretta: DG/agenzia esecutiva; concorrente: autorità nazionali/regionali; indiretta: organismo incaricato) → opportunità per singolo call/topic o avviso (per la specificità: Skill 01–03)`
-
-Ogni elemento e passaggio richiede una fonte specifica. Lo schema non è una prova che qualunque programma UE lo segua analogamente.
+Organigrammi, deleghe, portafogli e denominazioni cambiano: ogni voce letta porta la data del testo (`data_fonte`), e il `periodo` della scheda dice a quale momento si riferisce la domanda. Una pagina senza data resta DA_CONFERMARE, salvo la data di consultazione dichiarata dall'utente.

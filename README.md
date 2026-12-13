@@ -28,7 +28,7 @@ Il catalogo comprende **43 skill: 18 del ciclo principale e 25 specialistiche**,
 
 ### Ciclo principale (18)
 
-1. [`eu-institutional-framework`](eu-institutional-framework/SKILL.md) — Quadro istituzionale UE: istituzioni, DG, agenzie e processi decisionali.
+1. [`eu-institutional-framework`](eu-institutional-framework/SKILL.md) — Scheda dei soggetti istituzionali UE (istituzioni, DG, agenzie, autorità) e dei nessi fra loro solo come letti negli atti e negli organigrammi incollati o nominati dall'utente, con caselle PROPOSTA per i nessi da leggere; nessuna competenza, mandato, base giuridica o importo del QFP a memoria. Validatore formale della scheda.
 2. [`eu-funding-hierarchy`](eu-funding-hierarchy/SKILL.md) — Gerarchia dei fondi: priorità, QFP, programmi, work programme, call e topic.
 3. [`eu-funding-programme-finder`](eu-funding-programme-finder/SKILL.md) — Ricerca dei programmi europei pertinenti agli obiettivi del progetto.
 4. [`eu-funding-call-finder`](eu-funding-call-finder/SKILL.md) — Ricerca e verifica di call e topic, documenti ufficiali, scadenze e rettifiche.
@@ -161,7 +161,7 @@ Dalla radice del pacchetto:
 ```bash
 set -e
 for script in eu-*/scripts/check_skill.py; do python3 "$script"; done
-for script in eu-funding-*/scripts/test_*.py; do [ ! -f "$script" ] || python3 "$script"; done
+for script in eu-*/scripts/test_*.py; do [ ! -f "$script" ] || python3 "$script"; done
 python3 dossier/test_dossier.py
 python3 scripts/check_index.py
 ```
