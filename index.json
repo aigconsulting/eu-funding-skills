@@ -304,10 +304,16 @@
     },
     {
       "name": "eu-funding-policy-alignment",
-      "version": "cbc491ff3ca4",
+      "version": "785427554118",
       "files": [
         "SKILL.md",
-        "scripts/check_skill.py"
+        "references/example-policy-alignment.json",
+        "references/policy-alignment-template.md",
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/test_policy_alignment.py",
+        "scripts/validate_policy_alignment.py",
+        "scripts/validator_common.py"
       ]
     },
     {

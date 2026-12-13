@@ -1,0 +1,155 @@
+{
+  "scheda_version": "1.0",
+  "request_summary": "Registro delle politiche e priorità UE citate nel topic e nella strategia incollati per la proposta CITYCOOL, con i passaggi del progetto che la proposta o l'utente vi collegano; dati inventati.",
+  "outcome": "COMPLETO",
+  "outcome_reason": null,
+  "progetto": {
+    "value": "proposta CITYCOOL sulle alberature urbane contro le isole di calore (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2026-12-12",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "organizzazione": {
+    "value": "Comune di Pianura Esempio, coordinatore della proposta (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2026-12-12",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "politiche": [
+    {
+      "id": "p1",
+      "nome": "European Green Deal",
+      "descrizione": "politica citata nel topic come quadro di riferimento",
+      "testo_letto": "Projects are expected to contribute to the objectives of the European Green Deal and to the EU Adaptation Strategy.",
+      "riferimento_fonte": "sezione Expected Outcome del topic (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "testo del topic incollato dall'utente, versione pubblicata il 2026-10-15 (esempio), sezione Expected Outcome del topic (esempio)",
+      "data_fonte": "2026-10-15",
+      "fonti": []
+    },
+    {
+      "id": "p2",
+      "nome": "strategia dell'UE di adattamento ai cambiamenti climatici",
+      "descrizione": "priorità sull'adattamento delle città come scritta nella strategia",
+      "testo_letto": "La strategia promuove soluzioni basate sulla natura per l'adattamento nelle aree urbane.",
+      "riferimento_fonte": "sezione sull'adattamento sistemico, paragrafo sulle soluzioni basate sulla natura (esempio)",
+      "fonti_ids": [
+        "f3"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "estratto della strategia dell'UE di adattamento ai cambiamenti climatici incollato dall'utente, adottata il 2021-02-24 (esempio), sezione sull'adattamento sistemico, paragrafo sulle soluzioni basate sulla natura (esempio)",
+      "data_fonte": "2021-02-24",
+      "fonti": []
+    }
+  ],
+  "collegamenti": [
+    {
+      "id": "c1",
+      "politica_id": "p1",
+      "sezione": "sezione 2.1",
+      "passaggio": "piantumazione di alberi nei quartieri più esposti al calore, come scritto nella proposta",
+      "testo_letto": "CITYCOOL contributes to the European Green Deal by planting trees in the neighbourhoods most exposed to heat.",
+      "riferimento_fonte": "sezione 2.1 della parte B (esempio)",
+      "fonti_ids": [
+        "f4"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "parte B della proposta CITYCOOL incollata dall'utente, versione del 2026-12-03 (esempio), sezione 2.1 della parte B (esempio)",
+      "data_fonte": "2026-12-03",
+      "fonti": []
+    },
+    {
+      "id": "c2",
+      "politica_id": "p2",
+      "sezione": "work package 3",
+      "passaggio": "le alberature come soluzione basata sulla natura per adattare il quartiere al calore",
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "documenti_ids": [],
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-12: «il work package 3 è la nostra soluzione basata sulla natura per adattare il quartiere al calore»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    }
+  ],
+  "documenti": [],
+  "fonti_da_consultare": [
+    {
+      "id": "f1",
+      "categoria": "call_o_topic",
+      "descrizione": "testo del topic con le politiche citate",
+      "testo_incollato": true,
+      "riferimento_fonte": "sezione Expected Outcome del topic (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "testo del topic incollato dall'utente, versione pubblicata il 2026-10-15 (esempio)",
+      "data_fonte": "2026-10-15",
+      "fonti": []
+    },
+    {
+      "id": "f2",
+      "categoria": "work_programme",
+      "descrizione": "parte del work programme che introduce la destinazione del topic",
+      "testo_incollato": false,
+      "riferimento_fonte": null,
+      "status": "NON_APPLICABILE",
+      "note": "l'utente dichiara nel messaggio del 2026-12-12 che usa solo il topic e la strategia, non il work programme",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "f3",
+      "categoria": "documento_politico",
+      "descrizione": "estratto della strategia dell'UE di adattamento",
+      "testo_incollato": true,
+      "riferimento_fonte": "sezione sull'adattamento sistemico (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "estratto della strategia dell'UE di adattamento ai cambiamenti climatici incollato dall'utente, adottata il 2021-02-24 (esempio)",
+      "data_fonte": "2021-02-24",
+      "fonti": []
+    },
+    {
+      "id": "f4",
+      "categoria": "proposta",
+      "descrizione": "parte B della proposta CITYCOOL",
+      "testo_incollato": true,
+      "riferimento_fonte": "sezione 2.1 della parte B (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "parte B della proposta CITYCOOL incollata dall'utente, versione del 2026-12-03 (esempio)",
+      "data_fonte": "2026-12-03",
+      "fonti": []
+    }
+  ],
+  "questions": [],
+  "rinvii": [],
+  "not_covered": [],
+  "refused": []
+}
