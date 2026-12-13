@@ -1,0 +1,112 @@
+{
+  "scheda_version": "1.0",
+  "request_summary": "Programma Esempio Ricerca nominato dall'utente per un obiettivo di ricerca sui materiali circolari, letto nel regolamento, nel work programme e nella pagina ufficiale incollati; dati inventati.",
+  "outcome": "COMPLETO",
+  "outcome_reason": null,
+  "obiettivo": {
+    "value": "ricerca collaborativa su materiali circolari per l'edilizia (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2027-06-10: «ricerca collaborativa su materiali circolari per l'edilizia»",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "organizzazione": {
+    "value": "organizzazione dell'utente",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2027-06-10: «il nostro centro di ricerca»",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "territorio": {
+    "value": "Italia",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2027-06-10: «siamo in Italia»",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "tipo_di_soggetto": {
+    "value": "centro di ricerca",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2027-06-10: «il nostro centro di ricerca»",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "programmi": [
+    {
+      "id": "p1",
+      "nome": "Programma Esempio Ricerca",
+      "forma_sostegno": "grant",
+      "modalita_gestione": "diretta",
+      "periodo": "2028-2034",
+      "budget": "120 milioni di euro (dotazione indicativa, come scritto)",
+      "descrizione": "programma che sostiene la ricerca collaborativa sui materiali, come scritto nel regolamento",
+      "testo_letto": "Il Programma Esempio Ricerca è attuato in gestione diretta per il periodo 2028-2034 e sostiene la ricerca collaborativa sui materiali mediante sovvenzioni. Dotazione indicativa del programma: 120 milioni di euro (esempio).",
+      "riferimento_fonte": "articolo 3 del regolamento e sezione Dotazione della pagina ufficiale (esempio)",
+      "fonti_ids": [
+        "f1",
+        "f3"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "regolamento del Programma Esempio Ricerca incollato dall'utente, adottato il 2026-02-20 (esempio), articolo 3; pagina ufficiale del Programma Esempio Ricerca incollata dall'utente, aggiornata il 2026-12-01 (esempio), sezione Dotazione",
+      "data_fonte": "2026-12-01",
+      "fonti": []
+    }
+  ],
+  "documenti": [],
+  "fonti_da_consultare": [
+    {
+      "id": "f1",
+      "categoria": "atto_del_programma",
+      "descrizione": "regolamento del Programma Esempio Ricerca",
+      "testo_incollato": true,
+      "riferimento_fonte": "articolo 3 del regolamento (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "regolamento del Programma Esempio Ricerca incollato dall'utente, adottato il 2026-02-20 (esempio)",
+      "data_fonte": "2026-02-20",
+      "fonti": []
+    },
+    {
+      "id": "f2",
+      "categoria": "work_programme_o_documento_di_attuazione",
+      "descrizione": "work programme 2027 del programma",
+      "testo_incollato": true,
+      "riferimento_fonte": "sezione 1 del work programme (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "work programme 2027 del Programma Esempio Ricerca incollato dall'utente, versione del 2026-11-05 (esempio)",
+      "data_fonte": "2026-11-05",
+      "fonti": []
+    },
+    {
+      "id": "f3",
+      "categoria": "pagina_ufficiale",
+      "descrizione": "pagina ufficiale del Programma Esempio Ricerca",
+      "testo_incollato": true,
+      "riferimento_fonte": "sezione Dotazione della pagina ufficiale (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "pagina ufficiale del Programma Esempio Ricerca incollata dall'utente, aggiornata il 2026-12-01 (esempio)",
+      "data_fonte": "2026-12-01",
+      "fonti": []
+    }
+  ],
+  "questions": [],
+  "rinvii": [],
+  "not_covered": [],
+  "refused": []
+}

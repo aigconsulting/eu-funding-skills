@@ -1,31 +1,28 @@
-# Mappa iniziale per lo screening di programmi/fondi/strumenti
+# Che cosa leggere in un testo di programma
 
-**Uso**: tabella di orientamento, **non** di eleggibilità e non di disponibilità di call. I nomi sono corridoi di ricerca, non promesse di finanziamento. Il contenuto va verificato sulla pagina ufficiale vigente e sulla linea pertinente.
+Struttura di metodo, **non** mappa dei programmi: questo file non elenca programmi, non dice quale programma copre quale bisogno e non sostituisce la lettura dei testi. Un programma entra nel registro solo se l'utente lo nomina (DICHIARATO, aperto finché non si legge) o se si legge in un testo incollato e datato (VERIFICATO). La skill non apre voci per analogia con un programma noto.
 
-| Bisogno / attività | Programma, fondo o strumento da esaminare | Chiave di distinzione e avvertenza |
+## Campi del registro e dove si leggono di solito
+
+| Campo | Che cosa cercare nel testo incollato | Se non si legge |
 | --- | --- | --- |
-| Ricerca scientifica, ricerca e sviluppo, innovazione tecnologica | Horizon Europe | Richiede inquadramento in pilastri, cluster o azioni specifiche; nessun progetto è finanziabile solo perché «innovativo» |
-| Sviluppo e scalabilità di innovazioni ad alto rischio in ambito EIC | Strumenti EIC in Horizon Europe | EIC Accelerator non è un programma QFP separato; combinazioni e criteri dipendono dallo strumento e dalla call |
-| Capacità digitali, deployment e adozione di tecnologie strategiche | Digital Europe Programme | Distinguere dalle attività di ricerca finanziate da Horizon; verificare programmi di lavoro e condizioni |
-| PMI, competitività e mercato unico | Single Market Programme | Alcune iniziative agiscono attraverso reti/intermediari, non necessariamente mediante grant diretti alla singola impresa |
-| Prestiti, garanzie e capitale a supporto degli investimenti | InvestEU | Strumento di investimento, non assumere sovvenzione diretta; localizzare partner e prodotto finanziario |
-| Infrastrutture transeuropee trasporti/energia/digitale | Connecting Europe Facility (CEF) | Infrastrutture e condizioni settoriali; non equiparare a digitalizzazione aziendale generica |
-| Ambiente, natura, clima, transizione energetica | LIFE | Verificare sottoprogramma e tipologia d'azione; possibile differenza fra policy e azione finanziabile |
-| Progetti educativi, mobilità, cooperazione formativa | Erasmus+ | Canali e agenzie variano per azione; non tutte le misure sono centralizzate |
-| Cultura e audiovisivo | Creative Europe | Verificare strand, tipo di organizzazione e cooperazione richiesta |
-| Salute e sistemi sanitari | EU4Health | Verificare natura dell'intervento e attore di attuazione |
-| Sviluppo territoriale, innovazione e investimenti regionali | FESR / ERDF | Cercare programma nazionale/regionale e Autorità di gestione: il fondo UE non è la call |
-| Occupazione, competenze, inclusione sociale | FSE+ / ESF+ | Dipende dall'assetto di attuazione; non tutti i canali passano dal Funding & Tenders Portal |
-| Sviluppo rurale, agricoltura | PAC / EAFRD e altri strumenti pertinenti | Richiede identificazione di piani e attuazioni territoriali, senza applicare la struttura Horizon |
-| Investimenti e riforme nazionali con sostegno RRF | Recovery and Resilience Facility / piani nazionali | Distinguere il dispositivo UE dalle singole misure nazionali e dal loro calendario |
-| Cooperazione territoriale transfrontaliera e transnazionale | Interreg, nell'ambito della politica di coesione | Verificare il programma territoriale specifico e le sue call |
+| `nome` | denominazione del programma, fondo o strumento come scritta nell'atto o nella pagina | nome come detto dall'utente (DICHIARATO), mai completato o tradotto a memoria |
+| `forma_sostegno` | la forma scritta del sostegno: sovvenzioni (`grant`), prestiti, garanzie, equity, premi, appalti (`appalto`), più forme (`misto`) | `null`: la forma non si deduce dal nome né dal tipo di programma |
+| `modalita_gestione` | articolo o sezione che dice chi attua il programma: Commissione o agenzia (`diretta`), Stati membri e autorità di gestione (`concorrente`), organismi o intermediari incaricati (`indiretta`) | `null`; lo stesso programma può avere linee con modalità diverse: si registra la linea letta |
+| `periodo` | periodo di programmazione o di applicazione come scritto | `null` |
+| `budget` | dotazione o importo come scritto, con l'unità del testo | `null`: nessun importo a memoria |
+| `descrizione` | una frase neutra su ciò che il testo dice che il programma sostiene, con «come scritto» | `null` |
 
-## Come usare la mappa
+## Domande di metodo prima di cercare le call
 
-1. Selezionare **solo** voci per cui lo scopo dell'intervento ha un nesso spiegabile e verificabile.
-2. Aprire il sito del programma e determinare l'**azione/linea effettiva** coerente con il bisogno.
-3. Segnalare come ipotesi tutto ciò che richiede ancora analisi della call, del topic o del programma regionale.
-4. Non equiparare strumenti di credito, fondi UE, schemi gestiti dagli Stati e inviti a presentare proposte.
-5. Se la categoria non è rappresentata, consultare l'elenco completo ufficiale UE: questa mappa non è esaustiva.
+1. Il testo incollato è l'atto del programma, un work programme o una pagina ufficiale? Ciascuno è una categoria di `fonti_da_consultare`, con la sua data.
+2. Il programma nominato dall'utente ha un testo incollato? Se no, la voce resta DICHIARATO e una domanda chiede il testo.
+3. Due testi dicono cose diverse su forma, modalità, periodo o budget? La voce è in CONFLITTO_FONTI e una domanda chiede quale testo fa fede.
+4. Il testo parla di un programma nazionale o regionale che attua un fondo? Si registra come letto; la collocazione nella catena è un rinvio a `eu-funding-hierarchy`.
 
-Fonte di avvio: https://commission.europa.eu/funding-and-tenders/find-funding/eu-funding-programmes_en
+## Cosa non entra nel registro
+
+- Programmi non nominati né letti, anche se noti per esperienza.
+- Ordinamenti, graduatorie, shortlist o «priorità di approfondimento».
+- Giudizi di coerenza fra programma e obiettivo, di ammissibilità dell'organizzazione, di apertura di call.
+- Importi, periodi o scadenze non scritti nel testo incollato né detti dall'utente.

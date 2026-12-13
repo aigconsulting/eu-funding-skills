@@ -375,13 +375,18 @@
     },
     {
       "name": "eu-funding-programme-finder",
-      "version": "f7f1b8c73305",
+      "version": "6daa658caff7",
       "files": [
         "SKILL.md",
+        "references/example-programme-finder.json",
         "references/official-sources.md",
-        "references/output-template.md",
+        "references/programme-finder-template.md",
         "references/programme-map.md",
-        "scripts/check_skill.py"
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/test_programme_finder.py",
+        "scripts/validate_programme_finder.py",
+        "scripts/validator_common.py"
       ]
     },
     {
