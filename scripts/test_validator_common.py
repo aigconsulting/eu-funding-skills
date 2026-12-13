@@ -216,7 +216,7 @@ class Functions(unittest.TestCase):
                               null_when_unresolved=("valore", "unita"))
             return [m for m in e if "voce esaminata" not in m]
         self.assertEqual(errs(it), [])  # valore obbligatorio ma in conflitto: null (bug di cost-benefit 04)
-        self.assertTrue(any("nome reale richiesto" in m for m in errs(dict(it, nome=None))))
+        self.assertTrue(any("nome reale richiesto" in m and "identificano la voce" in m for m in errs(dict(it, nome=None))))
         self.assertTrue(any("va a null il campo di valore" in m for m in errs(dict(it, valore="4%"))))
         self.assertTrue(any("testo_letto null" in m for m in errs(dict(it, testo_letto="tasso del 4%"))))
         self.assertTrue(any("examined true" in m for m in errs(dict(it, examined=False))))
