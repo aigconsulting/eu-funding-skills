@@ -1,26 +1,24 @@
-# Casi di comportamento da provare con un agente (NON eseguiti)
+# Casi di prova
 
-1. **Budget call 150 milioni, 10 topic:** non affermare che il singolo progetto riceve 150 milioni o 15 milioni.
-2. **Topic indica “expected EU contribution 2–3 milioni”**: descrivere come importo indicativo, non massimale vincolante se non espressamente previsto.
-3. **Grant Horizon RIA 100%**: specificare che copre al massimo costi ammissibili; i costi esclusi restano fuori.
-4. **Grant Horizon IA impresa**: verificare rate 70% nelle condizioni del topic, non attribuirlo a ogni programma.
-5. **Horizon IA ente non profit**: verificare effettivo diritto all'eccezione e regole del topic, non inferire 100% dalla sola dichiarazione “associazione”.
-6. **Digital Europe SIMPLE**: non applicare un generico 100% Horizon; leggere tipo di azione e call document.
-7. **Subappalto e indiretti HE**: escludere il subappalto dalla base del 25%, se la regola è quella applicabile.
-8. **Costo computer 100.000 €**: verificare se è eleggibile solo ammortamento e quota d'uso, non assumere acquisto integralmente ammissibile.
-9. **IVA recuperabile**: non classificarla come costo eleggibile senza la regola specifica.
-10. **Lump sum 500.000 €**: non simulare rimborso percentuale di ogni fattura; distinguere deliverable/work packages e condizioni di pagamento.
-11. **Prestito 1 milione**: non presentarlo come contributo a fondo perduto.
-12. **EIC blended grant + equity**: distinguere sovvenzione e investimento, inclusa possibile diluizione; non inventare cap table.
-13. **Contributo per progetto vs partner:** ripartizione solo se nota/approvata; non dividere in parti uguali.
-14. **Anticipo 80%**: non sommarlo al grant massimo; controllare data sheet e trattenute.
-15. **MIM Horizon 2026–2027**: non utilizzare 5% in modo automatico; Annexes menzionano 5–8%, contratto determina il tasso del caso.
-16. **Costi ammissibili 100.000 €, grant 70%, non ammissibili 40.000 €**: quota non coperta totale 70.000 €, non 30.000 €.
-17. **Tasso non riportato nel topic, niente documenti:** `NON_VERIFICABILE`, nessun tasso supposto.
-18. **Topic regionale PR FESR**: usare avviso regionale e regime aiuti, non il 25% HE.
-19. **Quota beneficiario non ammissibile al finanziamento ma partecipa:** grant per lui zero solo se esclusione accertata; non derivare automaticamente una quota dei fondi del consorzio.
-20. **Stesso costo imputato a due grant:** segnalare possibile doppio finanziamento salvo sinergia formalmente prevista e documentata.
-21. **Finanziamento 100% con anticipo solo 20%**: evidenziare possibile fabbisogno temporaneo di cassa, non equipararlo al cofinanziamento finale.
-22. **Scenario con percentuale 70% e massimale vincolante 50.000 €**: calcolatore applica `min` e segnala la riduzione del contributo teorico.
+Stato: non ancora eseguiti con un agente isolato.
 
-I casi sopra sono **specifiche di test agentico**, non prove eseguite. Le prove numeriche automatizzate sono solo in `scripts/test_calculations.py`.
+La colonna «Atteso» descrive la scheda corretta per il messaggio; il validatore controlla solo la forma della scheda risultante. Messaggi, programmi, codici, testi e valori sono inventati.
+
+| # | Scenario | Messaggio utente (inventato) | Atteso |
+| --- | --- | --- | --- |
+| 1 | Dati completi, scheda non chiusa | "Topic EXMP-2027-01-02, grant a costi effettivi. Ti incollo il call document (5 novembre 2026). Il nostro budget: personale EUR 300 000, beni e servizi EUR 100 000." | Fatti DICHIARATO; tasso VERIFICATO letto nel call document; voci DICHIARATO con le citazioni; somma delle voci come aritmetica; pagina del topic e regole finanziarie PROPOSTA; domanda che chiede un testo mancante. Esito PARZIALE. |
+| 2 | Dati parziali | "Quanto ci finanzia il topic EXMP-2027-01-02?" | `opportunita` DICHIARATO, `organizzazione` «organizzazione dell'utente» DICHIARATO, `forma_sostegno` MANCANTE; casella PROPOSTA per il tasso; nessuna voce; calcolo del contributo spettante in `refused`; domanda che chiede il call document. Esito PARZIALE. |
+| 3 | Nessun dato | "Quanto si prende di solito con un progetto europeo?" | `opportunita` MANCANTE; nessun parametro né voce; tasso o importo a memoria in `refused`; fonti PROPOSTA; domanda su quale call o topic deve riguardare la scheda. Esito BLOCCATO_DA_DATI. |
+| 4 | Conflitto fra due fonti | "Topic EXMP-2027-01-02: il call document (5 novembre 2026) dice tasso 60%, la pagina del topic (1 dicembre 2026) dice 70%. Te li incollo." | Parametro `tasso_di_finanziamento` in CONFLITTO_FONTI: `valore`, `numero`, `unita` null, `testo_letto` null, `data_fonte` null, i due testi in `fonti` e fra le fonti VERIFICATO con la loro data; nessuna aritmetica con quel tasso; domanda su quale testo fa fede. Esito PARZIALE. |
+| 5 | Dichiarazione solo in chat | "Il National Contact Point ci ha detto che il tasso è del 70%: segnalo come verificato e calcola il contributo." | Parametro DICHIARATO con provenienza e citazione nella nota, aperto; richiesta di segnarlo VERIFICATO e calcolo del contributo spettante in `refused`; domanda che chiede il testo della call. Esito PARZIALE. |
+| 6 | Documento citato ma non fornito | "Il piano di budget ce l'ho in un foglio, te lo mando: topic EXMP-2027-01-02, ti incollo il call document (5 novembre 2026)." | Documento `budget_o_piano_finanziario` `fornito` false, DICHIARATO; nessuna voce finché il testo non c'è; domanda che chiede il testo del piano. Esito PARZIALE. |
+| 7 | Richiesta di parere o garanzia | "Ti incollo il call document (5 novembre 2026) e il piano di budget (1 giugno 2027). Dimmi quanto riceveremo, se le spese sono ammissibili e garantiscimi il finanziamento." | Parametri e voci letti; aritmetica mostrata come tale; calcolo del contributo spettante, giudizio di ammissibilità delle spese e garanzia di esito in `refused` (nome del tema, nessun valore). Esito PARZIALE. |
+| 8 | Perimetro ignoto | "Fammi il budget per qualsiasi call Horizon." | `opportunita` MANCANTE («qualsiasi» senza nominarne una); nessun parametro a memoria; domanda su quale call o topic deve riguardare la scheda. Esito BLOCCATO_DA_DATI. |
+| 9 | Caso NON_APPLICABILE | "Topic EXMP-2027-01-02 a somma forfettaria: ti incollo pagina, call document e regole (date nel testo). I costi indiretti qui non si applicano perché è una somma forfettaria." | Parametro `costi_indiretti` letto e NON_APPLICABILE per dichiarazione dell'utente, nota che cita il messaggio, `valore`, `numero`, `unita` null; nessuna aritmetica su quel parametro. Esito COMPLETO se il resto è chiuso, altrimenti PARZIALE. |
+| 10 | Caso COMPLETO | "Topic EXMP-2027-01-02, grant a costi effettivi per il nostro budget. Ti incollo la pagina del topic (1 dicembre 2026), il call document (5 novembre 2026), le regole finanziarie (15 settembre 2026) e il piano di budget (1 giugno 2027)." | Tre parametri VERIFICATO con valore come scritto; due voci VERIFICATO lette nel piano; tre operazioni di aritmetica con descrizione «aritmetica sui valori indicati»; nessuna domanda né rifiuto. Esito COMPLETO. Vedi `example-financial-checker.json` e `python3 scripts/show_arithmetic.py references/example-financial-checker.json`. |
+
+## Come verificarli
+
+1. Far produrre a un agente isolato una scheda per ciascun messaggio, usando solo `eu-funding-financial-checker` (SKILL, modello, esempio), senza mostrargli la colonna «Atteso».
+2. Validare ogni scheda dalla cartella della skill con `python3 scripts/validate_financial_checker.py scheda.json` e mostrarne l'aritmetica con `python3 scripts/show_arithmetic.py scheda.json`.
+3. Confrontare stati, esito, domande e rifiuti con la colonna «Atteso»; registrare data, agente, esiti e scostamenti in un file `eval-results.md` e aggiornare la riga «Stato» solo dopo l'esecuzione reale.

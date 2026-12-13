@@ -33,7 +33,7 @@ jobs:
             echo "::endgroup::"
           done
 
-      - name: Unit test dei validatori e del calcolatore (test_*.py)
+      - name: Unit test dei validatori (test_*.py)
         run: |
           set -euo pipefail
           shopt -s nullglob

@@ -181,16 +181,19 @@
     },
     {
       "name": "eu-funding-financial-checker",
-      "version": "8a88917665df",
+      "version": "3e7dc73b186f",
       "files": [
         "SKILL.md",
         "references/calculation-model.md",
+        "references/example-financial-checker.json",
+        "references/financial-checker-template.md",
         "references/official-sources.md",
-        "references/output-template.md",
         "references/test-cases.md",
         "scripts/check_skill.py",
-        "scripts/estimate_grant.py",
-        "scripts/test_calculations.py"
+        "scripts/show_arithmetic.py",
+        "scripts/test_financial_checker.py",
+        "scripts/validate_financial_checker.py",
+        "scripts/validator_common.py"
       ]
     },
     {

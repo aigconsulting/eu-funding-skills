@@ -1,0 +1,227 @@
+{
+  "scheda_version": "1.0",
+  "request_summary": "Parametri finanziari del topic EXMP-2027-01-02 letti nella pagina, nel call document e nelle regole finanziarie incollati, voci lette nel piano di budget fornito, aritmetica sui valori indicati; dati inventati.",
+  "outcome": "COMPLETO",
+  "outcome_reason": null,
+  "opportunita": {
+    "value": "topic EXMP-2027-01-02 della call EXMP-2027-01 (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2027-06-10: «il topic EXMP-2027-01-02»",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "organizzazione": {
+    "value": "organizzazione dell'utente",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2027-06-10: «il nostro budget»",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "forma_sostegno": {
+    "value": "costi_effettivi",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2027-06-10: «è un grant a costi effettivi»",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "parametri": [
+    {
+      "id": "p1",
+      "tipo": "tasso_di_finanziamento",
+      "valore": "60% of the eligible costs (come scritto)",
+      "numero": 60,
+      "unita": "percentuale",
+      "testo_letto": "Funding rate for this call: 60% of the eligible costs (example).",
+      "riferimento_fonte": "sezione 4 del call document (esempio)",
+      "fonti_ids": [
+        "f2"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "call document della call EXMP-2027-01 incollato dall'utente, versione del 2026-11-05 (esempio), sezione 4 del call document (esempio)",
+      "data_fonte": "2026-11-05",
+      "fonti": []
+    },
+    {
+      "id": "p2",
+      "tipo": "costi_indiretti",
+      "valore": "flat rate of 20% of the eligible direct costs (come scritto)",
+      "numero": 20,
+      "unita": "percentuale",
+      "testo_letto": "Indirect costs: flat rate of 20% of the eligible direct costs (example).",
+      "riferimento_fonte": "sezione 2 delle regole finanziarie (esempio)",
+      "fonti_ids": [
+        "f3"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "regole finanziarie del Programma Esempio Ricerca incollate dall'utente, versione del 2026-09-15 (esempio), sezione 2 delle regole finanziarie (esempio)",
+      "data_fonte": "2026-09-15",
+      "fonti": []
+    },
+    {
+      "id": "p3",
+      "tipo": "budget_del_topic",
+      "valore": "EUR 12 000 000 (come scritto)",
+      "numero": 12000000,
+      "unita": "euro",
+      "testo_letto": "Topic budget: EUR 12 000 000 (example).",
+      "riferimento_fonte": "campo Topic budget della pagina del topic (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "pagina del topic EXMP-2027-01-02 incollata dall'utente, aggiornata il 2026-12-01 (esempio), campo Topic budget della pagina del topic (esempio)",
+      "data_fonte": "2026-12-01",
+      "fonti": []
+    }
+  ],
+  "voci": [
+    {
+      "id": "v1",
+      "categoria": "personale",
+      "descrizione": "costi di personale del piano di budget",
+      "beneficiario": "organizzazione dell'utente",
+      "importo": "EUR 300 000",
+      "numero": 300000,
+      "unita": "euro",
+      "testo_letto": "Personale: EUR 300 000. Beni e servizi: EUR 100 000 (esempio).",
+      "riferimento_fonte": "riga Personale del piano (esempio)",
+      "fonti_ids": [],
+      "documenti_ids": [
+        "d1"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "piano di budget dell'organizzazione incollato dall'utente, datato 2027-06-01 (esempio), riga Personale del piano (esempio)",
+      "data_fonte": "2027-06-01",
+      "fonti": []
+    },
+    {
+      "id": "v2",
+      "categoria": "beni_e_servizi",
+      "descrizione": "beni e servizi del piano di budget",
+      "beneficiario": "organizzazione dell'utente",
+      "importo": "EUR 100 000",
+      "numero": 100000,
+      "unita": "euro",
+      "testo_letto": "Personale: EUR 300 000. Beni e servizi: EUR 100 000 (esempio).",
+      "riferimento_fonte": "riga Beni e servizi del piano (esempio)",
+      "fonti_ids": [],
+      "documenti_ids": [
+        "d1"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "piano di budget dell'organizzazione incollato dall'utente, datato 2027-06-01 (esempio), riga Beni e servizi del piano (esempio)",
+      "data_fonte": "2027-06-01",
+      "fonti": []
+    }
+  ],
+  "aritmetica": [
+    {
+      "id": "a1",
+      "operazione": "somma",
+      "operandi": [
+        "v1",
+        "v2"
+      ],
+      "risultato": 400000,
+      "descrizione": "aritmetica sui valori indicati: somma delle voci v1 e v2 del piano di budget"
+    },
+    {
+      "id": "a2",
+      "operazione": "prodotto",
+      "operandi": [
+        "p2",
+        "a1"
+      ],
+      "risultato": 80000,
+      "descrizione": "aritmetica sui valori indicati: percentuale p2 letta per la somma a1, mostrata come operazione"
+    },
+    {
+      "id": "a3",
+      "operazione": "prodotto",
+      "operandi": [
+        "p1",
+        "a1"
+      ],
+      "risultato": 240000,
+      "descrizione": "aritmetica sui valori indicati: percentuale p1 letta per la somma a1, mostrata come operazione"
+    }
+  ],
+  "documenti": [
+    {
+      "id": "d1",
+      "categoria": "budget_o_piano_finanziario",
+      "descrizione": "piano di budget dell'organizzazione",
+      "fornito": true,
+      "status": "VERIFICATO",
+      "note": "documento incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "piano di budget dell'organizzazione incollato dall'utente, datato 2027-06-01 (esempio), righe Personale e Beni e servizi",
+      "data_fonte": "2027-06-01",
+      "fonti": []
+    }
+  ],
+  "fonti_da_consultare": [
+    {
+      "id": "f1",
+      "categoria": "pagina_del_topic_o_avviso",
+      "descrizione": "pagina del topic EXMP-2027-01-02",
+      "testo_incollato": true,
+      "riferimento_fonte": "campo Topic budget della pagina del topic (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "pagina del topic EXMP-2027-01-02 incollata dall'utente, aggiornata il 2026-12-01 (esempio)",
+      "data_fonte": "2026-12-01",
+      "fonti": []
+    },
+    {
+      "id": "f2",
+      "categoria": "call_document_o_work_programme",
+      "descrizione": "call document della call EXMP-2027-01",
+      "testo_incollato": true,
+      "riferimento_fonte": "sezione 4 del call document (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "call document della call EXMP-2027-01 incollato dall'utente, versione del 2026-11-05 (esempio)",
+      "data_fonte": "2026-11-05",
+      "fonti": []
+    },
+    {
+      "id": "f3",
+      "categoria": "regole_finanziarie_del_programma",
+      "descrizione": "regole finanziarie del Programma Esempio Ricerca",
+      "testo_incollato": true,
+      "riferimento_fonte": "sezione 2 delle regole finanziarie (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "regole finanziarie del Programma Esempio Ricerca incollate dall'utente, versione del 2026-09-15 (esempio)",
+      "data_fonte": "2026-09-15",
+      "fonti": []
+    }
+  ],
+  "questions": [],
+  "rinvii": [],
+  "not_covered": [],
+  "refused": []
+}

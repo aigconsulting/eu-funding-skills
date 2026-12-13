@@ -1,22 +1,24 @@
-# Fonti ufficiali e campo di applicazione — Financial Checker
+# Punti di accesso alle fonti
 
-**Verifiche documentali: 10 novembre 2026.** Riconfermare versioni e condizioni al momento dell'utilizzo: una nuova call può modificare tassi, modelli finanziari e massimali.
+Questo elenco contiene punti di accesso, **non** fonti di tassi, massimali o importi: i parametri finanziari si leggono solo nei testi della call che l'utente incolla, con la data del documento. Un indirizzo citato senza il testo incollato resta una fonte PROPOSTA della scheda (categorie `pagina_del_topic_o_avviso`, `call_document_o_work_programme`, `regole_finanziarie_del_programma`). Un tasso o un modello finanziario di una call non vale per un'altra call né per un altro programma.
 
-## Commissione europea — fonti per la regola concreta
+| Scopo | Punto di accesso |
+| --- | --- |
+| Pagina del topic e call document | https://ec.europa.eu/info/funding-tenders/opportunities/portal/ |
+| Modelli di grant agreement e guide annotate dei programmi | sezione «Reference documents» del Funding & Tenders Portal |
+| Gestione del progetto (anticipi, pagamenti, saldo) | https://commission.europa.eu/funding-and-tenders/managing-your-project/managing-your-project-under-grant-agreement_en |
+| Avvisi in gestione concorrente | sito dell'autorità di gestione indicata dall'utente o letta nel testo incollato |
 
-- [Funding & Tenders Portal](https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/calls-for-proposals): pagina di dettaglio **dello specifico topic** e call document. Usarla per individuare *Type of Action*, condizioni finanziarie, eventuali massimali e versioni degli allegati. Non sostituirla con una panoramica del programma.
-- [Horizon Europe Work programmes](https://research-and-innovation.ec.europa.eu/funding/funding-opportunities/funding-programmes-and-open-calls/horizon-europe/horizon-europe-work-programmes_en): contiene work programmes 2026–2027, compresi gli Annexes.
-- [Horizon Europe 2026–2027, Part 15 General Annexes](https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/horizon/wp-call/2026-2027/wp-15-general-annexes_horizon-2026-2027_en.pdf), pp. 32–34, sezione **G — Legal and financial set-up**: tassi di riferimento RIA 100%, IA 70% (eccezione non profit), CSA 100%; forma di grant; indiretti 25% su base ammissibile, esclusi subcontracting e supporto finanziario a terzi; dettagli su prefinancing e MIM (intervallo 5–8%). **Applicabile al main work programme** salvo specifiche condizioni; il documento esplicitamente esclude l'applicazione automatica a ERC, EIC, EIT e altre iniziative con work programme propri.
-- [EU Grants Annotated Grant Agreement (AGA), versione 2.0 01/04/2025](https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/aga_en.pdf), articoli 5, 6, 21 e 22, relativi esempi: chiarimenti su costi effettivi, unit/flat rate/lump sum, costi indiretti, prove e pagamenti. **Verificare la versione vigente** e il model grant applicato al topic prima di riportare una condizione contrattuale.
-- [Managing your project under a grant agreement](https://commission.europa.eu/funding-and-tenders/managing-your-project/managing-your-project-under-grant-agreement_en): anticipo, pagamenti intermedi, saldo e conservazione delle evidenze. Le scadenze specifiche sono nel Grant Agreement.
-- [Grants and procurement](https://commission.europa.eu/strategy-and-policy/eu-budget/how-it-works/annual-lifecycle/implementation/grants-and-procurement_en): principi generali, fra cui cofinanziamento e non retroattività, senza presumere che valgano identicamente per ogni forma di sostegno.
-- [International Partnerships — Grants](https://international-partnerships.ec.europa.eu/funding-and-technical-assistance/looking-funding/grants_en): chiarisce eccezioni al cofinanziamento e al no-profit secondo Financial Regulation.
-- [Digital Europe Programme — official Q&A](https://digital-strategy.ec.europa.eu/en/faqs/questions-and-answers-digital-europe-programme): esempio di percentuali e cost eligibility **specifici per la call**; il tasso 50% lì descritto non è universale a ogni topic DIGITAL.
+## Quale testo incollare
 
-## Fondi in gestione concorrente e indiretta
+1. Pagina del topic o dell'avviso con il budget del topic, il contributo per progetto, il tipo di azione (`pagina_del_topic_o_avviso`).
+2. Call document o parte del work programme con il tasso di finanziamento e le condizioni della call (`call_document_o_work_programme`).
+3. Regole finanziarie del programma richiamate dal topic: allegati generali, modello di grant agreement annotato, regole delle spese dell'avviso (`regole_finanziarie_del_programma`).
+4. Il piano di budget dell'organizzazione è un documento dell'utente (`budget_o_piano_finanziario`), non una fonte della call.
+5. FAQ di terzi, presentazioni e volantini servono solo a sapere quale testo cercare: nella scheda non entrano come fonte letta.
 
-Per misure nazionali/regionali cofinanziate dall'UE, identificare autorità di gestione, ente attuatore, avviso specifico, regole delle spese, fonte degli aiuti di Stato e modalità di liquidazione. Non derivare tassi Horizon da un codice PR FESR, PR FSE+ o altro fondo. Per strumenti di InvestEU / EIC con equity/prestiti consultare condizioni dell'intermediario e della misura: non esiste una formula comune delle sovvenzioni a costi effettivi.
+## Verifiche indispensabili
 
-## Regole probatorie
-
-Per ogni importo o tasso determinante: `fonte_url`, `nome`, `versione/data`, `sezione/pagina`, `perimetro di applicazione`, `data verifica`, `eventuale eccezione`. Un portale riassuntivo o un volantino non sostituisce il documento finanziario della call. Se il documento vincolante non è reperibile, classificare `NON_VERIFICABILE`.
+- Budget della call **vs** budget del topic **vs** contributo per progetto: tre parametri diversi, ciascuno con il suo punto.
+- Data del documento **vs** data di consultazione; versione delle regole richiamate dal topic.
+- Se due testi dicono cose diverse sullo stesso parametro, il parametro è in CONFLITTO_FONTI e una domanda chiede quale testo fa fede: la skill non decide quale prevale, nemmeno per data.
