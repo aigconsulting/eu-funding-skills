@@ -472,9 +472,16 @@
     },
     {
       "name": "eu-funding-sustainability-planner",
-      "version": "36a42b082953",
+      "version": "4672bf46ebcf",
       "files": [
-        "SKILL.md"
+        "SKILL.md",
+        "references/example-sustainability-planner.json",
+        "references/sustainability-planner-template.md",
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/test_sustainability_planner.py",
+        "scripts/validate_sustainability_planner.py",
+        "scripts/validator_common.py"
       ]
     },
     {

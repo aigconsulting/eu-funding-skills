@@ -1,0 +1,133 @@
+{
+  "scheda_version": "1.0",
+  "request_summary": "Misure di sostenibilità dopo il progetto AQUAVALLE come lette nella bozza di proposta e nella delibera incollate e come dichiarate dall'utente; dati inventati.",
+  "outcome": "COMPLETO",
+  "outcome_reason": null,
+  "progetto": {
+    "value": "proposta AQUAVALLE sul topic indicato dall'utente (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2026-12-10",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "organizzazione": {
+    "value": "Consorzio irriguo Valle Serena, coordinatore della proposta (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2026-12-10",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "misure": [
+    {
+      "id": "m1",
+      "dimensione": "finanziaria",
+      "descrizione": "manutenzione dei canali rivestiti a carico del bilancio ordinario del consorzio",
+      "risultato_o_asset": "canali rivestiti del distretto nord",
+      "responsabile": "Consorzio irriguo Valle Serena",
+      "periodo": "dopo M36",
+      "fonte_di_finanziamento": "contributi irrigui dei consorziati, come dichiarati dall'utente",
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "documenti_ids": [],
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-10: «dopo M36 la manutenzione dei canali la paghiamo con il bilancio ordinario, cioè con i contributi irrigui dei consorziati»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "m2",
+      "dimensione": "istituzionale",
+      "descrizione": "monitoraggio delle perdite inserito nel piano di gestione del consorzio",
+      "risultato_o_asset": "metodo di monitoraggio delle perdite",
+      "responsabile": "consiglio di amministrazione del consorzio",
+      "periodo": "dalla conclusione del progetto",
+      "fonte_di_finanziamento": null,
+      "testo_letto": "Il consiglio di amministrazione delibera di inserire il monitoraggio delle perdite nel piano di gestione del consorzio a partire dalla conclusione del progetto.",
+      "riferimento_fonte": "dispositivo della delibera, primo punto (esempio)",
+      "fonti_ids": [],
+      "documenti_ids": [
+        "d1"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nella delibera incollata, come scritto",
+      "examined": true,
+      "source_ref": "delibera del consiglio di amministrazione del consorzio incollata dall'utente, approvata il 2026-11-25 (esempio), dispositivo, primo punto",
+      "data_fonte": "2026-11-25",
+      "fonti": []
+    },
+    {
+      "id": "m3",
+      "dimensione": "tecnica",
+      "descrizione": "formazione del personale tecnico del consorzio sulla manutenzione dei rivestimenti",
+      "risultato_o_asset": "competenze di manutenzione dei rivestimenti",
+      "responsabile": null,
+      "periodo": "M33-M36",
+      "fonte_di_finanziamento": null,
+      "testo_letto": "T2.4: training of the consortium technical staff on lining maintenance (M33-M36).",
+      "riferimento_fonte": "sezione 3.1, descrizione del WP2 (esempio)",
+      "fonti_ids": [
+        "f2"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nella bozza di proposta incollata, come scritto",
+      "examined": true,
+      "source_ref": "bozza della parte B della proposta incollata dall'utente, versione del 2026-11-30 (esempio), sezione 3.1",
+      "data_fonte": "2026-11-30",
+      "fonti": []
+    }
+  ],
+  "documenti": [
+    {
+      "id": "d1",
+      "categoria": "delibera_o_atto",
+      "descrizione": "delibera del consiglio di amministrazione del consorzio sul piano di gestione",
+      "fornito": true,
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "delibera del consiglio di amministrazione del consorzio incollata dall'utente, approvata il 2026-11-25 (esempio)",
+      "data_fonte": "2026-11-25",
+      "fonti": []
+    }
+  ],
+  "fonti_da_consultare": [
+    {
+      "id": "f1",
+      "categoria": "call_o_topic",
+      "descrizione": "testo del topic del work programme, con le indicazioni sull'uso dei risultati dopo il progetto",
+      "testo_incollato": true,
+      "riferimento_fonte": "sezione Scope del topic (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "testo del topic incollato dall'utente, work programme pubblicato il 2026-05-20 (esempio)",
+      "data_fonte": "2026-05-20",
+      "fonti": []
+    },
+    {
+      "id": "f2",
+      "categoria": "proposta",
+      "descrizione": "bozza della parte B della proposta, sezioni su impatto e piano di lavoro",
+      "testo_incollato": true,
+      "riferimento_fonte": "sezione 3.1 della bozza di proposta (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "bozza della parte B della proposta incollata dall'utente, versione del 2026-11-30 (esempio)",
+      "data_fonte": "2026-11-30",
+      "fonti": []
+    }
+  ],
+  "questions": [],
+  "rinvii": [],
+  "not_covered": [],
+  "refused": []
+}
