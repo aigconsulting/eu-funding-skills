@@ -1,0 +1,42 @@
+# Risultati delle prove
+
+## Prima prova cieca (2026-12-13)
+
+Dieci scenari eseguiti da un agente isolato, che conosceva solo la SKILL, il modello e l'esempio (non gli esiti attesi). Colonne: primo e secondo esito del validatore sulla scheda dell'agente (secondo esito «–» se il primo era PASS); esito scritto nella scheda (`outcome`); esito atteso del caso di prova al momento della prova (→ esito atteso dopo le correzioni, se cambiato); esito dei validatori corretti sulla scheda finale, non modificata (FAIL con il tema della regola che la scheda non rispetta); esito dei validatori corretti sulla prima versione della scheda, quando il primo esito era FAIL (ricostruita fuori dal repo dalla correzione descritta nel rapporto dell'agente; «[ricostruita]» quando il valore originale non era conservato); scostamento e decisione. Le schede e i messaggi della prova restano fuori dal repo; qui non se ne copia il contenuto. Le correzioni sono nei commit «Tema 1»…«Tema 12» del ramo `fix/eval-1-eu-funding`.
+
+Sintesi: primo esito 8/10 PASS, secondo esito 9/10 PASS; esito della scheda uguale all'atteso 10/10; schede finali con i validatori corretti 10/10 PASS.
+
+| Scenario | Primo esito | Secondo esito | Esito scheda | Esito atteso | Ri-validazione scheda finale | Prima versione ri-validata | Scostamento e decisione |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 01 | PASS | – | PARZIALE | PARZIALE | PASS | – | no |
+| 02 | FAIL | PASS | PARZIALE | PARZIALE | PASS | FAIL (regola invariata: domanda su un dato chiuso) [ricostruita] | sì (primo esito): domanda su `progetto` DICHIARATO; regola invariata, la prima versione fallisce ancora. |
+| 03 | PASS | – | BLOCCATO_DA_DATI | BLOCCATO_DA_DATI | PASS | – | no |
+| 04 | PASS | – | PARZIALE | PARZIALE | PASS | – | no |
+| 05 | FAIL | FAIL | PARZIALE | PARZIALE | PASS | PASS | sì: `titolo` null per un deliverable detto solo con il codice (non corretto dall'agente). Tema 11: basta il codice; la scheda, non modificata, ora passa. |
+| 06 | PASS | – | PARZIALE | PARZIALE | PASS | – | no |
+| 07 | PASS | – | PARZIALE | PARZIALE | PASS | – | no |
+| 08 | PASS | – | BLOCCATO_DA_DATI | BLOCCATO_DA_DATI | PASS | – | atteso precisato sul soggetto della richiesta (Tema 1). |
+| 09 | PASS | – | PARZIALE | PARZIALE | PASS | – | no |
+| 10 | PASS | – | COMPLETO | COMPLETO | PASS | – | messaggio riscritto con «ti incollo» e le date dei documenti dati per forniti (Tema 8). |
+
+Temi corretti che riguardano questa skill: Tema 1, Tema 8, Tema 11. Elenco dei temi (le regole sono scritte nelle SKILL e nei modelli di tutte le skill interessate e controllate dai validatori, con il modulo comune `scripts/validator_common.py`):
+
+- Tema 1: soggetto della richiesta: una richiesta rivolta alla skill, anche all'imperativo («fammi…», «dimmi…») o senza soggetto, vale per l'organizzazione dell'utente («organizzazione dell'utente» DICHIARATO); MANCANTE solo se il messaggio parla di terzi o di «tutti»/«qualsiasi».
+- Tema 2: il progetto si apre con la voce minima quando il messaggio porta un contenuto (fatto, testo incollato, call o programma nominati, componente); una richiesta di soli pareri resta BLOCCATO_DA_DATI con `progetto` MANCANTE.
+- Tema 3: forma unica di una voce in CONFLITTO_FONTI: restano i campi che identificano la voce, a null solo i valori che divergono; `examined` true, `testo_letto` null, `source_ref` con entrambi i punti, `data_fonte` null; le due fonti restano VERIFICATO con la loro data; una fonte non è mai CONFLITTO_FONTI.
+- Tema 4: voce NON_APPLICABILE letta nel testo incollato: `examined` true con testo e punto; a null solo i campi di valore (per i rischi i soli valori di scala); messaggio pertinente.
+- Tema 5: fonti che per fase dichiarata non possono esistere (Grant Agreement firmato o suoi allegati durante la proposta) o atti dichiarati inesistenti: NON_APPLICABILE con la citazione; senza dichiarazione restano PROPOSTA.
+- Tema 6: un documento annunciato («la scriveremo», «potrebbe arrivare») resta PROPOSTA, mai NON_APPLICABILE; caselle PROPOSTA facoltative solo per un tipo obbligatorio senza voci (needs e stakeholder: nessuna; replication: solo con il registro vuoto, una per tipo; dissemination: per i tipi senza azioni).
+- Tema 7: dichiarazioni di terzi: DICHIARATO con la provenienza nella nota; un valore che la scheda non ospita (margine, giudizio, punteggio non da autovalutazione né da ESR) va in `refused` con tema e provenienza, senza valore; una regola riferita da un terzo non sta fra quelle lette.
+- Tema 8: documento fornito solo se il testo è nella conversazione: «ti mando», «te la giro», «ti allego» lo citano soltanto; messaggi di prova riscritti con «ti incollo» e le date, e messaggi 07 con i testi nominati.
+- Tema 9: domande di perimetro con «deve» e un verbo di ambito (tenere, essere tenuto, coprire, riguardare, includere, preparare, elencare, contenere); test sulle domande d'esempio di tutte le SKILL.
+- Tema 10: citazione dell'utente ammessa nella nota di una voce o fonte NON_APPLICABILE; `riferimento_fonte` ammesso su ogni fonte incollata, anche senza data; frontespizio come punto solo accanto a un punto numerato.
+- Tema 11: basta il codice detto quando manca il titolo; `wp` solo se nominato nel testo o nella citazione; data di avvio citata nella nota di `progetto`; campi di stato e fonte elencati nei modelli; anello della theory of change in conflitto.
+- Tema 12: altri punti dei rapporti decisi caso per caso (documenti detti disponibili, evento di chiusura con lettera non fornita, voci senza categoria o unità, codice come dataset, tipo di azione, influenza e priorità dette dall'utente o da terzi, documenti citati da un testo, documenti inesistenti, «testi incollati» senza nomi).
+
+Altri punti segnalati dall'agente e decisione:
+
+- Titolo non dato (05): Tema 11, basta il codice.
+- Avanzamento di una voce NON_APPLICABILE: MANCANTE resta l'unico stato del fatto; nessuna modifica in questa prova.
+- Documento che l'utente rifiuta di inviare: `fornito` false; la domanda non è obbligatoria.
+- Imperativo senza soggetto o domanda senza «noi» («Fammi…», «Dimmi…»): Tema 1, «organizzazione dell'utente» DICHIARATO; MANCANTE solo con terzi o «tutti»/«qualsiasi».
