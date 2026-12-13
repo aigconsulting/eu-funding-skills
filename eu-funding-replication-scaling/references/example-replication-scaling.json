@@ -1,0 +1,175 @@
+{
+  "scheda_version": "1.0",
+  "request_summary": "Condizioni di replicabilità e trasferibilità del pilota SMARTIRRIGA e contesti target come letti nel rapporto del pilota, nella proposta e nella lettera di interesse incollati o dichiarati dall'utente; dati inventati.",
+  "outcome": "COMPLETO",
+  "outcome_reason": null,
+  "progetto": {
+    "value": "proposta SMARTIRRIGA, estensione del pilota di irrigazione a goccia con sensori (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2026-12-12",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "organizzazione": {
+    "value": "Consorzio irriguo Valle Serena, coordinatore della proposta (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2026-12-12",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "condizioni": [
+    {
+      "id": "c1",
+      "tipo": "requisito_tecnico",
+      "descrizione": "rete di distribuzione in pressione nei settori serviti",
+      "testo_letto": "Il sistema richiede una rete di distribuzione in pressione: nei settori a gravità non è stato installato.",
+      "riferimento_fonte": "capitolo 4 del rapporto del pilota (esempio)",
+      "fonti_ids": [],
+      "documenti_ids": [
+        "d1"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "rapporto finale del pilota fornito dall'utente, datato 2026-06-30 (esempio), capitolo 4 del rapporto del pilota (esempio)",
+      "data_fonte": "2026-06-30",
+      "fonti": []
+    },
+    {
+      "id": "c2",
+      "tipo": "capacita_organizzativa",
+      "descrizione": "un tecnico del consorzio formato sulla taratura dei sensori per ogni 2 distretti",
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "documenti_ids": [],
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-12: «serve un tecnico formato sulla taratura dei sensori ogni 2 distretti»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "c3",
+      "tipo": "requisito_normativo",
+      "descrizione": "concessione di derivazione con misura dei volumi prelevati",
+      "testo_letto": "Replication requires a water abstraction licence with metering of the volumes withdrawn.",
+      "riferimento_fonte": "sezione 2.2 della parte B (esempio)",
+      "fonti_ids": [
+        "f2"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "parte B della proposta SMARTIRRIGA incollata dall'utente, versione del 2026-12-02 (esempio), sezione 2.2 della parte B (esempio)",
+      "data_fonte": "2026-12-02",
+      "fonti": []
+    }
+  ],
+  "contesti_target": [
+    {
+      "id": "t1",
+      "descrizione": "Consorzio di Pianura Esempio, distretto irriguo sud",
+      "modalita": "trasferimento",
+      "condizioni_ids": [
+        "c1",
+        "c3"
+      ],
+      "testo_letto": "Il Consorzio di Pianura Esempio manifesta interesse a sperimentare il sistema nel proprio distretto irriguo sud.",
+      "riferimento_fonte": "secondo paragrafo della lettera (esempio)",
+      "fonti_ids": [],
+      "documenti_ids": [
+        "d2"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "lettera di interesse del Consorzio di Pianura Esempio fornita dall'utente, datata 2026-11-18 (esempio), secondo paragrafo della lettera (esempio)",
+      "data_fonte": "2026-11-18",
+      "fonti": []
+    },
+    {
+      "id": "t2",
+      "descrizione": "altri 2 distretti del consorzio dell'utente",
+      "modalita": "aumento_di_scala",
+      "condizioni_ids": [
+        "c1",
+        "c2"
+      ],
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "documenti_ids": [],
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-12: «vogliamo estenderlo ad altri 2 distretti del nostro consorzio»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    }
+  ],
+  "documenti": [
+    {
+      "id": "d1",
+      "categoria": "rapporto_pilota",
+      "descrizione": "rapporto finale del pilota SMARTIRRIGA",
+      "fornito": true,
+      "status": "VERIFICATO",
+      "note": "documento fornito dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "rapporto finale del pilota fornito dall'utente, datato 2026-06-30 (esempio)",
+      "data_fonte": "2026-06-30",
+      "fonti": []
+    },
+    {
+      "id": "d2",
+      "categoria": "accordo_o_lettera_di_interesse",
+      "descrizione": "lettera di interesse del Consorzio di Pianura Esempio",
+      "fornito": true,
+      "status": "VERIFICATO",
+      "note": "documento fornito dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "lettera di interesse del Consorzio di Pianura Esempio fornita dall'utente, datata 2026-11-18 (esempio)",
+      "data_fonte": "2026-11-18",
+      "fonti": []
+    }
+  ],
+  "fonti_da_consultare": [
+    {
+      "id": "f1",
+      "categoria": "call_o_topic",
+      "descrizione": "testo del topic con le richieste sulla replicazione dei risultati",
+      "testo_incollato": true,
+      "riferimento_fonte": "sezione Expected Outcome del topic (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "testo del topic incollato dall'utente, versione pubblicata il 2026-10-15 (esempio)",
+      "data_fonte": "2026-10-15",
+      "fonti": []
+    },
+    {
+      "id": "f2",
+      "categoria": "proposta",
+      "descrizione": "parte B della proposta SMARTIRRIGA",
+      "testo_incollato": true,
+      "riferimento_fonte": "sezione 2.2 della parte B (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "parte B della proposta SMARTIRRIGA incollata dall'utente, versione del 2026-12-02 (esempio)",
+      "data_fonte": "2026-12-02",
+      "fonti": []
+    }
+  ],
+  "questions": [],
+  "rinvii": [],
+  "not_covered": [],
+  "refused": []
+}

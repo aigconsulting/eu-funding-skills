@@ -62,7 +62,7 @@ The catalog contains **43 skills: 18 core lifecycle skills and 25 specialist ski
 - [`eu-funding-dissemination-planner`](eu-funding-dissemination-planner/SKILL.md) — Obligations read in the grant agreement or call (visibility, open access, exploitation) and communication, dissemination and exploitation actions as declared or read, with audience, channel and indicator only if declared; no invented indicators and no conclusion on compliance with the obligations. Formal validator of the sheet.
 - [`eu-funding-ipr-manager`](eu-funding-ipr-manager/SKILL.md) — Register of background and results with owners and access conditions as declared or read, and rules read in the pasted GA and consortium agreement; no legal interpretation, no patentability judgement and no allocation of ownership. Formal sheet validator.
 - [`eu-funding-business-model-designer`](eu-funding-business-model-designer/SKILL.md) — Business and adoption models.
-- [`eu-funding-replication-scaling`](eu-funding-replication-scaling/SKILL.md) — Replication and scaling.
+- [`eu-funding-replication-scaling`](eu-funding-replication-scaling/SKILL.md) — Replicability and transferability conditions (requirements, capacities, resources, adaptations) as declared or read, with empty slots to be filled in, and target contexts only as declared or read; no uptake forecast and no estimated scaling potential. Formal validator of the sheet.
 
 #### Compliance and assurance (7)
 

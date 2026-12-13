@@ -427,10 +427,16 @@
     },
     {
       "name": "eu-funding-replication-scaling",
-      "version": "e45897fe77ef",
+      "version": "c33f3753e2ee",
       "files": [
         "SKILL.md",
-        "scripts/check_skill.py"
+        "references/example-replication-scaling.json",
+        "references/replication-scaling-template.md",
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/test_replication_scaling.py",
+        "scripts/validate_replication_scaling.py",
+        "scripts/validator_common.py"
       ]
     },
     {
