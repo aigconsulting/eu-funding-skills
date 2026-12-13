@@ -205,10 +205,16 @@
     },
     {
       "name": "eu-funding-ipr-manager",
-      "version": "5b1d38f3f9ef",
+      "version": "35ea9d9f3ebd",
       "files": [
         "SKILL.md",
-        "scripts/check_skill.py"
+        "references/example-ipr-manager.json",
+        "references/ipr-manager-template.md",
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/test_ipr_manager.py",
+        "scripts/validate_ipr_manager.py",
+        "scripts/validator_common.py"
       ]
     },
     {

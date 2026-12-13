@@ -74,7 +74,7 @@ Il catalogo comprende **43 skill: 18 del ciclo principale e 25 specialistiche**,
 #### Valorizzazione e diffusione (4)
 
 - [`eu-funding-dissemination-planner`](eu-funding-dissemination-planner/SKILL.md) — Comunicazione, disseminazione e sfruttamento.
-- [`eu-funding-ipr-manager`](eu-funding-ipr-manager/SKILL.md) — Proprietà intellettuale.
+- [`eu-funding-ipr-manager`](eu-funding-ipr-manager/SKILL.md) — Registro di background e risultati con titolari e condizioni di accesso come dichiarati o letti, e regole lette nel GA e nel consortium agreement incollati; nessuna interpretazione giuridica, nessun giudizio di brevettabilità né ripartizione di titolarità. Validatore formale della scheda.
 - [`eu-funding-business-model-designer`](eu-funding-business-model-designer/SKILL.md) — Modello di business e adozione.
 - [`eu-funding-replication-scaling`](eu-funding-replication-scaling/SKILL.md) — Replicabilità e scalabilità.
 

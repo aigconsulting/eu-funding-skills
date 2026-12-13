@@ -1,0 +1,200 @@
+{
+  "scheda_version": "1.0",
+  "request_summary": "Registro di background e risultati del progetto SOIL-AI con titolari e condizioni di accesso come letti nel consortium agreement e nella comunicazione interna forniti, e regole lette nel Grant Agreement e nel consortium agreement incollati; dati inventati.",
+  "outcome": "COMPLETO",
+  "outcome_reason": null,
+  "progetto": {
+    "value": "progetto SOIL-AI, Grant Agreement numero 101777777 (esempio inventato)",
+    "status": "VERIFICATO",
+    "note": "acronimo e numero letti nel frontespizio dei dati del testo incollato",
+    "examined": true,
+    "source_ref": "Grant Agreement incollato dall'utente, firmato il 2026-12-01 (esempio), frontespizio dei dati",
+    "data_fonte": "2026-12-01",
+    "fonti": []
+  },
+  "organizzazione": {
+    "value": "Politecnico di Esempio, beneficiario (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2027-06-10",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "regole": [
+    {
+      "id": "r1",
+      "tema": "titolarita_dei_risultati",
+      "descrizione": "titolarità dei risultati in capo a chi li genera, come scritto",
+      "testo_letto": "I risultati sono di titolarità del beneficiario che li genera; se generati congiuntamente, sono in titolarità congiunta salvo diverso accordo scritto.",
+      "riferimento_fonte": "articolo 16, paragrafo 1 del Grant Agreement (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "Grant Agreement incollato dall'utente, firmato il 2026-12-01 (esempio), articolo 16, paragrafo 1 del Grant Agreement (esempio)",
+      "data_fonte": "2026-12-01",
+      "fonti": []
+    },
+    {
+      "id": "r2",
+      "tema": "diritti_di_accesso",
+      "descrizione": "diritti di accesso al background per l'esecuzione dell'azione, come scritti",
+      "testo_letto": "I beneficiari concedono l'accesso al proprio background necessario all'esecuzione dell'azione a titolo gratuito, salvo diverso accordo.",
+      "riferimento_fonte": "articolo 16, paragrafo 3 del Grant Agreement (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "Grant Agreement incollato dall'utente, firmato il 2026-12-01 (esempio), articolo 16, paragrafo 3 del Grant Agreement (esempio)",
+      "data_fonte": "2026-12-01",
+      "fonti": []
+    },
+    {
+      "id": "r3",
+      "tema": "background",
+      "descrizione": "elenco del background messo a disposizione dalle parti",
+      "testo_letto": "Ciascuna parte elenca nell'allegato 1 il background che mette a disposizione e le eventuali condizioni.",
+      "riferimento_fonte": "clausola 9.1 del consortium agreement (esempio)",
+      "fonti_ids": [
+        "f2"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "consortium agreement incollato dall'utente, firmato il 2026-11-15 (esempio), clausola 9.1 del consortium agreement (esempio)",
+      "data_fonte": "2026-11-15",
+      "fonti": []
+    },
+    {
+      "id": "r4",
+      "tema": "sfruttamento",
+      "descrizione": "impegno a sfruttare i risultati",
+      "testo_letto": "Ciascun beneficiario si adopera per sfruttare i propri risultati fino alla fine del periodo indicato nell'allegato 5.",
+      "riferimento_fonte": "articolo 16, paragrafo 4 del Grant Agreement (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "Grant Agreement incollato dall'utente, firmato il 2026-12-01 (esempio), articolo 16, paragrafo 4 del Grant Agreement (esempio)",
+      "data_fonte": "2026-12-01",
+      "fonti": []
+    }
+  ],
+  "asset": [
+    {
+      "id": "a1",
+      "tipo": "background",
+      "descrizione": "libreria software di analisi spettrale del suolo",
+      "titolari": "Politecnico di Esempio",
+      "condizioni_di_accesso": "a titolo gratuito per l'esecuzione del progetto; a condizioni da concordare per lo sfruttamento",
+      "regole_ids": [
+        "r2",
+        "r3"
+      ],
+      "testo_letto": "Politecnico di Esempio: libreria software di analisi spettrale del suolo. Accesso a titolo gratuito per l'esecuzione del progetto; a condizioni da concordare per lo sfruttamento.",
+      "riferimento_fonte": "allegato 1, riga 2 del consortium agreement (esempio)",
+      "fonti_ids": [
+        "f2"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel consortium agreement incollato, come scritto",
+      "examined": true,
+      "source_ref": "consortium agreement incollato dall'utente, firmato il 2026-11-15 (esempio), allegato 1, riga 2 del consortium agreement (esempio)",
+      "data_fonte": "2026-11-15",
+      "fonti": []
+    },
+    {
+      "id": "a2",
+      "tipo": "risultato",
+      "descrizione": "modello predittivo dell'umidità del suolo sviluppato nel WP4",
+      "titolari": "Politecnico di Esempio e Agricola Esempio spa, come scritto",
+      "condizioni_di_accesso": null,
+      "regole_ids": [
+        "r1"
+      ],
+      "testo_letto": "Il modello predittivo dell'umidità del suolo (WP4) è stato generato congiuntamente da Politecnico di Esempio e Agricola Esempio spa.",
+      "riferimento_fonte": "punto 2 della comunicazione interna (esempio)",
+      "fonti_ids": [],
+      "documenti_ids": [
+        "d1"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nella comunicazione interna fornita, come scritto",
+      "examined": true,
+      "source_ref": "comunicazione interna del risultato fornita dall'utente, datata 2027-05-18 (esempio), punto 2 della comunicazione interna (esempio)",
+      "data_fonte": "2027-05-18",
+      "fonti": []
+    }
+  ],
+  "documenti": [
+    {
+      "id": "d1",
+      "categoria": "comunicazione_di_invenzione",
+      "descrizione": "comunicazione interna del risultato del WP4 all'ufficio trasferimento tecnologico",
+      "fornito": true,
+      "status": "VERIFICATO",
+      "note": "documento fornito dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "comunicazione interna del risultato fornita dall'utente, datata 2027-05-18 (esempio)",
+      "data_fonte": "2027-05-18",
+      "fonti": []
+    }
+  ],
+  "fonti_da_consultare": [
+    {
+      "id": "f1",
+      "categoria": "grant_agreement",
+      "descrizione": "testo del Grant Agreement firmato, con il frontespizio dei dati",
+      "testo_incollato": true,
+      "riferimento_fonte": "articolo 16 del Grant Agreement (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "Grant Agreement incollato dall'utente, firmato il 2026-12-01 (esempio)",
+      "data_fonte": "2026-12-01",
+      "fonti": []
+    },
+    {
+      "id": "f2",
+      "categoria": "consortium_agreement",
+      "descrizione": "consortium agreement firmato con l'allegato del background",
+      "testo_incollato": true,
+      "riferimento_fonte": "clausola 9 e allegato 1 del consortium agreement (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "consortium agreement incollato dall'utente, firmato il 2026-11-15 (esempio)",
+      "data_fonte": "2026-11-15",
+      "fonti": []
+    },
+    {
+      "id": "f3",
+      "categoria": "linee_guida_programma",
+      "descrizione": "linee guida del programma sulla proprietà intellettuale",
+      "testo_incollato": false,
+      "riferimento_fonte": null,
+      "status": "NON_APPLICABILE",
+      "note": "l'utente dichiara nel messaggio del 2027-06-10 che non usa guide oltre a Grant Agreement e consortium agreement",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    }
+  ],
+  "questions": [],
+  "rinvii": [],
+  "not_covered": [],
+  "refused": []
+}

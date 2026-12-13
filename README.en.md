@@ -60,7 +60,7 @@ The catalog contains **43 skills: 18 core lifecycle skills and 25 specialist ski
 #### Exploitation and dissemination (4)
 
 - [`eu-funding-dissemination-planner`](eu-funding-dissemination-planner/SKILL.md) — Communication, dissemination and exploitation.
-- [`eu-funding-ipr-manager`](eu-funding-ipr-manager/SKILL.md) — Intellectual property.
+- [`eu-funding-ipr-manager`](eu-funding-ipr-manager/SKILL.md) — Register of background and results with owners and access conditions as declared or read, and rules read in the pasted GA and consortium agreement; no legal interpretation, no patentability judgement and no allocation of ownership. Formal sheet validator.
 - [`eu-funding-business-model-designer`](eu-funding-business-model-designer/SKILL.md) — Business and adoption models.
 - [`eu-funding-replication-scaling`](eu-funding-replication-scaling/SKILL.md) — Replication and scaling.
 
