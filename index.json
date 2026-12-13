@@ -14,7 +14,7 @@
     },
     {
       "name": "eu-funding-audit-readiness",
-      "version": "8abfff9ebcc6",
+      "version": "c6f628d6b1d2",
       "files": [
         "SKILL.md",
         "references/audit-readiness-template.md",
@@ -48,7 +48,7 @@
     },
     {
       "name": "eu-funding-closure-manager",
-      "version": "bb07fbfbaf5e",
+      "version": "7a501abf1aa3",
       "files": [
         "SKILL.md",
         "references/closure-manager-template.md",
@@ -69,7 +69,7 @@
     },
     {
       "name": "eu-funding-data-management",
-      "version": "a1946d52153c",
+      "version": "c84c63c39e80",
       "files": [
         "SKILL.md",
         "references/data-management-template.md",
@@ -90,7 +90,7 @@
     },
     {
       "name": "eu-funding-dnsh-checker",
-      "version": "5aa60bc4a723",
+      "version": "d984846ad70d",
       "files": [
         "SKILL.md",
         "references/dnsh-checker-template.md",
@@ -116,7 +116,7 @@
     },
     {
       "name": "eu-funding-ethics-assessment",
-      "version": "d73f91152dd1",
+      "version": "b729bff6398e",
       "files": [
         "SKILL.md",
         "references/ethics-assessment-template.md",
@@ -151,7 +151,7 @@
     },
     {
       "name": "eu-funding-gender-equality",
-      "version": "9a6b21702181",
+      "version": "c04dae06ad25",
       "files": [
         "SKILL.md",
         "references/example-gender-equality.json",
@@ -165,7 +165,7 @@
     },
     {
       "name": "eu-funding-grant-agreement-manager",
-      "version": "f9c8e95ff3cb",
+      "version": "1751d684eae3",
       "files": [
         "SKILL.md",
         "references/example-grant-agreement-manager.json",
@@ -205,7 +205,7 @@
     },
     {
       "name": "eu-funding-ipr-manager",
-      "version": "35ea9d9f3ebd",
+      "version": "7867e538b31a",
       "files": [
         "SKILL.md",
         "references/example-ipr-manager.json",
@@ -278,7 +278,7 @@
     },
     {
       "name": "eu-funding-procurement-checker",
-      "version": "4032522f923c",
+      "version": "9789a764e2c9",
       "files": [
         "SKILL.md",
         "references/example-procurement-checker.json",
@@ -322,7 +322,7 @@
     },
     {
       "name": "eu-funding-project-manager",
-      "version": "5b4202fca22a",
+      "version": "9cb3072ba546",
       "files": [
         "SKILL.md",
         "references/example-project-manager.json",
@@ -374,7 +374,7 @@
     },
     {
       "name": "eu-funding-reporting-manager",
-      "version": "17e92060f7e2",
+      "version": "0a863c772aa0",
       "files": [
         "SKILL.md",
         "references/example-reporting-manager.json",
@@ -388,7 +388,7 @@
     },
     {
       "name": "eu-funding-risk-manager",
-      "version": "2a3e23574de5",
+      "version": "bd99c05a9c88",
       "files": [
         "SKILL.md",
         "references/example-risk-manager.json",
@@ -410,7 +410,7 @@
     },
     {
       "name": "eu-funding-state-aid-checker",
-      "version": "c89124be11b5",
+      "version": "e980c1687457",
       "files": [
         "SKILL.md",
         "references/example-state-aid-checker.json",
@@ -445,7 +445,7 @@
     },
     {
       "name": "eu-funding-synergy-designer",
-      "version": "9e5ebbe3510e",
+      "version": "be3867c944cd",
       "files": [
         "SKILL.md",
         "references/example-synergy-designer.json",

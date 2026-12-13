@@ -25,7 +25,9 @@ articoli, allegati e norme fuori dai campi di fonte o di valore) e di dati perso
 fasi di gestione da aggiungere con `extra_merit` (ACTION_CLAIM, TIME_FORECAST, LEGAL_READING, SPEND_DECIDED,
 COST_DECIDED, RISK_ESTIMATE, PROMISE); voci lette con parole e punto (`check_read_point`), valori come scritti
 (`check_as_written`), registri generici (`check_register`) e aritmetica sui soli valori dichiarati o letti, ricalcolata
-e mostrata come tale (`check_aritmetica_dichiarata`).
+e mostrata come tale (`check_aritmetica_dichiarata`); per le skill di progettazione, caselle PROPOSTA senza contenuto
+(`check_proposta_slot`), numeri come detti nella citazione dell'utente (`check_as_said`), collegamenti fra voci
+(`check_links`) e formule di giudizio di qualità e di nesso causale dato per dimostrato (QUALITY_JUDGEMENT, CAUSAL_CLAIM).
 
 Lezioni delle prove cieche già applicate: il NOME del tema rifiutato è ammesso nei motivi di `refused`/`not_covered` e in
 `outcome_reason` (mai un valore né una formula con cui la skill promette, consiglia o giudica); titolo, intestazione o
@@ -1313,7 +1315,7 @@ COST_DECIDED = [
 
 def check_register(items, errs, *, label, keys, by_id, docs, enums=None, required_text=("descrizione",),
                    optional_text=(), as_written=(), null_when_unresolved=(), read_only_fields=(),
-                   allowed=None, read_only=False, closed=("VERIFICATO", "NON_APPLICABILE")):
+                   allowed=None, read_only=False, closed=("VERIFICATO", "NON_APPLICABILE"), proposta=None, as_said=()):
     """Registro di voci LETTE in un testo incollato ed esaminato, con parole (`testo_letto`) e punto (`riferimento_fonte`),
     o DICHIARATE dall'utente (aperte, salvo `closed`); mai MANCANTE (la skill non apre voci attese).
     `enums`: {campo: valori ammessi} (etichette di lavoro, `None` ammesso se il campo è nell'insieme);
@@ -1321,8 +1323,14 @@ def check_register(items, errs, *, label, keys, by_id, docs, enums=None, require
     `as_written`: campi riportati come scritti (in una voce letta i loro numeri compaiono nel testo letto);
     `null_when_unresolved`: campi null con CONFLITTO_FONTI e NON_APPLICABILE (ciò che ciascun testo riporta sta in
     fonti[].riportato); `read_only_fields`: campi valorizzati solo in una voce letta (examined true);
-    `read_only`: la voce si legge solo in un testo (mai dichiarata). Restituisce (aperte, {id: stato}, {id: voce})."""
-    allowed = (READ_ITEM_STATUSES if allowed is None else allowed)
+    `read_only`: la voce si legge solo in un testo (mai dichiarata);
+    `proposta`: campi di contenuto della voce; se indicato, la voce può essere una casella PROPOSTA della skill (struttura
+    senza contenuto: quei campi null, vedi `check_proposta_slot`), che resta aperta;
+    `as_said`: campi riportati COME DETTI (in una voce non letta i loro numeri compaiono nella citazione «…» dell'utente,
+    vedi `check_as_said`). Restituisce (aperte, {id: stato}, {id: voce})."""
+    allowed = set(READ_ITEM_STATUSES if allowed is None else allowed)
+    if proposta is not None:
+        allowed.add("PROPOSTA")
     open_items, targets, index = False, {}, {}
     for i, it in enumerate(items, 1):
         lab = f"{label} {i}"
@@ -1334,6 +1342,8 @@ def check_register(items, errs, *, label, keys, by_id, docs, enums=None, require
                 errs.append(f"{lab}: {field} '{it.get(field)}' non ammesso (ammessi: {shown}"
                             + (" oppure null)" if None in values else ")"))
         for field in required_text:
+            if proposta is not None and it.get("status") == "PROPOSTA":
+                continue  # casella vuota: i contenuti li dichiara l'utente
             if is_placeholder(it.get(field)):
                 errs.append(f"{lab}: {field} reale richiesto (sintesi neutra, senza giudizi né valori calcolati)")
         for field in tuple(optional_text) + ("testo_letto", "riferimento_fonte"):
@@ -1354,6 +1364,10 @@ def check_register(items, errs, *, label, keys, by_id, docs, enums=None, require
         if st != "CONFLITTO_FONTI":  # in conflitto le parole lette stanno in fonti[].riportato
             for field in as_written:
                 check_as_written(it, field, lab, errs)
+        for field in as_said:
+            check_as_said(it, field, lab, errs)
+        if proposta is not None:
+            check_proposta_slot(it, lab, errs, proposta)
         if st in ("CONFLITTO_FONTI", "NON_APPLICABILE"):
             for field in null_when_unresolved:
                 if it.get(field) is not None:
@@ -1366,6 +1380,83 @@ def check_register(items, errs, *, label, keys, by_id, docs, enums=None, require
             index.setdefault(it["id"], it)
     unique_ids(items, label, errs)
     return open_items, targets, index
+
+
+# ------------------------------------------------------------------------------- Skill di progettazione e di metodo
+# Le skill di progettazione (bisogni, portatori di interesse, teoria del cambiamento, work package, monitoraggio,
+# impatto, disseminazione, sostenibilità) riempiono una struttura SOLO con contenuti dichiarati dall'utente o letti nei
+# testi incollati. La skill può proporre la forma: una casella PROPOSTA (tipo di voce e collegamenti, nessun contenuto),
+# che non chiude la scheda. Nessuna cifra a memoria: in una voce letta i numeri compaiono nel testo letto
+# (`check_as_written`), in una voce dichiarata nella citazione «…» dell'utente (`check_as_said`).
+
+# Giudizi di qualità sul progetto o sulle sue parti: la skill non dice che qualcosa è eccellente, solido, debole o
+# ambizioso (le parole lette in un testo stanno in `testo_letto`/`riportato`, quelle dell'utente nella citazione «…»).
+QUALITY_JUDGEMENT = [
+    r"\b(?:è|sono|risulta|risultano|appare|appaiono|sarebbe|sarebbero|sembra|sembrano)\s+(?:molto\s+|particolarmente\s+|"
+    r"poco\s+|abbastanza\s+|piuttosto\s+)?(?:eccellent|ottim|solid|debol|ambizios|convincent|carent|lacunos|robust|"
+    r"credibil|coerent|incoerent|valid|fragil|insufficient|scars)\w*",
+    r"\b(?:eccellente|eccellenti|ottimo|ottima|ottimi|ottime|ambizios[oaie]|convincent[ei]|lacunos[oaie])\b",
+    r"\bpunt[oi]\s+(?:di\s+forza|debol[ei])\b|\b(?:qualità|solidità|coerenza|robustezza|credibilità)\s+(?:alt|elevat|"
+    r"buon|scars|bass|insufficient|adeguat)\w*",
+]
+# Nessi causali dati per dimostrati e effetti promessi: la skill non dice che un'attività produrrà un cambiamento.
+CAUSAL_CLAIM = [
+    r"\bness\w+\s+(?:causal\w+\s+)?(?:è\s+|sono\s+|risulta\s+)?(?:dimostrat|provat|accertat|garantit|cert[oaie]\b|"
+    r"sicur[oaie]\b)\w*",
+    r"\b(?:dimostra|dimostrano|prova|provano|garantisce|garantiscono|assicura|assicurano)\s+che\b",
+    r"\b(?:causerà|causeranno|determinerà|determineranno|produrrà|produrranno|porterà|porteranno|genererà|genereranno|"
+    r"ridurrà|ridurranno|aumenterà|aumenteranno|migliorerà|miglioreranno|creerà|creeranno)\b",
+    r"\b(?:sicuramente|certamente|inevitabilmente|necessariamente|automaticamente)\s+(?:porta|portano|produce|"
+    r"producono|genera|generano|determina|determinano|causa|causano|riduce|riducono|aumenta|aumentano|migliora|migliorano)\b",
+]
+
+# Formule sul merito per le skill di progettazione: «riduzione dei consumi», «acqua risparmiata» sono risultati del progetto
+# dichiarati o letti, non ritorni economici promessi dalla skill; restano rifiutati guadagni, rendimenti e ritorni
+# sull'investimento (e tutte le altre formule di MERIT).
+MERIT_DESIGN = [rx for rx in MERIT if rx is not MERIT_RETURNS] + [
+    r"\b(?:guadagn\w+|rendiment\w+|ritorn\w+\s+(?:economic\w+|sull'investimento))\b"]
+
+
+def check_as_said(it, field, lab, errs):
+    """Valore COME DETTO: in una voce non letta (examined false) i numeri del campo `field` (quantità, durate, mesi di
+    progetto, valori) compaiono nella citazione «…» delle parole dell'utente nella nota di una voce DICHIARATO; la skill
+    non aggiunge cifre a memoria (statistiche, popolazioni, target, durate, person-month)."""
+    v = it.get(field)
+    if not isinstance(v, str) or it.get("examined") is True or not int_tokens(v):
+        return
+    note = it.get("note") if isinstance(it.get("note"), str) else ""
+    quotes = " ".join(QUOTE_RE.findall(note)) if it.get("status") == "DICHIARATO" else ""
+    extra = unbacked_as_written(v, [quotes])
+    if extra:
+        errs.append(f"{lab}: {field} riporta numeri ({', '.join(extra)}) che non compaiono nella citazione «…» delle parole "
+                    "dell'utente nella nota: in una voce dichiarata i numeri si riportano come detti (o si leggono in un "
+                    "testo incollato), mai a memoria")
+
+
+def check_proposta_slot(it, lab, errs, fields):
+    """Casella PROPOSTA della skill: struttura suggerita (tipo di voce, collegamenti), senza contenuto. I campi `fields`
+    sono null, la nota dice che è una casella proposta da compilare o confermare, nessun testo letto, fonte o documento
+    collegato. Non chiude la scheda e non si eleva per silenzio dell'utente."""
+    if not isinstance(it, dict) or it.get("status") != "PROPOSTA":
+        return
+    filled = [f for f in fields if it.get(f) is not None]
+    if filled:
+        errs.append(f"{lab}: PROPOSTA è una casella vuota proposta dalla skill (struttura, non contenuto): "
+                    f"{', '.join(filled)} null; i contenuti li dichiara l'utente o si leggono in un testo incollato")
+    if it.get("note") is None:
+        errs.append(f"{lab}: PROPOSTA richiede una nota (casella proposta dalla skill, da compilare o confermare dall'utente)")
+    if it.get("examined") is True or it.get("fonti_ids") or it.get("documenti_ids"):
+        errs.append(f"{lab}: PROPOSTA è una casella della skill: examined false, nessuna fonte o documento collegato")
+
+
+def check_links(items, index, label, errs, field="collegata_a"):
+    """Collegamenti fra voci dello stesso registro (`index`: {id: voce}): id esistenti, non ripetuti, mai la voce stessa."""
+    for i, it in enumerate(items, 1):
+        if not isinstance(it, dict):
+            continue
+        ids = check_ids(it.get(field), index, f"{label} {i}", errs, field)
+        if it.get("id") in ids:
+            errs.append(f"{label} {i}: {field} non contiene la voce stessa")
 
 
 def register_targets(doc, targets, collections=("documenti", "fonti_da_consultare")):
