@@ -37,7 +37,7 @@ The catalog contains **43 skills: 18 core lifecycle skills and 25 specialist ski
 
 #### Intelligence and orientation (3)
 
-- [`eu-funding-project-intelligence`](eu-funding-project-intelligence/SKILL.md) — Funded-project benchmarking.
+- [`eu-funding-project-intelligence`](eu-funding-project-intelligence/SKILL.md) — Register of already funded EU projects as pasted by the user (CORDIS, KEEP or programme database sheets) or declared, with identifier, programme, period, contribution and participants as written, source and date; no project or amount from memory, no benchmark, average or quality comparison. Formal validator of the sheet.
 - [`eu-funding-policy-alignment`](eu-funding-policy-alignment/SKILL.md) — Register of the EU policies and priorities cited in the pasted call, work programme or policy documents, with the project passage that the user or the proposal links to each; no EU policy or target from memory, no judgement on the degree of alignment. Formal validator of the sheet.
 - [`eu-funding-synergy-designer`](eu-funding-synergy-designer/SKILL.md) — Register of other funding and cost items with amounts and periods as declared or read, and rules on double funding and cumulation read in the pasted GA and grant decisions; arithmetic only on stated amounts, no conclusion on double funding and no recommended combination. Formal sheet validator.
 

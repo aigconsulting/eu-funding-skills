@@ -51,7 +51,7 @@ Il catalogo comprende **43 skill: 18 del ciclo principale e 25 specialistiche**,
 
 #### Intelligence e orientamento (3)
 
-- [`eu-funding-project-intelligence`](eu-funding-project-intelligence/SKILL.md) — Benchmark dei progetti finanziati.
+- [`eu-funding-project-intelligence`](eu-funding-project-intelligence/SKILL.md) — Registro dei progetti UE già finanziati come incollati dall'utente (schede CORDIS, KEEP, banche dati dei programmi) o dichiarati, con identificativo, programma, periodo, contributo e partecipanti come scritti, fonte e data; nessun progetto o importo a memoria, nessun benchmark, media o confronto di qualità. Validatore formale della scheda.
 - [`eu-funding-policy-alignment`](eu-funding-policy-alignment/SKILL.md) — Registro delle politiche e priorità UE citate nella call, nel work programme o nei documenti politici incollati, con il passaggio del progetto che l'utente o la proposta vi collegano; nessuna politica o target UE a memoria, nessun giudizio sul grado di allineamento. Validatore formale della scheda.
 - [`eu-funding-synergy-designer`](eu-funding-synergy-designer/SKILL.md) — Registro degli altri finanziamenti e delle voci di costo con importi e periodi come dichiarati o letti, e regole su doppio finanziamento e cumulo lette nel GA e negli atti incollati; aritmetica solo su importi indicati, nessuna conclusione sul doppio finanziamento né combinazione raccomandata. Validatore formale della scheda.
 

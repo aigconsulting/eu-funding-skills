@@ -369,9 +369,16 @@
     },
     {
       "name": "eu-funding-project-intelligence",
-      "version": "99043b94ea44",
+      "version": "55979946d28a",
       "files": [
-        "SKILL.md"
+        "SKILL.md",
+        "references/example-project-intelligence.json",
+        "references/project-intelligence-template.md",
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/test_project_intelligence.py",
+        "scripts/validate_project_intelligence.py",
+        "scripts/validator_common.py"
       ]
     },
     {
