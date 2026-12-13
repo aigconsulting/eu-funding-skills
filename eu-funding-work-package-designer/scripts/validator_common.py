@@ -713,6 +713,9 @@ def check_fonti_da_consultare(items, categories, errs):
             errs.append(f"{lab}: VERIFICATO richiede riferimento_fonte (dove, nel testo esaminato, si legge ciò che si riporta)")
         if st != "VERIFICATO" and f.get("riferimento_fonte") is not None:
             errs.append(f"{lab}: riferimento_fonte solo per una fonte VERIFICATO: non si cita a memoria")
+        if st == "CONFLITTO_FONTI":
+            errs.append(f"{lab}: una fonte da consultare è un testo solo e non è CONFLITTO_FONTI: i due testi in conflitto restano "
+                        "ciascuno VERIFICATO con la sua data (anche della stessa categoria) e il conflitto si registra sulla voce")
         if isinstance(f.get("id"), str):
             by_id[f["id"]] = f
     unique_ids(items, "fonti_da_consultare", errs)
@@ -1313,6 +1316,37 @@ COST_DECIDED = [
 ]
 
 
+UNRESOLVED = ("CONFLITTO_FONTI", "NON_APPLICABILE")
+
+
+def check_unresolved_item(it, lab, errs, value_fields=()):
+    """Forma unica di una voce in CONFLITTO_FONTI e di una voce NON_APPLICABILE (prima prova cieca UE, Temi 3 e 4).
+
+    CONFLITTO_FONTI: restano compilati i campi che identificano la voce (nome, descrizione, titolo, codice, tipo: quelli
+    non elencati in `value_fields`); vanno a null SOLO i campi di valore che divergono (almeno uno di `value_fields`);
+    `examined` true, `testo_letto` null, `source_ref` con entrambi i punti, `data_fonte` null (check_meta), le due fonti in
+    `fonti`, ciascuna con la sua data. La skill non decide quale prevale.
+    NON_APPLICABILE (per dichiarazione dell'utente): i campi di valore null; i campi identificativi restano; la voce può
+    essere stata letta (`examined` true con testo e punto)."""
+    st = it.get("status")
+    vals = [f for f in value_fields if f in it]
+    if st == "CONFLITTO_FONTI":
+        if it.get("examined") is not True:
+            errs.append(f"{lab}: CONFLITTO_FONTI: examined true (i due testi in conflitto sono incollati ed esaminati)")
+        if it.get("source_ref") is None:
+            errs.append(f"{lab}: CONFLITTO_FONTI: source_ref che nomina entrambi i punti dei due testi")
+        if "testo_letto" in it and it.get("testo_letto") is not None:
+            errs.append(f"{lab}: CONFLITTO_FONTI: testo_letto null (le parole di ciascun testo stanno in fonti[].riportato)")
+        if vals and all(it.get(f) is not None for f in vals):
+            errs.append(f"{lab}: CONFLITTO_FONTI: va a null il campo di valore che diverge fra i due testi (fra "
+                        f"{', '.join(vals)}); restano compilati solo i campi che identificano la voce e quelli concordi")
+    elif st == "NON_APPLICABILE":
+        for f in vals:
+            if it.get(f) is not None:
+                errs.append(f"{lab}: NON_APPLICABILE: {f} null (per dichiarazione dell'utente la voce non ha valore; restano "
+                            "i campi che la identificano e, se letta nel testo incollato, examined true con testo e punto)")
+
+
 def check_register(items, errs, *, label, keys, by_id, docs, enums=None, required_text=("descrizione",),
                    optional_text=(), as_written=(), null_when_unresolved=(), read_only_fields=(),
                    allowed=None, read_only=False, closed=("VERIFICATO", "NON_APPLICABILE"), proposta=None, as_said=()):
@@ -1321,8 +1355,9 @@ def check_register(items, errs, *, label, keys, by_id, docs, enums=None, require
     `enums`: {campo: valori ammessi} (etichette di lavoro, `None` ammesso se il campo è nell'insieme);
     `required_text`: testi obbligatori; `optional_text`: testi facoltativi (null o testo reale);
     `as_written`: campi riportati come scritti (in una voce letta i loro numeri compaiono nel testo letto);
-    `null_when_unresolved`: campi null con CONFLITTO_FONTI e NON_APPLICABILE (ciò che ciascun testo riporta sta in
-    fonti[].riportato); `read_only_fields`: campi valorizzati solo in una voce letta (examined true);
+    `null_when_unresolved`: campi di VALORE (check_unresolved_item): con CONFLITTO_FONTI va a null quello che diverge (ciò
+    che ciascun testo riporta sta in fonti[].riportato), con NON_APPLICABILE tutti; i campi non elencati identificano la
+    voce e restano compilati (anche se in `required_text`); `read_only_fields`: campi valorizzati solo in una voce letta (examined true);
     `read_only`: la voce si legge solo in un testo (mai dichiarata);
     `proposta`: campi di contenuto della voce; se indicato, la voce può essere una casella PROPOSTA della skill (struttura
     senza contenuto: quei campi null, vedi `check_proposta_slot`), che resta aperta;
@@ -1344,6 +1379,8 @@ def check_register(items, errs, *, label, keys, by_id, docs, enums=None, require
         for field in required_text:
             if proposta is not None and it.get("status") == "PROPOSTA":
                 continue  # casella vuota: i contenuti li dichiara l'utente
+            if it.get("status") in UNRESOLVED and field in null_when_unresolved:
+                continue  # campo di valore: null se diverge (CONFLITTO_FONTI) o se la voce non si applica
             if is_placeholder(it.get(field)):
                 errs.append(f"{lab}: {field} reale richiesto (sintesi neutra, senza giudizi né valori calcolati)")
         for field in tuple(optional_text) + ("testo_letto", "riferimento_fonte"):
@@ -1368,11 +1405,7 @@ def check_register(items, errs, *, label, keys, by_id, docs, enums=None, require
             check_as_said(it, field, lab, errs)
         if proposta is not None:
             check_proposta_slot(it, lab, errs, proposta)
-        if st in ("CONFLITTO_FONTI", "NON_APPLICABILE"):
-            for field in null_when_unresolved:
-                if it.get(field) is not None:
-                    errs.append(f"{lab}: {st}: {field} null (ciò che ciascun testo riporta sta in fonti[].riportato; "
-                                "una voce non applicabile non ha valore)")
+        check_unresolved_item(it, lab, errs, null_when_unresolved)
         if st not in closed:
             open_items = True
         if isinstance(it.get("id"), str):

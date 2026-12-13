@@ -105,7 +105,7 @@ class SynergyDesigner(Base):
                      {"source_ref": "rettifica, punto 1", "examined": True, "data_fonte": "2027-03-03", "riportato": "EUR 430.000"}])
         partial(s, "contributo regionale in conflitto")
         s["questions"] = [{"id": "q1", "text": "Quale testo fa fede sull'importo del contributo regionale?", "resolves": "fin2"}]
-        self.assertRejected(s, "importo null")
+        self.assertRejected(s, "va a null il campo di valore che diverge")
         f.update(periodo=None, importo=None, numero=None, unita=None, testo_letto=None)
         self.assertValid(s)
 

@@ -28,12 +28,12 @@ Numeri: in una voce letta (`examined` true) i numeri dei contenuti compaiono nel
 - Documento esaminato senza data: `data_fonte` null, al massimo DA_CONFERMARE (o NON_VERIFICABILE) con nota.
 - MANCANTE: `value` null. DA_CONFERMARE, NON_VERIFICABILE: `value` null e nota.
 - CONFLITTO_FONTI: `value` null, nota, `fonti` con almeno due voci `{source_ref, examined: true, data_fonte, riportato}` distinte; `data_fonte` della voce null. `fonti` è `[]` negli altri stati.
-- Voce in CONFLITTO_FONTI (forma unica): `examined` true, `source_ref` che nomina entrambi i punti, `data_fonte` null, contenuti in conflitto null, i due testi in `fonti` e fra le fonti o i documenti della scheda, ciascuno con la sua data. Una versione successiva che diverge resta CONFLITTO_FONTI anche se più recente: la skill non decide quale testo prevale, e una domanda chiede quale fa fede.
+- Voce in CONFLITTO_FONTI (forma unica): restano compilati i campi che identificano la voce (nome, descrizione, titolo, codice, tipo); vanno a null solo i campi di valore che divergono fra i due testi (almeno uno); `examined` true, `testo_letto` null, `source_ref` (e `riferimento_fonte`, se compilato) che nomina entrambi i punti, `data_fonte` null; i due testi in `fonti` e fra le fonti o i documenti della scheda, dove restano ciascuno VERIFICATO con la sua data, anche se della stessa categoria (bando e rettifica, topic e corrigendum: due voci di `fonti_da_consultare`). Una fonte di `fonti_da_consultare` non è mai CONFLITTO_FONTI: il conflitto si registra sulla voce. Una versione successiva che diverge resta CONFLITTO_FONTI anche se più recente: la skill non decide quale testo prevale, e una domanda chiede quale fa fede.
 
 ## `anelli[]`
 `id`, `livello` (`input`, `attivita`, `output`, `outcome`, `impatto`, `assunzione`), `descrizione`, `destinatari`, `testo_letto`, `riferimento_fonte`, `fonti_ids`, `documenti_ids`, più i campi di stato e fonte.
 - `descrizione` obbligatoria (salvo casella PROPOSTA): sintesi neutra dell'anello come detto o scritto, al presente o sostantivata, senza verbi al futuro che promettono un effetto.
-- `destinatari`: chi cambia, come detto o scritto, oppure `null`; `null` con CONFLITTO_FONTI e NON_APPLICABILE.
+- `destinatari`: chi cambia, come detto o scritto, oppure `null`; `null` con NON_APPLICABILE e, se è il valore che diverge, con CONFLITTO_FONTI.
 - Un impatto o un outcome si registrano solo come dichiarati dall'utente o letti nel testo (per esempio l'expected impact del topic incollato): la skill non li aggiunge.
 - Scheda operativa (non bloccata): almeno un anello per `attivita`, `output`, `outcome`, `impatto` (dichiarato, letto, casella PROPOSTA o NON_APPLICABILE).
 - Stati: VERIFICATO, DICHIARATO (chiude la voce), DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, NON_APPLICABILE (per dichiarazione dell'utente; anche un anello letto, con `examined` true, testo e punto), PROPOSTA. Mai MANCANTE.
@@ -41,7 +41,7 @@ Numeri: in una voce letta (`examined` true) i numeri dei contenuti compaiono nel
 ## `collegamenti[]`
 `id`, `da`, `a`, `meccanismo`, `assunzioni_ids`, `testo_letto`, `riferimento_fonte`, `fonti_ids`, `documenti_ids`, più i campi di stato e fonte. Gli id di anelli e collegamenti sono distinti.
 - `da`, `a`: id di anelli diversi, non di livello `assunzione`.
-- `meccanismo`: come avviene il passaggio, come detto o scritto, oppure `null`; `null` con CONFLITTO_FONTI e NON_APPLICABILE.
+- `meccanismo`: come avviene il passaggio, come detto o scritto, oppure `null`; `null` con NON_APPLICABILE e, se è il valore che diverge, con CONFLITTO_FONTI.
 - `assunzioni_ids`: id di anelli di livello `assunzione`, come dichiarato o letto.
 - Un collegamento DICHIARATO o VERIFICATO riporta ciò che l'utente o il testo dicono del passaggio; non è un nesso dimostrato.
 
@@ -54,7 +54,7 @@ La skill può proporre la forma, non i contenuti. Una casella PROPOSTA ha il tip
 - Fornito: `examined` true; VERIFICATO con data completa, altrimenti DA_CONFERMARE o NON_VERIFICABILE con nota.
 
 ## `fonti_da_consultare[]`
-Categorie: `call_o_topic` (testo della call o del topic con outcome e impatti attesi, o avviso dell'autorità di gestione), `proposta` (bozza o testo della proposta), tutte elencate anche nella scheda bloccata. Campi: `id`, `categoria`, `descrizione` (senza contenuti a memoria), `testo_incollato`, `riferimento_fonte`, più i campi di stato e fonte. Stati: PROPOSTA, VERIFICATO, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, NON_APPLICABILE.
+Categorie: `call_o_topic` (testo della call o del topic con outcome e impatti attesi, o avviso dell'autorità di gestione), `proposta` (bozza o testo della proposta), tutte elencate anche nella scheda bloccata. Campi: `id`, `categoria`, `descrizione` (senza contenuti a memoria), `testo_incollato`, `riferimento_fonte`, più i campi di stato e fonte. Stati: PROPOSTA, VERIFICATO, DA_CONFERMARE, NON_VERIFICABILE, NON_APPLICABILE (mai CONFLITTO_FONTI: il conflitto si registra sulla voce).
 - Testo non incollato (anche se scaricato dal portale, ricevuto o consultato): `testo_incollato` false, `examined` false, PROPOSTA (o NON_APPLICABILE con nota che cita il messaggio dell'utente), `riferimento_fonte` null.
 - Testo incollato: `testo_incollato` true, `examined` true, `source_ref`, `data_fonte`; VERIFICATO con `riferimento_fonte`; senza data DA_CONFERMARE con nota.
 

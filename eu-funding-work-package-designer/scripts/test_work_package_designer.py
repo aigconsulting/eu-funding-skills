@@ -123,7 +123,11 @@ class WorkPackageDesigner(Base):
         s["questions"] = [{"id": "q1", "text": "Quale dei due testi fa fede per il periodo del WP2?", "resolves": "e1"}]
         self.assertValid(s)
         e["periodo"] = "M3-M30"
-        self.assertRejected(s, "periodo null")
+        self.assertValid(s)  # Tema 3: un campo concorde resta compilato; va a null solo quello che diverge
+        for k, v in list(e.items()):
+            if v is None and k not in ("testo_letto", "riferimento_fonte", "data_fonte", "note", "source_ref"):
+                e[k] = "come scritto nel testo"
+        self.assertRejected(s, "va a null il campo di valore che diverge")
 
     def test_third_party_never_verified(self):
         s = base(); item(s, "e2")["note"] = "il Project Officer ci ha detto che va bene"

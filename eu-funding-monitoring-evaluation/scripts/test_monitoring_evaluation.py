@@ -125,7 +125,11 @@ class MonitoringEvaluation(Base):
         s["questions"] = [{"id": "q1", "text": "Quale dei due testi fa fede per il target dei km?", "resolves": "i1"}]
         self.assertValid(s)
         i["target"] = "12"
-        self.assertRejected(s, "target null")
+        self.assertValid(s)  # Tema 3: un campo concorde resta compilato; va a null solo quello che diverge
+        for k, v in list(i.items()):
+            if v is None and k not in ("testo_letto", "riferimento_fonte", "data_fonte", "note", "source_ref"):
+                i[k] = "come scritto nel testo"
+        self.assertRejected(s, "va a null il campo di valore che diverge")
 
     def test_third_party_never_verified(self):
         s = base(); get(s, "indicatori", "i1")["note"] = "l'autorità di gestione ci ha detto che va bene"

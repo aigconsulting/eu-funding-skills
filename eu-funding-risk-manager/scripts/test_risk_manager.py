@@ -129,7 +129,11 @@ class RiskManager(Base):
         s["questions"] = [{"id": "q1", "text": "Quale dei due testi fa fede per le misure sul pilota?", "resolves": "r2"}]
         self.assertValid(s)
         r["probabilita_dichiarata"] = "bassa"
-        self.assertRejected(s, "probabilita_dichiarata null")
+        self.assertValid(s)  # Tema 3: un campo concorde resta compilato; va a null solo quello che diverge
+        for k, v in list(r.items()):
+            if v is None and k not in ("testo_letto", "riferimento_fonte", "data_fonte", "note", "source_ref"):
+                r[k] = "come scritto nel testo"
+        self.assertRejected(s, "va a null il campo di valore che diverge")
 
     def test_critical_risks_table_name_allowed(self):
         s = base(); s["fonti_da_consultare"][0]["descrizione"] = "tabella dei rischi critici della proposta"

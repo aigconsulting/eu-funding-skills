@@ -123,7 +123,11 @@ class StakeholderAnalysis(Base):
         s["questions"] = [{"id": "q1", "text": "Quale dei due testi fa fede per il ruolo della Regione?", "resolves": "s3"}]
         self.assertValid(s)
         r["ruolo"] = "partner associato"
-        self.assertRejected(s, "ruolo null")
+        self.assertValid(s)  # Tema 3: un campo concorde resta compilato; va a null solo quello che diverge
+        for k, v in list(r.items()):
+            if v is None and k not in ("testo_letto", "riferimento_fonte", "data_fonte", "note", "source_ref"):
+                r[k] = "come scritto nel testo"
+        self.assertRejected(s, "va a null il campo di valore che diverge")
 
     def test_third_party_never_verified(self):
         s = base(); item(s, "s3")["note"] = "l'assessore ci ha detto che la Regione ci sostiene"

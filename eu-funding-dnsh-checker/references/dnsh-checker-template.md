@@ -25,7 +25,7 @@ Punti del documento: articolo, sezione, riga di tabella, allegato o Annex del te
 - Documento esaminato senza data: `data_fonte` null, al massimo DA_CONFERMARE (o NON_VERIFICABILE) con nota.
 - MANCANTE: `value` null. DA_CONFERMARE, NON_VERIFICABILE: `value` null e nota.
 - CONFLITTO_FONTI: `value` null, nota, `fonti` con almeno due voci `{source_ref, examined: true, data_fonte, riportato}` distinte; `data_fonte` della voce null. `fonti` è `[]` negli altri stati.
-- Voce in CONFLITTO_FONTI (forma unica): `examined` true, `source_ref` che nomina entrambi i punti, `data_fonte` null, valori null, i due testi in `fonti` e fra le fonti o i documenti della scheda, ciascuno con la sua data. Una versione successiva della guida che diverge resta CONFLITTO_FONTI: la skill non decide quale testo prevale, e una domanda chiede quale fa fede.
+- Voce in CONFLITTO_FONTI (forma unica): restano compilati i campi che identificano la voce (nome, descrizione, titolo, codice, tipo); vanno a null solo i campi di valore che divergono fra i due testi (almeno uno); `examined` true, `testo_letto` null, `source_ref` (e `riferimento_fonte`, se compilato) che nomina entrambi i punti, `data_fonte` null; i due testi in `fonti` e fra le fonti o i documenti della scheda, dove restano ciascuno VERIFICATO con la sua data, anche se della stessa categoria (bando e rettifica, topic e corrigendum: due voci di `fonti_da_consultare`). Una fonte di `fonti_da_consultare` non è mai CONFLITTO_FONTI: il conflitto si registra sulla voce. Una versione successiva della guida che diverge resta CONFLITTO_FONTI: la skill non decide quale testo prevale, e una domanda chiede quale fa fede.
 
 ## `regole[]`
 `id`, `tema`, `descrizione`, `testo_letto`, `riferimento_fonte`, `fonti_ids`, `documenti_ids`, più i campi di stato e fonte.
@@ -38,7 +38,7 @@ Punti del documento: articolo, sezione, riga di tabella, allegato o Annex del te
 - `obiettivo` (lista chiusa, una voce per obiettivo): `mitigazione_dei_cambiamenti_climatici`, `adattamento_ai_cambiamenti_climatici`, `acque_e_risorse_marine`, `economia_circolare`, `prevenzione_e_riduzione_inquinamento`, `biodiversita_ed_ecosistemi`.
 - Scheda operativa (non bloccata): tutti e sei gli obiettivi. Scheda bloccata: solo quelli già dichiarati dall'utente.
 - `descrizione` neutra di ciò che si registra («risposta dell'autovalutazione sull'adattamento»); `evidenze_indicate` come nominate nel testo o dall'utente (in una voce letta i loro numeri compaiono nel testo letto), altrimenti `null`; `regole_ids`: id di regole della scheda che riguardano l'obiettivo (rimando neutro).
-- Stati: VERIFICATO (letto nell'autovalutazione o in un'evidenza fornita), DICHIARATO (resta aperto finché il documento non è fornito), MANCANTE (nessuna dichiarazione né testo: `evidenze_indicate` null, `regole_ids`, `fonti_ids` e `documenti_ids` vuoti), DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI (`evidenze_indicate` null), NON_APPLICABILE (solo per dichiarazione dell'utente: nota che cita il messaggio; se si legge anche nell'autovalutazione, `examined` true con testo e punto letti e `data_fonte` che può essere null).
+- Stati: VERIFICATO (letto nell'autovalutazione o in un'evidenza fornita), DICHIARATO (resta aperto finché il documento non è fornito), MANCANTE (nessuna dichiarazione né testo: `evidenze_indicate` null, `regole_ids`, `fonti_ids` e `documenti_ids` vuoti), DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI (`evidenze_indicate` null se diverge), NON_APPLICABILE (solo per dichiarazione dell'utente: nota che cita il messaggio; se si legge anche nell'autovalutazione, `examined` true con testo e punto letti e `data_fonte` che può essere null).
 
 ## `documenti[]`
 `id`, `categoria` (`autovalutazione_compilata`, `evidenza_ambientale`, `documento_interno`, `altro`), `descrizione` (del documento, non il contenuto), `fornito`, più i campi di stato e fonte. Stati: VERIFICATO, DICHIARATO, MANCANTE, DA_CONFERMARE, NON_VERIFICABILE.
@@ -46,7 +46,7 @@ Punti del documento: articolo, sezione, riga di tabella, allegato o Annex del te
 - Fornito: `examined` true; VERIFICATO con data completa, altrimenti DA_CONFERMARE o NON_VERIFICABILE con nota.
 
 ## `fonti_da_consultare[]`
-Categorie: `call_o_avviso`, `guida_dnsh`, `modello_autovalutazione`, tutte elencate anche nella scheda bloccata. Campi: `id`, `categoria`, `descrizione` (senza contenuti a memoria), `testo_incollato`, `riferimento_fonte`, più i campi di stato e fonte. Stati: PROPOSTA, VERIFICATO, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, NON_APPLICABILE.
+Categorie: `call_o_avviso`, `guida_dnsh`, `modello_autovalutazione`, tutte elencate anche nella scheda bloccata. Campi: `id`, `categoria`, `descrizione` (senza contenuti a memoria), `testo_incollato`, `riferimento_fonte`, più i campi di stato e fonte. Stati: PROPOSTA, VERIFICATO, DA_CONFERMARE, NON_VERIFICABILE, NON_APPLICABILE (mai CONFLITTO_FONTI: il conflitto si registra sulla voce).
 - Testo non incollato (anche se scaricato dal portale, ricevuto o consultato): `testo_incollato` false, `examined` false, PROPOSTA (o NON_APPLICABILE con nota che cita il messaggio dell'utente), `riferimento_fonte` null.
 - Testo incollato: `testo_incollato` true, `examined` true, `source_ref`, `data_fonte`; VERIFICATO con `riferimento_fonte`; senza data DA_CONFERMARE con nota.
 

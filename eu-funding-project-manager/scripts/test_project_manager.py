@@ -154,7 +154,7 @@ class ProjectManager(Base):
         s["questions"] = [{"id": "q1", "text": "Quale dei due testi fa fede per il mese del D1.1?", "resolves": "v2"}]
         self.assertValid(s)
         v["data_prevista"] = "mese 6"
-        self.assertRejected(s, "data_prevista null")
+        self.assertRejected(s, "va a null il campo di valore che diverge")
 
     def test_point_only_in_source_fields(self):
         s = base(); item(s, "voci", "v1")["note"] = "letto nell'Annex 1 incollato"

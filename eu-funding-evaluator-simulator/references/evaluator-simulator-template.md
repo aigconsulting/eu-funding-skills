@@ -27,12 +27,12 @@ Numeri: in una voce letta (`examined` true) i numeri di peso, soglia, scala, sez
 - Documento esaminato senza data: `data_fonte` null, al massimo DA_CONFERMARE (o NON_VERIFICABILE) con nota.
 - MANCANTE: `value` null. DA_CONFERMARE, NON_VERIFICABILE: `value` null e nota.
 - CONFLITTO_FONTI: `value` null, nota, `fonti` con almeno due voci `{source_ref, examined: true, data_fonte, riportato}` distinte; `data_fonte` della voce null. `fonti` è `[]` negli altri stati.
-- Voce in CONFLITTO_FONTI (forma unica): `examined` true, `source_ref` che nomina entrambi i punti, `data_fonte` null, valori null, i due testi in `fonti` e fra le fonti o i documenti della scheda, ciascuno con la sua data. Una rettifica successiva che diverge resta CONFLITTO_FONTI: la skill non decide quale testo prevale, e una domanda chiede quale fa fede.
+- Voce in CONFLITTO_FONTI (forma unica): restano compilati i campi che identificano la voce (nome, descrizione, titolo, codice, tipo); vanno a null solo i campi di valore che divergono fra i due testi (almeno uno); `examined` true, `testo_letto` null, `source_ref` (e `riferimento_fonte`, se compilato) che nomina entrambi i punti, `data_fonte` null; i due testi in `fonti` e fra le fonti o i documenti della scheda, dove restano ciascuno VERIFICATO con la sua data, anche se della stessa categoria (bando e rettifica, topic e corrigendum: due voci di `fonti_da_consultare`). Una fonte di `fonti_da_consultare` non è mai CONFLITTO_FONTI: il conflitto si registra sulla voce. Una rettifica successiva che diverge resta CONFLITTO_FONTI: la skill non decide quale testo prevale, e una domanda chiede quale fa fede.
 
 ## `criteri[]`
 `id`, `livello` (`criterio`, `sottocriterio`), `criterio_padre_id` (id del criterio per un sottocriterio, `null` per un criterio), `nome`, `peso_letto`, `soglia_letta`, `scala_letta`, `testo_letto`, `riferimento_fonte`, `fonti_ids`, `documenti_ids`, più i campi di stato e fonte.
 - Solo letti nella call, nel work programme o nel modello incollati ed esaminati (`fonti_ids` con una fonte `call_o_work_programme` o `modello_di_valutazione` esaminata): VERIFICATO, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, NON_APPLICABILE (per dichiarazione dell'utente). Mai DICHIARATO, mai a memoria, mai da un altro programma.
-- `peso_letto`, `soglia_letta`, `scala_letta` come scritti (i loro numeri compaiono nel testo letto) oppure `null`; `null` con CONFLITTO_FONTI e NON_APPLICABILE.
+- `peso_letto`, `soglia_letta`, `scala_letta` come scritti (i loro numeri compaiono nel testo letto) oppure `null`; `null` con NON_APPLICABILE e, se è il valore che diverge, con CONFLITTO_FONTI.
 - Con la call o il modello esaminati, almeno un criterio.
 
 ## `collegamenti[]`
@@ -56,7 +56,7 @@ Numeri: in una voce letta (`examined` true) i numeri di peso, soglia, scala, sez
 - Fornito: `examined` true; VERIFICATO con data completa, altrimenti DA_CONFERMARE o NON_VERIFICABILE con nota.
 
 ## `fonti_da_consultare[]`
-Categorie: `call_o_work_programme`, `modello_di_valutazione`, `proposta`, tutte elencate anche nella scheda bloccata. Campi: `id`, `categoria`, `descrizione` (senza contenuti a memoria), `testo_incollato`, `riferimento_fonte`, più i campi di stato e fonte. Stati: PROPOSTA, VERIFICATO, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, NON_APPLICABILE.
+Categorie: `call_o_work_programme`, `modello_di_valutazione`, `proposta`, tutte elencate anche nella scheda bloccata. Campi: `id`, `categoria`, `descrizione` (senza contenuti a memoria), `testo_incollato`, `riferimento_fonte`, più i campi di stato e fonte. Stati: PROPOSTA, VERIFICATO, DA_CONFERMARE, NON_VERIFICABILE, NON_APPLICABILE (mai CONFLITTO_FONTI: il conflitto si registra sulla voce).
 - Testo non incollato (anche se scaricato dal portale, ricevuto o consultato): `testo_incollato` false, `examined` false, PROPOSTA (o NON_APPLICABILE con nota che cita il messaggio dell'utente), `riferimento_fonte` null.
 - Testo incollato: `testo_incollato` true, `examined` true, `source_ref`, `data_fonte`; VERIFICATO con `riferimento_fonte`; senza data DA_CONFERMARE con nota.
 

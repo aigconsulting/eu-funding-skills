@@ -199,6 +199,40 @@ class Functions(unittest.TestCase):
         self.assertTrue(any("voce minima" in x for x in errs("MANCANTE", [{"status": "DICHIARATO"}])))
         self.assertTrue(any("testo incollato" in x for x in errs("MANCANTE", [], lette=True)))
 
+    def test_conflict_single_form_in_register(self):
+        """Tema 3: voce in CONFLITTO_FONTI: campi identificativi compilati (anche se obbligatori), null solo il valore che
+        diverge, examined true, testo_letto null, source_ref con entrambi i punti, due fonti datate."""
+        keys = {"id", "nome", "valore", "unita", "testo_letto", "riferimento_fonte", "fonti_ids", "documenti_ids"} | vc.META
+        two = [{"source_ref": "linee guida, paragrafo 2.3", "examined": True, "data_fonte": "2026-05-10", "riportato": "4%"},
+               {"source_ref": "circolare, punto 1", "examined": True, "data_fonte": "2026-11-02", "riportato": "3%"}]
+        it = {"id": "p2", "nome": "tasso di sconto", "valore": None, "unita": "percentuale", "testo_letto": None,
+              "riferimento_fonte": "paragrafo 2.3 delle linee guida e punto 1 della circolare", "fonti_ids": [],
+              "documenti_ids": [], "status": "CONFLITTO_FONTI", "note": "i due testi divergono sul tasso", "examined": True,
+              "source_ref": "linee guida, paragrafo 2.3; circolare, punto 1", "data_fonte": None, "fonti": two}
+
+        def errs(x, req=("nome", "valore")):
+            e = []
+            vc.check_register([x], e, label="parametro", keys=keys, by_id={}, docs={}, required_text=req,
+                              null_when_unresolved=("valore", "unita"))
+            return [m for m in e if "voce esaminata" not in m]
+        self.assertEqual(errs(it), [])  # valore obbligatorio ma in conflitto: null (bug di cost-benefit 04)
+        self.assertTrue(any("nome reale richiesto" in m for m in errs(dict(it, nome=None))))
+        self.assertTrue(any("va a null il campo di valore" in m for m in errs(dict(it, valore="4%"))))
+        self.assertTrue(any("testo_letto null" in m for m in errs(dict(it, testo_letto="tasso del 4%"))))
+        self.assertTrue(any("examined true" in m for m in errs(dict(it, examined=False))))
+        na = dict(it, status="NON_APPLICABILE", note="dichiarato non applicabile nel messaggio dell'utente", fonti=[],
+                  source_ref="linee guida, paragrafo 2.3", data_fonte="2026-05-10", unita=None, testo_letto="tasso del 4%")
+        self.assertEqual(errs(na), [])  # Tema 4: letta e dichiarata non applicabile, campi identificativi compilati
+        self.assertTrue(any("NON_APPLICABILE: unita null" in m for m in errs(dict(na, unita="percentuale"))))
+
+    def test_source_never_in_conflict(self):
+        f = {"id": "f2", "categoria": "linee_guida", "descrizione": "rettifica delle linee guida", "testo_incollato": True,
+             "riferimento_fonte": None, "status": "CONFLITTO_FONTI", "note": "diverge", "examined": True,
+             "source_ref": "rettifica, punto 1", "data_fonte": None, "fonti": []}
+        e = []
+        vc.check_fonti_da_consultare([f], {"linee_guida"}, e)
+        self.assertTrue(any("non è CONFLITTO_FONTI" in m for m in e))
+
     def test_eu_skills_match_repo(self):
         dirs = {p.name for p in ROOT.iterdir() if p.is_dir() and p.name.startswith("eu-") and (p / "SKILL.md").is_file()}
         self.assertEqual(set(vc.EU_SKILLS), dirs)

@@ -156,7 +156,11 @@ class ReportingManager(Base):
         s["questions"] = [{"id": "q1", "text": "Quale dei due testi fa fede per il termine della relazione?", "resolves": "p1"}]
         self.assertValid(s)
         p["termine"] = "entro 60 giorni"
-        self.assertRejected(s, "termine null")
+        self.assertValid(s)  # Tema 3: un campo concorde resta compilato; va a null solo quello che diverge
+        for k, v in list(p.items()):
+            if v is None and k not in ("testo_letto", "riferimento_fonte", "data_fonte", "note", "source_ref"):
+                p[k] = "come scritto nel testo"
+        self.assertRejected(s, "va a null il campo di valore che diverge")
 
 
 if __name__ == "__main__":

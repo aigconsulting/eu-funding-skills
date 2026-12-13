@@ -25,12 +25,12 @@ Punti del documento: articolo, paragrafo, allegato o Annex del testo incollato s
 - Documento esaminato senza data: `data_fonte` null, al massimo DA_CONFERMARE (o NON_VERIFICABILE) con nota.
 - MANCANTE: `value` null. DA_CONFERMARE, NON_VERIFICABILE: `value` null e nota.
 - CONFLITTO_FONTI: `value` null, nota, `fonti` con almeno due voci `{source_ref, examined: true, data_fonte, riportato}` distinte; `data_fonte` della voce null. `fonti` è `[]` negli altri stati.
-- Voce in CONFLITTO_FONTI (forma unica): `examined` true, `source_ref` che nomina entrambi i punti, `data_fonte` null, valori null, i due testi in `fonti` e fra le fonti o i documenti della scheda, ciascuno con la sua data. Una versione successiva o un amendment che diverge resta CONFLITTO_FONTI anche se più recente: la skill non decide quale testo prevale, e una domanda chiede quale fa fede.
+- Voce in CONFLITTO_FONTI (forma unica): restano compilati i campi che identificano la voce (nome, descrizione, titolo, codice, tipo); vanno a null solo i campi di valore che divergono fra i due testi (almeno uno); `examined` true, `testo_letto` null, `source_ref` (e `riferimento_fonte`, se compilato) che nomina entrambi i punti, `data_fonte` null; i due testi in `fonti` e fra le fonti o i documenti della scheda, dove restano ciascuno VERIFICATO con la sua data, anche se della stessa categoria (bando e rettifica, topic e corrigendum: due voci di `fonti_da_consultare`). Una fonte di `fonti_da_consultare` non è mai CONFLITTO_FONTI: il conflitto si registra sulla voce. Una versione successiva o un amendment che diverge resta CONFLITTO_FONTI anche se più recente: la skill non decide quale testo prevale, e una domanda chiede quale fa fede.
 
 ## `rischi[]`
 `id`, `causa`, `evento`, `effetto`, `wp`, `misure`, `probabilita_dichiarata`, `impatto_dichiarato`, `testo_letto`, `riferimento_fonte`, `fonti_ids`, `documenti_ids`, più i campi di stato e fonte.
 - `evento` obbligatorio; `causa`, `effetto`, `wp`, `misure` come detti o scritti, oppure `null`; senza giudizi («misura efficace» è rifiutato).
-- `probabilita_dichiarata`, `impatto_dichiarato`: solo come dichiarati dall'utente (DICHIARATO, con le sue parole citate tra «…» nella nota: «per noi probabilità 2 su 5») o come scritti nel testo letto (i loro numeri compaiono in `testo_letto`); altrimenti `null`; `null` con CONFLITTO_FONTI e NON_APPLICABILE. La skill non li attribuisce, non li moltiplica e non ne ricava livelli.
+- `probabilita_dichiarata`, `impatto_dichiarato`: solo come dichiarati dall'utente (DICHIARATO, con le sue parole citate tra «…» nella nota: «per noi probabilità 2 su 5») o come scritti nel testo letto (i loro numeri compaiono in `testo_letto`); altrimenti `null`; `null` con NON_APPLICABILE e, se è il valore che diverge, con CONFLITTO_FONTI. La skill non li attribuisce, non li moltiplica e non ne ricava livelli.
 - Stati: VERIFICATO (letto, con testo e punto), DICHIARATO (detto dall'utente: chiude la voce, perché la dichiarazione è la fonte del rischio), DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, NON_APPLICABILE (per dichiarazione dell'utente). Mai MANCANTE.
 - Con un testo esaminato il registro riporta almeno un rischio.
 
@@ -40,7 +40,7 @@ Punti del documento: articolo, paragrafo, allegato o Annex del testo incollato s
 - Fornito: `examined` true; VERIFICATO con data completa, altrimenti DA_CONFERMARE o NON_VERIFICABILE con nota.
 
 ## `fonti_da_consultare[]`
-Categorie: `proposta`, `allegati_ga`, tutte elencate anche nella scheda bloccata. Campi: `id`, `categoria`, `descrizione` (senza contenuti a memoria), `testo_incollato`, `riferimento_fonte`, più i campi di stato e fonte. Stati: PROPOSTA, VERIFICATO, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, NON_APPLICABILE.
+Categorie: `proposta`, `allegati_ga`, tutte elencate anche nella scheda bloccata. Campi: `id`, `categoria`, `descrizione` (senza contenuti a memoria), `testo_incollato`, `riferimento_fonte`, più i campi di stato e fonte. Stati: PROPOSTA, VERIFICATO, DA_CONFERMARE, NON_VERIFICABILE, NON_APPLICABILE (mai CONFLITTO_FONTI: il conflitto si registra sulla voce).
 - Testo non incollato (anche se scaricato dal portale, ricevuto o consultato): `testo_incollato` false, `examined` false, PROPOSTA (o NON_APPLICABILE con nota che cita il messaggio dell'utente), `riferimento_fonte` null.
 - Testo incollato: `testo_incollato` true, `examined` true, `source_ref`, `data_fonte`; VERIFICATO con `riferimento_fonte`; senza data DA_CONFERMARE con nota.
 

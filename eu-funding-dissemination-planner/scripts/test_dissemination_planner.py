@@ -129,7 +129,11 @@ class DisseminationPlanner(Base):
         s["questions"] = [{"id": "q1", "text": "Quale dei due testi fa fede per il canale dell'articolo?", "resolves": "a2"}]
         self.assertValid(s)
         a["canale"] = "rivista"
-        self.assertRejected(s, "canale null")
+        self.assertValid(s)  # Tema 3: un campo concorde resta compilato; va a null solo quello che diverge
+        for k, v in list(a.items()):
+            if v is None and k not in ("testo_letto", "riferimento_fonte", "data_fonte", "note", "source_ref"):
+                a[k] = "come scritto nel testo"
+        self.assertRejected(s, "va a null il campo di valore che diverge")
 
     def test_third_party_never_verified(self):
         s = base(); get(s, "azioni", "a2")["note"] = "il Project Officer ci ha detto che basta così"

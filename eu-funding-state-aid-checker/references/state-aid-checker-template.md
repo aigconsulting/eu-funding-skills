@@ -26,7 +26,7 @@ Punti del documento: articolo, comma, riga del registro, allegato o Annex del te
 - Documento esaminato senza data: `data_fonte` null, al massimo DA_CONFERMARE (o NON_VERIFICABILE) con nota.
 - MANCANTE: `value` null. DA_CONFERMARE, NON_VERIFICABILE: `value` null e nota.
 - CONFLITTO_FONTI: `value` null, nota, `fonti` con almeno due voci `{source_ref, examined: true, data_fonte, riportato}` distinte; `data_fonte` della voce null. `fonti` è `[]` negli altri stati.
-- Voce in CONFLITTO_FONTI (forma unica): `examined` true, `source_ref` che nomina entrambi i punti, `data_fonte` null, valori null, i due testi in `fonti` e fra le fonti o i documenti della scheda, ciascuno con la sua data. Una versione successiva o una rettifica che diverge resta CONFLITTO_FONTI anche se più recente: la skill non decide quale testo prevale, e una domanda chiede quale fa fede.
+- Voce in CONFLITTO_FONTI (forma unica): restano compilati i campi che identificano la voce (nome, descrizione, titolo, codice, tipo); vanno a null solo i campi di valore che divergono fra i due testi (almeno uno); `examined` true, `testo_letto` null, `source_ref` (e `riferimento_fonte`, se compilato) che nomina entrambi i punti, `data_fonte` null; i due testi in `fonti` e fra le fonti o i documenti della scheda, dove restano ciascuno VERIFICATO con la sua data, anche se della stessa categoria (bando e rettifica, topic e corrigendum: due voci di `fonti_da_consultare`). Una fonte di `fonti_da_consultare` non è mai CONFLITTO_FONTI: il conflitto si registra sulla voce. Una versione successiva o una rettifica che diverge resta CONFLITTO_FONTI anche se più recente: la skill non decide quale testo prevale, e una domanda chiede quale fa fede.
 
 - `gruppo`: le imprese collegate o associate come dichiarate o lette («nessuna impresa collegata o associata, come dichiarato»); la skill non decide il perimetro dell'impresa unica.
 
@@ -39,7 +39,7 @@ Punti del documento: articolo, comma, riga del registro, allegato o Annex del te
 ## `aiuti_ricevuti[]`
 `id`, `descrizione`, `ente_concedente`, `regime_indicato`, `data_concessione`, `importo`, `numero`, `unita`, `testo_letto`, `riferimento_fonte`, `fonti_ids`, `documenti_ids`, più i campi di stato e fonte.
 - `ente_concedente`, `regime_indicato`, `data_concessione` e `importo` come detti o letti (in una voce letta i loro numeri compaiono in `testo_letto`); `numero` è un numero che compare nell'importo; `unita`: `euro` o `altro`; importo `null` se non detto (con `numero` e `unita` null).
-- Stati: VERIFICATO (letto nel registro degli aiuti o in un atto fornito), DICHIARATO (resta aperto), DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI (regime, data, importo, `numero` e `unita` null), NON_APPLICABILE. Mai MANCANTE.
+- Stati: VERIFICATO (letto nel registro degli aiuti o in un atto fornito), DICHIARATO (resta aperto), DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI (null solo i campi che divergono fra regime, data, importo, `numero` e `unita`), NON_APPLICABILE. Mai MANCANTE.
 
 ## `aritmetica[]`
 `id`, `operazione` (`somma`, `differenza`, `prodotto`, `rapporto`), `operandi` (id di aiuti DICHIARATO o VERIFICATO con `numero`), `risultato` (ricalcolato dal validatore), `descrizione` (dice «aritmetica sui valori indicati» e non confronta il risultato con massimali, soglie o limiti, né lo chiama residuo). Somma e differenza solo fra aiuti della stessa `unita`; nessuna costante aggiunta (nemmeno un massimale letto); nessuna operazione in una scheda bloccata.
@@ -50,7 +50,7 @@ Punti del documento: articolo, comma, riga del registro, allegato o Annex del te
 - Fornito: `examined` true; VERIFICATO con data completa, altrimenti DA_CONFERMARE o NON_VERIFICABILE con nota.
 
 ## `fonti_da_consultare[]`
-Categorie: `avviso_o_bando`, `decisione_o_regime`, `normativa_aiuti`, `registro_aiuti`, tutte elencate anche nella scheda bloccata. Campi: `id`, `categoria`, `descrizione` (senza contenuti a memoria), `testo_incollato`, `riferimento_fonte`, più i campi di stato e fonte. Stati: PROPOSTA, VERIFICATO, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, NON_APPLICABILE.
+Categorie: `avviso_o_bando`, `decisione_o_regime`, `normativa_aiuti`, `registro_aiuti`, tutte elencate anche nella scheda bloccata. Campi: `id`, `categoria`, `descrizione` (senza contenuti a memoria), `testo_incollato`, `riferimento_fonte`, più i campi di stato e fonte. Stati: PROPOSTA, VERIFICATO, DA_CONFERMARE, NON_VERIFICABILE, NON_APPLICABILE (mai CONFLITTO_FONTI: il conflitto si registra sulla voce).
 - Testo non incollato (anche se scaricato dal portale o dal registro, ricevuto o consultato): `testo_incollato` false, `examined` false, PROPOSTA (o NON_APPLICABILE con nota che cita il messaggio dell'utente), `riferimento_fonte` null.
 - Testo incollato: `testo_incollato` true, `examined` true, `source_ref`, `data_fonte`; VERIFICATO con `riferimento_fonte`; senza data DA_CONFERMARE con nota.
 

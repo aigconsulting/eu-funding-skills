@@ -153,7 +153,7 @@ class DnshChecker(Base):
 
     def test_conflict_single_form(self):
         s = base(); r = item(s, "regole", "r3")
-        r.update(status="CONFLITTO_FONTI", note="guida e rettifica divergono sulle evidenze", data_fonte=None,
+        r.update(status="CONFLITTO_FONTI", note="guida e rettifica divergono sulle evidenze", data_fonte=None, testo_letto=None,
                  source_ref="guida DNSH, sezione 4.4; rettifica della guida, punto 2", fonti=[
                      {"source_ref": "guida DNSH, sezione 4.4", "examined": True, "data_fonte": "2027-01-15", "riportato": "relazione tecnica sui rifiuti"},
                      {"source_ref": "rettifica della guida, punto 2", "examined": True, "data_fonte": "2027-03-20", "riportato": "piano di gestione dei rifiuti"}])
