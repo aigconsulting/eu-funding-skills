@@ -59,7 +59,7 @@ Esito, nell'ordine:
 ## Guardrail
 - Punti del documento solo in `source_ref` o `riferimento_fonte`; nelle note e nelle descrizioni una formula neutra («letto nel modello di Grant Agreement incollato»).
 - Formule ammesse perché non concludono: in `testo_letto` e `riportato` le parole del testo come sono (anche «must display»); in `indicatore_dichiarato` e `periodo` i valori come detti o scritti («almeno 5 consorzi presenti», «M34»); nella nota di un dato DICHIARATO le parole dell'utente tra «…»; nei motivi di `refused` e `not_covered` e in `outcome_reason` il nome del tema rifiutato («KPI inventati», «conclusione sul rispetto degli obblighi»), mai un valore.
-- Domande: «deve/devono» solo con un verbo di perimetro («Quale progetto deve coprire il piano di disseminazione?»); le altre senza obbligo né giudizi.
+- Domande: «deve/devono» solo con un verbo di perimetro («Quale progetto deve coprire il piano di disseminazione?») (tenere, essere tenuto, coprire, riguardare, includere, preparare, elencare, contenere, esaminare, descrivere, trattare, registrare: «Per quale organizzazione deve essere tenuto il registro?»); le altre senza obbligo né giudizi.
 - Formule rifiutate dal validatore (euristico): «raggiungerà migliaia di persone», «coinvolgerà»; «ampia visibilità», «massima diffusione»; «visibilità garantita»; «obblighi rispettati», «obbligo assolto»; obblighi non letti nel Grant Agreement o nella call; numeri non presenti nel testo letto o nella citazione dell'utente; giudizi di qualità; «deve», «dovete»; consigli, garanzie, punteggi, probabilità; campi come `kpi`, `reach`, `copertura`, `visualizzazioni`, `conformita`, `rispetto_obblighi`; email, telefoni, codici fiscali.
 
 ## Limiti

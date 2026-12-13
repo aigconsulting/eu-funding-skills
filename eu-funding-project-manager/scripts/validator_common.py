@@ -183,14 +183,14 @@ PROMISE = [
 # coprire la scheda?»), mai se la domanda nomina obblighi, requisiti posseduti, scadenze, invii o importi.
 # lezione delle prove cieche: anche i verbi di perimetro usati nelle SKILL («Per quale raccolta deve preparare
 # l'elenco la scheda?»): preparare, elencare, contenere, trattare, seguire, tracciare, redigere, registrare, raccogliere.
-QUESTION_SCOPE_MODAL_RE = re.compile(r"\b(?:deve|devono)\s+(?:essere\s+)?(?:coprire|riguardare|includere|comprendere|"
+QUESTION_SCOPE_MODAL_RE = re.compile(r"\b(?:deve|devono)\s+(?:essere\s+)?(?:tenere|tenut[oaie]|coprire|riguardare|includere|comprendere|"
                                      r"considerare|esaminare|descrivere|confrontare|preparare|elencare|contenere|trattare|"
                                      r"seguire|tracciare|redigere|registrare|raccogliere|"
                                      r"valutat\w+|considerat\w+|inclus\w+|"
                                      r"esaminat\w+|descritt\w+|analizzat\w+|copert\w+|confrontat\w+|preparat\w+|"
                                      r"elencat\w+|trattat\w+|seguit\w+|tracciat\w+|redatt\w+|raccolt\w+|"
                                      r"registrat\w+\s+nella\s+scheda)\b", re.I)
-QUESTION_DUTY_RE = re.compile(r"\b(notific\w+|comunic\w+|obblig\w+|dovut\w+|necessari\w+|sanzion\w+|tenut\w+|"
+QUESTION_DUTY_RE = re.compile(r"\b(notific\w+|comunic\w+|obblig\w+|dovut\w+|necessari\w+|sanzion\w+|tenut\w+\s+(?:a|ad|al|alla|ai|alle)|"
                               r"presentat\w+|inviat\w+|scadenz\w+|ammissibil\w+|ammess\w+|conformit\w+|importo)\b", re.I)
 # Nei motivi e nei temi di `refused`/`not_covered` (e, per la stessa lezione delle prove cieche, in `outcome_reason`) il NOME del
 # tema rifiutato è sempre ammesso, anche in un elenco («garanzia di esito», «punteggio previsto», «giudizi di convenienza

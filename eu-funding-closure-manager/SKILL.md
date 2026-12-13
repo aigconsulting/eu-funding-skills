@@ -59,7 +59,7 @@ Esito, nell'ordine:
 ## Guardrail
 - Punti del documento solo in `source_ref` o `riferimento_fonte`; nelle note e nelle descrizioni una formula neutra («letto nel Grant Agreement incollato»).
 - Formule ammesse perché non concludono: in `testo_letto` e `riportato` le parole del testo come sono; nel `periodo` il periodo come scritto; nella nota di un dato DICHIARATO le parole dell'utente tra «…», anche con durate e importi; nei motivi di `refused` e `not_covered` e in `outcome_reason` il nome del tema rifiutato («stima del rischio di recupero», «calcolo dell'importo del saldo»), mai un valore («rischio basso»).
-- Domande: «deve/devono» solo con un verbo di perimetro («Quale progetto deve coprire il registro di chiusura?»); le altre senza obbligo, importi né giudizi.
+- Domande: «deve/devono» solo con un verbo di perimetro («Quale progetto deve coprire il registro di chiusura?») (tenere, essere tenuto, coprire, riguardare, includere, preparare, elencare, contenere, esaminare, descrivere, trattare, registrare: «Per quale organizzazione deve essere tenuto il registro?»); le altre senza obbligo, importi né giudizi.
 - Formule rifiutate dal validatore (euristico): «il progetto è chiuso», «chiusura documentata», «saldo previsto», «riceverete il saldo», «verrà pagato», «a breve», «rischio di recupero», «rischio basso», «la conservazione cessa il…», «fino al 2035»; «abbiamo presentato»; «deve», «dovete»; consigli, garanzie, punteggi, probabilità; date calcolate; importi e termini fuori dai campi di valore e di fonte; campi come `importo_saldo`, `data_fine`, `rischio`; email, telefoni, codici fiscali.
 
 ## Limiti

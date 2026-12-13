@@ -348,6 +348,36 @@ class PilotSkills(unittest.TestCase):
             s["refused"][0]["request"] = "punteggio 4 sull'impatto riferito dal Project Officer"
             self.assertTrue(any("senza il valore" in e for e in mod.validate(s)), name)
 
+    def test_example_questions_pass(self):
+        """Tema 9: ogni domanda d'esempio della skill («Quale…?», «Puoi…?»: tra «…», con l'iniziale maiuscola) nella SKILL e
+        nel modello passa come testo di una domanda; i verbi di ambito (tenere, essere tenuto, coprire, riguardare,
+        includere, preparare, elencare, contenere) dopo «deve» non sono formule di obbligo."""
+        skills = pilot_skills()
+        if not skills:
+            self.skipTest("nessuna skill pilotata nel repository")
+        qre = re.compile(r"«([A-Z][^«»]{8,}?\?)»")
+        extra = ["Per quale organizzazione deve essere tenuto il registro?", "Quale progetto deve tenere il registro?",
+                 "Quale progetto devono riguardare le voci?", "Quali voci deve includere il registro?",
+                 "Quali documenti deve elencare la scheda?", "Che cosa deve contenere la scheda?",
+                 "Per quale progetto deve essere preparato il registro?"]
+        seen = 0
+        for name, (d, v, ex) in skills.items():
+            mod = load_validator(d, v)
+            texts = (d / "SKILL.md").read_text(encoding="utf-8") + "".join(
+                p.read_text(encoding="utf-8") for p in (d / "references").glob("*-template.md"))
+            for q in sorted(set(qre.findall(texts))) + extra:
+                s = json.loads(ex.read_text(encoding="utf-8"))
+                s["outcome"], s["outcome_reason"] = "PARZIALE", "domanda aperta"
+                s["questions"] = [{"id": "q1", "text": q, "resolves": "x"}]
+                bad = [e for e in mod.validate(s) if "/questions[0]/text" in e]
+                self.assertEqual(bad, [], (name, q))
+                seen += 1
+            s = json.loads(ex.read_text(encoding="utf-8"))
+            s["outcome"], s["outcome_reason"] = "PARZIALE", "domanda aperta"
+            s["questions"] = [{"id": "q1", "text": "Il documento deve essere notificato all'agenzia?", "resolves": "x"}]
+            self.assertTrue([e for e in mod.validate(s) if "/questions[0]/text" in e], name)  # obbligo: rifiutato
+        self.assertGreater(seen, 29 * len(extra))
+
     def test_validators_run_from_isolated_skill_copy(self):
         with tempfile.TemporaryDirectory() as tmp:
             for name, (d, v, ex) in pilot_skills().items():

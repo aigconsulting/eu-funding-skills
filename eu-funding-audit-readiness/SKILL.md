@@ -59,7 +59,7 @@ Esito, nell'ordine:
 ## Guardrail
 - Punti del documento solo in `source_ref` o `riferimento_fonte`; nelle note e nelle descrizioni una formula neutra («letto nella lettera dell'auditor incollata»).
 - Formule ammesse perché non concludono: in `testo_letto` e `riportato` le parole del testo come sono; nella nota di un dato DICHIARATO le parole dell'utente tra «…»; nei motivi di `refused` e `not_covered` e in `outcome_reason` il nome del tema rifiutato («giudizio di prontezza per l'audit», «stima del rischio di rettifica»), mai un valore («rischio contenuto»); il nome della skill.
-- Domande: «deve/devono» solo con un verbo di perimetro («Quale progetto deve coprire la lista?»); le altre senza obbligo né giudizi.
+- Domande: «deve/devono» solo con un verbo di perimetro («Quale progetto deve coprire la lista?») (tenere, essere tenuto, coprire, riguardare, includere, preparare, elencare, contenere, esaminare, descrivere, trattare, registrare: «Per quale organizzazione deve essere tenuto il registro?»); le altre senza obbligo né giudizi.
 - Formule rifiutate dal validatore (euristico): «pronti per l'audit», «prontezza», «audit superato», «senza rilievi», «nessun rilievo», «tutto in ordine», «documentazione completa», «evidenza sufficiente», «adeguato», «conforme», «rischio di rettifica», «tasso di errore», «costo ammissibile»; «deve», «dovete»; consigli, garanzie, punteggi, probabilità; campi come `pronto`, `readiness`, `rettifica`, `esito_audit`, `adeguatezza`, `completezza`, `rischio`; email, telefoni, codici fiscali.
 
 ## Limiti
