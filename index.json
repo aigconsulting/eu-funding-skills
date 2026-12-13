@@ -145,10 +145,16 @@
     },
     {
       "name": "eu-funding-gender-equality",
-      "version": "c456fa2f8987",
+      "version": "9a6b21702181",
       "files": [
         "SKILL.md",
-        "scripts/check_skill.py"
+        "references/example-gender-equality.json",
+        "references/gender-equality-template.md",
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/test_gender_equality.py",
+        "scripts/validate_gender_equality.py",
+        "scripts/validator_common.py"
       ]
     },
     {

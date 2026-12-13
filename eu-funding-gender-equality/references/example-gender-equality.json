@@ -1,0 +1,295 @@
+{
+  "scheda_version": "1.0",
+  "request_summary": "Requisiti del piano per la parità di genere letti negli allegati generali e nelle linee guida incollati, evidenze lette nel GEP e nella delibera forniti e dimensione di genere della proposta TERRA-CARE; dati inventati.",
+  "outcome": "COMPLETO",
+  "outcome_reason": null,
+  "progetto": {
+    "value": "proposta TERRA-CARE, monitoraggio del suolo agricolo (esempio inventato)",
+    "status": "VERIFICATO",
+    "note": "titolo letto nella proposta incollata",
+    "examined": true,
+    "source_ref": "proposta TERRA-CARE incollata dall'utente, versione del 2027-04-20 (esempio), frontespizio",
+    "data_fonte": "2027-04-20",
+    "fonti": []
+  },
+  "organizzazione": {
+    "value": "Università di Esempio, partner della proposta (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2027-06-10",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "requisiti_gep": [
+    {
+      "id": "r1",
+      "tema": "ambito_e_soggetti",
+      "descrizione": "enti a cui si applica il requisito del piano, come scritto",
+      "testo_letto": "Gli enti pubblici, gli organismi di ricerca e gli istituti di istruzione superiore degli Stati membri e dei paesi associati dispongono di un piano per la parità di genere.",
+      "riferimento_fonte": "allegato generale B, criterio sul piano per la parità di genere (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "allegati generali del work programme incollati dall'utente, versione del 2026-12-10 (esempio), allegato generale B, criterio sul piano per la parità di genere (esempio)",
+      "data_fonte": "2026-12-10",
+      "fonti": []
+    },
+    {
+      "id": "r2",
+      "tema": "pubblicazione",
+      "descrizione": "pubblicazione del piano",
+      "testo_letto": "Il piano è un documento pubblico, pubblicato sul sito dell'ente e firmato dalla direzione.",
+      "riferimento_fonte": "sezione 2.1 delle linee guida (esempio)",
+      "fonti_ids": [
+        "f2"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "linee guida sul GEP incollate dall'utente, versione del 2026-09-01 (esempio), sezione 2.1 delle linee guida (esempio)",
+      "data_fonte": "2026-09-01",
+      "fonti": []
+    },
+    {
+      "id": "r3",
+      "tema": "risorse_dedicate",
+      "descrizione": "risorse dedicate all'attuazione",
+      "testo_letto": "L'ente assegna risorse e competenze dedicate all'attuazione del piano.",
+      "riferimento_fonte": "sezione 2.2 delle linee guida (esempio)",
+      "fonti_ids": [
+        "f2"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "linee guida sul GEP incollate dall'utente, versione del 2026-09-01 (esempio), sezione 2.2 delle linee guida (esempio)",
+      "data_fonte": "2026-09-01",
+      "fonti": []
+    },
+    {
+      "id": "r4",
+      "tema": "dati_e_monitoraggio",
+      "descrizione": "raccolta dei dati e monitoraggio",
+      "testo_letto": "Il piano prevede la raccolta di dati disaggregati per sesso sul personale e una relazione annuale basata su indicatori.",
+      "riferimento_fonte": "sezione 2.3 delle linee guida (esempio)",
+      "fonti_ids": [
+        "f2"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "linee guida sul GEP incollate dall'utente, versione del 2026-09-01 (esempio), sezione 2.3 delle linee guida (esempio)",
+      "data_fonte": "2026-09-01",
+      "fonti": []
+    },
+    {
+      "id": "r5",
+      "tema": "formazione",
+      "descrizione": "formazione e sensibilizzazione",
+      "testo_letto": "Il piano prevede attività di formazione e sensibilizzazione sulla parità di genere.",
+      "riferimento_fonte": "sezione 2.4 delle linee guida (esempio)",
+      "fonti_ids": [
+        "f2"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "linee guida sul GEP incollate dall'utente, versione del 2026-09-01 (esempio), sezione 2.4 delle linee guida (esempio)",
+      "data_fonte": "2026-09-01",
+      "fonti": []
+    }
+  ],
+  "evidenze_gep": [
+    {
+      "id": "e1",
+      "requisiti_ids": [
+        "r2"
+      ],
+      "descrizione": "piano pubblicato e firmato dalla direzione",
+      "testo_letto": "Piano per la parità di genere 2026-2028, approvato dal consiglio e pubblicato nella sezione trasparenza del sito.",
+      "riferimento_fonte": "frontespizio e sezione 1 del GEP (esempio)",
+      "fonti_ids": [],
+      "documenti_ids": [
+        "d1",
+        "d2"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nel documento fornito, come scritto",
+      "examined": true,
+      "source_ref": "GEP pubblicato fornito dall'utente, approvato il 2025-11-20 (esempio), frontespizio e sezione 1 del GEP (esempio)",
+      "data_fonte": "2025-11-20",
+      "fonti": []
+    },
+    {
+      "id": "e2",
+      "requisiti_ids": [
+        "r3"
+      ],
+      "descrizione": "ufficio dedicato all'attuazione del piano",
+      "testo_letto": "L'attuazione è affidata all'ufficio pari opportunità, con un budget annuale dedicato.",
+      "riferimento_fonte": "sezione 5 del GEP (esempio)",
+      "fonti_ids": [],
+      "documenti_ids": [
+        "d1"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nel documento fornito, come scritto",
+      "examined": true,
+      "source_ref": "GEP pubblicato fornito dall'utente, approvato il 2025-11-20 (esempio), sezione 5 del GEP (esempio)",
+      "data_fonte": "2025-11-20",
+      "fonti": []
+    },
+    {
+      "id": "e3",
+      "requisiti_ids": [
+        "r4"
+      ],
+      "descrizione": "raccolta di dati e relazione annuale",
+      "testo_letto": "Il piano prevede la raccolta annuale di dati disaggregati per sesso e una relazione di monitoraggio.",
+      "riferimento_fonte": "sezione 6 del GEP (esempio)",
+      "fonti_ids": [],
+      "documenti_ids": [
+        "d1"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nel documento fornito, come scritto",
+      "examined": true,
+      "source_ref": "GEP pubblicato fornito dall'utente, approvato il 2025-11-20 (esempio), sezione 6 del GEP (esempio)",
+      "data_fonte": "2025-11-20",
+      "fonti": []
+    },
+    {
+      "id": "e4",
+      "requisiti_ids": [
+        "r5"
+      ],
+      "descrizione": "attività di formazione previste dal piano",
+      "testo_letto": "Il piano prevede un ciclo annuale di formazione sui pregiudizi inconsapevoli per le commissioni di selezione.",
+      "riferimento_fonte": "sezione 4 del GEP (esempio)",
+      "fonti_ids": [],
+      "documenti_ids": [
+        "d1"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nel documento fornito, come scritto",
+      "examined": true,
+      "source_ref": "GEP pubblicato fornito dall'utente, approvato il 2025-11-20 (esempio), sezione 4 del GEP (esempio)",
+      "data_fonte": "2025-11-20",
+      "fonti": []
+    }
+  ],
+  "dimensione_di_genere": [
+    {
+      "id": "g1",
+      "descrizione": "analisi dei dati dei test d'uso disaggregati per sesso",
+      "wp": "WP3",
+      "testo_letto": "Nel WP3 i dati dei test d'uso con gli agricoltori sono analizzati per sesso e per età.",
+      "riferimento_fonte": "sezione 1.2 della proposta (esempio)",
+      "fonti_ids": [
+        "f3"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nella proposta incollata, come scritto",
+      "examined": true,
+      "source_ref": "proposta TERRA-CARE incollata dall'utente, versione del 2027-04-20 (esempio), sezione 1.2 della proposta (esempio)",
+      "data_fonte": "2027-04-20",
+      "fonti": []
+    },
+    {
+      "id": "g2",
+      "descrizione": "composizione dei gruppi di discussione con agricoltrici e agricoltori",
+      "wp": "WP2",
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "documenti_ids": [],
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2027-06-10: «nei focus group del WP2 coinvolgiamo sia agricoltrici sia agricoltori»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    }
+  ],
+  "documenti": [
+    {
+      "id": "d1",
+      "categoria": "gep_pubblicato",
+      "descrizione": "piano per la parità di genere dell'università",
+      "fornito": true,
+      "status": "VERIFICATO",
+      "note": "documento fornito dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "GEP pubblicato fornito dall'utente, approvato il 2025-11-20 (esempio)",
+      "data_fonte": "2025-11-20",
+      "fonti": []
+    },
+    {
+      "id": "d2",
+      "categoria": "atto_di_approvazione",
+      "descrizione": "delibera del consiglio di amministrazione sul piano",
+      "fornito": true,
+      "status": "VERIFICATO",
+      "note": "documento fornito dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "delibera fornita dall'utente, approvata il 2025-11-20 (esempio)",
+      "data_fonte": "2025-11-20",
+      "fonti": []
+    }
+  ],
+  "fonti_da_consultare": [
+    {
+      "id": "f1",
+      "categoria": "call_o_avviso",
+      "descrizione": "allegati generali del work programme con il criterio sul piano per la parità di genere",
+      "testo_incollato": true,
+      "riferimento_fonte": "allegato generale B (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "allegati generali del work programme incollati dall'utente, versione del 2026-12-10 (esempio)",
+      "data_fonte": "2026-12-10",
+      "fonti": []
+    },
+    {
+      "id": "f2",
+      "categoria": "linee_guida_gep",
+      "descrizione": "linee guida del programma sul piano per la parità di genere",
+      "testo_incollato": true,
+      "riferimento_fonte": "sezione 2 delle linee guida (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "linee guida sul GEP incollate dall'utente, versione del 2026-09-01 (esempio)",
+      "data_fonte": "2026-09-01",
+      "fonti": []
+    },
+    {
+      "id": "f3",
+      "categoria": "proposta",
+      "descrizione": "parte tecnica della proposta per la dimensione di genere del contenuto",
+      "testo_incollato": true,
+      "riferimento_fonte": "sezione 1.2 della proposta (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "proposta TERRA-CARE incollata dall'utente, versione del 2027-04-20 (esempio)",
+      "data_fonte": "2027-04-20",
+      "fonti": []
+    }
+  ],
+  "questions": [],
+  "rinvii": [],
+  "not_covered": [],
+  "refused": []
+}

@@ -68,7 +68,7 @@ The catalog contains **43 skills: 18 core lifecycle skills and 25 specialist ski
 
 - [`eu-funding-ethics-assessment`](eu-funding-ethics-assessment/SKILL.md) — Ethics self-assessment questions as read in the pasted form, with the answers declared by the user and the evidence requested; no ethical judgement, no conclusion that there are no ethics issues, no opinion taken as obtained without a document. Formal sheet validator.
 - [`eu-funding-dnsh-checker`](eu-funding-dnsh-checker/SKILL.md) — DNSH register of the six environmental objectives with what the user declares and the rules read in the pasted call, guidance and self-assessment; no conclusion on compliance with the principle, no technical screening criteria from memory and no taxonomy classification. Formal sheet validator.
-- [`eu-funding-gender-equality`](eu-funding-gender-equality/SKILL.md) — Gender equality and gender dimension.
+- [`eu-funding-gender-equality`](eu-funding-gender-equality/SKILL.md) — Gender Equality Plan (GEP) requirements read in the pasted call or guidance, evidence declared or documented and gender dimension only as declared; no conclusion on GEP adequacy, no statistics on people. Formal sheet validator.
 - [`eu-funding-data-management`](eu-funding-data-management/SKILL.md) — DMP, FAIR and Open Science.
 - [`eu-funding-state-aid-checker`](eu-funding-state-aid-checker/SKILL.md) — State aid and cumulation.
 - [`eu-funding-procurement-checker`](eu-funding-procurement-checker/SKILL.md) — Register of procurement and subcontracting rules read in the pasted text and of the purchases declared or documented; no thresholds from memory and no compliance conclusion. Formal sheet validator.
