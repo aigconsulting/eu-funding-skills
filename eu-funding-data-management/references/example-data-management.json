@@ -1,0 +1,225 @@
+{
+  "scheda_version": "1.0",
+  "request_summary": "Registro dei dataset del progetto OCEAN-SENSE come letti nel DMP fornito, con le regole sulla gestione dei dati lette nel Grant Agreement e nel modello di DMP incollati; dati inventati.",
+  "outcome": "COMPLETO",
+  "outcome_reason": null,
+  "progetto": {
+    "value": "progetto OCEAN-SENSE, Grant Agreement numero 101888888 (esempio inventato)",
+    "status": "VERIFICATO",
+    "note": "acronimo e numero letti nel frontespizio dei dati del testo incollato",
+    "examined": true,
+    "source_ref": "Grant Agreement incollato dall'utente, firmato il 2027-02-20 (esempio), frontespizio dei dati",
+    "data_fonte": "2027-02-20",
+    "fonti": []
+  },
+  "organizzazione": {
+    "value": "Istituto Esempio di Oceanografia, coordinatore (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2027-06-10",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "regole": [
+    {
+      "id": "r1",
+      "tema": "piano_gestione_dati",
+      "descrizione": "consegna e aggiornamento del piano di gestione dei dati",
+      "testo_letto": "I beneficiari stabiliscono un piano di gestione dei dati e lo aggiornano secondo quanto previsto nell'allegato 1.",
+      "riferimento_fonte": "articolo 17, paragrafo 2 del Grant Agreement (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "Grant Agreement incollato dall'utente, firmato il 2027-02-20 (esempio), articolo 17, paragrafo 2 del Grant Agreement (esempio)",
+      "data_fonte": "2027-02-20",
+      "fonti": []
+    },
+    {
+      "id": "r2",
+      "tema": "accesso_ai_dati",
+      "descrizione": "accesso ai dati della ricerca secondo il principio «il più aperto possibile», come scritto",
+      "testo_letto": "I beneficiari depositano i dati della ricerca in un repository affidabile e ne assicurano l'accesso aperto, salvo le eccezioni del piano di gestione dei dati, secondo il principio «il più aperto possibile, chiuso quanto necessario».",
+      "riferimento_fonte": "articolo 17, paragrafo 3 del Grant Agreement (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "Grant Agreement incollato dall'utente, firmato il 2027-02-20 (esempio), articolo 17, paragrafo 3 del Grant Agreement (esempio)",
+      "data_fonte": "2027-02-20",
+      "fonti": []
+    },
+    {
+      "id": "r3",
+      "tema": "metadati_e_identificativi",
+      "descrizione": "metadati e identificativi persistenti richiesti dal modello",
+      "testo_letto": "Per ciascun dataset indicare i metadati e l'identificativo persistente previsto.",
+      "riferimento_fonte": "sezione 2.1 del modello di DMP (esempio)",
+      "fonti_ids": [
+        "f4"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "modello di DMP del programma incollato dall'utente, versione del 2026-05-01 (esempio), sezione 2.1 del modello di DMP (esempio)",
+      "data_fonte": "2026-05-01",
+      "fonti": []
+    }
+  ],
+  "dataset": [
+    {
+      "id": "ds1",
+      "nome": "misure di temperatura e salinità delle boe",
+      "tipo": "dati di misura prodotti dal progetto",
+      "formato": "CSV",
+      "volume": "20 GB",
+      "accesso": "aperto dopo un embargo di 12 mesi",
+      "licenza": "CC BY 4.0",
+      "conservazione": "10 anni nel repository di ateneo",
+      "regole_ids": [
+        "r1",
+        "r2",
+        "r3"
+      ],
+      "testo_letto": "Dataset 1: misure di temperatura e salinità, CSV, circa 20 GB; accesso aperto dopo embargo di 12 mesi; licenza CC BY 4.0; conservazione 10 anni nel repository di ateneo.",
+      "riferimento_fonte": "tabella 1, riga 1 del DMP (esempio)",
+      "fonti_ids": [],
+      "documenti_ids": [
+        "d1"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nel DMP fornito, come scritto",
+      "examined": true,
+      "source_ref": "DMP compilato fornito dall'utente, versione del 2027-05-31 (esempio), tabella 1, riga 1 del DMP (esempio)",
+      "data_fonte": "2027-05-31",
+      "fonti": []
+    },
+    {
+      "id": "ds2",
+      "nome": "immagini subacquee dei fondali",
+      "tipo": "immagini prodotte dal progetto",
+      "formato": "TIFF",
+      "volume": "1,5 TB",
+      "accesso": "accesso su richiesta motivata",
+      "licenza": "CC BY-NC 4.0",
+      "conservazione": "5 anni nel repository di ateneo",
+      "regole_ids": [
+        "r2",
+        "r3"
+      ],
+      "testo_letto": "Dataset 2: immagini subacquee, TIFF, 1,5 TB; accesso su richiesta motivata; licenza CC BY-NC 4.0; conservazione 5 anni nel repository di ateneo.",
+      "riferimento_fonte": "tabella 1, riga 2 del DMP (esempio)",
+      "fonti_ids": [],
+      "documenti_ids": [
+        "d1"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nel DMP fornito, come scritto",
+      "examined": true,
+      "source_ref": "DMP compilato fornito dall'utente, versione del 2027-05-31 (esempio), tabella 1, riga 2 del DMP (esempio)",
+      "data_fonte": "2027-05-31",
+      "fonti": []
+    },
+    {
+      "id": "ds3",
+      "nome": "codice di analisi delle serie temporali",
+      "tipo": "software",
+      "formato": "Python",
+      "volume": null,
+      "accesso": "pubblico su repository di codice",
+      "licenza": "MIT",
+      "conservazione": null,
+      "regole_ids": [],
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "documenti_ids": [],
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2027-06-10: «il codice lo mettiamo pubblico con licenza MIT»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    }
+  ],
+  "documenti": [
+    {
+      "id": "d1",
+      "categoria": "dmp_compilato",
+      "descrizione": "piano di gestione dei dati del progetto, prima versione",
+      "fornito": true,
+      "status": "VERIFICATO",
+      "note": "documento fornito dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "DMP compilato fornito dall'utente, versione del 2027-05-31 (esempio)",
+      "data_fonte": "2027-05-31",
+      "fonti": []
+    }
+  ],
+  "fonti_da_consultare": [
+    {
+      "id": "f1",
+      "categoria": "grant_agreement",
+      "descrizione": "testo del Grant Agreement firmato, con il frontespizio dei dati",
+      "testo_incollato": true,
+      "riferimento_fonte": "articolo 17 del Grant Agreement (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "Grant Agreement incollato dall'utente, firmato il 2027-02-20 (esempio)",
+      "data_fonte": "2027-02-20",
+      "fonti": []
+    },
+    {
+      "id": "f2",
+      "categoria": "call_o_work_programme",
+      "descrizione": "testo della call o del work programme sulla gestione dei dati",
+      "testo_incollato": false,
+      "riferimento_fonte": null,
+      "status": "NON_APPLICABILE",
+      "note": "l'utente dichiara nel messaggio del 2027-06-10 che dopo la firma usa solo Grant Agreement e modello: «la call non la usiamo più»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "f3",
+      "categoria": "linee_guida_programma",
+      "descrizione": "linee guida del programma sulla gestione dei dati",
+      "testo_incollato": false,
+      "riferimento_fonte": null,
+      "status": "NON_APPLICABILE",
+      "note": "l'utente dichiara nel messaggio del 2027-06-10 che non usa altre guide oltre al modello",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "f4",
+      "categoria": "modello_dmp",
+      "descrizione": "modello di piano di gestione dei dati del programma",
+      "testo_incollato": true,
+      "riferimento_fonte": "sezione 2 del modello (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "modello di DMP del programma incollato dall'utente, versione del 2026-05-01 (esempio)",
+      "data_fonte": "2026-05-01",
+      "fonti": []
+    }
+  ],
+  "questions": [],
+  "rinvii": [],
+  "not_covered": [],
+  "refused": []
+}

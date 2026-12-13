@@ -69,10 +69,16 @@
     },
     {
       "name": "eu-funding-data-management",
-      "version": "77d1e0e609b2",
+      "version": "a1946d52153c",
       "files": [
         "SKILL.md",
-        "scripts/check_skill.py"
+        "references/data-management-template.md",
+        "references/example-data-management.json",
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/test_data_management.py",
+        "scripts/validate_data_management.py",
+        "scripts/validator_common.py"
       ]
     },
     {
