@@ -53,7 +53,7 @@ Il catalogo comprende **43 skill: 18 del ciclo principale e 25 specialistiche**,
 
 - [`eu-funding-project-intelligence`](eu-funding-project-intelligence/SKILL.md) — Benchmark dei progetti finanziati.
 - [`eu-funding-policy-alignment`](eu-funding-policy-alignment/SKILL.md) — Allineamento alle politiche UE.
-- [`eu-funding-synergy-designer`](eu-funding-synergy-designer/SKILL.md) — Sinergie e doppio finanziamento.
+- [`eu-funding-synergy-designer`](eu-funding-synergy-designer/SKILL.md) — Registro degli altri finanziamenti e delle voci di costo con importi e periodi come dichiarati o letti, e regole su doppio finanziamento e cumulo lette nel GA e negli atti incollati; aritmetica solo su importi indicati, nessuna conclusione sul doppio finanziamento né combinazione raccomandata. Validatore formale della scheda.
 
 #### Metodologie di progettazione (5)
 
@@ -168,7 +168,7 @@ python3 scripts/check_index.py
 
 I controlli `check_skill.py` attestano **solo struttura, metadati e coerenza locale**, non capacità agentiche o conformità giuridica. La Skill 05 aggiunge 10 test unitari aritmetici del calcolatore; la Skill 07 aggiunge 16 test unitari del validatore formale, la Skill 08 ne aggiunge 25 per il rapporto di revisione e la Skill 09 ne aggiunge 49 per il pre-check e la Skill 10 ne aggiunge 56 per il tracciamento post-invio. Nessuno è una verifica di conformità normativa. Le fonti devono essere verificate all'atto dell'uso; i casi nei file `references/test-cases.md` non sono test agentici eseguiti. Nessuna skill presenta domande di finanziamento, risponde a richieste delle autorità, effettua registrazioni o controlli ricorrenti autonomi. Il pre-check della Skill 09 non certifica ammissibilità e non è una ricevuta di invio.
 
-**Validatori del primo lotto pilota (skill 15-18, risk-manager, procurement-checker, audit-readiness).** Ogni skill ha il proprio validatore formale della scheda JSON in `scripts/validate_<nome>.py`, con esempio in `references/example-<nome>.json` (dati inventati) e test unitari in `scripts/test_<nome>.py`. Il validatore funziona dalla sola cartella della skill (`python3 scripts/validate_<nome>.py references/example-<nome>.json`): il modulo comune `scripts/validator_common.py` della radice è copiato in ogni skill pilotata e la copia è tenuta identica da `python3 scripts/sync_common.py` (la CI esegue `--check`, i test comuni `scripts/test_validator_common.py` e ogni validatore sul proprio esempio, anche da copia isolata). Il validatore controlla forma, stati e frasi vietate; non attesta la correttezza del contenuto.
+**Validatori dei lotti pilota (primo lotto: skill 15-18, risk-manager, procurement-checker, audit-readiness; secondo lotto: dnsh-checker, ethics-assessment, gender-equality, state-aid-checker, data-management, ipr-manager, synergy-designer).** Ogni skill ha il proprio validatore formale della scheda JSON in `scripts/validate_<nome>.py`, con esempio in `references/example-<nome>.json` (dati inventati) e test unitari in `scripts/test_<nome>.py`. Il validatore funziona dalla sola cartella della skill (`python3 scripts/validate_<nome>.py references/example-<nome>.json`): il modulo comune `scripts/validator_common.py` della radice è copiato in ogni skill pilotata e la copia è tenuta identica da `python3 scripts/sync_common.py` (la CI esegue `--check`, i test comuni `scripts/test_validator_common.py` e ogni validatore sul proprio esempio, anche da copia isolata). Il validatore controlla forma, stati e frasi vietate; non attesta la correttezza del contenuto.
 
 ## CI
 

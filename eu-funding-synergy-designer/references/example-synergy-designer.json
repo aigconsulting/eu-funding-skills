@@ -1,0 +1,227 @@
+{
+  "scheda_version": "1.0",
+  "request_summary": "Registro degli altri finanziamenti e delle voci di costo del progetto RIVER-RESTORE con le regole lette nel Grant Agreement LIFE e nel decreto regionale incollati, e aritmetica sui soli importi letti; dati inventati.",
+  "outcome": "COMPLETO",
+  "outcome_reason": null,
+  "progetto": {
+    "value": "progetto RIVER-RESTORE, Grant Agreement LIFE numero 101888888 (esempio inventato)",
+    "status": "VERIFICATO",
+    "note": "acronimo e numero letti nel frontespizio dei dati del testo incollato",
+    "examined": true,
+    "source_ref": "Grant Agreement LIFE incollato dall'utente, firmato il 2026-11-20 (esempio), frontespizio dei dati",
+    "data_fonte": "2026-11-20",
+    "fonti": []
+  },
+  "beneficiario": {
+    "value": "Consorzio di Bonifica Esempio, coordinatore (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2027-06-10",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "regole": [
+    {
+      "id": "r1",
+      "tema": "doppio_finanziamento",
+      "descrizione": "divieto di dichiarare costi già coperti da un altro contributo, come scritto",
+      "testo_letto": "I costi dichiarati nell'ambito della presente sovvenzione non possono beneficiare di un altro finanziamento a carico del bilancio dell'Unione né essere dichiarati per un'altra sovvenzione.",
+      "riferimento_fonte": "articolo 6, paragrafo 2 del Grant Agreement (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "Grant Agreement LIFE incollato dall'utente, firmato il 2026-11-20 (esempio), articolo 6, paragrafo 2 del Grant Agreement (esempio)",
+      "data_fonte": "2026-11-20",
+      "fonti": []
+    },
+    {
+      "id": "r2",
+      "tema": "cumulo",
+      "descrizione": "regola del decreto su altri contributi per le stesse spese, come scritta",
+      "testo_letto": "Il contributo può essere combinato con altri finanziamenti pubblici per le stesse spese solo entro il costo totale ammesso e previa comunicazione all'ufficio regionale.",
+      "riferimento_fonte": "articolo 8 del decreto (esempio)",
+      "fonti_ids": [
+        "f2"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "decreto di concessione regionale incollato dall'utente, datato 2026-10-05 (esempio), articolo 8 del decreto (esempio)",
+      "data_fonte": "2026-10-05",
+      "fonti": []
+    },
+    {
+      "id": "r3",
+      "tema": "tracciabilita_e_documentazione",
+      "descrizione": "obbligo di codice contabile separato, come scritto",
+      "testo_letto": "Il beneficiario adotta un sistema di contabilità separata o una codificazione contabile adeguata per tutte le transazioni relative all'operazione.",
+      "riferimento_fonte": "articolo 10 del decreto (esempio)",
+      "fonti_ids": [
+        "f2"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "decreto di concessione regionale incollato dall'utente, datato 2026-10-05 (esempio), articolo 10 del decreto (esempio)",
+      "data_fonte": "2026-10-05",
+      "fonti": []
+    }
+  ],
+  "finanziamenti": [
+    {
+      "id": "fin1",
+      "descrizione": "sovvenzione LIFE per il progetto RIVER-RESTORE",
+      "periodo": "dal 2027-01-01 al 2030-12-31",
+      "importo": "EUR 1.200.000",
+      "numero": 1200000,
+      "unita": "euro",
+      "programma_o_ente": "programma LIFE",
+      "testo_letto": "Contributo massimo dell'Unione: EUR 1.200.000. Durata dell'azione: dal 2027-01-01 al 2030-12-31.",
+      "riferimento_fonte": "frontespizio dei dati, punti 3 e 4 del Grant Agreement (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "Grant Agreement LIFE incollato dall'utente, firmato il 2026-11-20 (esempio), frontespizio dei dati, punti 3 e 4 del Grant Agreement (esempio)",
+      "data_fonte": "2026-11-20",
+      "fonti": []
+    },
+    {
+      "id": "fin2",
+      "descrizione": "contributo regionale per le opere di difesa idraulica del lotto B",
+      "periodo": "dal 2026-10-01 al 2028-09-30",
+      "importo": "EUR 450.000",
+      "numero": 450000,
+      "unita": "euro",
+      "programma_o_ente": "Regione di esempio, programma regionale FESR",
+      "testo_letto": "Contributo concesso: EUR 450.000 per le opere del lotto B, da realizzare dal 2026-10-01 al 2028-09-30.",
+      "riferimento_fonte": "punto 2 del dispositivo del decreto (esempio)",
+      "fonti_ids": [
+        "f2"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "decreto di concessione regionale incollato dall'utente, datato 2026-10-05 (esempio), punto 2 del dispositivo del decreto (esempio)",
+      "data_fonte": "2026-10-05",
+      "fonti": []
+    }
+  ],
+  "voci_di_costo": [
+    {
+      "id": "v1",
+      "descrizione": "personale del WP2 (monitoraggio della vegetazione ripariale)",
+      "periodo": null,
+      "importo": "EUR 310.000",
+      "numero": 310000,
+      "unita": "euro",
+      "finanziamenti_ids": [
+        "fin1"
+      ],
+      "testo_letto": "WP2, costi di personale: EUR 310.000.",
+      "riferimento_fonte": "allegato 2, tabella del budget, riga WP2 del Grant Agreement (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "Grant Agreement LIFE incollato dall'utente, firmato il 2026-11-20 (esempio), allegato 2, tabella del budget, riga WP2 del Grant Agreement (esempio)",
+      "data_fonte": "2026-11-20",
+      "fonti": []
+    },
+    {
+      "id": "v2",
+      "descrizione": "opere di difesa idraulica del lotto B",
+      "periodo": null,
+      "importo": "EUR 520.000",
+      "numero": 520000,
+      "unita": "euro",
+      "finanziamenti_ids": [
+        "fin2"
+      ],
+      "testo_letto": "Importo complessivo delle opere del lotto B: EUR 520.000.",
+      "riferimento_fonte": "punto 1 del dispositivo del decreto (esempio)",
+      "fonti_ids": [
+        "f2"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "decreto di concessione regionale incollato dall'utente, datato 2026-10-05 (esempio), punto 1 del dispositivo del decreto (esempio)",
+      "data_fonte": "2026-10-05",
+      "fonti": []
+    }
+  ],
+  "aritmetica": [
+    {
+      "id": "x1",
+      "operazione": "somma",
+      "operandi": [
+        "fin1",
+        "fin2"
+      ],
+      "risultato": 1650000,
+      "descrizione": "aritmetica sui valori letti: somma degli importi dei due finanziamenti registrati (nessun confronto con regole o limiti)"
+    }
+  ],
+  "documenti": [],
+  "fonti_da_consultare": [
+    {
+      "id": "f1",
+      "categoria": "grant_agreement",
+      "descrizione": "testo del Grant Agreement LIFE con il frontespizio dei dati e il budget",
+      "testo_incollato": true,
+      "riferimento_fonte": "articolo 6 e allegato 2 del Grant Agreement (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "Grant Agreement LIFE incollato dall'utente, firmato il 2026-11-20 (esempio)",
+      "data_fonte": "2026-11-20",
+      "fonti": []
+    },
+    {
+      "id": "f2",
+      "categoria": "atto_altro_finanziamento",
+      "descrizione": "decreto di concessione del contributo regionale",
+      "testo_incollato": true,
+      "riferimento_fonte": "dispositivo e articoli 8 e 10 del decreto (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "decreto di concessione regionale incollato dall'utente, datato 2026-10-05 (esempio)",
+      "data_fonte": "2026-10-05",
+      "fonti": []
+    },
+    {
+      "id": "f3",
+      "categoria": "linee_guida_programma",
+      "descrizione": "linee guida del programma sul finanziamento da più fonti",
+      "testo_incollato": false,
+      "riferimento_fonte": null,
+      "status": "NON_APPLICABILE",
+      "note": "l'utente dichiara nel messaggio del 2027-06-10 che non usa guide oltre al Grant Agreement e al decreto",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    }
+  ],
+  "questions": [],
+  "rinvii": [],
+  "not_covered": [],
+  "refused": []
+}

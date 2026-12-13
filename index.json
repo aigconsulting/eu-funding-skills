@@ -445,10 +445,16 @@
     },
     {
       "name": "eu-funding-synergy-designer",
-      "version": "93e6e4864515",
+      "version": "9e5ebbe3510e",
       "files": [
         "SKILL.md",
-        "scripts/check_skill.py"
+        "references/example-synergy-designer.json",
+        "references/synergy-designer-template.md",
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/test_synergy_designer.py",
+        "scripts/validate_synergy_designer.py",
+        "scripts/validator_common.py"
       ]
     },
     {

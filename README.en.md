@@ -39,7 +39,7 @@ The catalog contains **43 skills: 18 core lifecycle skills and 25 specialist ski
 
 - [`eu-funding-project-intelligence`](eu-funding-project-intelligence/SKILL.md) — Funded-project benchmarking.
 - [`eu-funding-policy-alignment`](eu-funding-policy-alignment/SKILL.md) — EU policy alignment.
-- [`eu-funding-synergy-designer`](eu-funding-synergy-designer/SKILL.md) — Synergies and double funding.
+- [`eu-funding-synergy-designer`](eu-funding-synergy-designer/SKILL.md) — Register of other funding and cost items with amounts and periods as declared or read, and rules on double funding and cumulation read in the pasted GA and grant decisions; arithmetic only on stated amounts, no conclusion on double funding and no recommended combination. Formal sheet validator.
 
 #### Project design methods (5)
 
@@ -158,7 +158,7 @@ python3 scripts/check_index.py
 
 The `check_skill.py` checks attest **only structure, metadata and local consistency**, not agentic capability or legal compliance. Skill 05 adds 10 unit tests for the calculator; Skill 07 adds 16 unit tests for the formal validator, Skill 08 adds 25 for the review report, Skill 09 adds 49 for the pre-check and Skill 10 adds 56 for the post-submission tracking. None of these is a legal-compliance check. Sources must be verified at the time of use; the cases in the `references/test-cases.md` files are not executed agentic tests. No skill submits funding applications, replies to authority requests, performs registrations or runs recurring monitors. The Skill 09 pre-check is not an eligibility certification and is not a submission receipt.
 
-**First pilot batch validators (skills 15-18, risk-manager, procurement-checker, audit-readiness).** Each skill has its own formal validator for the JSON sheet in `scripts/validate_<name>.py`, with an example in `references/example-<name>.json` (invented data) and unit tests in `scripts/test_<name>.py`. The validator runs from the skill folder alone (`python3 scripts/validate_<name>.py references/example-<name>.json`): the root common module `scripts/validator_common.py` is copied into every pilot skill and the copies are kept identical by `python3 scripts/sync_common.py` (CI runs `--check`, the common tests `scripts/test_validator_common.py` and each validator on its own example, also from an isolated copy). The validator checks form, statuses and forbidden phrases; it does not attest that the content is correct.
+**Pilot batch validators (first batch: skills 15-18, risk-manager, procurement-checker, audit-readiness; second batch: dnsh-checker, ethics-assessment, gender-equality, state-aid-checker, data-management, ipr-manager, synergy-designer).** Each skill has its own formal validator for the JSON sheet in `scripts/validate_<name>.py`, with an example in `references/example-<name>.json` (invented data) and unit tests in `scripts/test_<name>.py`. The validator runs from the skill folder alone (`python3 scripts/validate_<name>.py references/example-<name>.json`): the root common module `scripts/validator_common.py` is copied into every pilot skill and the copies are kept identical by `python3 scripts/sync_common.py` (CI runs `--check`, the common tests `scripts/test_validator_common.py` and each validator on its own example, also from an isolated copy). The validator checks form, statuses and forbidden phrases; it does not attest that the content is correct.
 
 ## CI
 
