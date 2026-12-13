@@ -84,10 +84,16 @@
     },
     {
       "name": "eu-funding-dnsh-checker",
-      "version": "93b4daa02831",
+      "version": "5aa60bc4a723",
       "files": [
         "SKILL.md",
-        "scripts/check_skill.py"
+        "references/dnsh-checker-template.md",
+        "references/example-dnsh-checker.json",
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/test_dnsh_checker.py",
+        "scripts/validate_dnsh_checker.py",
+        "scripts/validator_common.py"
       ]
     },
     {

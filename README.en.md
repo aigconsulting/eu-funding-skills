@@ -67,7 +67,7 @@ The catalog contains **43 skills: 18 core lifecycle skills and 25 specialist ski
 #### Compliance and assurance (7)
 
 - [`eu-funding-ethics-assessment`](eu-funding-ethics-assessment/SKILL.md) — Ethics pre-screening.
-- [`eu-funding-dnsh-checker`](eu-funding-dnsh-checker/SKILL.md) — DNSH screening.
+- [`eu-funding-dnsh-checker`](eu-funding-dnsh-checker/SKILL.md) — DNSH register of the six environmental objectives with what the user declares and the rules read in the pasted call, guidance and self-assessment; no conclusion on compliance with the principle, no technical screening criteria from memory and no taxonomy classification. Formal sheet validator.
 - [`eu-funding-gender-equality`](eu-funding-gender-equality/SKILL.md) — Gender equality and gender dimension.
 - [`eu-funding-data-management`](eu-funding-data-management/SKILL.md) — DMP, FAIR and Open Science.
 - [`eu-funding-state-aid-checker`](eu-funding-state-aid-checker/SKILL.md) — State aid and cumulation.
