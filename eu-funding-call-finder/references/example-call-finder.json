@@ -1,0 +1,128 @@
+{
+  "scheda_version": "1.0",
+  "request_summary": "Call EXMP-2027-01 e topic EXMP-2027-01-02 nominati dall'utente, letti nella pagina del topic, nel call document e nella rettifica incollati; dati inventati.",
+  "outcome": "COMPLETO",
+  "outcome_reason": null,
+  "oggetto_ricerca": {
+    "value": "topic EXMP-2027-01-02 sui materiali circolari per l'edilizia (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2027-06-10: «il topic EXMP-2027-01-02 sui materiali circolari»",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "organizzazione": {
+    "value": "organizzazione dell'utente",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2027-06-10: «la nostra organizzazione»",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "call": [
+    {
+      "id": "c1",
+      "livello": "call",
+      "codice": "EXMP-2027-01",
+      "titolo": "Materiali e costruzioni (esempio)",
+      "programma": "Programma Esempio Ricerca",
+      "call_padre": null,
+      "tipo_di_invito": "invito_a_presentare_proposte",
+      "tipo_di_azione": null,
+      "procedura": null,
+      "stato_come_scritto": null,
+      "apertura": null,
+      "scadenza": null,
+      "budget": "EUR 30 000 000 (call budget, come scritto)",
+      "descrizione": "call che comprende due topic, come scritto nel call document",
+      "testo_letto": "Call EXMP-2027-01 — Materiali e costruzioni (esempio). Programme: Programma Esempio Ricerca. The call covers topics EXMP-2027-01-01 and EXMP-2027-01-02. Call budget: EUR 30 000 000.",
+      "riferimento_fonte": "sezione 1 del call document (esempio)",
+      "fonti_ids": [
+        "f2"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "call document della call EXMP-2027-01 incollato dall'utente, versione del 2026-11-05 (esempio), sezione 1",
+      "data_fonte": "2026-11-05",
+      "fonti": []
+    },
+    {
+      "id": "c2",
+      "livello": "topic",
+      "codice": "EXMP-2027-01-02",
+      "titolo": "Materiali circolari per l'edilizia (esempio)",
+      "programma": null,
+      "call_padre": "EXMP-2027-01",
+      "tipo_di_invito": "invito_a_presentare_proposte",
+      "tipo_di_azione": "RIA",
+      "procedura": "Single-stage",
+      "stato_come_scritto": "Open for submission",
+      "apertura": "15 December 2026",
+      "scadenza": "14 April 2027 17:00 Brussels time",
+      "budget": "EUR 12 000 000 (topic budget, come scritto)",
+      "descrizione": "topic della call, come scritto nella pagina del topic",
+      "testo_letto": "Topic EXMP-2027-01-02 — Materiali circolari per l'edilizia (esempio). Call: EXMP-2027-01. Type of action: RIA. Status: Open for submission. Opening date: 15 December 2026. Deadline: 14 April 2027 17:00 Brussels time. Single-stage. Topic budget: EUR 12 000 000.",
+      "riferimento_fonte": "campi General information e Topic budget della pagina del topic (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "pagina del topic EXMP-2027-01-02 incollata dall'utente, aggiornata il 2026-12-01 (esempio), campi General information e Topic budget",
+      "data_fonte": "2026-12-01",
+      "fonti": []
+    }
+  ],
+  "documenti": [],
+  "fonti_da_consultare": [
+    {
+      "id": "f1",
+      "categoria": "pagina_del_topic_o_avviso",
+      "descrizione": "pagina del topic EXMP-2027-01-02",
+      "testo_incollato": true,
+      "riferimento_fonte": "campi General information e Topic budget (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "pagina del topic EXMP-2027-01-02 incollata dall'utente, aggiornata il 2026-12-01 (esempio)",
+      "data_fonte": "2026-12-01",
+      "fonti": []
+    },
+    {
+      "id": "f2",
+      "categoria": "call_document_o_work_programme",
+      "descrizione": "call document della call EXMP-2027-01",
+      "testo_incollato": true,
+      "riferimento_fonte": "sezione 1 del call document (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "call document della call EXMP-2027-01 incollato dall'utente, versione del 2026-11-05 (esempio)",
+      "data_fonte": "2026-11-05",
+      "fonti": []
+    },
+    {
+      "id": "f3",
+      "categoria": "rettifiche_e_faq",
+      "descrizione": "nota di rettifica della call EXMP-2027-01",
+      "testo_incollato": true,
+      "riferimento_fonte": "paragrafo 1 della rettifica (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "nota di rettifica della call EXMP-2027-01 incollata dall'utente, pubblicata il 2026-12-10 (esempio)",
+      "data_fonte": "2026-12-10",
+      "fonti": []
+    }
+  ],
+  "questions": [],
+  "rinvii": [],
+  "not_covered": [],
+  "refused": []
+}

@@ -1,29 +1,30 @@
-# Fonti ufficiali per cercare call, topic e avvisi UE
+# Punti di accesso alle fonti
 
-Questi sono **punti di partenza istituzionali**, non elenchi verificati di opportunità aperte. Per ogni opportunità concreta occorre salvare l'URL diretto del record/avviso, l'identificativo e i relativi documenti applicabili; data/ora e fuso della verifica.
+Questo elenco contiene punti di accesso, **non** elenchi di call aperte né prove dello stato, della scadenza o del budget di una call: le voci si leggono solo nei testi che l'utente incolla, con la data del documento. Un indirizzo citato senza il testo incollato resta una fonte PROPOSTA della scheda (categorie `pagina_del_topic_o_avviso`, `call_document_o_work_programme`, `rettifiche_e_faq`).
 
-| Cosa verificare | Fonte | Nota |
-| --- | --- | --- |
-| Ricerca di call, topic e relative schede | https://ec.europa.eu/info/funding-tenders/opportunities/portal/ | Funding & Tenders Portal, per gli interventi coperti dal portale; non esaustivo per i fondi regionali né per i prestiti |
-| Ricerca per area tematica | https://commission.europa.eu/funding-and-tenders/find-funding/find-calls-funding-topic_en | Pagina di orientamento della Commissione; non sostituisce il topic |
-| Funzionamento delle call/topic, condizioni, fasi, cut-off e invio | https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/om_en.pdf | Manuale ufficiale del Portale, v1.3 del 1 maggio 2026, sez. 3.1.1–3.1.3 (pp. 26–30); possibile versione successiva da verificare |
-| Work programme di Horizon Europe | https://research-and-innovation.ec.europa.eu/funding/funding-opportunities/funding-programmes-and-open-calls/horizon-europe/horizon-europe-work-programmes_en | Accertare l'annualità e la versione; integrare la scheda topic e gli allegati |
-| Programmi finanziati dal bilancio UE | https://commission.europa.eu/funding-and-tenders/find-funding/eu-funding-programmes_en | Identifica il programma; non conferma call aperte |
-| Modalità di gestione dei fondi UE | https://commission.europa.eu/funding-and-tenders/find-funding/funding-management-mode_en | Per stabilire dove cercare il soggetto attuatore |
-| Portale programma Erasmus+ | https://erasmus-plus.ec.europa.eu/ | Per guidare verso guide, avvisi e organismo/agenzia competente; confermare pagina specifica |
+| Scopo | Punto di accesso |
+| --- | --- |
+| Ricerca di call e topic, pagine dei topic, documenti e aggiornamenti | https://ec.europa.eu/info/funding-tenders/opportunities/portal/ |
+| Ricerca per area tematica | https://commission.europa.eu/funding-and-tenders/find-funding/find-calls-funding-topic_en |
+| Manuale del portale (procedure, fasi, cut-off) | https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/om_en.pdf |
+| Programmi finanziati dal bilancio UE | https://commission.europa.eu/funding-and-tenders/find-funding/eu-funding-programmes_en |
+| Modalità di gestione dei fondi UE | https://commission.europa.eu/funding-and-tenders/find-funding/funding-management-mode_en |
+| Avvisi in gestione concorrente | sito dell'autorità di gestione indicata dall'utente o letta nel testo incollato |
 
-## Sorgente primaria per modalità di gestione
+Il portale della Commissione non contiene tutti gli avvisi: gli avvisi dei programmi nazionali e regionali si leggono sul sito dell'autorità che li pubblica.
 
-- **Diretta:** scheda topic sul Funding & Tenders Portal, sito dell'agenzia esecutiva o dell'autorità europea competente e documentazione di call.
-- **Concorrente/condivisa:** pagina della *Autorità di gestione* del programma nazionale/regionale pertinente; bando/avviso e allegati ufficiali, non il solo nome del fondo europeo.
-- **Indiretta/strumenti finanziari:** pagina del partner o organismo attuatore, intermediario autorizzato e documento di prodotto/operazione. Può non esserci una *call for proposals* di sovvenzione.
+## Quale testo incollare
 
-## Documentazione da controllare in ogni topic
+1. Pagina del topic o dell'avviso, con i campi di stato, apertura, scadenza, budget e procedura (`pagina_del_topic_o_avviso`).
+2. Call document, work programme o sua parte, bando con allegati (`call_document_o_work_programme`).
+3. Rettifiche, proroghe, FAQ ufficiali, history of changes (`rettifiche_e_faq`).
+4. Risultati di ricerca, snippet, newsletter e aggregatori servono solo a sapere quale testo cercare: nella scheda non entrano come fonte letta.
 
-1. Topic page e sezione **Conditions and documents**, comprese notizie/aggiornamenti.
-2. Call document, work programme e general annexes applicabili.
-3. Deadline/cut-off e modello della procedura; scope, expected outcome e tipo di azione.
-4. Ammissibilità, criteri di valutazione, eventuali forme di partenariato, budget e tasso di finanziamento, quando specificati.
-5. Allegati correttivi (corrigenda) e FAQ ufficiali pertinenti. Una pagina archivio o un documento non datato non conferma lo stato corrente.
+Se due testi dicono cose diverse sulla stessa voce, la voce è in CONFLITTO_FONTI e una domanda chiede quale fa fede: la skill non decide quale prevale, nemmeno per data (vedi [change-log-protocol.md](change-log-protocol.md)).
 
-**Regola operativa:** titolo e snippet di motori di ricerca non sono prova sufficiente di status, importi, eleggibilità o scadenza. Se il portale non è accessibile, dichiarare `STATO_NON_VERIFICATO`.
+## Verifiche indispensabili
+
+- Data del documento **vs** data di apertura e di scadenza scritte **vs** data di consultazione della pagina.
+- Stato e budget della call padre e del topic sono campi di voci diverse: non si attribuisce al topic il budget della call.
+- Un appalto (*call for tenders*) è registrato con `tipo_di_invito` `appalto` come scritto, non come invito a presentare proposte.
+- Registrare l'assenza di un testo come fonte PROPOSTA, senza inferire contenuti da titoli, codici o snippet.
