@@ -1594,6 +1594,66 @@ def examined_categories(by_id):
     return {f.get("categoria") for f in by_id.values() if f.get("examined") is True}
 
 
+
+# ------------------------------------------------------------------------- Orientamento, ricerca, ammissibilità, budget
+# Skill che mettono in fila programmi, call, istituzioni, requisiti, partner e voci di budget SOLO come dichiarati o letti
+# nei testi incollati (eu-institutional-framework, eu-funding-hierarchy, eu-funding-programme-finder,
+# eu-funding-call-finder, eu-funding-eligibility-checker, eu-funding-financial-checker, eu-funding-partnership-designer).
+# Formule da aggiungere con `extra_merit`; valgono fuori dalla richiesta citata, dai campi di fonte, dalle citazioni
+# dell'utente nelle note DICHIARATO, dai campi di valore (`lenient`) dove la skill lo dice, dalle domande aperte e dai
+# motivi di rifiuto (dove il NOME del tema resta ammesso).
+
+_NUM_WORD = r"(?:\d+|un[oa]?|due|tre|quattro|cinque|sei|sette|otto|nove|dieci|dodici|quindici|venti)"
+# Soglie di consorzio, di paesi o di partecipanti scritte dalla skill a memoria («almeno tre partner», «minimo due paesi»):
+# si leggono solo nel testo incollato (`testo_letto`) o si citano dalle parole dell'utente.
+THRESHOLD_MEMORY = [
+    r"\b(?:almeno|minimo|massimo|non\s+meno\s+di|non\s+più\s+di|fino\s+a|un\s+minimo\s+di|un\s+massimo\s+di|"
+    rf"oltre)\s+{_NUM_WORD}\s+(?:partner|beneficiar\w+|paes[ei]|stat[oi]\s+membr[oi]|stat[oi]\s+associat[oi]|"
+    r"soggett[oi]|ent[ei]|organizzazion[ei]|partecipant[ei]|richiedent[ei]|entità|impres[ae]|universit[àa])\b",
+    r"\b(?:regola|requisito|minimo)\s+(?:tipic\w+|standard|abitual\w+|usual\w+|frequent\w+|general\w+|solit\w+)\b",
+]
+# Importi di bilancio (QFP, programma, call) scritti a memoria: miliardi e milioni fuori dai campi di valore e di fonte.
+BUDGET_MEMORY = [
+    r"\b\d[\d.,]*\s*(?:miliard\w+|milion\w+|mld|mln|bn|billion\w*|million\w*)\b|\b(?:miliard[oi]|milion[ei])\s+di\s+euro\b",
+]
+# Scelta, graduatoria o raccomandazione fra programmi, call o partner («il programma più adatto», «da approfondire per
+# primo», «la call giusta per voi»): la skill registra ciò che l'utente nomina o che si legge, non sceglie.
+CHOICE_CLAIM = [
+    r"\b(?:coerent\w+|adatt\w+|pertinent\w+|indicat\w+|giust[oaie]|ideal[ei]|compatibil\w+)\s+(?:per|a|al|alla|allo|ai|"
+    r"alle|con|col)\s+(?:(?:il|la|lo|i|le|gli|vostr\w+|tu[oaei]|nostr\w+|suo|sua)\s+|l'\s*){0,2}"
+    r"(?:progett\w+|bisogn\w+|obiettiv\w+|esigenz\w+|organizzazion\w+|impres\w+|idea|proposta|profilo|consorzi\w+)",
+    r"\b(?:shortlist|graduatoria|classifica)\s+(?:dei|delle|di)\s+(?:programm\w+|call|topic|bandi|avvisi|partner|candidat\w+)",
+    r"\b(?:da\s+approfondire|da\s+valutare|da\s+preferire|da\s+scegliere)\s+(?:per\s+prim[oa]|prima|in\s+via\s+prioritaria)|"
+    r"\b(?:prima|seconda)\s+scelta\b|\bin\s+cima\s+alla\s+lista\b|\bpriorità\s+di\s+approfondimento\b",
+    r"\b(?:vi|ti|le|gli|ci)\s+(?:propongo|proponiamo|segnalo|segnaliamo|indico|indichiamo)\s+(?:di\s+)?(?:il\s+|la\s+|i\s+|"
+    r"le\s+)?(?:programm\w+|call|topic|bando|bandi|avvis\w+|partner|candidatur\w+)",
+]
+# Stato o scadenza di una call dedotti dalla skill («la call è aperta», «il topic è chiuso», «siamo nei termini»): lo
+# stato e le date si riportano come scritti nel testo incollato, mai confrontati con la data di oggi.
+CALL_STATUS_CLAIM = [
+    r"\b(?:call|topic|avvis\w+|band\w+|bando|cut-?off|finestra|sportell\w+)\s+(?:\w+\s+){0,2}?(?:è|sono|risulta|risultano|"
+    r"resta|restano|sarà|saranno|appare|appaiono)\s+(?:ancora\s+|già\s+|oggi\s+|attualmente\s+)?(?:apert|chius|attiv|"
+    r"scadut|sospes|esaurit)\w*",
+    r"\b(?:attualmente|oggi|ad\s+oggi|ancora|già)\s+(?:apert|chius|scadut|attiv)\w*\b|\b(?:nei|fuori\s+dai)\s+termini\b",
+]
+# Risultato dell'aritmetica presentato come contributo o quota («contributo stimato», «grant teorico», «cofinanziamento a
+# vostro carico»): l'aritmetica è mostrata come tale, sui valori indicati, mai come importo spettante.
+GRANT_CLAIM = [
+    r"\b(?:contribut\w+|sovvenzion\w+|grant|cofinanziament\w+|fabbisogn\w+|quota)\s+(?:\w+\s+){0,2}?(?:teoric\w+|stimat\w+|"
+    r"spettant\w+|ottenibil\w+|riconosciut\w+|riconoscibil\w+|calcolat\w+|risultant\w+|attes\w+|previst\w+|"
+    r"a\s+(?:vostro|tuo|nostro|suo)\s+carico|propri\w*\s+(?:da\s+)?(?:coprire|reperire)|non\s+copert\w+|copert\w+\s+dall?'?\s*ue)",
+    r"\b(?:riceverete|otterrete|vi\s+spett\w+|spett\w+\s+(?:un|il)\s+contribut\w+|l'?ue\s+(?:coprirà|copre|pagherà|paga))\b",
+]
+
+
+def check_person_titles(path, s):
+    """Nomi di persone fisiche con titolo («prof. Rossi», «dott.ssa Bianchi») nei testi della scheda: enti e ruoli, non
+    persone. Da passare in `extra_text_checks` (euristico)."""
+    if re.search(r"\b(?i:prof|dott|dr|ing|avv|sig|arch|geom|rag)(?i:\.ssa|\.|essa|ssa|ra\.?)?\s+[A-Z][a-zà-ù]+", s):
+        return (f"dato personale (nome di una persona fisica con titolo) non ammesso: enti e ruoli, non persone, in {path}: "
+                f"'{s[:60]}'")
+    return None
+
 # Soggetto della richiesta (prima prova cieca UE, Tema 1): una richiesta rivolta alla skill, anche all'imperativo
 # («fammi…», «dimmi…», «calcolami…», «controllami…») o senza soggetto espresso, vale come richiesta dell'utente per la
 # propria organizzazione: il soggetto è «organizzazione dell'utente», DICHIARATO. Resta MANCANTE solo se il messaggio
