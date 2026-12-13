@@ -91,7 +91,8 @@ def validate(doc, skills=None):
     open_a, targets, anelli = vc.check_register(
         doc["anelli"], errs, label="anello", keys=ANELLO_KEYS, by_id=by_id, docs=docs,
         enums={"livello": set(LIVELLI) | {"assunzione"}}, optional_text=("destinatari",), as_written=ANELLO_CONTENT,
-        as_said=ANELLO_CONTENT, null_when_unresolved=("destinatari",), closed=CLOSED, proposta=ANELLO_CONTENT)
+        as_said=ANELLO_CONTENT, null_when_unresolved=("descrizione", "destinatari"), null_when_not_applicable=("destinatari",),
+        closed=CLOSED, proposta=ANELLO_CONTENT)
     open_c, t_c, links = vc.check_register(
         doc["collegamenti"], errs, label="collegamento", keys=LINK_KEYS, by_id=by_id, docs=docs, required_text=(),
         optional_text=LINK_CONTENT, as_written=LINK_CONTENT, as_said=LINK_CONTENT, null_when_unresolved=LINK_CONTENT,

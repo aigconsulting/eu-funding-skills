@@ -79,15 +79,17 @@ def validate(doc, skills=None):
 
     open_items, targets, index = vc.check_register(
         doc["elementi"], errs, label="elemento", keys=ITEM_KEYS, by_id=by_id, docs=docs, enums={"tipo": TIPI},
-        required_text=("titolo",), optional_text=tuple(c for c in CONTENT if c != "titolo"), as_written=CONTENT,
+        required_text=(), optional_text=CONTENT, as_written=CONTENT,
         as_said=CONTENT, null_when_unresolved=("periodo", "mesi_persona", "partner", "mezzo_di_verifica"),
         closed=("VERIFICATO", "DICHIARATO", "NON_APPLICABILE"), proposta=CONTENT)
+    vc.check_title_or_code(doc["elementi"], "elemento", errs)
     vc.check_links(doc["elementi"], index, "elemento", errs)
     for i, it in enumerate(doc["elementi"], 1):
         if isinstance(it, dict):
             check_period(it, f"elemento {i}", errs)
             if it.get("tipo") != "milestone" and it.get("mezzo_di_verifica") is not None:
                 errs.append(f"elemento {i}: mezzo_di_verifica solo per una milestone")
+            check_wp_named(it, f"elemento {i}", errs)
     targets.update(st)
     vc.register_targets(doc, targets)
     vc.check_questions(doc["questions"], targets, list(ESSENZIALI), errs, doc=doc, sections=("elementi",))
@@ -97,6 +99,26 @@ def validate(doc, skills=None):
                      open_reason="caselle PROPOSTA da compilare, elementi da confermare, non verificabili o in conflitto",
                      ask_text=False, extra_blockers=() if doc["elementi"] else ("nessun elemento del piano di lavoro",))
     return errs
+
+
+def check_wp_named(it, lab, errs):
+    """Tema 11: il `wp` di un task, deliverable o milestone si registra solo se il testo letto o la citazione dell'utente
+    nomina il work package («WP2», «work package 2»); non si ricava dalla numerazione («T2.1», «D2.1») né dalla posizione
+    nella tabella. Il collegamento in `collegata_a` resta una forma proposta dalla skill."""
+    wp = it.get("wp")
+    if it.get("tipo") == "work_package" or not isinstance(wp, str) or not wp.strip():
+        return
+    digits = re.findall(r"\d+", wp)
+    if not digits:
+        return
+    n = digits[0]
+    said = " ".join(x for x in (it.get("testo_letto"), it.get("note")) if isinstance(x, str))
+    if it.get("status") == "CONFLITTO_FONTI":
+        said += " " + " ".join(f.get("riportato") or "" for f in it.get("fonti") or [] if isinstance(f, dict))
+    if not re.search(r"\b(?:WP|work\s*package)\s*0*" + n + r"\b", said, re.I):
+        errs.append(f"{lab}: wp '{wp}' non è nominato nel testo letto né nella citazione dell'utente: il work package di "
+                    "appartenenza non si ricava dalla numerazione del task o del deliverable (wp null; il collegamento in "
+                    "collegata_a resta una forma proposta)")
 
 
 if __name__ == "__main__":

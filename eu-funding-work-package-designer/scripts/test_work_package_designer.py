@@ -82,6 +82,23 @@ class WorkPackageDesigner(Base):
         s[REG] = [slot(links=())]
         self.assertRejected(s, "scheda bloccata")
 
+    def test_code_without_title_and_wp_named(self):
+        """Tema 11: basta il codice detto («MS3»), il titolo non si inventa; il wp non si ricava dalla numerazione."""
+        s = base(); e = item(s, "e4"); e["titolo"] = None
+        self.assertValid(s)
+        e["codice"] = None
+        self.assertRejected(s, "titolo o codice reale richiesto")
+        s = base(); e = item(s, "e2")
+        e["testo_letto"] = "T2.1 Detailed design of linings (M3-M8), led by Università di Valmora."
+        self.assertRejected(s, "non si ricava dalla numerazione")
+        e["wp"] = None
+        self.assertValid(s)  # il collegamento al WP in collegata_a resta una forma proposta
+
+    def test_declared_start_date_cited_in_project_note(self):
+        s = base()
+        s["progetto"]["note"] += "; l'utente dice anche: «il progetto parte a gennaio 2027»"
+        self.assertValid(s)
+
     def test_project_months_never_converted_to_dates(self):
         s = base(); item(s, "e3")["periodo"] = "giugno 2029"
         self.assertRejected(s, "mai convertiti in date")

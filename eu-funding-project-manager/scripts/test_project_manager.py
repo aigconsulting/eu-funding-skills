@@ -101,6 +101,14 @@ class ProjectManager(Base):
         s["questions"] = []
         self.assertRejected(s, "una domanda che ne chieda il testo")
 
+    def test_code_without_title(self):
+        """Tema 11: «il D1.1 è approvato»: basta il codice, il titolo non si inventa (project-manager 05)."""
+        s = base(); v = s["voci"][0]
+        v["titolo"] = None
+        self.assertNotIn(True, ["titolo" in x and "reale richiesto" in x for x in vv.validate(s)])
+        v["codice"] = None
+        self.assertTrue(any("titolo o codice reale richiesto" in x for x in vv.validate(s)))
+
     def test_planned_date_as_written(self):
         s = base(); item(s, "voci", "v2")["data_prevista"] = "31 ottobre 2027"
         self.assertRejected(s, "mai una data o un termine calcolato")

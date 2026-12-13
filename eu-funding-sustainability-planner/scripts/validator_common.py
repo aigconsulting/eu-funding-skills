@@ -1554,6 +1554,17 @@ def check_proposta_slots(items, errs, *, label, field, mandatory=(), only_if_emp
                         f"{', '.join(missing)})")
 
 
+def check_title_or_code(items, label, errs, title="titolo", code="codice", skip=("PROPOSTA",)):
+    """Voce identificata dal titolo o dal codice (Tema 11): basta il codice detto o letto («D1.1», «MS3») quando l'utente
+    non dà il titolo; il titolo non si inventa. Una casella PROPOSTA (`skip`) li ha null."""
+    for i, it in enumerate(items, 1):
+        if not isinstance(it, dict) or it.get("status") in skip:
+            continue
+        if is_placeholder(it.get(title)) and is_placeholder(it.get(code)):
+            errs.append(f"{label} {i}: {title} o {code} reale richiesto (basta il codice detto o letto; il titolo non si "
+                        "inventa)")
+
+
 def check_links(items, index, label, errs, field="collegata_a"):
     """Collegamenti fra voci dello stesso registro (`index`: {id: voce}): id esistenti, non ripetuti, mai la voce stessa."""
     for i, it in enumerate(items, 1):

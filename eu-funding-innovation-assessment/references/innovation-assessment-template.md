@@ -33,16 +33,16 @@ Numeri: in una voce letta (`examined` true) i numeri di estremi, differenza, com
 - Voce NON_APPLICABILE per dichiarazione dell'utente: nota che cita il messaggio; se la voce è stata letta nel testo incollato, `examined` true con testo e punto letti; valori null.
 
 ## `riferimenti[]`
-`id`, `tipo` (`pubblicazione`, `brevetto`, `progetto`, `prodotto_o_soluzione`, `altro`), `descrizione`, `riferimento`, `differenza_dichiarata`, `testo_letto`, `riferimento_fonte`, `fonti_ids`, `documenti_ids`, più i campi di stato e fonte.
+`id`, `tipo` (`pubblicazione`, `brevetto`, `progetto`, `prodotto_o_soluzione`, `altro`), `descrizione`, `riferimento`, `differenza_dichiarata`, `testo_letto`, `riferimento_fonte`, `fonti_ids`, `documenti_ids`, più i campi di stato e fonte (`status`, `note`, `examined`, `source_ref`, `data_fonte`, `fonti`; una voce di registro non ha `value`).
 - `descrizione` neutra (obbligatoria); `riferimento`: titolo, numero o estremi come detti o scritti; `differenza_dichiarata`: la differenza rispetto alla soluzione come detta dall'utente o scritta nella proposta, mai formulata dalla skill; `null` se non detta.
 - Stati: VERIFICATO (letto in un testo incollato o in un documento fornito), DICHIARATO (resta aperto finché non si legge), DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, NON_APPLICABILE. Mai MANCANTE né PROPOSTA: la skill non aggiunge riferimenti.
 
 ## `definizioni_trl[]`
-`id`, `livello` (come scritto, «TRL 4»), `numero` (il numero che vi compare), `testo_letto` (la definizione come scritta), `riferimento_fonte`, `fonti_ids` (con una fonte `call_o_topic` o `definizione_trl` esaminata), `documenti_ids`, più i campi di stato e fonte.
+`id`, `livello` (come scritto, «TRL 4»), `numero` (il numero che vi compare), `testo_letto` (la definizione come scritta), `riferimento_fonte`, `fonti_ids` (con una fonte `call_o_topic` o `definizione_trl` esaminata), `documenti_ids`, più i campi di stato e fonte (`status`, `note`, `examined`, `source_ref`, `data_fonte`, `fonti`; una voce di registro non ha `value`).
 - Solo lette: VERIFICATO, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, NON_APPLICABILE. Mai DICHIARATO, mai a memoria.
 
 ## `trl[]`
-`id`, `fase` (`partenza`, `arrivo`), `componente`, `livello`, `numero`, `definizione_id`, `testo_letto`, `riferimento_fonte`, `fonti_ids`, `documenti_ids`, più i campi di stato e fonte.
+`id`, `fase` (`partenza`, `arrivo`), `componente`, `livello`, `numero`, `definizione_id`, `testo_letto`, `riferimento_fonte`, `fonti_ids`, `documenti_ids`, più i campi di stato e fonte (`status`, `note`, `examined`, `source_ref`, `data_fonte`, `fonti`; una voce di registro non ha `value`).
 - Nella scheda operativa almeno una voce `partenza` e una `arrivo` (anche come casella PROPOSTA o NON_APPLICABILE).
 - `livello` come detto o scritto, nella forma «TRL 4» o «livello 6», senza definizione accanto; `numero` il numero che vi compare; obbligatori in una voce VERIFICATO o DICHIARATO. `componente`: la parte della soluzione come detta o scritta, `null` per l'intera soluzione.
 - `definizione_id`: id della definizione letta con lo stesso `numero`; senza, la voce resta aperta per l'esito (PARZIALE).
@@ -50,13 +50,13 @@ Numeri: in una voce letta (`examined` true) i numeri di estremi, differenza, com
 - Stati: VERIFICATO, DICHIARATO, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI (null solo i campi che divergono fra livello, numero e definizione), NON_APPLICABILE, PROPOSTA. Mai MANCANTE. Gli id sono unici fra i tre registri.
 
 ## `documenti[]`
-`id`, `categoria` (`pubblicazione`, `brevetto`, `scheda_progetto`, `rapporto_di_prova`, `documento_interno`, `altro`), `descrizione` (del documento, non il contenuto), `fornito`, più i campi di stato e fonte. Stati: VERIFICATO, DICHIARATO, MANCANTE, DA_CONFERMARE, NON_VERIFICABILE.
+`id`, `categoria` (`pubblicazione`, `brevetto`, `scheda_progetto`, `rapporto_di_prova`, `documento_interno`, `altro`), `descrizione` (del documento, non il contenuto), `fornito`, più i campi di stato e fonte (`status`, `note`, `examined`, `source_ref`, `data_fonte`, `fonti`; una voce di registro non ha `value`). Stati: VERIFICATO, DICHIARATO, MANCANTE, DA_CONFERMARE, NON_VERIFICABILE.
 - Citato e non fornito: `fornito` false, `examined` false, di solito DICHIARATO, mai VERIFICATO; una domanda può chiederne il testo.
 - Fornito solo se il testo è nella conversazione: «ti mando», «te la giro», «ti allego», «ce l'ho» senza il testo incollato = citato e non fornito (`fornito` false), anche se il messaggio lo dà per inviato.
 - Fornito: `examined` true; VERIFICATO con data completa, altrimenti DA_CONFERMARE o NON_VERIFICABILE con nota.
 
 ## `fonti_da_consultare[]`
-Categorie: `call_o_topic`, `definizione_trl`, `proposta`, tutte elencate anche nella scheda bloccata. Campi: `id`, `categoria`, `descrizione` (senza contenuti a memoria), `testo_incollato`, `riferimento_fonte`, più i campi di stato e fonte. Stati: PROPOSTA, VERIFICATO, DA_CONFERMARE, NON_VERIFICABILE, NON_APPLICABILE (mai CONFLITTO_FONTI: il conflitto si registra sulla voce).
+Categorie: `call_o_topic`, `definizione_trl`, `proposta`, tutte elencate anche nella scheda bloccata. Campi: `id`, `categoria`, `descrizione` (senza contenuti a memoria), `testo_incollato`, `riferimento_fonte`, più i campi di stato e fonte (`status`, `note`, `examined`, `source_ref`, `data_fonte`, `fonti`; una voce di registro non ha `value`). Stati: PROPOSTA, VERIFICATO, DA_CONFERMARE, NON_VERIFICABILE, NON_APPLICABILE (mai CONFLITTO_FONTI: il conflitto si registra sulla voce).
 - Testo non incollato (anche se scaricato dal portale, ricevuto o consultato): `testo_incollato` false, `examined` false, PROPOSTA (o NON_APPLICABILE con nota che cita il messaggio dell'utente), `riferimento_fonte` null. Nella nota di una fonte NON_APPLICABILE le parole dell'utente stanno tra «…», attribuite al messaggio («l'utente dichiara nel messaggio: «siamo beneficiario unico, non c'è consortium agreement»»): la citazione non è una formula della skill.
 - Fase o atto dichiarati: se l'utente dichiara la fase (proposta in preparazione o in valutazione, bozza della proposta, call non ancora pubblicata) o che l'atto non esiste o non lo riguarda, la fonte che in quella fase non può esistere (Grant Agreement firmato, suoi allegati, amendment durante la proposta) o l'atto dichiarato inesistente è NON_APPLICABILE con nota che cita il messaggio; senza dichiarazione resta PROPOSTA. Un testo che in quella fase esiste già (modello, topic, guida) non è NON_APPLICABILE per la sola fase. Un documento annunciato («la scriveremo», «potrebbe arrivare», «te lo incollo dopo») resta PROPOSTA: la nota di una fonte NON_APPLICABILE non annuncia il testo.
 - Testo incollato: `testo_incollato` true, `examined` true, `source_ref`, `data_fonte`; VERIFICATO con `riferimento_fonte`; senza data DA_CONFERMARE con nota. Una fonte incollata senza data (DA_CONFERMARE) porta comunque `riferimento_fonte` se se ne legge un punto: è il punto del testo letto, non una citazione a memoria; una fonte non incollata lo ha `null`.
