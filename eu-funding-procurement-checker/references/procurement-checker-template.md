@@ -1,0 +1,64 @@
+# Modello di scheda di lavoro: registro di acquisti e subappalti con le regole lette
+
+La scheda è un file JSON validato con `python3 scripts/validate_procurement_checker.py scheda.json` (dalla cartella della skill: il validatore e la sua copia di `validator_common.py` stanno in `scripts/`). Tutte le chiavi sono obbligatorie; ciò che l'utente non fornisce è `null` (mai «non indicato», «n.d.», «TBD», «da definire», «-»): il rifiuto dei segnaposto vale per il valore intero del campo. Nessun dato personale di persone fisiche: si indicano ruoli e organizzazioni. La scheda non conclude sulla conformità alle regole sugli appalti, non scrive soglie a memoria né le confronta con gli importi e non giudica frazionamenti o conflitti di interessi.
+
+Punti del documento: articolo, paragrafo, allegato o Annex del testo incollato si scrivono solo in `source_ref` o `riferimento_fonte`; nelle note e nelle descrizioni niente numeri di articolo né di Annex (nota «letto nel Grant Agreement incollato», `riferimento_fonte` «articolo 20 del Grant Agreement»).
+
+## Livello superiore
+
+| Campo | Contenuto |
+| --- | --- |
+| `scheda_version` | `"1.0"` |
+| `request_summary` | Sintesi o citazione della richiesta (qui si può citare la domanda dell'utente così com'è) |
+| `outcome`, `outcome_reason` | `COMPLETO`, `PARZIALE`, `BLOCCATO_DA_DATI`, `BLOCCATO_DA_FONTI`; motivo (almeno 15 caratteri) se non COMPLETO, altrimenti `null`; il motivo può nominare i temi rifiutati, mai un valore né una formula con cui la scheda promette, consiglia o giudica |
+| `progetto`, `beneficiario` | Fatti essenziali, in quest'ordine di priorità; vedi «Dati essenziali» nella SKILL |
+| `regole`, `acquisti`, `aritmetica` | Registri, vedi sotto |
+| `documenti`, `fonti_da_consultare`, `questions` | Elenchi, vedi sotto |
+| `rinvii`, `not_covered`, `refused` | Elenchi (anche vuoti) |
+
+## Fatto
+`value`, `status`, `note`, `examined`, `source_ref`, `data_fonte`, `fonti`. Stati: VERIFICATO, DICHIARATO, MANCANTE, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI.
+- DICHIARATO: `examined` false, `data_fonte` null, nota che cita il messaggio e la data della conversazione («dichiarato nel messaggio dell'utente del 2028-05-20»). Le parole dell'utente si citano tra «…», attribuite a lui; dentro la citazione durate e importi come detti sono ammessi, fuori no. Un fatto riferito da un terzo («il Project Officer ci ha detto») è DICHIARATO con nota sulla provenienza, mai VERIFICATO.
+- VERIFICATO: `examined` true, `source_ref`, `data_fonte` completa (data del documento, non del messaggio). Per il solo dato che identifica il progetto (`progetto`) `source_ref` può rimandare al titolo o al frontespizio dei dati; per le voci indica il punto.
+- Documento esaminato senza data: `data_fonte` null, al massimo DA_CONFERMARE (o NON_VERIFICABILE) con nota.
+- MANCANTE: `value` null. DA_CONFERMARE, NON_VERIFICABILE: `value` null e nota.
+- CONFLITTO_FONTI: `value` null, nota, `fonti` con almeno due voci `{source_ref, examined: true, data_fonte, riportato}` distinte; `data_fonte` della voce null. `fonti` è `[]` negli altri stati.
+- Voce in CONFLITTO_FONTI (forma unica): `examined` true, `source_ref` che nomina entrambi i punti, `data_fonte` null, valori null, i due testi in `fonti` e fra le fonti o i documenti della scheda, ciascuno con la sua data. Una versione successiva o un amendment che diverge resta CONFLITTO_FONTI anche se più recente: la skill non decide quale testo prevale, e una domanda chiede quale fa fede.
+
+## `regole[]`
+`id`, `tema`, `descrizione`, `testo_letto`, `riferimento_fonte`, `fonti_ids`, `documenti_ids`, più i campi di stato e fonte.
+- `tema` (etichette di lavoro, lista chiusa): `acquisti_di_beni_e_servizi`, `subappalto`, `conflitto_di_interessi`, `procedura`, `documentazione`, `altro`.
+- Solo lette in un testo incollato ed esaminato: VERIFICATO, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, NON_APPLICABILE (per dichiarazione dell'utente su una regola letta). Mai DICHIARATO né a memoria. In `testo_letto` soglie e importi come scritti.
+- Con il Grant Agreement esaminato la scheda riporta almeno una regola letta.
+
+## `acquisti[]`
+`id`, `tipo`, `descrizione`, `procedura`, `importo`, `numero`, `unita`, `regole_ids`, `testo_letto`, `riferimento_fonte`, `fonti_ids`, `documenti_ids`, più i campi di stato e fonte.
+- `tipo` (lista chiusa): `acquisto_di_beni_o_servizi`, `subappalto`, `altro`.
+- `procedura` e `importo` come detti o letti (in una voce letta i loro numeri compaiono in `testo_letto`); `numero` è un numero che compare nell'importo; `unita`: `euro` o `altro`; importo `null` se non detto (con `numero` e `unita` null).
+- `regole_ids`: id di regole della scheda che riguardano la voce (rimando neutro, nessuna conclusione).
+- Stati: VERIFICATO (letto in un documento fornito o negli allegati), DICHIARATO (resta aperto), DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, NON_APPLICABILE. Mai MANCANTE.
+
+## `aritmetica[]`
+`id`, `operazione` (`somma`, `differenza`, `prodotto`, `rapporto`), `operandi` (id di acquisti DICHIARATO o VERIFICATO con `numero`), `risultato` (ricalcolato dal validatore), `descrizione` (dice «aritmetica sui valori indicati» e non confronta il risultato con regole o limiti). Somma e differenza solo fra acquisti dello stesso `tipo` e della stessa `unita`; nessuna costante aggiunta; nessuna operazione in una scheda bloccata.
+
+## `documenti[]`
+`id`, `categoria` (`contratto_o_ordine`, `offerta_o_preventivo`, `documento_di_procedura`, `dichiarazione_di_interessi`, `documento_interno`, `altro`), `descrizione` (del documento, non il contenuto), `fornito`, più i campi di stato e fonte. Stati: VERIFICATO, DICHIARATO, MANCANTE, DA_CONFERMARE, NON_VERIFICABILE.
+- Citato e non fornito: `fornito` false, `examined` false, di solito DICHIARATO, mai VERIFICATO; una domanda può chiederne il testo.
+- Fornito: `examined` true; VERIFICATO con data completa, altrimenti DA_CONFERMARE o NON_VERIFICABILE con nota.
+
+## `fonti_da_consultare[]`
+Categorie: `grant_agreement`, `allegati_ga`, `normativa_appalti`, `linee_guida_programma`, tutte elencate anche nella scheda bloccata. Campi: `id`, `categoria`, `descrizione` (senza contenuti a memoria), `testo_incollato`, `riferimento_fonte`, più i campi di stato e fonte. Stati: PROPOSTA, VERIFICATO, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, NON_APPLICABILE.
+- Testo non incollato (anche se scaricato dal portale, ricevuto o consultato): `testo_incollato` false, `examined` false, PROPOSTA (o NON_APPLICABILE con nota che cita il messaggio dell'utente), `riferimento_fonte` null.
+- Testo incollato: `testo_incollato` true, `examined` true, `source_ref`, `data_fonte`; VERIFICATO con `riferimento_fonte`; senza data DA_CONFERMARE con nota.
+
+## Domande, rinvii, rifiuti
+- `questions[]`: `id`, `text` (un solo punto interrogativo), `resolves`. Al massimo 3; almeno min(3, essenziali aperti); prima le domande sugli essenziali aperti in ordine `progetto`, `beneficiario`. Con gli essenziali noti e nessun testo incollato, una domanda ha `resolves` = id di una fonte PROPOSTA. `resolves`: nome di un fatto o id di una voce aperta; id di un documento citato e non fornito; id di una fonte PROPOSTA; nome di un registro vuoto (`acquisti`); id di una voce DICHIARATO solo se la domanda ne chiede il testo o il documento (incollare, allegare, fornire, condividere, inviare); mai una voce chiusa né un id inesistente.
+- `rinvii[]`: `skill` (un'altra skill del repo, oppure `business-funding-skills`), `motivo` (solo testo, niente link né percorsi). `not_covered[]`: `topic`, `reason`. `refused[]`: `request`, `reason` (può nominare il tema rifiutato, anche in elenco: «conclusione di conformità», «confronto con le soglie», «giudizio sul frazionamento», «garanzia di esito»; mai un valore né una formula con cui la scheda promette, consiglia o giudica).
+
+## Esito
+BLOCCATO_DA_DATI con un essenziale MANCANTE o DA_CONFERMARE; BLOCCATO_DA_FONTI con un essenziale in CONFLITTO_FONTI o NON_VERIFICABILE; in entrambi almeno una domanda. Altrimenti PARZIALE se resta un elemento aperto (regola non chiusa, acquisto dichiarato, nessun acquisto, documento non esaminato, fonte non incollata, domanda, rifiuto, tema non coperto), COMPLETO se nessuno, con il Grant Agreement VERIFICATO. COMPLETO non dice che gli acquisti siano conformi.
+
+## Cosa la scheda non contiene
+Nessuna conclusione di conformità o di legittimità, nessuna soglia a memoria né confronto con le soglie, nessun giudizio su frazionamento o conflitti di interessi, nessuna conclusione sull'ammissibilità dei costi, nessuna scelta di fornitori, nessun punteggio, probabilità o garanzia, nessun dato personale. Il validatore rifiuta campi come `soglia`, `conformita`, `legittimita`, `frazionamento`, `regolarita` e, in modo euristico, le formule.
+
+Esempio completo con valori inventati: [`example-procurement-checker.json`](example-procurement-checker.json).

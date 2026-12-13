@@ -14,10 +14,16 @@
     },
     {
       "name": "eu-funding-audit-readiness",
-      "version": "73c79778c582",
+      "version": "8abfff9ebcc6",
       "files": [
         "SKILL.md",
-        "scripts/check_skill.py"
+        "references/audit-readiness-template.md",
+        "references/example-audit-readiness.json",
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/test_audit_readiness.py",
+        "scripts/validate_audit_readiness.py",
+        "scripts/validator_common.py"
       ]
     },
     {
@@ -42,10 +48,16 @@
     },
     {
       "name": "eu-funding-closure-manager",
-      "version": "c18bd56db5be",
+      "version": "bb07fbfbaf5e",
       "files": [
         "SKILL.md",
-        "scripts/check_skill.py"
+        "references/closure-manager-template.md",
+        "references/example-closure-manager.json",
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/test_closure_manager.py",
+        "scripts/validate_closure_manager.py",
+        "scripts/validator_common.py"
       ]
     },
     {
@@ -129,10 +141,16 @@
     },
     {
       "name": "eu-funding-grant-agreement-manager",
-      "version": "4da8ba8c6e03",
+      "version": "f9c8e95ff3cb",
       "files": [
         "SKILL.md",
-        "scripts/check_skill.py"
+        "references/example-grant-agreement-manager.json",
+        "references/grant-agreement-manager-template.md",
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/test_grant_agreement_manager.py",
+        "scripts/validate_grant_agreement_manager.py",
+        "scripts/validator_common.py"
       ]
     },
     {
@@ -230,10 +248,16 @@
     },
     {
       "name": "eu-funding-procurement-checker",
-      "version": "e46e5ef79277",
+      "version": "4032522f923c",
       "files": [
         "SKILL.md",
-        "scripts/check_skill.py"
+        "references/example-procurement-checker.json",
+        "references/procurement-checker-template.md",
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/test_procurement_checker.py",
+        "scripts/validate_procurement_checker.py",
+        "scripts/validator_common.py"
       ]
     },
     {
@@ -268,10 +292,16 @@
     },
     {
       "name": "eu-funding-project-manager",
-      "version": "3939bbc1b9c5",
+      "version": "5b4202fca22a",
       "files": [
         "SKILL.md",
-        "scripts/check_skill.py"
+        "references/example-project-manager.json",
+        "references/project-manager-template.md",
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/test_project_manager.py",
+        "scripts/validate_project_manager.py",
+        "scripts/validator_common.py"
       ]
     },
     {
@@ -314,18 +344,30 @@
     },
     {
       "name": "eu-funding-reporting-manager",
-      "version": "36a655ccbc9b",
+      "version": "17e92060f7e2",
       "files": [
         "SKILL.md",
-        "scripts/check_skill.py"
+        "references/example-reporting-manager.json",
+        "references/reporting-manager-template.md",
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/test_reporting_manager.py",
+        "scripts/validate_reporting_manager.py",
+        "scripts/validator_common.py"
       ]
     },
     {
       "name": "eu-funding-risk-manager",
-      "version": "bd3df3f07e51",
+      "version": "2a3e23574de5",
       "files": [
         "SKILL.md",
-        "scripts/check_skill.py"
+        "references/example-risk-manager.json",
+        "references/risk-manager-template.md",
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/test_risk_manager.py",
+        "scripts/validate_risk_manager.py",
+        "scripts/validator_common.py"
       ]
     },
     {

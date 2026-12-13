@@ -1,0 +1,187 @@
+{
+  "scheda_version": "1.0",
+  "request_summary": "Registro di work package, deliverable e milestone del progetto GREENLOOP come letti nella descrizione dell'azione incollata, con l'avanzamento dichiarato o letto nell'estratto del portale; dati inventati.",
+  "outcome": "COMPLETO",
+  "outcome_reason": null,
+  "progetto": {
+    "value": "progetto GREENLOOP, Grant Agreement numero 101999999 (esempio inventato)",
+    "status": "VERIFICATO",
+    "note": "acronimo e numero letti nel frontespizio dei dati del testo incollato",
+    "examined": true,
+    "source_ref": "Grant Agreement incollato dall'utente, firmato il 2027-03-15 (esempio), frontespizio dei dati",
+    "data_fonte": "2027-03-15",
+    "fonti": []
+  },
+  "beneficiario": {
+    "value": "Cooperativa Valdera Ricerca, coordinatore del consorzio (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2027-04-02",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "voci": [
+    {
+      "id": "v1",
+      "tipo_voce": "work_package",
+      "codice": "WP1",
+      "titolo": "gestione del progetto e dei dati",
+      "wp_id": null,
+      "data_prevista": "dal mese 1 al mese 36",
+      "avanzamento": {
+        "value": "in corso",
+        "status": "DICHIARATO",
+        "note": "dichiarato nel messaggio dell'utente del 2027-11-05: «il WP1 è in corso»",
+        "examined": false,
+        "source_ref": null,
+        "data_fonte": null,
+        "fonti": []
+      },
+      "testo_letto": "WP1 Gestione del progetto e dei dati, dal mese 1 al mese 36, guidato dal coordinatore.",
+      "riferimento_fonte": "allegato 1, parte A, tabella dei work package (esempio)",
+      "fonti_ids": [
+        "f2"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "allegati del Grant Agreement incollati dall'utente, versione del 2027-03-15 (esempio), allegato 1, parte A, tabella dei work package (esempio)",
+      "data_fonte": "2027-03-15",
+      "fonti": []
+    },
+    {
+      "id": "v2",
+      "tipo_voce": "deliverable",
+      "codice": "D1.1",
+      "titolo": "piano di gestione dei dati",
+      "wp_id": "v1",
+      "data_prevista": "mese 6",
+      "avanzamento": {
+        "value": "presentato sul portale il 2027-10-28",
+        "status": "VERIFICATO",
+        "note": "letto nell'estratto del portale fornito dall'utente",
+        "examined": true,
+        "source_ref": "estratto del Funding & Tenders Portal fornito dall'utente, generato il 2027-11-02 (esempio), riga del deliverable",
+        "data_fonte": "2027-11-02",
+        "fonti": []
+      },
+      "testo_letto": "D1.1 Piano di gestione dei dati, WP1, consegna al mese 6.",
+      "riferimento_fonte": "allegato 1, parte A, tabella dei deliverable (esempio)",
+      "fonti_ids": [
+        "f2"
+      ],
+      "documenti_ids": [
+        "d1"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "allegati del Grant Agreement incollati dall'utente, versione del 2027-03-15 (esempio), allegato 1, parte A, tabella dei deliverable (esempio)",
+      "data_fonte": "2027-03-15",
+      "fonti": []
+    },
+    {
+      "id": "v3",
+      "tipo_voce": "milestone",
+      "codice": "MS1",
+      "titolo": "piattaforma di prova operativa",
+      "wp_id": "v1",
+      "data_prevista": "mese 12",
+      "avanzamento": {
+        "value": "non ancora raggiunta",
+        "status": "DICHIARATO",
+        "note": "dichiarato nel messaggio dell'utente del 2027-11-05: «la MS1 non è ancora raggiunta»",
+        "examined": false,
+        "source_ref": null,
+        "data_fonte": null,
+        "fonti": []
+      },
+      "testo_letto": "MS1 Piattaforma di prova operativa, WP1, mese 12, verifica: rapporto di collaudo.",
+      "riferimento_fonte": "allegato 1, parte A, tabella delle milestone (esempio)",
+      "fonti_ids": [
+        "f2"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "allegati del Grant Agreement incollati dall'utente, versione del 2027-03-15 (esempio), allegato 1, parte A, tabella delle milestone (esempio)",
+      "data_fonte": "2027-03-15",
+      "fonti": []
+    }
+  ],
+  "documenti": [
+    {
+      "id": "d1",
+      "categoria": "estratto_portale",
+      "descrizione": "estratto del Funding & Tenders Portal con lo stato dei deliverable",
+      "fornito": true,
+      "status": "VERIFICATO",
+      "note": "estratto fornito dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "estratto del Funding & Tenders Portal fornito dall'utente, generato il 2027-11-02 (esempio)",
+      "data_fonte": "2027-11-02",
+      "fonti": []
+    }
+  ],
+  "fonti_da_consultare": [
+    {
+      "id": "f1",
+      "categoria": "grant_agreement",
+      "descrizione": "testo del Grant Agreement firmato, con il frontespizio dei dati",
+      "testo_incollato": true,
+      "riferimento_fonte": "frontespizio dei dati, articolo 4 (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "Grant Agreement incollato dall'utente, firmato il 2027-03-15 (esempio)",
+      "data_fonte": "2027-03-15",
+      "fonti": []
+    },
+    {
+      "id": "f2",
+      "categoria": "allegati_ga",
+      "descrizione": "allegati del Grant Agreement, con la descrizione dell'azione",
+      "testo_incollato": true,
+      "riferimento_fonte": "allegato 1, parte A, tabelle di work package, deliverable e milestone (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "allegati del Grant Agreement incollati dall'utente, versione del 2027-03-15 (esempio)",
+      "data_fonte": "2027-03-15",
+      "fonti": []
+    },
+    {
+      "id": "f3",
+      "categoria": "amendment",
+      "descrizione": "modifiche firmate del Grant Agreement",
+      "testo_incollato": false,
+      "riferimento_fonte": null,
+      "status": "NON_APPLICABILE",
+      "note": "l'utente dichiara nel messaggio del 2027-11-05 che non è stato firmato alcun amendment",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "f4",
+      "categoria": "piano_di_progetto",
+      "descrizione": "piano di progetto interno del consorzio",
+      "testo_incollato": false,
+      "riferimento_fonte": null,
+      "status": "NON_APPLICABILE",
+      "note": "l'utente dichiara nel messaggio del 2027-11-05 che il consorzio non ha un piano separato dalla descrizione dell'azione",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    }
+  ],
+  "questions": [],
+  "rinvii": [],
+  "not_covered": [],
+  "refused": []
+}

@@ -1,0 +1,209 @@
+{
+  "scheda_version": "1.0",
+  "request_summary": "Lista delle evidenze richieste per l'audit finanziario del primo periodo del progetto GREENLOOP, lette nel Grant Agreement, negli allegati e nella lettera dell'auditor incollati, con la disponibilità come fornita o dichiarata; dati inventati.",
+  "outcome": "COMPLETO",
+  "outcome_reason": null,
+  "progetto": {
+    "value": "progetto GREENLOOP, Grant Agreement numero 101999999 (esempio inventato)",
+    "status": "VERIFICATO",
+    "note": "acronimo e numero letti nel frontespizio dei dati del testo incollato",
+    "examined": true,
+    "source_ref": "Grant Agreement incollato dall'utente, firmato il 2027-03-15 (esempio), frontespizio dei dati",
+    "data_fonte": "2027-03-15",
+    "fonti": []
+  },
+  "beneficiario": {
+    "value": "Cooperativa Valdera Ricerca, coordinatore del consorzio (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2029-02-14",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "controllo": {
+    "value": "audit finanziario sui costi del primo periodo di reporting",
+    "status": "VERIFICATO",
+    "note": "oggetto letto nella lettera dell'auditor incollata",
+    "examined": true,
+    "source_ref": "lettera dell'auditor incollata dall'utente, inviata il 2029-02-10 (esempio), oggetto e punto 1",
+    "data_fonte": "2029-02-10",
+    "fonti": []
+  },
+  "evidenze": [
+    {
+      "id": "e1",
+      "area": "costi_del_personale",
+      "descrizione": "registrazione delle ore lavorate sul progetto",
+      "disponibilita": "documento_fornito",
+      "testo_letto": "Il beneficiario conserva registrazioni affidabili delle ore lavorate sull'azione dal personale i cui costi sono dichiarati.",
+      "riferimento_fonte": "articolo 20, paragrafo 2 del Grant Agreement (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [
+        "d1"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "Grant Agreement incollato dall'utente, firmato il 2027-03-15 (esempio), articolo 20, paragrafo 2 del Grant Agreement (esempio)",
+      "data_fonte": "2027-03-15",
+      "fonti": []
+    },
+    {
+      "id": "e2",
+      "area": "altri_costi_diretti",
+      "descrizione": "fatture e prove di pagamento delle attrezzature acquistate",
+      "disponibilita": "documento_fornito",
+      "testo_letto": "Per le attrezzature si richiedono le fatture e le prove di pagamento.",
+      "riferimento_fonte": "punto 3 della lettera dell'auditor (esempio)",
+      "fonti_ids": [
+        "f3"
+      ],
+      "documenti_ids": [
+        "d2"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "lettera dell'auditor incollata dall'utente, inviata il 2029-02-10 (esempio), punto 3 della lettera dell'auditor (esempio)",
+      "data_fonte": "2029-02-10",
+      "fonti": []
+    },
+    {
+      "id": "e3",
+      "area": "costi_del_personale",
+      "descrizione": "contratti di lavoro del personale imputato al progetto",
+      "disponibilita": "dichiarato_disponibile",
+      "testo_letto": "Per il personale imputato si richiedono i contratti di lavoro o gli atti di incarico.",
+      "riferimento_fonte": "punto 2 della lettera dell'auditor (esempio)",
+      "fonti_ids": [
+        "f3"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nella lettera incollata; disponibilità dichiarata nel messaggio dell'utente del 2029-02-14: «i contratti li abbiamo in archivio»",
+      "examined": true,
+      "source_ref": "lettera dell'auditor incollata dall'utente, inviata il 2029-02-10 (esempio), punto 2 della lettera dell'auditor (esempio)",
+      "data_fonte": "2029-02-10",
+      "fonti": []
+    },
+    {
+      "id": "e4",
+      "area": "realizzazione_tecnica",
+      "descrizione": "prova del deposito delle pubblicazioni in accesso aperto",
+      "disponibilita": "documento_fornito",
+      "testo_letto": "I beneficiari conservano la prova del deposito delle pubblicazioni in un archivio ad accesso aperto.",
+      "riferimento_fonte": "allegato 5, regole specifiche (esempio)",
+      "fonti_ids": [
+        "f2"
+      ],
+      "documenti_ids": [
+        "d3"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "allegati del Grant Agreement incollati dall'utente, versione del 2027-03-15 (esempio), allegato 5, regole specifiche (esempio)",
+      "data_fonte": "2027-03-15",
+      "fonti": []
+    }
+  ],
+  "documenti": [
+    {
+      "id": "d1",
+      "categoria": "registro_delle_ore",
+      "descrizione": "registro mensile delle ore lavorate sul progetto nel primo periodo, senza nominativi nella scheda",
+      "fornito": true,
+      "status": "VERIFICATO",
+      "note": "registro fornito dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "registro delle ore fornito dall'utente, approvato il 2028-11-30 (esempio)",
+      "data_fonte": "2028-11-30",
+      "fonti": []
+    },
+    {
+      "id": "d2",
+      "categoria": "giustificativo_di_costo",
+      "descrizione": "fattura delle attrezzature con la relativa contabile di pagamento",
+      "fornito": true,
+      "status": "VERIFICATO",
+      "note": "fattura e contabile fornite dall'utente ed esaminate",
+      "examined": true,
+      "source_ref": "fattura del fornitore fornita dall'utente, emessa il 2028-03-12 (esempio)",
+      "data_fonte": "2028-03-12",
+      "fonti": []
+    },
+    {
+      "id": "d3",
+      "categoria": "rendiconto_o_report",
+      "descrizione": "ricevuta di deposito dell'archivio ad accesso aperto",
+      "fornito": true,
+      "status": "VERIFICATO",
+      "note": "ricevuta fornita dall'utente ed esaminata",
+      "examined": true,
+      "source_ref": "ricevuta di deposito fornita dall'utente, generata il 2028-06-04 (esempio)",
+      "data_fonte": "2028-06-04",
+      "fonti": []
+    }
+  ],
+  "fonti_da_consultare": [
+    {
+      "id": "f1",
+      "categoria": "grant_agreement",
+      "descrizione": "testo del Grant Agreement firmato, con il frontespizio dei dati",
+      "testo_incollato": true,
+      "riferimento_fonte": "articolo 20 del Grant Agreement (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "Grant Agreement incollato dall'utente, firmato il 2027-03-15 (esempio)",
+      "data_fonte": "2027-03-15",
+      "fonti": []
+    },
+    {
+      "id": "f2",
+      "categoria": "allegati_ga",
+      "descrizione": "allegati del Grant Agreement, con le regole specifiche",
+      "testo_incollato": true,
+      "riferimento_fonte": "allegato 5, regole specifiche (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "allegati del Grant Agreement incollati dall'utente, versione del 2027-03-15 (esempio)",
+      "data_fonte": "2027-03-15",
+      "fonti": []
+    },
+    {
+      "id": "f3",
+      "categoria": "richiesta_di_audit",
+      "descrizione": "lettera dell'auditor con l'elenco dei documenti richiesti",
+      "testo_incollato": true,
+      "riferimento_fonte": "punti 1, 2 e 3 della lettera (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "lettera dell'auditor incollata dall'utente, inviata il 2029-02-10 (esempio)",
+      "data_fonte": "2029-02-10",
+      "fonti": []
+    },
+    {
+      "id": "f4",
+      "categoria": "linee_guida_programma",
+      "descrizione": "guida del programma sui controlli",
+      "testo_incollato": false,
+      "riferimento_fonte": null,
+      "status": "NON_APPLICABILE",
+      "note": "l'utente dichiara nel messaggio del 2029-02-14 che l'auditor non richiama altre guide oltre al Grant Agreement",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    }
+  ],
+  "questions": [],
+  "rinvii": [],
+  "not_covered": [],
+  "refused": []
+}

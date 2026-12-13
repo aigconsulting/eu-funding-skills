@@ -42,10 +42,10 @@ Il catalogo comprende **43 skill: 18 del ciclo principale e 25 specialistiche**,
 12. [`eu-funding-proposal-reviewer`](eu-funding-proposal-reviewer/SKILL.md) — Revisione critica della proposta rispetto ai requisiti e ai criteri di valutazione.
 13. [`eu-funding-submission-checker`](eu-funding-submission-checker/SKILL.md) — Controllo documentale pre-invio di file, allegati, formati e scadenze.
 14. [`eu-funding-post-submission-tracker`](eu-funding-post-submission-tracker/SKILL.md) — Tracciamento degli esiti, delle comunicazioni e delle richieste post-invio.
-15. [`eu-funding-grant-agreement-manager`](eu-funding-grant-agreement-manager/SKILL.md) — Analisi del Grant Agreement, delle condizioni e degli obblighi contrattuali.
-16. [`eu-funding-project-manager`](eu-funding-project-manager/SKILL.md) — Gestione documentale di work package, attività, deliverable e milestone.
-17. [`eu-funding-reporting-manager`](eu-funding-reporting-manager/SKILL.md) — Preparazione e controllo del reporting tecnico-finanziario.
-18. [`eu-funding-closure-manager`](eu-funding-closure-manager/SKILL.md) — Verifica documentale della chiusura, del saldo e degli obblighi successivi.
+15. [`eu-funding-grant-agreement-manager`](eu-funding-grant-agreement-manager/SKILL.md) — Registro delle clausole del Grant Agreement incollato (obblighi, scadenze, condizioni) con articolo e punto, valori come scritti; nessuna interpretazione né parere sulla firma. Validatore formale della scheda.
+16. [`eu-funding-project-manager`](eu-funding-project-manager/SKILL.md) — Registro di work package, task, deliverable e milestone letti negli allegati del GA, con avanzamento solo da documenti forniti; nessun giudizio sui ritardi né date calcolate. Validatore formale della scheda.
+17. [`eu-funding-reporting-manager`](eu-funding-reporting-manager/SKILL.md) — Registro di periodi, contenuti richiesti e costi per fase (letto, dichiarato, rendicontato, accettato) con aritmetica sui soli valori dichiarati; non decide l'ammissibilità né scrive il report. Validatore formale della scheda.
+18. [`eu-funding-closure-manager`](eu-funding-closure-manager/SKILL.md) — Registro degli obblighi di chiusura e successivi letti nel GA, con periodi solo se scritti; non calcola saldo né date. Validatore formale della scheda.
 
 ### Skill specialistiche (25)
 
@@ -61,7 +61,7 @@ Il catalogo comprende **43 skill: 18 del ciclo principale e 25 specialistiche**,
 - [`eu-funding-stakeholder-analysis`](eu-funding-stakeholder-analysis/SKILL.md) — Analisi degli stakeholder.
 - [`eu-funding-theory-of-change`](eu-funding-theory-of-change/SKILL.md) — Teoria del cambiamento.
 - [`eu-funding-work-package-designer`](eu-funding-work-package-designer/SKILL.md) — WBS, attività e milestone.
-- [`eu-funding-risk-manager`](eu-funding-risk-manager/SKILL.md) — Gestione dei rischi.
+- [`eu-funding-risk-manager`](eu-funding-risk-manager/SKILL.md) — Registro dei rischi letti nella proposta o negli allegati del GA (causa, evento, effetto, misure) con probabilità e impatto solo come dichiarati; nessun punteggio né livello. Validatore formale della scheda.
 
 #### Valutazione economica e dell'impatto (5)
 
@@ -85,8 +85,8 @@ Il catalogo comprende **43 skill: 18 del ciclo principale e 25 specialistiche**,
 - [`eu-funding-gender-equality`](eu-funding-gender-equality/SKILL.md) — Parità e dimensione di genere.
 - [`eu-funding-data-management`](eu-funding-data-management/SKILL.md) — DMP, FAIR e Open Science.
 - [`eu-funding-state-aid-checker`](eu-funding-state-aid-checker/SKILL.md) — Aiuti di Stato e cumulo.
-- [`eu-funding-procurement-checker`](eu-funding-procurement-checker/SKILL.md) — Acquisti e subappalti.
-- [`eu-funding-audit-readiness`](eu-funding-audit-readiness/SKILL.md) — Preparazione ai controlli.
+- [`eu-funding-procurement-checker`](eu-funding-procurement-checker/SKILL.md) — Registro delle regole su acquisti e subappalti lette nel testo incollato e degli acquisti dichiarati o documentati; nessuna soglia a memoria né conclusione di conformità. Validatore formale della scheda.
+- [`eu-funding-audit-readiness`](eu-funding-audit-readiness/SKILL.md) — Registro delle evidenze richieste dal testo incollato e della loro disponibilità dichiarata o documentata; nessun giudizio di prontezza né stima di rettifiche. Validatore formale della scheda.
 
 #### Qualità della candidatura (1)
 
@@ -167,6 +167,8 @@ python3 scripts/check_index.py
 ```
 
 I controlli `check_skill.py` attestano **solo struttura, metadati e coerenza locale**, non capacità agentiche o conformità giuridica. La Skill 05 aggiunge 10 test unitari aritmetici del calcolatore; la Skill 07 aggiunge 16 test unitari del validatore formale, la Skill 08 ne aggiunge 25 per il rapporto di revisione e la Skill 09 ne aggiunge 49 per il pre-check e la Skill 10 ne aggiunge 56 per il tracciamento post-invio. Nessuno è una verifica di conformità normativa. Le fonti devono essere verificate all'atto dell'uso; i casi nei file `references/test-cases.md` non sono test agentici eseguiti. Nessuna skill presenta domande di finanziamento, risponde a richieste delle autorità, effettua registrazioni o controlli ricorrenti autonomi. Il pre-check della Skill 09 non certifica ammissibilità e non è una ricevuta di invio.
+
+**Validatori del primo lotto pilota (skill 15-18, risk-manager, procurement-checker, audit-readiness).** Ogni skill ha il proprio validatore formale della scheda JSON in `scripts/validate_<nome>.py`, con esempio in `references/example-<nome>.json` (dati inventati) e test unitari in `scripts/test_<nome>.py`. Il validatore funziona dalla sola cartella della skill (`python3 scripts/validate_<nome>.py references/example-<nome>.json`): il modulo comune `scripts/validator_common.py` della radice è copiato in ogni skill pilotata e la copia è tenuta identica da `python3 scripts/sync_common.py` (la CI esegue `--check`, i test comuni `scripts/test_validator_common.py` e ogni validatore sul proprio esempio, anche da copia isolata). Il validatore controlla forma, stati e frasi vietate; non attesta la correttezza del contenuto.
 
 ## CI
 
