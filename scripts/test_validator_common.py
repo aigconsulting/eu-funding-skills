@@ -272,6 +272,19 @@ class Functions(unittest.TestCase):
         self.assertTrue(any("solo se il registro non ha voci" in m for m in run([it("a"), it("b", "PROPOSTA")], mandatory=M,
                                                                                  only_if_empty=True)))
 
+    def test_document_sent_but_not_pasted(self):
+        """Tema 8: «ti mando» senza testo incollato non è un documento fornito."""
+        d = {"id": "e1", "categoria": "altro", "descrizione": "fattura delle attrezzature", "fornito": True,
+             "status": "VERIFICATO", "note": "documento incollato dall'utente ed esaminato", "examined": True,
+             "source_ref": "fattura incollata dall'utente, emessa il 2028-03-12", "data_fonte": "2028-03-12", "fonti": []}
+        e = []
+        vc.check_documenti([d], {"altro"}, e)
+        self.assertEqual(e, [])
+        e = []
+        vc.check_documenti([dict(d, note="l'utente scrive «ti mando la fattura»", source_ref="fattura mandata dall'utente")],
+                           {"altro"}, e)
+        self.assertTrue(any("fornito solo se il testo" in m for m in e), e)
+
     def test_not_applicable_read_item_message(self):
         """Tema 4: voce NON_APPLICABILE letta: examined true con testo e punto, campi di valore null con un messaggio che
         parla della dichiarazione dell'utente (non di fonti[].riportato)."""

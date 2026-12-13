@@ -754,6 +754,11 @@ EVID_KEYS = {"id", "categoria", "descrizione", "fornito"} | META
 EVID_STATUSES = {"VERIFICATO", "DICHIARATO", "MANCANTE", "DA_CONFERMARE", "NON_VERIFICABILE"}
 
 
+# «Ti mando», «te la giro», «ti allego» senza testo incollato (Tema 8): il documento è solo citato.
+SENT_ONLY_RE = re.compile(r"\b(?:ti mando|te l[oaie] (?:mando|giro|passo)|ti giro|ti allego|mandat[oaie] dall'utente|"
+                          r"girat[oaie] dall'utente|allegat[oaie] dall'utente|inviat[oaie] dall'utente)\b", re.I)
+
+
 def check_documenti(items, categories, errs):
     """Documenti dell'utente citati o forniti: un documento citato e non fornito (anche se «letto» o «ricevuto») non è
     esaminato e non è mai VERIFICATO; uno fornito si esamina."""
@@ -773,6 +778,10 @@ def check_documenti(items, categories, errs):
             errs.append(f"{lab}: fornito true ma stato {st}: un documento fornito si esamina (VERIFICATO, DA_CONFERMARE o NON_VERIFICABILE)")
         if e.get("fornito") is True and e.get("examined") is not True:
             errs.append(f"{lab}: documento fornito: la skill lo esamina (examined true, source_ref; data_fonte se il documento è datato)")
+        said = " ".join(x for x in (e.get("note"), e.get("source_ref")) if isinstance(x, str))
+        if e.get("fornito") is True and SENT_ONLY_RE.search(said) and not re.search(r"incollat", said, re.I):
+            errs.append(f"{lab}: fornito solo se il testo è nella conversazione: «ti mando», «te la giro», «ti allego» senza "
+                        "il testo incollato lo citano soltanto (fornito false, DICHIARATO)")
         if e.get("fornito") is False and (st == "VERIFICATO" or e.get("examined") is True):
             errs.append(f"{lab}: documento citato e non fornito: non può essere esaminato né VERIFICATO")
     return unique_ids(items, "documenti", errs)
