@@ -230,9 +230,16 @@
     },
     {
       "name": "eu-funding-monitoring-evaluation",
-      "version": "668f35de9812",
+      "version": "ab839d90db29",
       "files": [
-        "SKILL.md"
+        "SKILL.md",
+        "references/example-monitoring-evaluation.json",
+        "references/monitoring-evaluation-template.md",
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/test_monitoring_evaluation.py",
+        "scripts/validate_monitoring_evaluation.py",
+        "scripts/validator_common.py"
       ]
     },
     {

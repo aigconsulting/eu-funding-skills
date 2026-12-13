@@ -67,7 +67,7 @@ Il catalogo comprende **43 skill: 18 del ciclo principale e 25 specialistiche**,
 
 - [`eu-funding-impact-assessment`](eu-funding-impact-assessment/SKILL.md) — Valutazione dell'impatto.
 - [`eu-funding-cost-benefit-analysis`](eu-funding-cost-benefit-analysis/SKILL.md) — Analisi costi-benefici.
-- [`eu-funding-monitoring-evaluation`](eu-funding-monitoring-evaluation/SKILL.md) — Monitoraggio e valutazione.
+- [`eu-funding-monitoring-evaluation`](eu-funding-monitoring-evaluation/SKILL.md) — Indicatori richiesti letti nella call o nel programma e indicatori del progetto con definizione, unità, baseline, target, fonte di verifica e frequenza come dichiarati o letti; nessun target o baseline proposto dalla skill. Validatore formale della scheda.
 - [`eu-funding-innovation-assessment`](eu-funding-innovation-assessment/SKILL.md) — Innovazione e TRL.
 - [`eu-funding-sustainability-planner`](eu-funding-sustainability-planner/SKILL.md) — Sostenibilità post-finanziamento.
 
