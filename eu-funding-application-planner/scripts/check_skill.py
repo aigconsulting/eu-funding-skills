@@ -1,44 +1,54 @@
 #!/usr/bin/env python3
-"""Controllo statico di struttura e guardrail della Skill 06, NON test agentico/normativo."""
+"""Controllo di struttura locale della skill eu-funding-application-planner (solo libreria standard).
+
+Verifica frontmatter, sezioni della SKILL, file del pacchetto, link interni, casi di prova (10 scenari con colonna
+«Atteso» e riga «Stato»), copia del modulo comune e che l'esempio superi il validatore della skill. Non valida fonti né
+comportamento dell'agente."""
 from pathlib import Path
+import importlib.util
+import json
 import re
 import sys
 
-root = Path(__file__).resolve().parents[1]
-expected = [
-    "SKILL.md", "references/source-protocol.md", "references/official-sources.md",
-    "references/output-template.md", "references/test-cases.md", "scripts/check_skill.py",
-]
-errors = [f"File mancante: {p}" for p in expected if not (root / p).is_file()]
-main = root / "SKILL.md"
-if main.is_file():
-    content = main.read_text(encoding="utf-8")
-    m = re.match(r"\A---\n(.*?)\n---\n", content, re.S)
-    if not m:
-        errors.append("Frontmatter YAML mancante")
-    else:
-        name = re.search(r"(?m)^name:\s*(\S+)\s*$", m[1])
-        desc = re.search(r"(?m)^description:\s*(.+?)\s*$", m[1])
-        if not name or name[1] != root.name:
-            errors.append("name non coerente con cartella")
-        if not desc or not (1 <= len(desc[1]) <= 1024):
-            errors.append("description mancante o fuori limiti")
-    for link in re.findall(r"\]\((references/[^)]+\.md)\)", content):
-        if not (root / link).is_file():
-            errors.append(f"Link interno non risolto: {link}")
-    required = [
-        "nessun programma", "gestione", "OBBLIGATORIO", "CONDIZIONALE",
-        "NON_VERIFICABILE", "BLOCCATO_DA_FONTI", "scadenze", "rettifiche",
-        "responsabili", "non presentare una domanda", "fonte", "fase",
-    ]
-    for term in required:
-        if term.casefold() not in content.casefold():
-            errors.append(f"Guardrail assente: {term}")
-for p in expected:
-    f = root / p
-    if f.is_file() and not f.stat().st_size:
-        errors.append(f"File vuoto: {p}")
+skill = Path(__file__).resolve().parents[1]
+expected = "eu-funding-application-planner"
+validator = "validate_application_planner"
+example = "references/example-application-planner.json"
+required = ["SKILL.md", "references/application-planner-template.md", example, "references/test-cases.md",
+            "scripts/check_skill.py", "references/source-protocol.md", "references/official-sources.md", f"scripts/{validator}.py", "scripts/validator_common.py", "scripts/test_application_planner.py"]
+sections = ["## Obiettivo", "## Dati essenziali", "## Procedura", "## Rinvii", "## Rifiuti", "## Output",
+            "## Stati ed esiti", "## Guardrail", "## Limiti"]
+errors = [f"file mancante o vuoto: {p}" for p in required if not (skill / p).is_file() or (skill / p).stat().st_size == 0]
+text = (skill / "SKILL.md").read_text(encoding="utf-8") if (skill / "SKILL.md").is_file() else ""
+front = re.match(r"\A---\n(.*?)\n---\n", text, re.S)
+if not front or not re.search(rf"(?m)^name:\s*{re.escape(expected)}\s*$", front.group(1)):
+    errors.append(f"name/frontmatter non conforme per {expected}")
+elif not re.search(r"(?m)^description:\s*\S+", front.group(1)) or not text[front.end():].strip().startswith("# "):
+    errors.append(f"description/titolo mancante per {expected}")
+if skill.name != expected:
+    errors.append(f"cartella '{skill.name}' diversa dal nome della skill")
+errors += [f"sezione mancante: {h}" for h in sections if not re.search(rf"(?m)^{re.escape(h)}\s*$", text)]
+for ref in re.findall(r"\]\(((?:references|scripts)/[^)#]+)\)", text):
+    if not (skill / ref).is_file():
+        errors.append(f"link non trovato: {ref}")
+for needle in ("skills-core 0.4.0", "BLOCCATO_DA_DATI", "BLOCCATO_DA_FONTI", "PARZIALE", "COMPLETO", "PROPOSTA",
+               f"scripts/{validator}.py"):
+    if needle not in text:
+        errors.append(f"SKILL.md non cita: {needle}")
+tc = (skill / "references/test-cases.md").read_text(encoding="utf-8") if (skill / "references/test-cases.md").is_file() else ""
+rows = re.findall(r"(?m)^\| (\d+) \|", tc)
+if rows != [str(i) for i in range(1, 11)]:
+    errors.append(f"test-cases.md: attesi 10 scenari numerati 1-10 (trovati {rows})")
+if "| Atteso |" not in tc or not re.search(r"(?m)^Stato: ", tc):
+    errors.append("test-cases.md: colonna «Atteso» o riga «Stato» mancante")
+if not errors:
+    sys.path.insert(0, str(skill / "scripts"))
+    spec = importlib.util.spec_from_file_location(validator, skill / "scripts" / f"{validator}.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    errs = mod.validate(json.loads((skill / example).read_text(encoding="utf-8")))
+    errors += [f"esempio non valido: {e}" for e in errs]
 if errors:
-    print("FAIL\n" + "\n".join("- " + e for e in errors))
-    sys.exit(1)
-print("PASS: struttura, metadati, link e guardrail testuali. Nessun test agente/giuridico eseguito.")
+    print("FAIL:\n- " + "\n- ".join(errors), file=sys.stderr)
+    raise SystemExit(1)
+print(f"PASS: struttura {expected}")

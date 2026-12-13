@@ -2,14 +2,18 @@
   "skills": [
     {
       "name": "eu-funding-application-planner",
-      "version": "72d64b92cf97",
+      "version": "d4022fe6e02d",
       "files": [
         "SKILL.md",
+        "references/application-planner-template.md",
+        "references/example-application-planner.json",
         "references/official-sources.md",
-        "references/output-template.md",
         "references/source-protocol.md",
         "references/test-cases.md",
-        "scripts/check_skill.py"
+        "scripts/check_skill.py",
+        "scripts/test_application_planner.py",
+        "scripts/validate_application_planner.py",
+        "scripts/validator_common.py"
       ]
     },
     {

@@ -1,13 +1,17 @@
-# Fonti istituzionali di riferimento — Application Planner
+# Punti di accesso alle fonti
 
-**Data ricognizione: 10 novembre 2026.** Questi riferimenti spiegano come trovare le condizioni della **singola opportunità**; non sostituiscono l'avviso e non definiscono una modulistica comune a tutti i programmi.
+Questo elenco contiene punti di accesso, **non** fonti di elementi né di regole: gli elementi e i termini della domanda si leggono solo nei testi che l'utente incolla o si registrano come dichiarati. Un indirizzo citato senza il testo incollato resta una fonte PROPOSTA della scheda (categorie `call_o_avviso`, `modello_della_proposta`, `guida_del_portale_o_del_programma`).
 
-- [Commissione europea — The application process](https://commission.europa.eu/funding-and-tenders/how-apply/application-process_en): conferma che le procedure variano in funzione di programma e modalità di gestione e che documenti/modelli necessari sono descritti nelle istruzioni della singola call.
-- [Commissione europea — Funding by management mode](https://commission.europa.eu/funding-and-tenders/find-funding/funding-management-mode_en): distingue gestione diretta, concorrente e indiretta; la modalità influisce su autorità, procedure e valutazione.
-- [Commissione europea — Award procedure and contract signature](https://commission.europa.eu/funding-and-tenders/how-apply/award-procedure-and-contract-signature_en): distingue criteri di eleggibilità/esclusione, selezione e assegnazione; i criteri del singolo avviso devono essere rispettati.
-- [Funding & Tenders Portal — Calls for proposals](https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/calls-for-proposals): strumento di ricerca per le opportunità ospitate sul portale UE; consultare **la scheda del singolo avviso** e gli allegati nella versione applicabile.
-- [Commissione europea — European Regional Development Fund](https://ec.europa.eu/regional_policy/funding/erdf_en): per opportunità finanziate attraverso programmi nazionali/regionali individuare l'autorità competente e l'avviso territoriale.
+| Scopo | Punto di accesso |
+| --- | --- |
+| Pagina del topic, call document, modelli della proposta e guida online (gestione diretta) | https://ec.europa.eu/info/funding-tenders/opportunities/portal/ |
+| Procedura di candidatura descritta dalla Commissione (orientamento generale, non regole di una call) | https://commission.europa.eu/funding-tenders/how-apply/application-process_en |
+| Avvisi e formulari in gestione concorrente (FESR, FSE+, Interreg) | sito dell'autorità di gestione o del segretariato del programma, indicato dall'utente o letto nel testo incollato |
+| Programmi con portali propri (per esempio le agenzie nazionali di un programma) | sito del programma o dell'agenzia indicato dall'utente o letto nel testo incollato |
 
-## Come applicare le fonti
+## Verifiche indispensabili
 
-Per ogni bando reale la fonte finale è l'insieme vigente di: avviso + allegati + modelli di candidatura + rettifiche + chiarimenti ufficiali della **sua autorità competente**. Le pagine istituzionali generali possono sostenere la classificazione, ma **non** un'affermazione tipo “è obbligatorio caricare X” per uno specifico avviso. Il riferimento a esempi di programmi non crea una gerarchia applicabile universalmente.
+- Data o versione del testo incollato **vs** data di consultazione della pagina.
+- Un portale comune ospita procedure di programmi diversi: ogni elemento porta il punto del testo della singola call da cui è letto.
+- Una pagina generale sulla procedura non prova che una call richieda un certo allegato, limite o formato.
+- Se due testi incollati dicono cose diverse sullo stesso elemento o termine (topic e rettifica, modello e guida), la voce è in CONFLITTO_FONTI e una domanda chiede quale testo fa fede.
