@@ -569,16 +569,18 @@
     },
     {
       "name": "eu-funding-submission-checker",
-      "version": "4bad7873736e",
+      "version": "c4fb4c78228e",
       "files": [
         "SKILL.md",
+        "references/example-submission-checker.json",
         "references/official-sources.md",
-        "references/output-template.md",
         "references/precheck-protocol.md",
+        "references/submission-checker-template.md",
         "references/test-cases.md",
         "scripts/check_skill.py",
-        "scripts/test_validator.py",
-        "scripts/validate_precheck.py"
+        "scripts/test_submission_checker.py",
+        "scripts/validate_submission_checker.py",
+        "scripts/validator_common.py"
       ]
     },
     {

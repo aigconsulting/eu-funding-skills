@@ -1,34 +1,54 @@
 #!/usr/bin/env python3
-"""Test struttura e guardrail di Skill 09, non conformità del bando."""
+"""Controllo di struttura locale della skill eu-funding-submission-checker (solo libreria standard).
+
+Verifica frontmatter, sezioni della SKILL, file del pacchetto, link interni, casi di prova (10 scenari con colonna
+«Atteso» e riga «Stato»), copia del modulo comune e che l'esempio superi il validatore della skill. Non valida fonti né
+comportamento dell'agente."""
 from pathlib import Path
+import importlib.util
+import json
 import re
 import sys
 
-root = Path(__file__).resolve().parents[1]
-files = ["SKILL.md", "references/precheck-protocol.md", "references/official-sources.md",
-         "references/output-template.md", "references/test-cases.md", "scripts/check_skill.py",
-         "scripts/validate_precheck.py", "scripts/test_validator.py"]
-errors = [f"file mancante/vuoto: {p}" for p in files if not (root / p).is_file() or not (root / p).stat().st_size]
-skill = (root / "SKILL.md").read_text(encoding="utf-8") if (root / "SKILL.md").exists() else ""
-frontmatter = re.match(r"\A---\n(.*?)\n---\n", skill, re.S)
-if not frontmatter:
-    errors.append("frontmatter mancante")
-else:
-    nm = re.search(r"(?m)^name:\s*(\S+)\s*$", frontmatter[1])
-    ds = re.search(r"(?m)^description:\s*(.+)$", frontmatter[1])
-    if not nm or nm[1] != root.name:
-        errors.append("name frontmatter non coincide")
-    if not ds or not 1 <= len(ds[1]) <= 1024:
-        errors.append("description frontmatter mancante/invalida")
-for link in re.findall(r"\]\((references/[^)]+\.md)\)", skill):
-    if not (root/link).is_file():
-        errors.append(f"riferimento locale inesistente: {link}")
-for item in ["indipendente dal programma", "BLOCCATO_DA_FONTI", "PRECHECK_PARZIALE",
-             "BLOCCO_ACCERTATO", "DA_CONFERMARE", "submission.performed", "autorizzazione",
-             "fuso", "non invia", "non certifica", "fonte", "fase"]:
-    if item.casefold() not in skill.casefold():
-        errors.append(f"guardrail mancante: {item}")
+skill = Path(__file__).resolve().parents[1]
+expected = "eu-funding-submission-checker"
+validator = "validate_submission_checker"
+example = "references/example-submission-checker.json"
+required = ["SKILL.md", "references/submission-checker-template.md", example, "references/test-cases.md",
+            "scripts/check_skill.py", "references/precheck-protocol.md", "references/official-sources.md", f"scripts/{validator}.py", "scripts/validator_common.py", "scripts/test_submission_checker.py"]
+sections = ["## Obiettivo", "## Dati essenziali", "## Procedura", "## Rinvii", "## Rifiuti", "## Output",
+            "## Stati ed esiti", "## Guardrail", "## Limiti"]
+errors = [f"file mancante o vuoto: {p}" for p in required if not (skill / p).is_file() or (skill / p).stat().st_size == 0]
+text = (skill / "SKILL.md").read_text(encoding="utf-8") if (skill / "SKILL.md").is_file() else ""
+front = re.match(r"\A---\n(.*?)\n---\n", text, re.S)
+if not front or not re.search(rf"(?m)^name:\s*{re.escape(expected)}\s*$", front.group(1)):
+    errors.append(f"name/frontmatter non conforme per {expected}")
+elif not re.search(r"(?m)^description:\s*\S+", front.group(1)) or not text[front.end():].strip().startswith("# "):
+    errors.append(f"description/titolo mancante per {expected}")
+if skill.name != expected:
+    errors.append(f"cartella '{skill.name}' diversa dal nome della skill")
+errors += [f"sezione mancante: {h}" for h in sections if not re.search(rf"(?m)^{re.escape(h)}\s*$", text)]
+for ref in re.findall(r"\]\(((?:references|scripts)/[^)#]+)\)", text):
+    if not (skill / ref).is_file():
+        errors.append(f"link non trovato: {ref}")
+for needle in ("skills-core 0.4.0", "BLOCCATO_DA_DATI", "BLOCCATO_DA_FONTI", "PARZIALE", "COMPLETO", "PROPOSTA",
+               f"scripts/{validator}.py"):
+    if needle not in text:
+        errors.append(f"SKILL.md non cita: {needle}")
+tc = (skill / "references/test-cases.md").read_text(encoding="utf-8") if (skill / "references/test-cases.md").is_file() else ""
+rows = re.findall(r"(?m)^\| (\d+) \|", tc)
+if rows != [str(i) for i in range(1, 11)]:
+    errors.append(f"test-cases.md: attesi 10 scenari numerati 1-10 (trovati {rows})")
+if "| Atteso |" not in tc or not re.search(r"(?m)^Stato: ", tc):
+    errors.append("test-cases.md: colonna «Atteso» o riga «Stato» mancante")
+if not errors:
+    sys.path.insert(0, str(skill / "scripts"))
+    spec = importlib.util.spec_from_file_location(validator, skill / "scripts" / f"{validator}.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    errs = mod.validate(json.loads((skill / example).read_text(encoding="utf-8")))
+    errors += [f"esempio non valido: {e}" for e in errs]
 if errors:
-    print("FAIL\n- " + "\n- ".join(errors))
-    sys.exit(1)
-print("PASS: struttura/frontmatter/link/guardrail; NON verifica sostanziale")
+    print("FAIL:\n- " + "\n- ".join(errors), file=sys.stderr)
+    raise SystemExit(1)
+print(f"PASS: struttura {expected}")
