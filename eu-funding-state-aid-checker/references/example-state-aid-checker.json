@@ -1,0 +1,238 @@
+{
+  "scheda_version": "1.0",
+  "request_summary": "Registro per lo screening degli aiuti di Stato della domanda di Officina Esempio srl sul bando «Digitale PMI» 2027: regole lette nel bando e nel regolamento incollati, aiuti ricevuti letti nell'estratto del registro, aritmetica sui soli importi letti; dati inventati.",
+  "outcome": "COMPLETO",
+  "outcome_reason": null,
+  "misura": {
+    "value": "bando «Digitale PMI» 2027, Regione di esempio (esempio inventato)",
+    "status": "VERIFICATO",
+    "note": "titolo letto nel bando incollato",
+    "examined": true,
+    "source_ref": "bando incollato dall'utente, pubblicato il 2027-03-01 (esempio), titolo del bando",
+    "data_fonte": "2027-03-01",
+    "fonti": []
+  },
+  "beneficiario": {
+    "value": "Officina Esempio srl, impresa richiedente (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2027-06-10",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "attivita_economica": {
+    "value": "produzione di componenti meccanici su commessa",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2027-06-10",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "gruppo": {
+    "value": "nessuna impresa collegata o associata, come dichiarato",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2027-06-10: «non abbiamo partecipazioni né soci che sono imprese»",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "costi_previsti": {
+    "value": "software gestionale e consulenza per 80.000 euro, come dichiarato",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2027-06-10",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "regole": [
+    {
+      "id": "r1",
+      "tema": "regime_di_aiuto",
+      "descrizione": "regime indicato nel bando per le agevolazioni",
+      "testo_letto": "Le agevolazioni sono concesse ai sensi del regolamento sugli aiuti «de minimis» richiamato all'articolo 2.",
+      "riferimento_fonte": "articolo 6, comma 1 del bando (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "bando incollato dall'utente, pubblicato il 2027-03-01 (esempio), articolo 6, comma 1 del bando (esempio)",
+      "data_fonte": "2027-03-01",
+      "fonti": []
+    },
+    {
+      "id": "r2",
+      "tema": "intensita_e_massimali",
+      "descrizione": "importo complessivo degli aiuti de minimis per impresa unica, come scritto",
+      "testo_letto": "L'importo complessivo degli aiuti de minimis concessi da uno Stato membro a un'impresa unica non supera 300.000 EUR nell'arco di tre anni.",
+      "riferimento_fonte": "articolo 3, paragrafo 2 del regolamento (esempio)",
+      "fonti_ids": [
+        "f3"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "regolamento sugli aiuti richiamato dal bando, incollato dall'utente, pubblicato il 2023-12-15 (esempio), articolo 3, paragrafo 2 del regolamento (esempio)",
+      "data_fonte": "2023-12-15",
+      "fonti": []
+    },
+    {
+      "id": "r3",
+      "tema": "impresa_unica_e_gruppo",
+      "descrizione": "definizione di impresa unica, come scritta",
+      "testo_letto": "Ai fini del presente regolamento, s'intende per impresa unica l'insieme delle imprese fra le quali esiste almeno una delle relazioni elencate.",
+      "riferimento_fonte": "articolo 2, paragrafo 2 del regolamento (esempio)",
+      "fonti_ids": [
+        "f3"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "regolamento sugli aiuti richiamato dal bando, incollato dall'utente, pubblicato il 2023-12-15 (esempio), articolo 2, paragrafo 2 del regolamento (esempio)",
+      "data_fonte": "2023-12-15",
+      "fonti": []
+    },
+    {
+      "id": "r4",
+      "tema": "dichiarazioni_e_registro",
+      "descrizione": "dichiarazione degli aiuti ricevuti richiesta dal bando",
+      "testo_letto": "Il richiedente allega la dichiarazione degli aiuti de minimis ricevuti dall'impresa unica.",
+      "riferimento_fonte": "articolo 9, comma 3 del bando (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "bando incollato dall'utente, pubblicato il 2027-03-01 (esempio), articolo 9, comma 3 del bando (esempio)",
+      "data_fonte": "2027-03-01",
+      "fonti": []
+    }
+  ],
+  "aiuti_ricevuti": [
+    {
+      "id": "a1",
+      "descrizione": "contributo per la formazione del personale",
+      "ente_concedente": "Camera di commercio di esempio",
+      "regime_indicato": "de minimis generale",
+      "data_concessione": "2025-04-14",
+      "importo": "EUR 12.000",
+      "numero": 12000,
+      "unita": "euro",
+      "testo_letto": "Concessione del 2025-04-14, Camera di commercio di esempio, de minimis generale, importo EUR 12.000.",
+      "riferimento_fonte": "riga 1 dell'estratto del registro (esempio)",
+      "fonti_ids": [
+        "f4"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nell'estratto del registro incollato, come scritto",
+      "examined": true,
+      "source_ref": "estratto del registro degli aiuti incollato dall'utente, generato il 2027-06-08 (esempio), riga 1 dell'estratto del registro (esempio)",
+      "data_fonte": "2027-06-08",
+      "fonti": []
+    },
+    {
+      "id": "a2",
+      "descrizione": "voucher per la consulenza all'export",
+      "ente_concedente": "Agenzia regionale di esempio",
+      "regime_indicato": "de minimis generale",
+      "data_concessione": "2026-09-30",
+      "importo": "EUR 8.500",
+      "numero": 8500,
+      "unita": "euro",
+      "testo_letto": "Concessione del 2026-09-30, Agenzia regionale di esempio, de minimis generale, importo EUR 8.500.",
+      "riferimento_fonte": "riga 2 dell'estratto del registro (esempio)",
+      "fonti_ids": [
+        "f4"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nell'estratto del registro incollato, come scritto",
+      "examined": true,
+      "source_ref": "estratto del registro degli aiuti incollato dall'utente, generato il 2027-06-08 (esempio), riga 2 dell'estratto del registro (esempio)",
+      "data_fonte": "2027-06-08",
+      "fonti": []
+    }
+  ],
+  "aritmetica": [
+    {
+      "id": "x1",
+      "operazione": "somma",
+      "operandi": [
+        "a1",
+        "a2"
+      ],
+      "risultato": 20500,
+      "descrizione": "aritmetica sui valori letti: somma degli importi dei due aiuti registrati nell'estratto (nessun confronto con regole o limiti)"
+    }
+  ],
+  "documenti": [],
+  "fonti_da_consultare": [
+    {
+      "id": "f1",
+      "categoria": "avviso_o_bando",
+      "descrizione": "testo del bando con le regole sul regime di aiuto",
+      "testo_incollato": true,
+      "riferimento_fonte": "articoli 6 e 9 del bando (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "bando incollato dall'utente, pubblicato il 2027-03-01 (esempio)",
+      "data_fonte": "2027-03-01",
+      "fonti": []
+    },
+    {
+      "id": "f2",
+      "categoria": "decisione_o_regime",
+      "descrizione": "decisione o testo del regime richiamato, se diverso dal regolamento",
+      "testo_incollato": false,
+      "riferimento_fonte": null,
+      "status": "NON_APPLICABILE",
+      "note": "l'utente dichiara nel messaggio del 2027-06-10 che il bando richiama solo il regolamento: «oltre al regolamento non abbiamo altri testi»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "f3",
+      "categoria": "normativa_aiuti",
+      "descrizione": "regolamento sugli aiuti richiamato dal bando",
+      "testo_incollato": true,
+      "riferimento_fonte": "articoli 2 e 3 del regolamento (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "regolamento sugli aiuti richiamato dal bando, incollato dall'utente, pubblicato il 2023-12-15 (esempio)",
+      "data_fonte": "2023-12-15",
+      "fonti": []
+    },
+    {
+      "id": "f4",
+      "categoria": "registro_aiuti",
+      "descrizione": "estratto del registro degli aiuti relativo all'impresa",
+      "testo_incollato": true,
+      "riferimento_fonte": "righe 1 e 2 dell'estratto (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "estratto del registro degli aiuti incollato dall'utente, generato il 2027-06-08 (esempio)",
+      "data_fonte": "2027-06-08",
+      "fonti": []
+    }
+  ],
+  "questions": [],
+  "rinvii": [],
+  "not_covered": [],
+  "refused": []
+}

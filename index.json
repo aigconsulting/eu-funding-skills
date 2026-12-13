@@ -69,10 +69,16 @@
     },
     {
       "name": "eu-funding-data-management",
-      "version": "77d1e0e609b2",
+      "version": "a1946d52153c",
       "files": [
         "SKILL.md",
-        "scripts/check_skill.py"
+        "references/data-management-template.md",
+        "references/example-data-management.json",
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/test_data_management.py",
+        "scripts/validate_data_management.py",
+        "scripts/validator_common.py"
       ]
     },
     {
@@ -84,10 +90,16 @@
     },
     {
       "name": "eu-funding-dnsh-checker",
-      "version": "93b4daa02831",
+      "version": "5aa60bc4a723",
       "files": [
         "SKILL.md",
-        "scripts/check_skill.py"
+        "references/dnsh-checker-template.md",
+        "references/example-dnsh-checker.json",
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/test_dnsh_checker.py",
+        "scripts/validate_dnsh_checker.py",
+        "scripts/validator_common.py"
       ]
     },
     {
@@ -104,10 +116,16 @@
     },
     {
       "name": "eu-funding-ethics-assessment",
-      "version": "1f5d8add8baa",
+      "version": "d73f91152dd1",
       "files": [
         "SKILL.md",
-        "scripts/check_skill.py"
+        "references/ethics-assessment-template.md",
+        "references/example-ethics-assessment.json",
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/test_ethics_assessment.py",
+        "scripts/validate_ethics_assessment.py",
+        "scripts/validator_common.py"
       ]
     },
     {
@@ -133,10 +151,16 @@
     },
     {
       "name": "eu-funding-gender-equality",
-      "version": "c456fa2f8987",
+      "version": "9a6b21702181",
       "files": [
         "SKILL.md",
-        "scripts/check_skill.py"
+        "references/example-gender-equality.json",
+        "references/gender-equality-template.md",
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/test_gender_equality.py",
+        "scripts/validate_gender_equality.py",
+        "scripts/validator_common.py"
       ]
     },
     {
@@ -181,10 +205,16 @@
     },
     {
       "name": "eu-funding-ipr-manager",
-      "version": "5b1d38f3f9ef",
+      "version": "35ea9d9f3ebd",
       "files": [
         "SKILL.md",
-        "scripts/check_skill.py"
+        "references/example-ipr-manager.json",
+        "references/ipr-manager-template.md",
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/test_ipr_manager.py",
+        "scripts/validate_ipr_manager.py",
+        "scripts/validator_common.py"
       ]
     },
     {
@@ -380,10 +410,16 @@
     },
     {
       "name": "eu-funding-state-aid-checker",
-      "version": "d8681301ee92",
+      "version": "c89124be11b5",
       "files": [
         "SKILL.md",
-        "scripts/check_skill.py"
+        "references/example-state-aid-checker.json",
+        "references/state-aid-checker-template.md",
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/test_state_aid_checker.py",
+        "scripts/validate_state_aid_checker.py",
+        "scripts/validator_common.py"
       ]
     },
     {
@@ -409,10 +445,16 @@
     },
     {
       "name": "eu-funding-synergy-designer",
-      "version": "93e6e4864515",
+      "version": "9e5ebbe3510e",
       "files": [
         "SKILL.md",
-        "scripts/check_skill.py"
+        "references/example-synergy-designer.json",
+        "references/synergy-designer-template.md",
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/test_synergy_designer.py",
+        "scripts/validate_synergy_designer.py",
+        "scripts/validator_common.py"
       ]
     },
     {

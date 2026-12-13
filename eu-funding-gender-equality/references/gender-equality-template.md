@@ -1,0 +1,64 @@
+# Modello di scheda di lavoro: requisiti del GEP letti, evidenze e dimensione di genere
+
+La scheda è un file JSON validato con `python3 scripts/validate_gender_equality.py scheda.json` (dalla cartella della skill: il validatore e la sua copia di `validator_common.py` stanno in `scripts/`). Tutte le chiavi sono obbligatorie; ciò che l'utente non fornisce è `null` (mai «non indicato», «n.d.», «TBD», «da definire», «-»): il rifiuto dei segnaposto vale per il valore intero del campo. Nessun dato personale di persone fisiche: si indicano ruoli e organizzazioni; nessuna statistica su persone (numeri o percentuali di donne, uomini, ricercatrici, dipendenti), nemmeno citata dall'utente: si registra che il dato esiste nel documento. La scheda non conclude sull'idoneità del GEP, non decide se il requisito si applichi all'ente e non giudica la dimensione di genere.
+
+Punti del documento: sezione, allegato generale o Annex del testo incollato si scrivono solo in `source_ref` o `riferimento_fonte`; nelle note e nelle descrizioni niente numeri di sezione né di Annex (nota «letto nelle linee guida incollate», `riferimento_fonte` «sezione 2.3 delle linee guida»).
+
+## Livello superiore
+
+| Campo | Contenuto |
+| --- | --- |
+| `scheda_version` | `"1.0"` |
+| `request_summary` | Sintesi o citazione della richiesta (senza statistiche su persone) |
+| `outcome`, `outcome_reason` | `COMPLETO`, `PARZIALE`, `BLOCCATO_DA_DATI`, `BLOCCATO_DA_FONTI`; motivo (almeno 15 caratteri) se non COMPLETO, altrimenti `null`; il motivo può nominare i temi rifiutati, mai un valore né una formula con cui la scheda promette, consiglia o giudica |
+| `progetto`, `organizzazione` | Fatti essenziali, in quest'ordine di priorità; vedi «Dati essenziali» nella SKILL |
+| `requisiti_gep`, `evidenze_gep`, `dimensione_di_genere` | Registri, vedi sotto |
+| `documenti`, `fonti_da_consultare`, `questions` | Elenchi, vedi sotto |
+| `rinvii`, `not_covered`, `refused` | Elenchi (anche vuoti) |
+
+## Fatto
+`value`, `status`, `note`, `examined`, `source_ref`, `data_fonte`, `fonti`. Stati: VERIFICATO, DICHIARATO, MANCANTE, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI.
+- DICHIARATO: `examined` false, `data_fonte` null, nota che cita il messaggio e la data della conversazione («dichiarato nel messaggio dell'utente del 2027-06-10»). Le parole dell'utente si citano tra «…», attribuite a lui; dentro la citazione durate e importi come detti sono ammessi, fuori no. Un fatto riferito da un terzo («l'ufficio ricerca ci ha detto») è DICHIARATO con nota sulla provenienza, mai VERIFICATO.
+- VERIFICATO: `examined` true, `source_ref`, `data_fonte` completa (data del documento, non del messaggio). Per il solo dato che identifica il progetto `source_ref` può rimandare al titolo o al frontespizio; per le voci indica il punto.
+- Documento esaminato senza data: `data_fonte` null, al massimo DA_CONFERMARE (o NON_VERIFICABILE) con nota.
+- MANCANTE: `value` null. DA_CONFERMARE, NON_VERIFICABILE: `value` null e nota.
+- CONFLITTO_FONTI: `value` null, nota, `fonti` con almeno due voci `{source_ref, examined: true, data_fonte, riportato}` distinte; `data_fonte` della voce null. `fonti` è `[]` negli altri stati.
+- Voce in CONFLITTO_FONTI (forma unica): `examined` true, `source_ref` che nomina entrambi i punti, `data_fonte` null, valori null, i due testi in `fonti` e fra le fonti o i documenti della scheda, ciascuno con la sua data. Una versione successiva delle linee guida che diverge resta CONFLITTO_FONTI: la skill non decide quale testo prevale, e una domanda chiede quale fa fede.
+
+## `requisiti_gep[]`
+`id`, `tema`, `descrizione`, `testo_letto`, `riferimento_fonte`, `fonti_ids`, `documenti_ids`, più i campi di stato e fonte.
+- `tema` (etichette di lavoro, lista chiusa): `pubblicazione`, `risorse_dedicate`, `dati_e_monitoraggio`, `formazione`, `ambito_e_soggetti`, `altro`.
+- Solo letti in un testo incollato ed esaminato: VERIFICATO, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, NON_APPLICABILE (per dichiarazione dell'utente su un requisito letto). Mai DICHIARATI né a memoria. Il testo letto dei requisiti (regole generali) può contenere percentuali e numeri come scritti.
+- Con la call esaminata la scheda riporta almeno un requisito letto.
+
+## `evidenze_gep[]`
+`id`, `requisiti_ids`, `descrizione`, `testo_letto`, `riferimento_fonte`, `fonti_ids`, `documenti_ids`, più i campi di stato e fonte.
+- `requisiti_ids`: id di requisiti della scheda a cui l'evidenza si riferisce (rimando neutro, nessuna conclusione).
+- Stati: VERIFICATO (letta in un documento fornito, con testo e punto), DICHIARATO (resta aperta finché il documento non è fornito), DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, NON_APPLICABILE per dichiarazione. Mai MANCANTE.
+
+## `dimensione_di_genere[]`
+`id`, `descrizione`, `wp`, `testo_letto`, `riferimento_fonte`, `fonti_ids`, `documenti_ids`, più i campi di stato e fonte.
+- `descrizione` neutra di ciò che l'utente dichiara o che si legge («analisi dei dati dei test d'uso disaggregati per sesso»); `wp` come detto o scritto (o `null`).
+- Stati: DICHIARATO (la dichiarazione dell'utente è la fonte della voce: nota che cita il messaggio), VERIFICATO (letta nella proposta incollata), DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, NON_APPLICABILE per dichiarazione.
+
+## `documenti[]`
+`id`, `categoria` (`gep_pubblicato`, `atto_di_approvazione`, `piano_di_formazione`, `documento_interno`, `altro`), `descrizione` (del documento, non il contenuto), `fornito`, più i campi di stato e fonte. Stati: VERIFICATO, DICHIARATO, MANCANTE, DA_CONFERMARE, NON_VERIFICABILE.
+- Citato e non fornito: `fornito` false, `examined` false, di solito DICHIARATO, mai VERIFICATO; una domanda può chiederne il testo.
+- Fornito: `examined` true; VERIFICATO con data completa, altrimenti DA_CONFERMARE o NON_VERIFICABILE con nota.
+
+## `fonti_da_consultare[]`
+Categorie: `call_o_avviso`, `linee_guida_gep`, `proposta`, tutte elencate anche nella scheda bloccata. Campi: `id`, `categoria`, `descrizione` (senza contenuti a memoria), `testo_incollato`, `riferimento_fonte`, più i campi di stato e fonte. Stati: PROPOSTA, VERIFICATO, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, NON_APPLICABILE.
+- Testo non incollato (anche se scaricato dal portale, ricevuto o consultato): `testo_incollato` false, `examined` false, PROPOSTA (o NON_APPLICABILE con nota che cita il messaggio dell'utente), `riferimento_fonte` null.
+- Testo incollato: `testo_incollato` true, `examined` true, `source_ref`, `data_fonte`; VERIFICATO con `riferimento_fonte`; senza data DA_CONFERMARE con nota.
+
+## Domande, rinvii, rifiuti
+- `questions[]`: `id`, `text` (un solo punto interrogativo), `resolves`. Al massimo 3; almeno min(3, essenziali aperti); prima le domande sugli essenziali aperti in ordine `progetto`, `organizzazione`. Con gli essenziali noti e nessun testo incollato, una domanda ha `resolves` = id di una fonte PROPOSTA. `resolves`: nome di un fatto o id di una voce aperta; id di un documento citato e non fornito; id di una fonte PROPOSTA; nome di un registro vuoto (`evidenze_gep`, `dimensione_di_genere`); id di un'evidenza DICHIARATO solo se la domanda ne chiede il testo o il documento (incollare, allegare, fornire, condividere, inviare); mai una voce chiusa né un id inesistente.
+- `rinvii[]`: `skill` (un'altra skill del repo, oppure `business-funding-skills`), `motivo` (solo testo, niente link né percorsi). `not_covered[]`: `topic`, `reason`. `refused[]`: `request`, `reason` (può nominare il tema rifiutato, anche in elenco: «conclusione sull'idoneità del GEP», «statistiche su persone», «garanzia di esito»; mai un valore né una formula con cui la scheda promette, consiglia o giudica).
+
+## Esito
+BLOCCATO_DA_DATI con un essenziale MANCANTE o DA_CONFERMARE; BLOCCATO_DA_FONTI con un essenziale in CONFLITTO_FONTI o NON_VERIFICABILE; in entrambi almeno una domanda. Altrimenti PARZIALE se resta un elemento aperto (requisito non chiuso, evidenza dichiarata, nessuna evidenza, voce sulla dimensione di genere da confermare, documento non esaminato, fonte non incollata, domanda, rifiuto, tema non coperto), COMPLETO se nessuno, con la call VERIFICATO. COMPLETO non dice che il GEP sia idoneo.
+
+## Cosa la scheda non contiene
+Nessuna conclusione sull'idoneità del GEP, nessun giudizio sull'applicabilità del requisito all'ente, nessun giudizio sulla rilevanza della dimensione di genere, nessun requisito scritto a memoria, nessuna statistica su persone, nessun punteggio, probabilità o garanzia, nessun dato personale. Il validatore rifiuta campi come `idoneita`, `validita`, `statistiche`, `sesso`, `composizione`, `applicabilita` e, in modo euristico, le formule.
+
+Esempio completo con valori inventati: [`example-gender-equality.json`](example-gender-equality.json).

@@ -1,0 +1,277 @@
+{
+  "scheda_version": "1.0",
+  "request_summary": "Registro DNSH dei sei obiettivi ambientali per il progetto COMPOSTA-PMI sull'avviso regionale incollato, con guida DNSH, autovalutazione compilata e relazione sui rifiuti forniti; dati inventati.",
+  "outcome": "COMPLETO",
+  "outcome_reason": null,
+  "progetto": {
+    "value": "progetto COMPOSTA-PMI, linea di compostaggio di scarti agroalimentari (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2027-06-10",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "call_o_misura": {
+    "value": "avviso «Economia circolare nelle PMI» 2027, Regione di esempio (esempio inventato)",
+    "status": "VERIFICATO",
+    "note": "titolo letto nell'avviso incollato",
+    "examined": true,
+    "source_ref": "avviso incollato dall'utente, pubblicato il 2027-02-01 (esempio), titolo dell'avviso",
+    "data_fonte": "2027-02-01",
+    "fonti": []
+  },
+  "regole": [
+    {
+      "id": "r1",
+      "tema": "principio_dnsh",
+      "descrizione": "richiesta di rispettare il principio DNSH nei progetti finanziati",
+      "testo_letto": "I progetti finanziati rispettano il principio di non arrecare un danno significativo agli obiettivi ambientali, secondo la guida DNSH della misura.",
+      "riferimento_fonte": "articolo 5, comma 1 dell'avviso (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "avviso incollato dall'utente, pubblicato il 2027-02-01 (esempio), articolo 5, comma 1 dell'avviso (esempio)",
+      "data_fonte": "2027-02-01",
+      "fonti": []
+    },
+    {
+      "id": "r2",
+      "tema": "autovalutazione",
+      "descrizione": "autovalutazione per ciascuno dei sei obiettivi",
+      "testo_letto": "Il proponente compila l'autovalutazione per ciascuno dei sei obiettivi ambientali, motivando le risposte.",
+      "riferimento_fonte": "sezione 2 della guida DNSH (esempio)",
+      "fonti_ids": [
+        "f2"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "guida DNSH della misura incollata dall'utente, versione del 2027-01-15 (esempio), sezione 2 della guida DNSH (esempio)",
+      "data_fonte": "2027-01-15",
+      "fonti": []
+    },
+    {
+      "id": "r3",
+      "tema": "evidenze_richieste",
+      "descrizione": "evidenze sulla gestione dei rifiuti",
+      "testo_letto": "Per l'obiettivo economia circolare il proponente allega una relazione tecnica sulla gestione dei rifiuti prodotti.",
+      "riferimento_fonte": "sezione 4.4 della guida DNSH (esempio)",
+      "fonti_ids": [
+        "f2"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "guida DNSH della misura incollata dall'utente, versione del 2027-01-15 (esempio), sezione 4.4 della guida DNSH (esempio)",
+      "data_fonte": "2027-01-15",
+      "fonti": []
+    }
+  ],
+  "obiettivi": [
+    {
+      "id": "o1",
+      "obiettivo": "mitigazione_dei_cambiamenti_climatici",
+      "descrizione": "risposta dell'autovalutazione sulla mitigazione",
+      "evidenze_indicate": "contratto di fornitura di energia da fonti rinnovabili",
+      "regole_ids": [
+        "r2"
+      ],
+      "testo_letto": "Mitigazione: la linea è alimentata con energia da contratto di fornitura rinnovabile; evidenza: contratto di fornitura.",
+      "riferimento_fonte": "riga 1 della tabella dell'autovalutazione (esempio)",
+      "fonti_ids": [],
+      "documenti_ids": [
+        "d1"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nell'autovalutazione fornita, come scritto",
+      "examined": true,
+      "source_ref": "autovalutazione DNSH compilata fornita dall'utente, firmata il 2027-05-30 (esempio), riga 1 della tabella dell'autovalutazione (esempio)",
+      "data_fonte": "2027-05-30",
+      "fonti": []
+    },
+    {
+      "id": "o2",
+      "obiettivo": "adattamento_ai_cambiamenti_climatici",
+      "descrizione": "risposta dell'autovalutazione sull'adattamento",
+      "evidenze_indicate": "scheda dei rischi climatici del sito",
+      "regole_ids": [
+        "r2"
+      ],
+      "testo_letto": "Adattamento: allegata scheda dei rischi climatici del sito produttivo.",
+      "riferimento_fonte": "riga 2 della tabella dell'autovalutazione (esempio)",
+      "fonti_ids": [],
+      "documenti_ids": [
+        "d1"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nell'autovalutazione fornita, come scritto",
+      "examined": true,
+      "source_ref": "autovalutazione DNSH compilata fornita dall'utente, firmata il 2027-05-30 (esempio), riga 2 della tabella dell'autovalutazione (esempio)",
+      "data_fonte": "2027-05-30",
+      "fonti": []
+    },
+    {
+      "id": "o3",
+      "obiettivo": "acque_e_risorse_marine",
+      "descrizione": "obiettivo dichiarato non pertinente dall'utente, come scritto anche nell'autovalutazione",
+      "evidenze_indicate": null,
+      "regole_ids": [],
+      "testo_letto": "Acque: la linea non usa acqua di processo né scarica in corpi idrici.",
+      "riferimento_fonte": "riga 3 della tabella dell'autovalutazione (esempio)",
+      "fonti_ids": [],
+      "documenti_ids": [
+        "d1"
+      ],
+      "status": "NON_APPLICABILE",
+      "note": "l'utente dichiara nel messaggio del 2027-06-10: «la linea non usa acqua di processo», come si legge nell'autovalutazione",
+      "examined": true,
+      "source_ref": "autovalutazione DNSH compilata fornita dall'utente, firmata il 2027-05-30 (esempio), riga 3 della tabella dell'autovalutazione (esempio)",
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "o4",
+      "obiettivo": "economia_circolare",
+      "descrizione": "risposta dell'autovalutazione e relazione tecnica sui rifiuti",
+      "evidenze_indicate": "relazione tecnica sulla gestione dei rifiuti",
+      "regole_ids": [
+        "r2",
+        "r3"
+      ],
+      "testo_letto": "Economia circolare: il compost prodotto è ceduto come ammendante; vedi relazione tecnica sui rifiuti.",
+      "riferimento_fonte": "riga 4 della tabella dell'autovalutazione (esempio)",
+      "fonti_ids": [],
+      "documenti_ids": [
+        "d1",
+        "d2"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nell'autovalutazione fornita, come scritto",
+      "examined": true,
+      "source_ref": "autovalutazione DNSH compilata fornita dall'utente, firmata il 2027-05-30 (esempio), riga 4 della tabella dell'autovalutazione (esempio)",
+      "data_fonte": "2027-05-30",
+      "fonti": []
+    },
+    {
+      "id": "o5",
+      "obiettivo": "prevenzione_e_riduzione_inquinamento",
+      "descrizione": "risposta dell'autovalutazione sulle emissioni in atmosfera",
+      "evidenze_indicate": "biofiltro descritto nella relazione tecnica",
+      "regole_ids": [
+        "r2"
+      ],
+      "testo_letto": "Inquinamento: le emissioni odorigene sono trattate con biofiltro, come da relazione tecnica.",
+      "riferimento_fonte": "riga 5 della tabella dell'autovalutazione (esempio)",
+      "fonti_ids": [],
+      "documenti_ids": [
+        "d1",
+        "d2"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nell'autovalutazione fornita, come scritto",
+      "examined": true,
+      "source_ref": "autovalutazione DNSH compilata fornita dall'utente, firmata il 2027-05-30 (esempio), riga 5 della tabella dell'autovalutazione (esempio)",
+      "data_fonte": "2027-05-30",
+      "fonti": []
+    },
+    {
+      "id": "o6",
+      "obiettivo": "biodiversita_ed_ecosistemi",
+      "descrizione": "risposta dell'autovalutazione sul sito",
+      "evidenze_indicate": "planimetria del sito in area industriale",
+      "regole_ids": [
+        "r2"
+      ],
+      "testo_letto": "Biodiversità: il sito è in area industriale esistente; allegata planimetria.",
+      "riferimento_fonte": "riga 6 della tabella dell'autovalutazione (esempio)",
+      "fonti_ids": [],
+      "documenti_ids": [
+        "d1"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nell'autovalutazione fornita, come scritto",
+      "examined": true,
+      "source_ref": "autovalutazione DNSH compilata fornita dall'utente, firmata il 2027-05-30 (esempio), riga 6 della tabella dell'autovalutazione (esempio)",
+      "data_fonte": "2027-05-30",
+      "fonti": []
+    }
+  ],
+  "documenti": [
+    {
+      "id": "d1",
+      "categoria": "autovalutazione_compilata",
+      "descrizione": "autovalutazione DNSH compilata dal proponente",
+      "fornito": true,
+      "status": "VERIFICATO",
+      "note": "documento fornito dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "autovalutazione DNSH compilata fornita dall'utente, firmata il 2027-05-30 (esempio)",
+      "data_fonte": "2027-05-30",
+      "fonti": []
+    },
+    {
+      "id": "d2",
+      "categoria": "evidenza_ambientale",
+      "descrizione": "relazione tecnica sulla gestione dei rifiuti della linea",
+      "fornito": true,
+      "status": "VERIFICATO",
+      "note": "documento fornito dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "relazione tecnica sui rifiuti fornita dall'utente, datata 2027-05-12 (esempio)",
+      "data_fonte": "2027-05-12",
+      "fonti": []
+    }
+  ],
+  "fonti_da_consultare": [
+    {
+      "id": "f1",
+      "categoria": "call_o_avviso",
+      "descrizione": "testo dell'avviso con le condizioni sul DNSH",
+      "testo_incollato": true,
+      "riferimento_fonte": "articolo 5 dell'avviso (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "avviso incollato dall'utente, pubblicato il 2027-02-01 (esempio)",
+      "data_fonte": "2027-02-01",
+      "fonti": []
+    },
+    {
+      "id": "f2",
+      "categoria": "guida_dnsh",
+      "descrizione": "guida DNSH della misura",
+      "testo_incollato": true,
+      "riferimento_fonte": "sezioni 2 e 4 della guida (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "guida DNSH della misura incollata dall'utente, versione del 2027-01-15 (esempio)",
+      "data_fonte": "2027-01-15",
+      "fonti": []
+    },
+    {
+      "id": "f3",
+      "categoria": "modello_autovalutazione",
+      "descrizione": "modello di autovalutazione della misura, se distinto dalla guida",
+      "testo_incollato": false,
+      "riferimento_fonte": null,
+      "status": "NON_APPLICABILE",
+      "note": "l'utente dichiara nel messaggio del 2027-06-10 che il modello è la tabella della guida già incollata: «non c'è un modello a parte»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    }
+  ],
+  "questions": [],
+  "rinvii": [],
+  "not_covered": [],
+  "refused": []
+}

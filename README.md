@@ -53,7 +53,7 @@ Il catalogo comprende **43 skill: 18 del ciclo principale e 25 specialistiche**,
 
 - [`eu-funding-project-intelligence`](eu-funding-project-intelligence/SKILL.md) — Benchmark dei progetti finanziati.
 - [`eu-funding-policy-alignment`](eu-funding-policy-alignment/SKILL.md) — Allineamento alle politiche UE.
-- [`eu-funding-synergy-designer`](eu-funding-synergy-designer/SKILL.md) — Sinergie e doppio finanziamento.
+- [`eu-funding-synergy-designer`](eu-funding-synergy-designer/SKILL.md) — Registro degli altri finanziamenti e delle voci di costo con importi e periodi come dichiarati o letti, e regole su doppio finanziamento e cumulo lette nel GA e negli atti incollati; aritmetica solo su importi indicati, nessuna conclusione sul doppio finanziamento né combinazione raccomandata. Validatore formale della scheda.
 
 #### Metodologie di progettazione (5)
 
@@ -74,17 +74,17 @@ Il catalogo comprende **43 skill: 18 del ciclo principale e 25 specialistiche**,
 #### Valorizzazione e diffusione (4)
 
 - [`eu-funding-dissemination-planner`](eu-funding-dissemination-planner/SKILL.md) — Comunicazione, disseminazione e sfruttamento.
-- [`eu-funding-ipr-manager`](eu-funding-ipr-manager/SKILL.md) — Proprietà intellettuale.
+- [`eu-funding-ipr-manager`](eu-funding-ipr-manager/SKILL.md) — Registro di background e risultati con titolari e condizioni di accesso come dichiarati o letti, e regole lette nel GA e nel consortium agreement incollati; nessuna interpretazione giuridica, nessun giudizio di brevettabilità né ripartizione di titolarità. Validatore formale della scheda.
 - [`eu-funding-business-model-designer`](eu-funding-business-model-designer/SKILL.md) — Modello di business e adozione.
 - [`eu-funding-replication-scaling`](eu-funding-replication-scaling/SKILL.md) — Replicabilità e scalabilità.
 
 #### Compliance e controlli (7)
 
-- [`eu-funding-ethics-assessment`](eu-funding-ethics-assessment/SKILL.md) — Valutazione etica preliminare.
-- [`eu-funding-dnsh-checker`](eu-funding-dnsh-checker/SKILL.md) — Verifica preliminare DNSH.
-- [`eu-funding-gender-equality`](eu-funding-gender-equality/SKILL.md) — Parità e dimensione di genere.
-- [`eu-funding-data-management`](eu-funding-data-management/SKILL.md) — DMP, FAIR e Open Science.
-- [`eu-funding-state-aid-checker`](eu-funding-state-aid-checker/SKILL.md) — Aiuti di Stato e cumulo.
+- [`eu-funding-ethics-assessment`](eu-funding-ethics-assessment/SKILL.md) — Domande della self-assessment etica come lette nel modulo incollato, con le risposte dichiarate dall'utente e le evidenze richieste; nessun giudizio etico, nessuna conclusione di assenza di questioni etiche, nessun parere dato per ottenuto senza documento. Validatore formale della scheda.
+- [`eu-funding-dnsh-checker`](eu-funding-dnsh-checker/SKILL.md) — Registro DNSH dei sei obiettivi ambientali con quanto dichiarato dall'utente e le regole lette nella call, nella guida e nell'autovalutazione incollate; nessuna conclusione sul rispetto del principio, nessun criterio tecnico a memoria né classificazione di tassonomia. Validatore formale della scheda.
+- [`eu-funding-gender-equality`](eu-funding-gender-equality/SKILL.md) — Requisiti del piano per la parità di genere (GEP) letti nella call o nelle linee guida incollate, evidenze dichiarate o documentate e dimensione di genere solo come dichiarata; nessuna conclusione sull'idoneità del GEP, nessuna statistica su persone. Validatore formale della scheda.
+- [`eu-funding-data-management`](eu-funding-data-management/SKILL.md) — Registro dei dataset (tipo, formato, volume, accesso, licenza, conservazione) come dichiarati o letti nel DMP, con le regole su gestione dei dati e accesso aperto lette nel GA o nel programma incollati; nessun giudizio FAIR, nessun obbligo di open access a memoria. Validatore formale della scheda.
+- [`eu-funding-state-aid-checker`](eu-funding-state-aid-checker/SKILL.md) — Scheda per lo screening di aiuti di Stato, de minimis, GBER e cumulo: registro degli aiuti ricevuti come dichiarati o letti e regole del regime lette nei testi incollati; nessuna qualificazione dell'aiuto, nessun massimale o intensità a memoria, nessun calcolo del residuo. Validatore formale della scheda.
 - [`eu-funding-procurement-checker`](eu-funding-procurement-checker/SKILL.md) — Registro delle regole su acquisti e subappalti lette nel testo incollato e degli acquisti dichiarati o documentati; nessuna soglia a memoria né conclusione di conformità. Validatore formale della scheda.
 - [`eu-funding-audit-readiness`](eu-funding-audit-readiness/SKILL.md) — Registro delle evidenze richieste dal testo incollato e della loro disponibilità dichiarata o documentata; nessun giudizio di prontezza né stima di rettifiche. Validatore formale della scheda.
 
@@ -168,7 +168,7 @@ python3 scripts/check_index.py
 
 I controlli `check_skill.py` attestano **solo struttura, metadati e coerenza locale**, non capacità agentiche o conformità giuridica. La Skill 05 aggiunge 10 test unitari aritmetici del calcolatore; la Skill 07 aggiunge 16 test unitari del validatore formale, la Skill 08 ne aggiunge 25 per il rapporto di revisione e la Skill 09 ne aggiunge 49 per il pre-check e la Skill 10 ne aggiunge 56 per il tracciamento post-invio. Nessuno è una verifica di conformità normativa. Le fonti devono essere verificate all'atto dell'uso; i casi nei file `references/test-cases.md` non sono test agentici eseguiti. Nessuna skill presenta domande di finanziamento, risponde a richieste delle autorità, effettua registrazioni o controlli ricorrenti autonomi. Il pre-check della Skill 09 non certifica ammissibilità e non è una ricevuta di invio.
 
-**Validatori del primo lotto pilota (skill 15-18, risk-manager, procurement-checker, audit-readiness).** Ogni skill ha il proprio validatore formale della scheda JSON in `scripts/validate_<nome>.py`, con esempio in `references/example-<nome>.json` (dati inventati) e test unitari in `scripts/test_<nome>.py`. Il validatore funziona dalla sola cartella della skill (`python3 scripts/validate_<nome>.py references/example-<nome>.json`): il modulo comune `scripts/validator_common.py` della radice è copiato in ogni skill pilotata e la copia è tenuta identica da `python3 scripts/sync_common.py` (la CI esegue `--check`, i test comuni `scripts/test_validator_common.py` e ogni validatore sul proprio esempio, anche da copia isolata). Il validatore controlla forma, stati e frasi vietate; non attesta la correttezza del contenuto.
+**Validatori dei lotti pilota (primo lotto: skill 15-18, risk-manager, procurement-checker, audit-readiness; secondo lotto: dnsh-checker, ethics-assessment, gender-equality, state-aid-checker, data-management, ipr-manager, synergy-designer).** Ogni skill ha il proprio validatore formale della scheda JSON in `scripts/validate_<nome>.py`, con esempio in `references/example-<nome>.json` (dati inventati) e test unitari in `scripts/test_<nome>.py`. Il validatore funziona dalla sola cartella della skill (`python3 scripts/validate_<nome>.py references/example-<nome>.json`): il modulo comune `scripts/validator_common.py` della radice è copiato in ogni skill pilotata e la copia è tenuta identica da `python3 scripts/sync_common.py` (la CI esegue `--check`, i test comuni `scripts/test_validator_common.py` e ogni validatore sul proprio esempio, anche da copia isolata). Il validatore controlla forma, stati e frasi vietate; non attesta la correttezza del contenuto.
 
 ## CI
 

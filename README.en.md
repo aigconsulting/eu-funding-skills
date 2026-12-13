@@ -39,7 +39,7 @@ The catalog contains **43 skills: 18 core lifecycle skills and 25 specialist ski
 
 - [`eu-funding-project-intelligence`](eu-funding-project-intelligence/SKILL.md) — Funded-project benchmarking.
 - [`eu-funding-policy-alignment`](eu-funding-policy-alignment/SKILL.md) — EU policy alignment.
-- [`eu-funding-synergy-designer`](eu-funding-synergy-designer/SKILL.md) — Synergies and double funding.
+- [`eu-funding-synergy-designer`](eu-funding-synergy-designer/SKILL.md) — Register of other funding and cost items with amounts and periods as declared or read, and rules on double funding and cumulation read in the pasted GA and grant decisions; arithmetic only on stated amounts, no conclusion on double funding and no recommended combination. Formal sheet validator.
 
 #### Project design methods (5)
 
@@ -60,17 +60,17 @@ The catalog contains **43 skills: 18 core lifecycle skills and 25 specialist ski
 #### Exploitation and dissemination (4)
 
 - [`eu-funding-dissemination-planner`](eu-funding-dissemination-planner/SKILL.md) — Communication, dissemination and exploitation.
-- [`eu-funding-ipr-manager`](eu-funding-ipr-manager/SKILL.md) — Intellectual property.
+- [`eu-funding-ipr-manager`](eu-funding-ipr-manager/SKILL.md) — Register of background and results with owners and access conditions as declared or read, and rules read in the pasted GA and consortium agreement; no legal interpretation, no patentability judgement and no allocation of ownership. Formal sheet validator.
 - [`eu-funding-business-model-designer`](eu-funding-business-model-designer/SKILL.md) — Business and adoption models.
 - [`eu-funding-replication-scaling`](eu-funding-replication-scaling/SKILL.md) — Replication and scaling.
 
 #### Compliance and assurance (7)
 
-- [`eu-funding-ethics-assessment`](eu-funding-ethics-assessment/SKILL.md) — Ethics pre-screening.
-- [`eu-funding-dnsh-checker`](eu-funding-dnsh-checker/SKILL.md) — DNSH screening.
-- [`eu-funding-gender-equality`](eu-funding-gender-equality/SKILL.md) — Gender equality and gender dimension.
-- [`eu-funding-data-management`](eu-funding-data-management/SKILL.md) — DMP, FAIR and Open Science.
-- [`eu-funding-state-aid-checker`](eu-funding-state-aid-checker/SKILL.md) — State aid and cumulation.
+- [`eu-funding-ethics-assessment`](eu-funding-ethics-assessment/SKILL.md) — Ethics self-assessment questions as read in the pasted form, with the answers declared by the user and the evidence requested; no ethical judgement, no conclusion that there are no ethics issues, no opinion taken as obtained without a document. Formal sheet validator.
+- [`eu-funding-dnsh-checker`](eu-funding-dnsh-checker/SKILL.md) — DNSH register of the six environmental objectives with what the user declares and the rules read in the pasted call, guidance and self-assessment; no conclusion on compliance with the principle, no technical screening criteria from memory and no taxonomy classification. Formal sheet validator.
+- [`eu-funding-gender-equality`](eu-funding-gender-equality/SKILL.md) — Gender Equality Plan (GEP) requirements read in the pasted call or guidance, evidence declared or documented and gender dimension only as declared; no conclusion on GEP adequacy, no statistics on people. Formal sheet validator.
+- [`eu-funding-data-management`](eu-funding-data-management/SKILL.md) — Register of datasets (type, format, volume, access, licence, preservation) as declared or read in the DMP, with the data management and open access rules read in the pasted GA or programme texts; no FAIR judgement, no open access obligation from memory. Formal sheet validator.
+- [`eu-funding-state-aid-checker`](eu-funding-state-aid-checker/SKILL.md) — Sheet for state aid, de minimis, GBER and cumulation screening: register of aid received as declared or read and scheme rules read in the pasted texts; no qualification of the aid, no ceilings or intensities from memory, no calculation of the remaining headroom. Formal sheet validator.
 - [`eu-funding-procurement-checker`](eu-funding-procurement-checker/SKILL.md) — Register of procurement and subcontracting rules read in the pasted text and of the purchases declared or documented; no thresholds from memory and no compliance conclusion. Formal sheet validator.
 - [`eu-funding-audit-readiness`](eu-funding-audit-readiness/SKILL.md) — Register of the evidence required by the pasted text and of its declared or documented availability; no readiness judgement and no estimate of corrections. Formal sheet validator.
 
@@ -158,7 +158,7 @@ python3 scripts/check_index.py
 
 The `check_skill.py` checks attest **only structure, metadata and local consistency**, not agentic capability or legal compliance. Skill 05 adds 10 unit tests for the calculator; Skill 07 adds 16 unit tests for the formal validator, Skill 08 adds 25 for the review report, Skill 09 adds 49 for the pre-check and Skill 10 adds 56 for the post-submission tracking. None of these is a legal-compliance check. Sources must be verified at the time of use; the cases in the `references/test-cases.md` files are not executed agentic tests. No skill submits funding applications, replies to authority requests, performs registrations or runs recurring monitors. The Skill 09 pre-check is not an eligibility certification and is not a submission receipt.
 
-**First pilot batch validators (skills 15-18, risk-manager, procurement-checker, audit-readiness).** Each skill has its own formal validator for the JSON sheet in `scripts/validate_<name>.py`, with an example in `references/example-<name>.json` (invented data) and unit tests in `scripts/test_<name>.py`. The validator runs from the skill folder alone (`python3 scripts/validate_<name>.py references/example-<name>.json`): the root common module `scripts/validator_common.py` is copied into every pilot skill and the copies are kept identical by `python3 scripts/sync_common.py` (CI runs `--check`, the common tests `scripts/test_validator_common.py` and each validator on its own example, also from an isolated copy). The validator checks form, statuses and forbidden phrases; it does not attest that the content is correct.
+**Pilot batch validators (first batch: skills 15-18, risk-manager, procurement-checker, audit-readiness; second batch: dnsh-checker, ethics-assessment, gender-equality, state-aid-checker, data-management, ipr-manager, synergy-designer).** Each skill has its own formal validator for the JSON sheet in `scripts/validate_<name>.py`, with an example in `references/example-<name>.json` (invented data) and unit tests in `scripts/test_<name>.py`. The validator runs from the skill folder alone (`python3 scripts/validate_<name>.py references/example-<name>.json`): the root common module `scripts/validator_common.py` is copied into every pilot skill and the copies are kept identical by `python3 scripts/sync_common.py` (CI runs `--check`, the common tests `scripts/test_validator_common.py` and each validator on its own example, also from an isolated copy). The validator checks form, statuses and forbidden phrases; it does not attest that the content is correct.
 
 ## CI
 
