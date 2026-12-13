@@ -486,9 +486,16 @@
     },
     {
       "name": "eu-funding-work-package-designer",
-      "version": "2bc975808559",
+      "version": "53a6f870fde6",
       "files": [
-        "SKILL.md"
+        "SKILL.md",
+        "references/example-work-package-designer.json",
+        "references/test-cases.md",
+        "references/work-package-designer-template.md",
+        "scripts/check_skill.py",
+        "scripts/test_work_package_designer.py",
+        "scripts/validate_work_package_designer.py",
+        "scripts/validator_common.py"
       ]
     },
     {

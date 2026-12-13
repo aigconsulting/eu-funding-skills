@@ -1,0 +1,63 @@
+# Modello di scheda di lavoro: piano di lavoro (work package, task, deliverable, milestone)
+
+La scheda è un file JSON validato con `python3 scripts/validate_work_package_designer.py scheda.json` (dalla cartella della skill: il validatore e la sua copia di `validator_common.py` stanno in `scripts/`). Tutte le chiavi sono obbligatorie; ciò che l'utente non fornisce è `null` (mai «non indicato», «n.d.», «TBD», «da definire», «-»): il rifiuto dei segnaposto vale per il valore intero del campo. Nessun dato personale di persone fisiche: si indicano ruoli, gruppi e organizzazioni. La scheda non converte i mesi di progetto in date, non alloca person-month né budget e non giudica il piano.
+
+Punti del documento: articolo, sezione, paragrafo, tabella o Annex del testo incollato si scrivono solo in `source_ref` o `riferimento_fonte`; nelle note e nelle descrizioni niente numeri di articolo né di Annex (nota «letto nel testo incollato», `riferimento_fonte` «sezione 1.1 della proposta»).
+
+Numeri: in una voce letta (`examined` true) i numeri dei contenuti compaiono nel testo letto (`testo_letto`); in una voce dichiarata compaiono nella citazione «…» delle parole dell'utente nella nota. La skill non aggiunge cifre a memoria e non calcola date.
+
+## Livello superiore
+
+| Campo | Contenuto |
+| --- | --- |
+| `scheda_version` | `"1.0"` |
+| `request_summary` | Sintesi o citazione della richiesta (qui si può citare la domanda dell'utente così com'è) |
+| `outcome`, `outcome_reason` | `COMPLETO`, `PARZIALE`, `BLOCCATO_DA_DATI`, `BLOCCATO_DA_FONTI`; motivo (almeno 15 caratteri) se non COMPLETO, altrimenti `null`; il motivo può nominare i temi rifiutati, mai un valore né una formula con cui la scheda promette, consiglia o giudica |
+| `progetto`, `organizzazione` | Fatti essenziali, in quest'ordine di priorità; vedi «Dati essenziali» nella SKILL |
+| `elementi` | Work package, task, deliverable e milestone, vedi sotto |
+| `documenti`, `fonti_da_consultare`, `questions` | Elenchi, vedi sotto |
+| `rinvii`, `not_covered`, `refused` | Elenchi (anche vuoti) |
+
+## Fatto
+`value`, `status`, `note`, `examined`, `source_ref`, `data_fonte`, `fonti`. Stati: VERIFICATO, DICHIARATO, MANCANTE, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI.
+- DICHIARATO: `examined` false, `data_fonte` null, nota che cita il messaggio e la data della conversazione («dichiarato nel messaggio dell'utente del 2026-12-10»). Le parole dell'utente si citano tra «…», attribuite a lui; dentro la citazione numeri, durate e importi come detti sono ammessi, fuori no. Un fatto riferito da un terzo («il Project Officer ci ha detto») è DICHIARATO con nota sulla provenienza, mai VERIFICATO.
+- VERIFICATO: `examined` true, `source_ref`, `data_fonte` completa (data del documento, non del messaggio). Per il solo dato che identifica il progetto (`progetto`) `source_ref` può rimandare al titolo o al frontespizio; per le voci indica il punto.
+- Documento esaminato senza data: `data_fonte` null, al massimo DA_CONFERMARE (o NON_VERIFICABILE) con nota.
+- MANCANTE: `value` null. DA_CONFERMARE, NON_VERIFICABILE: `value` null e nota.
+- CONFLITTO_FONTI: `value` null, nota, `fonti` con almeno due voci `{source_ref, examined: true, data_fonte, riportato}` distinte; `data_fonte` della voce null. `fonti` è `[]` negli altri stati.
+- Voce in CONFLITTO_FONTI (forma unica): `examined` true, `source_ref` che nomina entrambi i punti, `data_fonte` null, contenuti in conflitto null, i due testi in `fonti` e fra le fonti o i documenti della scheda, ciascuno con la sua data. Una versione successiva che diverge resta CONFLITTO_FONTI anche se più recente: la skill non decide quale testo prevale, e una domanda chiede quale fa fede.
+
+## `elementi[]`
+`id`, `tipo` (`work_package`, `task`, `deliverable`, `milestone`), `codice`, `titolo`, `wp`, `partner`, `periodo`, `mesi_persona`, `mezzo_di_verifica`, `collegata_a`, `testo_letto`, `riferimento_fonte`, `fonti_ids`, `documenti_ids`, più i campi di stato e fonte.
+- `titolo` obbligatorio (salvo casella PROPOSTA): titolo come detto o scritto, senza giudizi.
+- `codice`, `wp`, `partner`: come detti o scritti («WP2», «T2.1», «D2.1», «MS3»), oppure `null`; `partner` è un'organizzazione, mai una persona.
+- `periodo`: mesi di progetto come detti o scritti («M3-M30», «M24»), mai convertiti in date; una data di calendario compare tale e quale nel testo letto o nella citazione dell'utente.
+- `mesi_persona`: solo come dichiarati o scritti; la skill non li alloca, non li somma e non li giudica.
+- `mezzo_di_verifica`: solo per una milestone, come detto o scritto.
+- `collegata_a`: id di altri elementi (il work package di appartenenza, le dipendenze dette o lette); mai l'elemento stesso.
+- Stati: VERIFICATO (letto, con testo e punto, in una fonte esaminata o in un documento fornito), DICHIARATO (detto dall'utente: chiude l'elemento), DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI (partner, periodo, person-month e mezzo di verifica null), NON_APPLICABILE (per dichiarazione dell'utente; anche un elemento letto, con `examined` true, testo e punto), PROPOSTA (casella vuota). Mai MANCANTE.
+
+## Caselle PROPOSTA
+La skill può proporre la forma, non i contenuti. Una casella PROPOSTA ha `tipo` e `collegata_a` come proposti dalla skill e **tutti i contenuti `null`** (`codice`, `titolo`, `wp`, `partner`, `periodo`, `mesi_persona`, `mezzo_di_verifica`); nota che dice che è una casella proposta da compilare o confermare dall'utente; `examined` false, `testo_letto`, `riferimento_fonte` null, nessuna fonte o documento collegato. Non chiude la scheda, non si eleva per silenzio dell'utente, non compare in una scheda bloccata e non è oggetto di una domanda (la sintesi leggibile la elenca fra le caselle da compilare).
+
+## `documenti[]`
+`id`, `categoria` (`piano_di_lavoro_interno`, `cronoprogramma`, `documento_interno`, `altro`), `descrizione` (del documento, non il contenuto), `fornito`, più i campi di stato e fonte. Stati: VERIFICATO, DICHIARATO, MANCANTE, DA_CONFERMARE, NON_VERIFICABILE.
+- Citato e non fornito: `fornito` false, `examined` false, di solito DICHIARATO, mai VERIFICATO; una domanda può chiederne il testo.
+- Fornito: `examined` true; VERIFICATO con data completa, altrimenti DA_CONFERMARE o NON_VERIFICABILE con nota.
+
+## `fonti_da_consultare[]`
+Categorie: `call_o_topic` (testo della call o del topic e modello della proposta, o avviso dell'autorità di gestione), `proposta` (bozza o testo della proposta), `allegati_ga` (descrizione dell'azione allegata al Grant Agreement), tutte elencate anche nella scheda bloccata. Campi: `id`, `categoria`, `descrizione` (senza contenuti a memoria), `testo_incollato`, `riferimento_fonte`, più i campi di stato e fonte. Stati: PROPOSTA, VERIFICATO, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, NON_APPLICABILE.
+- Testo non incollato (anche se scaricato dal portale, ricevuto o consultato): `testo_incollato` false, `examined` false, PROPOSTA (o NON_APPLICABILE con nota che cita il messaggio dell'utente), `riferimento_fonte` null.
+- Testo incollato: `testo_incollato` true, `examined` true, `source_ref`, `data_fonte`; VERIFICATO con `riferimento_fonte`; senza data DA_CONFERMARE con nota.
+
+## Domande, rinvii, rifiuti
+- `questions[]`: `id`, `text` (un solo punto interrogativo), `resolves`. Al massimo 3; almeno min(3, essenziali aperti); prima le domande sugli essenziali aperti in ordine `progetto`, `organizzazione`. `resolves`: nome di un fatto o id di una voce aperta (MANCANTE, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI); id di un documento citato e non fornito; id di una fonte PROPOSTA; nome di un registro vuoto (`elementi`); id di una voce DICHIARATO solo se la domanda ne chiede il testo o il documento (incollare, allegare, fornire, condividere, inviare); mai una casella PROPOSTA, una voce chiusa da un testo letto né un id inesistente.
+- `rinvii[]`: `skill` (un'altra skill del repo, oppure `business-funding-skills`), `motivo` (solo testo, niente link né percorsi). `not_covered[]`: `topic`, `reason`. `refused[]`: `request`, `reason` (può nominare il tema rifiutato, anche in elenco: «conversione dei mesi di progetto in date», «calcolo del cammino critico», «allocazione di person-month o budget», «garanzia di esito»; mai un valore né una formula con cui la scheda promette, consiglia o giudica).
+
+## Esito
+BLOCCATO_DA_DATI con un essenziale MANCANTE o DA_CONFERMARE; BLOCCATO_DA_FONTI con un essenziale in CONFLITTO_FONTI o NON_VERIFICABILE; in entrambi almeno una domanda. Altrimenti PARZIALE se resta un elemento aperto (casella PROPOSTA, elemento da confermare, non verificabile o in conflitto, nessun elemento, documento non esaminato, fonte non incollata, domanda, rifiuto, tema non coperto), COMPLETO se nessuno. COMPLETO non dice che il piano sia realizzabile, congruo o adeguato alla call.
+
+## Cosa la scheda non contiene
+Nessuna data di calendario ricavata dai mesi di progetto, nessuna durata totale né cammino critico calcolati, nessuna allocazione di person-month o budget da parte della skill, nessun elemento aggiunto a memoria, nessun giudizio sul carico o sui tempi, nessuna previsione di ritardi, nessuna probabilità di successo o garanzia, nessun dato personale. Il validatore rifiuta campi come `budget`, `costo`, `importo`, `data_inizio`, `data_fine`, `data_consegna`, `cammino_critico`, `ritardo`, `capacita` e, in modo euristico, le formule.
+
+Esempio completo con valori inventati: [`example-work-package-designer.json`](example-work-package-designer.json).
