@@ -228,7 +228,7 @@
     },
     {
       "name": "eu-funding-hierarchy",
-      "version": "604171cf1720",
+      "version": "3421102f85d1",
       "files": [
         "SKILL.md",
         "references/example-hierarchy.json",
@@ -627,7 +627,7 @@
     },
     {
       "name": "eu-institutional-framework",
-      "version": "17bb37238973",
+      "version": "e0447579947b",
       "files": [
         "SKILL.md",
         "references/example-institutional-framework.json",
