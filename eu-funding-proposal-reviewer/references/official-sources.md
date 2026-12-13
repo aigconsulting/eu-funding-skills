@@ -1,15 +1,15 @@
-# Fonti istituzionali di metodo — Skill 08
+# Punti di accesso alle fonti
 
-> Questi documenti **non sono** il testo del bando da revisionare. Per ogni review reperire e citare le condizioni, il formulario, le rettifiche e i criteri **specifici** dell'opportunità, della fase e della versione interessate.
+Questo elenco contiene punti di accesso, **non** fonti di criteri: i criteri e i requisiti si leggono solo nei testi che l'utente incolla. Un indirizzo citato senza il testo incollato resta una fonte PROPOSTA della scheda (categorie `call_o_criteri`, `modello_della_proposta`).
 
-- Commissione europea — **Application process**: https://commission.europa.eu/funding-and-tenders/how-apply/application-process_en
-  - Conferma che ogni call ha propri requisiti, documenti e modalità di domanda e distingue gestione diretta, concorrente, indiretta.
-- Commissione europea — **Eligibility and admissibility**: https://commission.europa.eu/funding-tenders/how-eu-funding-works/eligibility-and-admissibility_en
-  - Distingue controlli di ammissibilità e ricevibilità e prescrive di seguire le linee guida della specifica call.
-- Commissione europea — **Award procedure and contract signature**: https://commission.europa.eu/funding-and-tenders/how-apply/award-procedure-and-contract-signature_en
-  - La valutazione segue i criteri annunciati ai candidati nel bando; la responsabilità della valutazione varia per modalità di gestione.
-- Funding & Tenders Portal: https://ec.europa.eu/info/funding-tenders/opportunities/portal/
-  - Un punto di accesso alle opportunità gestite dal portale; non presumere che copra tutte le opportunità nazionali/regionali.
-- Per un caso concreto: **avviso ufficiale + allegati + rettifiche + criteri + istruzioni + formulario** verificati alla data della review, sul sito dell'autorità gestore o portale specifico.
+| Scopo | Punto di accesso |
+| --- | --- |
+| Pagina del topic, call document, allegati con i criteri, modelli della proposta (gestione diretta) | https://ec.europa.eu/info/funding-tenders/opportunities/portal/ |
+| Procedura di valutazione descritta dalla Commissione (orientamento generale, non criteri di una call) | https://commission.europa.eu/funding-and-tenders/how-apply/award-procedure-and-contract-signature_en |
+| Avvisi e griglie di valutazione in gestione concorrente (FESR, FSE+, Interreg) | sito dell'autorità di gestione o del segretariato del programma, indicato dall'utente o letto nel testo incollato |
 
-Il parere interno può indicare rischio e incompletezza, ma non rilascia punteggi ufficiali né sostituisce l'ente gestore. Le date, i documenti e l'eventuale prevalenza di rettifiche si controllano sul caso concreto.
+## Verifiche indispensabili
+
+- Data o versione dei criteri incollati **vs** data di consultazione; versione della proposta esaminata.
+- Una pagina generale sulla valutazione non prova quali criteri valgano per una call.
+- Se due testi incollati formulano diversamente lo stesso criterio, la voce è in CONFLITTO_FONTI.

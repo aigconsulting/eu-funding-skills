@@ -477,17 +477,19 @@
     },
     {
       "name": "eu-funding-proposal-reviewer",
-      "version": "994946a21241",
+      "version": "5242ae1f99db",
       "files": [
         "SKILL.md",
+        "references/example-proposal-reviewer.json",
         "references/official-sources.md",
-        "references/output-template.md",
+        "references/proposal-reviewer-template.md",
         "references/qualitative-review.md",
         "references/review-protocol.md",
         "references/test-cases.md",
         "scripts/check_skill.py",
-        "scripts/test_validator.py",
-        "scripts/validate_review.py"
+        "scripts/test_proposal_reviewer.py",
+        "scripts/validate_proposal_reviewer.py",
+        "scripts/validator_common.py"
       ]
     },
     {
