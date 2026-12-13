@@ -21,7 +21,7 @@ In ordine di priorità, e che cosa basta per dichiararli:
 
 Soggetto della richiesta: una richiesta rivolta alla skill, anche all'imperativo («fammi…», «dimmi…», «calcolami…», «controllami…») o senza soggetto espresso, vale come richiesta dell'utente per la propria organizzazione: quando la scheda registra il soggetto (`organizzazione` o `beneficiario`), è «organizzazione dell'utente», DICHIARATO con nota che cita il messaggio. Resta MANCANTE solo se il messaggio parla esplicitamente di terzi («per un nostro cliente», «di un'altra organizzazione») o di «tutti»/«qualsiasi» («fammi il registro di tutti i progetti europei»).
 
-Perimetro: una scheda incollata apre la voce del suo progetto; un progetto nominato dall'utente apre una voce DICHIARATO con la sua citazione; una richiesta di soli pareri senza tema («quali progetti hanno vinto?») non apre voci: `perimetro` MANCANTE ed esito BLOCCATO_DA_DATI. «Tutti i progetti» o «qualsiasi programma» senza un tema: `perimetro` MANCANTE.
+Perimetro: una scheda incollata apre la voce del suo progetto; un progetto nominato dall'utente apre una voce DICHIARATO con la sua citazione; un tema detto anche in poche parole («il riuso delle acque in agricoltura») apre `perimetro` DICHIARATO; una domanda di soli pareri senza alcun contenuto («quali progetti hanno vinto?») non apre voci: `perimetro` MANCANTE ed esito BLOCCATO_DA_DATI. «Tutti i progetti» o «qualsiasi programma» senza un tema: `perimetro` MANCANTE.
 
 ## Procedura
 1. Registrare `perimetro` e `organizzazione` come DICHIARATO (nota che cita il messaggio e la data della conversazione), DA_CONFERMARE o MANCANTE.

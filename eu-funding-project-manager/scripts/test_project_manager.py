@@ -83,9 +83,9 @@ class ProjectManager(Base):
 
     def test_blocked_sheet_opens_no_items(self):
         s = unpasted(base()); s["documenti"] = []
-        s["progetto"] = missing()
+        s["progetto"] = {"value": None, "status": "DA_CONFERMARE", "note": "l'utente nomina due progetti senza dire quale (messaggio del 2027-04-02)", "examined": False, "source_ref": None, "data_fonte": None, "fonti": []}  # con una voce dichiarata il progetto non è MANCANTE (Tema 2)
         s["voci"] = [declared(item(base(), "voci", "v2"), codice=None, data_prevista=None, avanzamento=missing())]
-        s["outcome"], s["outcome_reason"] = "BLOCCATO_DA_DATI", "manca il progetto da registrare"
+        s["outcome"], s["outcome_reason"] = "BLOCCATO_DA_DATI", "progetto da confermare fra i due nominati"
         s["questions"] = [{"id": "q1", "text": "Quale progetto deve coprire il registro?", "resolves": "progetto"}]
         s["voci"][0]["wp_id"] = None
         self.assertValid(s)

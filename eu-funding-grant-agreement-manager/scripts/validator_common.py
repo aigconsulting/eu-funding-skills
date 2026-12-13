@@ -1504,6 +1504,30 @@ def check_user_subject(doc, key, errs):
                     "con nota che cita il messaggio), non MANCANTE")
 
 
+# Perimetro (prima prova cieca UE, Tema 2): il progetto si apre con la voce minima (DICHIARATO con le parole dell'utente,
+# esito al più PARZIALE) quando il messaggio porta un contenuto sul progetto: un fatto (una voce dichiarata), un testo
+# incollato, una call o un programma nominati, una componente descritta. Una domanda di soli pareri senza alcun contenuto
+# lascia `progetto` MANCANTE (BLOCCATO_DA_DATI). Controllo: `progetto` MANCANTE con una voce di registro dichiarata o letta,
+# o con un testo incollato ed esaminato, è incoerente.
+CONTENT_STATUSES = {"VERIFICATO", "DICHIARATO", "DA_CONFERMARE", "NON_VERIFICABILE", "CONFLITTO_FONTI", "NON_APPLICABILE"}
+
+
+def check_content_opens_project(doc, key, registers, by_id, errs):
+    """`key` (il progetto) MANCANTE mentre la scheda registra un contenuto portato dal messaggio (voce dichiarata o letta in
+    `registers`, testo incollato ed esaminato in `fonti_da_consultare`): errore."""
+    o = doc.get(key)
+    if not isinstance(o, dict) or o.get("status") != "MANCANTE":
+        return
+    voci = [it for coll in registers for it in (doc.get(coll) or [])
+            if isinstance(it, dict) and it.get("status") in CONTENT_STATUSES]
+    lette = [f for f in by_id.values() if f.get("examined") is True]
+    if voci or lette:
+        errs.append(f"{key}: il messaggio porta un contenuto sul progetto ("
+                    + ("voci dichiarate o lette" if voci else "testo incollato ed esaminato")
+                    + f"): `{key}` si apre con la voce minima (DICHIARATO con le parole dell'utente, anche senza nome), non "
+                    "MANCANTE; MANCANTE solo per una domanda di soli pareri senza alcun contenuto")
+
+
 def outcome_rules(doc, errs, *, facts_status, essentials, fonti, by_id, registers, open_items, open_reason,
                   primary=None, require_primary_read=False, ask_text=True, extra_blockers=()):
     """Esito della scheda, nell'ordine: BLOCCATO_DA_DATI (dato essenziale MANCANTE o DA_CONFERMARE), BLOCCATO_DA_FONTI
@@ -1513,6 +1537,8 @@ def outcome_rules(doc, errs, *, facts_status, essentials, fonti, by_id, register
     for key in essentials:
         if key in SUBJECT_KEYS:
             check_user_subject(doc, key, errs)
+    if essentials and essentials[0] == "progetto":
+        check_content_opens_project(doc, "progetto", registers, by_id, errs)
     blocked_data, blocked_fonti = blocked_by(facts_status, essentials)
     read = examined_categories(by_id)
     if require_primary_read and not blocked_fonti and primary not in read:

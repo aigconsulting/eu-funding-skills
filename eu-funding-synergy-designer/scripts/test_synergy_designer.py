@@ -122,11 +122,12 @@ class SynergyDesigner(Base):
         self.assertValid(s)
 
     def test_no_arithmetic_in_blocked_sheet(self):
-        s = unpasted(base(), keep_na=False); s["regole"] = []; s["progetto"] = missing()
+        s = unpasted(base(), keep_na=False); s["regole"] = []
+        s["progetto"] = {"value": None, "status": "DA_CONFERMARE", "note": "l'utente nomina due progetti senza dire quale (messaggio del 2027-04-02)", "examined": False, "source_ref": None, "data_fonte": None, "fonti": []}  # con voci dichiarate il progetto non è MANCANTE (Tema 2)
         for coll in ("finanziamenti", "voci_di_costo"):
             for v in s[coll]:
                 declared(v)
-        s["outcome"], s["outcome_reason"] = "BLOCCATO_DA_DATI", "progetto non indicato"
+        s["outcome"], s["outcome_reason"] = "BLOCCATO_DA_DATI", "progetto da confermare fra i due nominati"
         s["questions"] = [{"id": "q1", "text": "Quale progetto deve coprire il registro?", "resolves": "progetto"}]
         self.assertRejected(s, "nessuna operazione in una scheda bloccata")
         s["aritmetica"] = []

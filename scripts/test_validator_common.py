@@ -185,6 +185,20 @@ class Functions(unittest.TestCase):
             self.assertTrue(any("organizzazione dell'utente" in x for x in errs(bad)), bad)
         self.assertEqual(errs("«Fammi il business model canvas.»", status="DICHIARATO"), [])
 
+    def test_content_opens_project(self):
+        """Tema 2: con una voce dichiarata o letta, o con un testo incollato, `progetto` non è MANCANTE."""
+        def errs(status, voci, lette=False):
+            doc = {"progetto": fact(value=None if status == "MANCANTE" else "proposta sull'acqua", status=status,
+                                    note=None if status == "MANCANTE" else NOTE), "voci": voci}
+            by_id = {"f1": {"examined": lette}}
+            e = []
+            vc.check_content_opens_project(doc, "progetto", ("voci",), by_id, e)
+            return e
+        self.assertEqual(errs("MANCANTE", []), [])
+        self.assertEqual(errs("DICHIARATO", [{"status": "DICHIARATO"}], lette=True), [])
+        self.assertTrue(any("voce minima" in x for x in errs("MANCANTE", [{"status": "DICHIARATO"}])))
+        self.assertTrue(any("testo incollato" in x for x in errs("MANCANTE", [], lette=True)))
+
     def test_eu_skills_match_repo(self):
         dirs = {p.name for p in ROOT.iterdir() if p.is_dir() and p.name.startswith("eu-") and (p / "SKILL.md").is_file()}
         self.assertEqual(set(vc.EU_SKILLS), dirs)
