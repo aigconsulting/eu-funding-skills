@@ -409,10 +409,16 @@
     },
     {
       "name": "eu-funding-stakeholder-analysis",
-      "version": "b5107b7c9cb8",
+      "version": "14d2251932c0",
       "files": [
         "SKILL.md",
-        "scripts/check_skill.py"
+        "references/example-stakeholder-analysis.json",
+        "references/stakeholder-analysis-template.md",
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/test_stakeholder_analysis.py",
+        "scripts/validate_stakeholder_analysis.py",
+        "scripts/validator_common.py"
       ]
     },
     {

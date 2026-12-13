@@ -44,7 +44,7 @@ The catalog contains **43 skills: 18 core lifecycle skills and 25 specialist ski
 #### Project design methods (5)
 
 - [`eu-funding-needs-assessment`](eu-funding-needs-assessment/SKILL.md) — Register of problems, causes, effects and needs as declared or read in the pasted texts (call, proposal, dated studies and statistics), with evidence as written and priority only if declared; no context data from memory and no priority ranking decided by the skill. Formal validator of the sheet.
-- [`eu-funding-stakeholder-analysis`](eu-funding-stakeholder-analysis/SKILL.md) — Stakeholder mapping.
+- [`eu-funding-stakeholder-analysis`](eu-funding-stakeholder-analysis/SKILL.md) — Register of stakeholders as declared or read (minutes, support letters, agreements), with role, interest, planned involvement and influence only if declared; no matrix or score decided by the skill and no personal data. Formal validator of the sheet.
 - [`eu-funding-theory-of-change`](eu-funding-theory-of-change/SKILL.md) — Causal pathways and assumptions.
 - [`eu-funding-work-package-designer`](eu-funding-work-package-designer/SKILL.md) — Work packages and dependencies.
 - [`eu-funding-risk-manager`](eu-funding-risk-manager/SKILL.md) — Register of risks read in the proposal or GA annexes (cause, event, effect, measures) with likelihood and impact only as declared; no score or level. Formal sheet validator.

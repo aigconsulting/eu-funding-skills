@@ -1,0 +1,156 @@
+{
+  "scheda_version": "1.0",
+  "request_summary": "Registro dei portatori di interesse della proposta AQUAVALLE come letti nella bozza di proposta e nella lettera di sostegno incollate e come dichiarati dall'utente; dati inventati.",
+  "outcome": "COMPLETO",
+  "outcome_reason": null,
+  "progetto": {
+    "value": "proposta AQUAVALLE sul topic indicato dall'utente (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2026-12-10",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "organizzazione": {
+    "value": "Consorzio irriguo Valle Serena, coordinatore della proposta (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2026-12-10",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "portatori": [
+    {
+      "id": "s1",
+      "categoria": "partner_del_consorzio",
+      "soggetto": "Università di Valmora, dipartimento di ingegneria idraulica (esempio)",
+      "ruolo": "partner responsabile del monitoraggio della rete",
+      "interesse": null,
+      "coinvolgimento_previsto": "membro del consorzio",
+      "periodo": null,
+      "influenza_dichiarata": null,
+      "testo_letto": "Partner 2: Università di Valmora (dipartimento di ingegneria idraulica), responsabile del monitoraggio della rete.",
+      "riferimento_fonte": "sezione 3.3 della bozza di proposta (esempio)",
+      "fonti_ids": [
+        "f2"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nella bozza di proposta incollata, come scritto",
+      "examined": true,
+      "source_ref": "bozza della parte B della proposta incollata dall'utente, versione del 2026-11-30 (esempio), sezione 3.3",
+      "data_fonte": "2026-11-30",
+      "fonti": []
+    },
+    {
+      "id": "s2",
+      "categoria": "destinatari",
+      "soggetto": "aziende agricole consorziate",
+      "ruolo": "utilizzatori della rete irrigua",
+      "interesse": "continuità dei turni irrigui estivi",
+      "coinvolgimento_previsto": "incontri di presentazione nei 3 distretti irrigui",
+      "periodo": null,
+      "influenza_dichiarata": "alta, come detta dall'utente",
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "documenti_ids": [],
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-10: «le aziende vogliono turni irrigui continui d'estate; faremo incontri nei 3 distretti; per noi la loro influenza è alta»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "s3",
+      "categoria": "autorita_pubblica",
+      "soggetto": "Regione, ufficio risorse idriche (esempio)",
+      "ruolo": "autorità competente per le concessioni idriche",
+      "interesse": null,
+      "coinvolgimento_previsto": "partecipazione al comitato consultivo del progetto, come scritto nella lettera",
+      "periodo": null,
+      "influenza_dichiarata": null,
+      "testo_letto": "L'ufficio risorse idriche della Regione parteciperà al comitato consultivo del progetto.",
+      "riferimento_fonte": "secondo paragrafo della lettera (esempio)",
+      "fonti_ids": [],
+      "documenti_ids": [
+        "d1"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nella lettera di sostegno incollata, come scritto",
+      "examined": true,
+      "source_ref": "lettera di sostegno incollata dall'utente, firmata il 2026-11-20 (esempio), secondo paragrafo",
+      "data_fonte": "2026-11-20",
+      "fonti": []
+    },
+    {
+      "id": "s4",
+      "categoria": "societa_civile",
+      "soggetto": "associazione locale degli utenti dell'acqua",
+      "ruolo": null,
+      "interesse": "tariffe del servizio irriguo",
+      "coinvolgimento_previsto": "consultazione pubblica sul piano di intervento",
+      "periodo": "M6",
+      "influenza_dichiarata": null,
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "documenti_ids": [],
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-10: «vogliamo una consultazione pubblica con l'associazione degli utenti verso M6, a loro interessano le tariffe»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    }
+  ],
+  "documenti": [
+    {
+      "id": "d1",
+      "categoria": "lettera_di_sostegno",
+      "descrizione": "lettera di sostegno dell'ufficio regionale risorse idriche",
+      "fornito": true,
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "lettera di sostegno incollata dall'utente, firmata il 2026-11-20 (esempio)",
+      "data_fonte": "2026-11-20",
+      "fonti": []
+    }
+  ],
+  "fonti_da_consultare": [
+    {
+      "id": "f1",
+      "categoria": "call_o_topic",
+      "descrizione": "testo del topic del work programme, con le indicazioni sul coinvolgimento dei portatori di interesse",
+      "testo_incollato": true,
+      "riferimento_fonte": "sezione Scope del topic (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "testo del topic incollato dall'utente, work programme pubblicato il 2026-05-20 (esempio)",
+      "data_fonte": "2026-05-20",
+      "fonti": []
+    },
+    {
+      "id": "f2",
+      "categoria": "proposta",
+      "descrizione": "bozza della parte B della proposta, sezione sul consorzio",
+      "testo_incollato": true,
+      "riferimento_fonte": "sezione 3.3 della bozza di proposta (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "bozza della parte B della proposta incollata dall'utente, versione del 2026-11-30 (esempio)",
+      "data_fonte": "2026-11-30",
+      "fonti": []
+    }
+  ],
+  "questions": [],
+  "rinvii": [],
+  "not_covered": [],
+  "refused": []
+}
