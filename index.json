@@ -369,16 +369,18 @@
     },
     {
       "name": "eu-funding-post-submission-tracker",
-      "version": "405591e86773",
+      "version": "12364a1f5f99",
       "files": [
         "SKILL.md",
         "references/evidence-protocol.md",
+        "references/example-post-submission-tracker.json",
         "references/official-sources.md",
-        "references/output-template.md",
+        "references/post-submission-tracker-template.md",
         "references/test-cases.md",
         "scripts/check_skill.py",
-        "scripts/test_validator.py",
-        "scripts/validate_tracker.py"
+        "scripts/test_post_submission_tracker.py",
+        "scripts/validate_post_submission_tracker.py",
+        "scripts/validator_common.py"
       ]
     },
     {
