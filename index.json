@@ -14,7 +14,7 @@
     },
     {
       "name": "eu-funding-audit-readiness",
-      "version": "696ca8a3f8c7",
+      "version": "3d59697709b3",
       "files": [
         "SKILL.md",
         "references/audit-readiness-template.md",
@@ -28,7 +28,7 @@
     },
     {
       "name": "eu-funding-business-model-designer",
-      "version": "4ad4b5371638",
+      "version": "8b786e7d6eb7",
       "files": [
         "SKILL.md",
         "references/business-model-designer-template.md",
@@ -54,7 +54,7 @@
     },
     {
       "name": "eu-funding-closure-manager",
-      "version": "1b0eb96b19e6",
+      "version": "3929c7e57cc1",
       "files": [
         "SKILL.md",
         "references/closure-manager-template.md",
@@ -68,7 +68,7 @@
     },
     {
       "name": "eu-funding-cost-benefit-analysis",
-      "version": "f4c4b5fec8a9",
+      "version": "050796fa9400",
       "files": [
         "SKILL.md",
         "references/cost-benefit-analysis-template.md",
@@ -82,7 +82,7 @@
     },
     {
       "name": "eu-funding-data-management",
-      "version": "3ea297555237",
+      "version": "168b1fa8669a",
       "files": [
         "SKILL.md",
         "references/data-management-template.md",
@@ -96,7 +96,7 @@
     },
     {
       "name": "eu-funding-dissemination-planner",
-      "version": "5366bc6038e4",
+      "version": "8dbd63bb28f4",
       "files": [
         "SKILL.md",
         "references/dissemination-planner-template.md",
@@ -110,7 +110,7 @@
     },
     {
       "name": "eu-funding-dnsh-checker",
-      "version": "0a49254fc6f1",
+      "version": "377cddfd1cff",
       "files": [
         "SKILL.md",
         "references/dnsh-checker-template.md",
@@ -136,7 +136,7 @@
     },
     {
       "name": "eu-funding-ethics-assessment",
-      "version": "569d3ac3468c",
+      "version": "e8aead24e279",
       "files": [
         "SKILL.md",
         "references/ethics-assessment-template.md",
@@ -150,7 +150,7 @@
     },
     {
       "name": "eu-funding-evaluator-simulator",
-      "version": "9f938b9da5cc",
+      "version": "bfa5d5700e75",
       "files": [
         "SKILL.md",
         "references/evaluator-simulator-template.md",
@@ -178,7 +178,7 @@
     },
     {
       "name": "eu-funding-gender-equality",
-      "version": "3d2b37bdca81",
+      "version": "98ded7d54d9b",
       "files": [
         "SKILL.md",
         "references/example-gender-equality.json",
@@ -192,7 +192,7 @@
     },
     {
       "name": "eu-funding-grant-agreement-manager",
-      "version": "7c934c8f2c70",
+      "version": "43bb05d31582",
       "files": [
         "SKILL.md",
         "references/example-grant-agreement-manager.json",
@@ -217,7 +217,7 @@
     },
     {
       "name": "eu-funding-impact-assessment",
-      "version": "63d4a1cf379b",
+      "version": "45e65d32e1dd",
       "files": [
         "SKILL.md",
         "references/example-impact-assessment.json",
@@ -231,7 +231,7 @@
     },
     {
       "name": "eu-funding-innovation-assessment",
-      "version": "b892e3a02d4a",
+      "version": "ab55f16bbc0d",
       "files": [
         "SKILL.md",
         "references/example-innovation-assessment.json",
@@ -245,7 +245,7 @@
     },
     {
       "name": "eu-funding-ipr-manager",
-      "version": "395121eb88df",
+      "version": "25289b8cc668",
       "files": [
         "SKILL.md",
         "references/example-ipr-manager.json",
@@ -270,7 +270,7 @@
     },
     {
       "name": "eu-funding-monitoring-evaluation",
-      "version": "94e03f0d787d",
+      "version": "332baac8008b",
       "files": [
         "SKILL.md",
         "references/example-monitoring-evaluation.json",
@@ -284,7 +284,7 @@
     },
     {
       "name": "eu-funding-needs-assessment",
-      "version": "5ed5d7d8fd5b",
+      "version": "a718faababc2",
       "files": [
         "SKILL.md",
         "references/example-needs-assessment.json",
@@ -310,7 +310,7 @@
     },
     {
       "name": "eu-funding-policy-alignment",
-      "version": "2aae1437a3a9",
+      "version": "150627e2a482",
       "files": [
         "SKILL.md",
         "references/example-policy-alignment.json",
@@ -338,7 +338,7 @@
     },
     {
       "name": "eu-funding-procurement-checker",
-      "version": "a298c30c97c8",
+      "version": "985cec8d50b6",
       "files": [
         "SKILL.md",
         "references/example-procurement-checker.json",
@@ -375,7 +375,7 @@
     },
     {
       "name": "eu-funding-project-intelligence",
-      "version": "df7f243ff5da",
+      "version": "8de7e301ed76",
       "files": [
         "SKILL.md",
         "references/example-project-intelligence.json",
@@ -389,7 +389,7 @@
     },
     {
       "name": "eu-funding-project-manager",
-      "version": "db99048f805f",
+      "version": "f5a886ac7f61",
       "files": [
         "SKILL.md",
         "references/example-project-manager.json",
@@ -433,7 +433,7 @@
     },
     {
       "name": "eu-funding-replication-scaling",
-      "version": "966c157b31e3",
+      "version": "f605c657b7cc",
       "files": [
         "SKILL.md",
         "references/example-replication-scaling.json",
@@ -447,7 +447,7 @@
     },
     {
       "name": "eu-funding-reporting-manager",
-      "version": "a5a64c419148",
+      "version": "6459322f84fe",
       "files": [
         "SKILL.md",
         "references/example-reporting-manager.json",
@@ -461,7 +461,7 @@
     },
     {
       "name": "eu-funding-risk-manager",
-      "version": "b981c3bd964c",
+      "version": "2e914e918e06",
       "files": [
         "SKILL.md",
         "references/example-risk-manager.json",
@@ -475,7 +475,7 @@
     },
     {
       "name": "eu-funding-stakeholder-analysis",
-      "version": "deb099c943ae",
+      "version": "4463292e6d37",
       "files": [
         "SKILL.md",
         "references/example-stakeholder-analysis.json",
@@ -489,7 +489,7 @@
     },
     {
       "name": "eu-funding-state-aid-checker",
-      "version": "196be9545e29",
+      "version": "6d20a5f36eed",
       "files": [
         "SKILL.md",
         "references/example-state-aid-checker.json",
@@ -517,7 +517,7 @@
     },
     {
       "name": "eu-funding-sustainability-planner",
-      "version": "13ec1c16abd4",
+      "version": "3059c4d6a13c",
       "files": [
         "SKILL.md",
         "references/example-sustainability-planner.json",
@@ -531,7 +531,7 @@
     },
     {
       "name": "eu-funding-synergy-designer",
-      "version": "087a30f60bcb",
+      "version": "575da653570b",
       "files": [
         "SKILL.md",
         "references/example-synergy-designer.json",
@@ -545,7 +545,7 @@
     },
     {
       "name": "eu-funding-theory-of-change",
-      "version": "e71be8f41be7",
+      "version": "e9ead3fa671c",
       "files": [
         "SKILL.md",
         "references/example-theory-of-change.json",
@@ -559,7 +559,7 @@
     },
     {
       "name": "eu-funding-work-package-designer",
-      "version": "b94b5a6dbaef",
+      "version": "4f4e7c35ca2c",
       "files": [
         "SKILL.md",
         "references/example-work-package-designer.json",

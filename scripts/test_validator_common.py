@@ -233,6 +233,20 @@ class Functions(unittest.TestCase):
         vc.check_fonti_da_consultare([f], {"linee_guida"}, e)
         self.assertTrue(any("non è CONFLITTO_FONTI" in m for m in e))
 
+    def test_not_applicable_read_item_message(self):
+        """Tema 4: voce NON_APPLICABILE letta: examined true con testo e punto, campi di valore null con un messaggio che
+        parla della dichiarazione dell'utente (non di fonti[].riportato)."""
+        it = {"id": "d3", "descrizione": "domanda sugli embrioni umani", "evidenze": "parere del comitato",
+              "testo_letto": "Does the project involve human embryos?", "riferimento_fonte": "riga 2.1 del modulo",
+              "status": "NON_APPLICABILE", "note": "dichiarato non applicabile nel messaggio dell'utente", "examined": True,
+              "source_ref": "modulo etico, riga 2.1", "data_fonte": "2026-10-01", "fonti": []}
+        e = []
+        vc.check_unresolved_item(it, "domanda 3", e, ("evidenze",))
+        self.assertTrue(e and "dichiarazione dell'utente" in e[0] and "riportato" not in e[0], e)
+        e = []
+        vc.check_unresolved_item(dict(it, evidenze=None), "domanda 3", e, ("evidenze",))
+        self.assertEqual(e, [])
+
     def test_eu_skills_match_repo(self):
         dirs = {p.name for p in ROOT.iterdir() if p.is_dir() and p.name.startswith("eu-") and (p / "SKILL.md").is_file()}
         self.assertEqual(set(vc.EU_SKILLS), dirs)
