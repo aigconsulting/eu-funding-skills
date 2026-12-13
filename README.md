@@ -59,7 +59,7 @@ Il catalogo comprende **43 skill: 18 del ciclo principale e 25 specialistiche**,
 
 - [`eu-funding-needs-assessment`](eu-funding-needs-assessment/SKILL.md) — Registro di problemi, cause, effetti e bisogni come dichiarati o letti nei testi incollati (call, proposta, studi e statistiche con data), con evidenza come scritta e priorità solo se dichiarata; nessun dato di contesto a memoria né gerarchia di priorità decisa dalla skill. Validatore formale della scheda.
 - [`eu-funding-stakeholder-analysis`](eu-funding-stakeholder-analysis/SKILL.md) — Registro dei portatori di interesse come dichiarati o letti (verbali, lettere di sostegno, accordi), con ruolo, interesse, coinvolgimento previsto e influenza solo se dichiarata; nessuna matrice o punteggio deciso dalla skill e nessun dato personale. Validatore formale della scheda.
-- [`eu-funding-theory-of-change`](eu-funding-theory-of-change/SKILL.md) — Teoria del cambiamento.
+- [`eu-funding-theory-of-change`](eu-funding-theory-of-change/SKILL.md) — Catena di input, attività, output, outcome, impatti e assunzioni come dichiarati o letti, con collegamenti e meccanismi nelle parole della fonte; la skill propone solo caselle vuote e collegamenti, mai nessi causali o efficacia. Validatore formale della scheda.
 - [`eu-funding-work-package-designer`](eu-funding-work-package-designer/SKILL.md) — WBS, attività e milestone.
 - [`eu-funding-risk-manager`](eu-funding-risk-manager/SKILL.md) — Registro dei rischi letti nella proposta o negli allegati del GA (causa, evento, effetto, misure) con probabilità e impatto solo come dichiarati; nessun punteggio né livello. Validatore formale della scheda.
 

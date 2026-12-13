@@ -1,0 +1,235 @@
+{
+  "scheda_version": "1.0",
+  "request_summary": "Catena del cambiamento della proposta AQUAVALLE come letta nel topic e nella bozza di proposta incollati e come dichiarata dall'utente; dati inventati.",
+  "outcome": "COMPLETO",
+  "outcome_reason": null,
+  "progetto": {
+    "value": "proposta AQUAVALLE sul topic indicato dall'utente (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2026-12-10",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "organizzazione": {
+    "value": "Consorzio irriguo Valle Serena, coordinatore della proposta (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2026-12-10",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "anelli": [
+    {
+      "id": "a1",
+      "livello": "input",
+      "descrizione": "squadra tecnica del consorzio e mezzi per i lavori sulla rete",
+      "destinatari": null,
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "documenti_ids": [],
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-10: «mettiamo la nostra squadra tecnica e i nostri mezzi per i lavori sulla rete»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "a2",
+      "livello": "attivita",
+      "descrizione": "rivestimento dei canali a cielo aperto del distretto nord",
+      "destinatari": null,
+      "testo_letto": "Task 2.1: lining of the open canals of the northern district.",
+      "riferimento_fonte": "sezione 1.2 della bozza di proposta (esempio)",
+      "fonti_ids": [
+        "f2"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nella bozza di proposta incollata, come scritto",
+      "examined": true,
+      "source_ref": "bozza della parte B della proposta incollata dall'utente, versione del 2026-11-30 (esempio), sezione 1.2",
+      "data_fonte": "2026-11-30",
+      "fonti": []
+    },
+    {
+      "id": "a3",
+      "livello": "output",
+      "descrizione": "12 km di canali rivestiti nel distretto nord",
+      "destinatari": null,
+      "testo_letto": "Output of WP2: 12 km of lined canals in the northern district.",
+      "riferimento_fonte": "sezione 1.2 della bozza di proposta (esempio)",
+      "fonti_ids": [
+        "f2"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nella bozza di proposta incollata, come scritto",
+      "examined": true,
+      "source_ref": "bozza della parte B della proposta incollata dall'utente, versione del 2026-11-30 (esempio), sezione 1.2",
+      "data_fonte": "2026-11-30",
+      "fonti": []
+    },
+    {
+      "id": "a4",
+      "livello": "outcome",
+      "descrizione": "riduzione delle perdite della rete nel distretto nord",
+      "destinatari": "aziende agricole del distretto nord",
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "documenti_ids": [],
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-10: «il risultato che vogliamo è ridurre le perdite nel distretto nord, a beneficio delle aziende del distretto»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "a5",
+      "livello": "impatto",
+      "descrizione": "uso più efficiente dell'acqua in agricoltura, come atteso dal topic",
+      "destinatari": null,
+      "testo_letto": "Expected impact: more efficient use of water in agriculture.",
+      "riferimento_fonte": "sezione Expected impact del topic (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel topic incollato, come scritto",
+      "examined": true,
+      "source_ref": "testo del topic incollato dall'utente, work programme pubblicato il 2026-05-20 (esempio), sezione Expected impact",
+      "data_fonte": "2026-05-20",
+      "fonti": []
+    },
+    {
+      "id": "a6",
+      "livello": "assunzione",
+      "descrizione": "le aziende mantengono le superfici irrigate",
+      "destinatari": null,
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "documenti_ids": [],
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-10: «diamo per scontato che le aziende continuino a irrigare le stesse superfici»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    }
+  ],
+  "collegamenti": [
+    {
+      "id": "c1",
+      "da": "a1",
+      "a": "a2",
+      "meccanismo": null,
+      "assunzioni_ids": [],
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "documenti_ids": [],
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-10: «con la squadra e i mezzi facciamo i rivestimenti»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "c2",
+      "da": "a2",
+      "a": "a3",
+      "meccanismo": null,
+      "assunzioni_ids": [],
+      "testo_letto": "Task 2.1 delivers the lined canals of the northern district.",
+      "riferimento_fonte": "sezione 1.2 della bozza di proposta (esempio)",
+      "fonti_ids": [
+        "f2"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nella bozza di proposta incollata, come scritto",
+      "examined": true,
+      "source_ref": "bozza della parte B della proposta incollata dall'utente, versione del 2026-11-30 (esempio), sezione 1.2",
+      "data_fonte": "2026-11-30",
+      "fonti": []
+    },
+    {
+      "id": "c3",
+      "da": "a3",
+      "a": "a4",
+      "meccanismo": "meno acqua dispersa nei canali rivestiti",
+      "assunzioni_ids": [],
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "documenti_ids": [],
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-10: «con i canali rivestiti si disperde meno acqua»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "c4",
+      "da": "a4",
+      "a": "a5",
+      "meccanismo": null,
+      "assunzioni_ids": [
+        "a6"
+      ],
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "documenti_ids": [],
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-10: «la riduzione delle perdite contribuisce all'uso efficiente dell'acqua chiesto dal topic, se le aziende continuano a irrigare le stesse superfici»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    }
+  ],
+  "documenti": [],
+  "fonti_da_consultare": [
+    {
+      "id": "f1",
+      "categoria": "call_o_topic",
+      "descrizione": "testo del topic del work programme, con gli outcome e gli impatti attesi",
+      "testo_incollato": true,
+      "riferimento_fonte": "sezioni Expected outcome ed Expected impact del topic (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "testo del topic incollato dall'utente, work programme pubblicato il 2026-05-20 (esempio)",
+      "data_fonte": "2026-05-20",
+      "fonti": []
+    },
+    {
+      "id": "f2",
+      "categoria": "proposta",
+      "descrizione": "bozza della parte B della proposta, sezione sugli obiettivi e la metodologia",
+      "testo_incollato": true,
+      "riferimento_fonte": "sezione 1.2 della bozza di proposta (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "bozza della parte B della proposta incollata dall'utente, versione del 2026-11-30 (esempio)",
+      "data_fonte": "2026-11-30",
+      "fonti": []
+    }
+  ],
+  "questions": [],
+  "rinvii": [],
+  "not_covered": [],
+  "refused": []
+}

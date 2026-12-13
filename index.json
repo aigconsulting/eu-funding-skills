@@ -472,9 +472,16 @@
     },
     {
       "name": "eu-funding-theory-of-change",
-      "version": "399aff5f1b6c",
+      "version": "34eaaacec32b",
       "files": [
-        "SKILL.md"
+        "SKILL.md",
+        "references/example-theory-of-change.json",
+        "references/test-cases.md",
+        "references/theory-of-change-template.md",
+        "scripts/check_skill.py",
+        "scripts/test_theory_of_change.py",
+        "scripts/validate_theory_of_change.py",
+        "scripts/validator_common.py"
       ]
     },
     {
