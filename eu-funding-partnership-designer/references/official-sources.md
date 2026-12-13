@@ -1,22 +1,27 @@
-# Fonti per la ricerca partner — Skill 12
+# Punti di accesso alle fonti
 
-Fonti **ufficiali** per la ricerca di soggetti potenzialmente pertinenti e per la verifica dei requisiti del bando. I risultati della ricerca sono **indizi da riscontrare**, non conferme.
+Questo elenco contiene punti di accesso, **non** fonti di requisiti né conferme di partner: i requisiti di consorzio si leggono solo nei testi della call che l'utente incolla, i partner nei documenti che fornisce. Un indirizzo citato senza il testo incollato resta una fonte PROPOSTA della scheda (categorie `pagina_del_topic_o_avviso`, `call_document_o_regole_di_partecipazione`).
 
-## Fonti primarie per i requisiti del bando
+## Requisiti di consorzio
 
-- **Pagina del topic/avviso e call documents** (Funding & Tenders Portal per la gestione diretta; sito dell'autorità di gestione per gli avvisi nazionali/regionali): requisiti di partecipazione, numero e tipologia di consorti, Paesi eleggibili, partner associati.
-- **General annexes e normativa di partecipazione** per i programmi a gestione diretta (regole generali citate dai documenti della call specifica).
-- **Regolamento del singolo programma** (EUR-Lex) per le definizioni di partecipante, partner affiliato e ente terzo.
+| Scopo | Punto di accesso |
+| --- | --- |
+| Pagina del topic, condizioni e documenti della call | https://ec.europa.eu/info/funding-tenders/opportunities/portal/ |
+| Regolamenti dei programmi (definizioni di partecipante, entità affiliata, terzi) | https://eur-lex.europa.eu/ |
+| Avvisi in gestione concorrente | sito dell'autorità di gestione indicata dall'utente o letta nel testo incollato |
 
-## Fonti per la ricerca di soggetti
+## Ricerca di enti (fatta dall'utente)
 
-- **CORDIS** (https://cordis.europa.eu): progetti precedenti e partecipanti per programma; utile per costruire ipotesi di esperienza, non conferme di disponibilità.
-- **EU Funding & Tenders Portal — partner search** (modulo ufficiale dove disponibile): profili spontanei dei soggetti.
-- **Organismi di rete ufficiali**: Enterprise Europe Network e National Contact Points (NCP) per localizzare sportelli ed esperti secondo il singolo programma.
-- **Siti delle autorità di gestione** dei programmi per avvisi con registri o call di partner search dedicate.
+| Scopo | Punto di accesso |
+| --- | --- |
+| Progetti passati e loro partecipanti | https://cordis.europa.eu |
+| Partner search del Funding & Tenders Portal | https://ec.europa.eu/info/funding-tenders/opportunities/portal/ |
+| Enterprise Europe Network e National Contact Points | pagine ufficiali della rete e del programma |
 
-## Regole d'uso
+La skill non consulta queste banche dati e non contatta gli enti: l'utente cerca, contatta e incolla. Un profilo o una scheda di progetto incollati sono documenti `record_pubblico`: dicono che cosa l'ente ha dichiarato o fatto, non che aderisce alla proposta.
 
-1. Ogni requisito citato riferisce al documento della call/avviso, con versione e localizzatore (sezione/pagina).
-2. Le schede di partner raccolte da CORDIS o partner search riportano dati **autodichiarati dai soggetti**: etichettarli sempre `DA_CONFERMARE`. La disponibilità reale a collaborare si ottiene solo dalla conferma del soggetto, comunicata dall'utente.
-3. Non usare calendari di scadenze di terzi per stabilire l'apertura delle call; tornare alla fonte primaria (sezione gestione scadenze Skill 03).
+## Verifiche indispensabili
+
+- Data del documento **vs** data di consultazione della pagina; versione delle regole richiamate dal topic.
+- Se due testi dicono cose diverse sullo stesso requisito o sullo stesso partner, la voce è in CONFLITTO_FONTI e una domanda chiede quale testo fa fede: la skill non decide quale prevale, nemmeno per data.
+- Nessun dato personale dei referenti degli enti nella scheda.

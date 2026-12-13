@@ -330,14 +330,18 @@
     },
     {
       "name": "eu-funding-partnership-designer",
-      "version": "25e5e4b7c435",
+      "version": "db52480e8898",
       "files": [
         "SKILL.md",
+        "references/example-partnership-designer.json",
         "references/official-sources.md",
-        "references/output-template.md",
+        "references/partnership-designer-template.md",
         "references/partnership-map.md",
         "references/test-cases.md",
-        "scripts/check_skill.py"
+        "scripts/check_skill.py",
+        "scripts/test_partnership_designer.py",
+        "scripts/validate_partnership_designer.py",
+        "scripts/validator_common.py"
       ]
     },
     {

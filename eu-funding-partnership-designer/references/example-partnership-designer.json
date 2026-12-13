@@ -1,0 +1,205 @@
+{
+  "scheda_version": "1.0",
+  "request_summary": "Requisiti di consorzio del topic EXMP-2027-01-02 letti nel call document incollato e registro dei partner letti nella bozza della proposta e nelle lettere di impegno fornite; dati inventati.",
+  "outcome": "COMPLETO",
+  "outcome_reason": null,
+  "opportunita": {
+    "value": "topic EXMP-2027-01-02 della call EXMP-2027-01 (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2027-06-10: «il topic EXMP-2027-01-02»",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "organizzazione": {
+    "value": "organizzazione dell'utente",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2027-06-10: «siamo il coordinatore»",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "progetto": {
+    "value": "ricerca su materiali circolari per l'edilizia (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2027-06-10: «progetto su materiali circolari per l'edilizia»",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "requisiti_consorzio": [
+    {
+      "id": "r1",
+      "tema": "numero_e_composizione",
+      "descrizione": "numero e composizione dei partecipanti, come scritto nel call document",
+      "condizione_come_scritta": "a consortium of at least 3 independent legal entities, each established in a different EU Member State or Associated Country",
+      "testo_letto": "Proposals must be submitted by a consortium of at least 3 independent legal entities, each established in a different EU Member State or Associated Country (example).",
+      "riferimento_fonte": "sezione 3 del call document (esempio)",
+      "fonti_ids": [
+        "f2"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "call document della call EXMP-2027-01 incollato dall'utente, versione del 2026-11-05 (esempio), sezione 3 del call document (esempio)",
+      "data_fonte": "2026-11-05",
+      "fonti": []
+    },
+    {
+      "id": "r2",
+      "tema": "partner_associati_e_terzi",
+      "descrizione": "partecipazione dei partner associati, come scritto nel call document",
+      "condizione_come_scritta": "Associated partners may participate in the action without receiving EU funding",
+      "testo_letto": "Associated partners may participate in the action without receiving EU funding (example).",
+      "riferimento_fonte": "sezione 3 del call document (esempio)",
+      "fonti_ids": [
+        "f2"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "call document della call EXMP-2027-01 incollato dall'utente, versione del 2026-11-05 (esempio), sezione 3 del call document (esempio)",
+      "data_fonte": "2026-11-05",
+      "fonti": []
+    }
+  ],
+  "partner": [
+    {
+      "id": "p1",
+      "denominazione": "Organizzazione Esempio",
+      "ruolo": "coordinatore",
+      "paese": "IT",
+      "tipo_ente": "universita_o_ricerca",
+      "apporto": "coordinamento, come scritto nella bozza",
+      "testo_letto": "Participants: 1 Organizzazione Esempio (IT) — coordinator; 2 Esempio Materiali GmbH (DE) — beneficiary; 3 Istituto Esempio di Ricerca (ES) — beneficiary (example).",
+      "riferimento_fonte": "tabella Participants della bozza (esempio)",
+      "fonti_ids": [],
+      "documenti_ids": [
+        "d1"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "bozza della parte A della proposta incollata dall'utente, versione del 2027-06-05 (esempio), tabella Participants della bozza (esempio)",
+      "data_fonte": "2027-06-05",
+      "fonti": []
+    },
+    {
+      "id": "p2",
+      "denominazione": "Esempio Materiali GmbH",
+      "ruolo": "beneficiario",
+      "paese": "DE",
+      "tipo_ente": "impresa",
+      "apporto": "fornitura dei materiali di prova, come scritto nella lettera",
+      "testo_letto": "Esempio Materiali GmbH conferma la partecipazione come beneficiario e la fornitura dei materiali di prova (esempio).",
+      "riferimento_fonte": "paragrafo 1 della lettera (esempio)",
+      "fonti_ids": [],
+      "documenti_ids": [
+        "d1",
+        "d2"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "lettera di impegno di Esempio Materiali GmbH incollata dall'utente, datata 2027-05-28 (esempio), paragrafo 1 della lettera (esempio)",
+      "data_fonte": "2027-05-28",
+      "fonti": []
+    },
+    {
+      "id": "p3",
+      "denominazione": "Istituto Esempio di Ricerca",
+      "ruolo": "beneficiario",
+      "paese": "ES",
+      "tipo_ente": "universita_o_ricerca",
+      "apporto": "prove di laboratorio, come scritto nella lettera",
+      "testo_letto": "L'Istituto Esempio di Ricerca conferma la partecipazione come beneficiario e le prove di laboratorio (esempio).",
+      "riferimento_fonte": "paragrafo 1 della lettera (esempio)",
+      "fonti_ids": [],
+      "documenti_ids": [
+        "d1",
+        "d3"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "lettera di impegno dell'Istituto Esempio di Ricerca incollata dall'utente, datata 2027-06-02 (esempio), paragrafo 1 della lettera (esempio)",
+      "data_fonte": "2027-06-02",
+      "fonti": []
+    }
+  ],
+  "documenti": [
+    {
+      "id": "d1",
+      "categoria": "bozza_proposta",
+      "descrizione": "bozza della parte A della proposta",
+      "fornito": true,
+      "status": "VERIFICATO",
+      "note": "documento incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "bozza della parte A della proposta incollata dall'utente, versione del 2027-06-05 (esempio), tabella Participants",
+      "data_fonte": "2027-06-05",
+      "fonti": []
+    },
+    {
+      "id": "d2",
+      "categoria": "lettera_di_impegno",
+      "descrizione": "lettera di impegno di Esempio Materiali GmbH",
+      "fornito": true,
+      "status": "VERIFICATO",
+      "note": "documento incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "lettera di impegno di Esempio Materiali GmbH incollata dall'utente, datata 2027-05-28 (esempio), paragrafo 1",
+      "data_fonte": "2027-05-28",
+      "fonti": []
+    },
+    {
+      "id": "d3",
+      "categoria": "lettera_di_impegno",
+      "descrizione": "lettera di impegno dell'Istituto Esempio di Ricerca",
+      "fornito": true,
+      "status": "VERIFICATO",
+      "note": "documento incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "lettera di impegno dell'Istituto Esempio di Ricerca incollata dall'utente, datata 2027-06-02 (esempio), paragrafo 1",
+      "data_fonte": "2027-06-02",
+      "fonti": []
+    }
+  ],
+  "fonti_da_consultare": [
+    {
+      "id": "f1",
+      "categoria": "pagina_del_topic_o_avviso",
+      "descrizione": "pagina del topic EXMP-2027-01-02",
+      "testo_incollato": true,
+      "riferimento_fonte": "campo Conditions and documents della pagina del topic (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "pagina del topic EXMP-2027-01-02 incollata dall'utente, aggiornata il 2026-12-01 (esempio)",
+      "data_fonte": "2026-12-01",
+      "fonti": []
+    },
+    {
+      "id": "f2",
+      "categoria": "call_document_o_regole_di_partecipazione",
+      "descrizione": "call document della call EXMP-2027-01",
+      "testo_incollato": true,
+      "riferimento_fonte": "sezione 3 del call document (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "call document della call EXMP-2027-01 incollato dall'utente, versione del 2026-11-05 (esempio)",
+      "data_fonte": "2026-11-05",
+      "fonti": []
+    }
+  ],
+  "questions": [],
+  "rinvii": [],
+  "not_covered": [],
+  "refused": []
+}
