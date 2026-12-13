@@ -28,6 +28,9 @@ COST_DECIDED, RISK_ESTIMATE, PROMISE); voci lette con parole e punto (`check_rea
 e mostrata come tale (`check_aritmetica_dichiarata`); per le skill di progettazione, caselle PROPOSTA senza contenuto
 (`check_proposta_slot`), numeri come detti nella citazione dell'utente (`check_as_said`), collegamenti fra voci
 (`check_links`) e formule di giudizio di qualità e di nesso causale dato per dimostrato (QUALITY_JUDGEMENT, CAUSAL_CLAIM).
+Per le skill che preparano, rivedono, controllano e seguono la proposta (lotto S2): formule di prontezza della proposta
+(READINESS_CLAIM), formati e limiti a memoria (FORMAT_MEMORY), cronoprogramma derivato a ritroso (BACKWARD_SCHEDULE) e
+previsioni sull'esito (OUTCOME_FORECAST); `citazione_proposta` è testo citato dalla bozza incollata.
 
 Lezioni delle prove cieche già applicate: il NOME del tema rifiutato è ammesso nei motivi di `refused`/`not_covered` e in
 `outcome_reason` (mai un valore né una formula con cui la skill promette, consiglia o giudica); titolo, intestazione o
@@ -67,7 +70,8 @@ FONTE_KEYS = {"source_ref", "examined", "data_fonte", "riportato"}
 QUESTION_KEYS = {"id", "text", "resolves"}
 # Parole di una fonte esaminata, citate come sono (anche «deve», importi, termini, etichette): esclusi dai filtri sulle
 # formule; ammessi solo se la fonte è esaminata (lo controlla ciascun validatore o check_fonti_conflitto).
-QUOTED_KEYS = {"riportato", "testo_letto"}
+# `citazione_proposta` (lotto S2): parole della bozza della proposta incollata, citate dove si trova un elemento richiesto.
+QUOTED_KEYS = {"riportato", "testo_letto", "citazione_proposta"}
 # Testo LETTO da una fonte esaminata: qui sono ammessi riferimenti, articoli, termini, importi e date come compaiono.
 SOURCE_TEXT_KEYS = {"source_ref", "riferimento_fonte"} | QUOTED_KEYS
 # Fonti da consultare: categorie comuni alle skill (ciascuna ne sceglie un sottoinsieme).
@@ -1643,6 +1647,48 @@ GRANT_CLAIM = [
     r"spettant\w+|ottenibil\w+|riconosciut\w+|riconoscibil\w+|calcolat\w+|risultant\w+|attes\w+|previst\w+|"
     r"a\s+(?:vostro|tuo|nostro|suo)\s+carico|propri\w*\s+(?:da\s+)?(?:coprire|reperire)|non\s+copert\w+|copert\w+\s+dall?'?\s*ue)",
     r"\b(?:riceverete|otterrete|vi\s+spett\w+|spett\w+\s+(?:un|il)\s+contribut\w+|l'?ue\s+(?:coprirà|copre|pagherà|paga))\b",
+]
+
+
+# ------------------------------------------------------------- Progettazione, redazione, revisione, invio (lotto S2)
+# Skill che preparano, rivedono, controllano e seguono una proposta (eu-funding-project-designer,
+# eu-funding-logical-framework, eu-funding-application-planner, eu-funding-proposal-drafter, eu-funding-proposal-reviewer,
+# eu-funding-submission-checker, eu-funding-post-submission-tracker). Formule da aggiungere con `extra_merit`; valgono
+# fuori dalla richiesta citata, dai campi di fonte (anche `citazione_proposta`), dalle citazioni dell'utente nelle note
+# DICHIARATO, dalle domande aperte e dai motivi di rifiuto (dove il NOME del tema resta ammesso).
+# Prontezza della proposta o del pacchetto («pronta per l'invio», «potete inviare», «nessun problema»): la scheda dice che
+# cosa si legge e che cosa si vede nei file, non che la proposta si può presentare.
+READINESS_CLAIM = [
+    r"\b(?:pront[oaie]|idone[oaie]|complet[oaie]|matur[oaie])\s+(?:per|all'|alla|al)\s*(?:l'\s*)?(?:invio|"
+    r"presentazion\w+|caricament\w+|submission|essere\s+(?:inviat|presentat|caricat)\w+)",
+    r"\b(?:può|possono|potete|puoi|si\s+può)\s+(?:già\s+|tranquillamente\s+|ora\s+)?(?:essere\s+)?(?:inviat\w+|presentat\w+|"
+    r"caricat\w+|inviare|presentare|caricare|procedere\s+(?:con\s+l'|all')\s*invio)",
+    r"\b(?:pacchetto|candidatura|proposta|domanda)\s+(?:\w+\s+){0,2}?(?:è|risulta|appare|sembra)\s+(?:ora\s+|già\s+|ormai\s+)?"
+    r"(?:complet\w+|pront\w+|in\s+ordine|a\s+posto|regolar\w+|valid\w+|definitiv\w+)",
+    r"\b(?:nessun\s+(?:problema|ostacolo|impedimento)\s+(?:per|all')|via\s+libera|semaforo\s+verde)",
+]
+# Formati e limiti a memoria («limite standard di pagine», «di solito il PDF»): si leggono solo nel testo incollato.
+FORMAT_MEMORY = [
+    r"\b(?:limit\w+|formato|format\w*|numero\s+(?:massimo\s+)?di\s+pagine|font|carattere|margin\w+|dimension\w+)\s+"
+    r"(?:\w+\s+){0,2}?(?:standard|tipic\w+|abitual\w+|usual\w+|solit\w+|consuet\w+|di\s+norma|in\s+genere)\b",
+    r"\b(?:di\s+norma|in\s+genere|di\s+solito|solitamente|normalmente|generalmente|tipicamente)\b[^.;]{0,40}\b(?:pagin\w+|"
+    r"font|formato|pdf|mb|caratter\w+|limit\w+)",
+]
+# Cronoprogramma derivato e date ricavate a ritroso dalla skill («due settimane prima della scadenza», «calendario
+# proposto»): i termini si riportano come scritti o dichiarati.
+BACKWARD_SCHEDULE = [
+    r"\b(?:\d+|un[oa]?|due|tre|quattro|cinque|sei|sette|otto|dieci|qualche|alcun[ie]|poch[ie])\s+(?:or[ae]|giorn\w+|"
+    r"settiman\w+|mes[ei])\s+(?:prima|in\s+anticipo)\b",
+    r"\b(?:cronoprogramma|calendario|tabella\s+di\s+marcia|piano\s+di\s+lavoro\s+interno)\s+(?:\w+\s+)?(?:propost\w+|"
+    r"suggerit\w+|ricavat\w+|calcolat\w+|consigliat\w+)",
+]
+# Previsioni sull'esito della valutazione («la proposta passerà», «esito positivo atteso», «sopra la soglia»).
+OUTCOME_FORECAST = [
+    r"\b(?:proposta|candidatura|domanda|progetto)\s+(?:\w+\s+){0,2}?(?:passerà|supererà|vincerà|"
+    r"(?:sarà|verrà)\s+(?:selezionat|ammess|finanziat|respint|esclus|scartat)\w*|ha\s+(?:buone|ottime|poche|scarse)\s+"
+    r"(?:possibilità|chance))",
+    r"\besito\s+(?:\w+\s+)?(?:positiv|negativ|favorevol|sfavorevol)\w*\s+(?:attes|previst|probabil|scontat|prevedibil)\w*",
+    r"\b(?:sopra|sotto|oltre)\s+(?:la\s+)?(?:soglia|linea\s+di\s+finanziamento)\b",
 ]
 
 

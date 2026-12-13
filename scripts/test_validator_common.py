@@ -181,6 +181,22 @@ class Functions(unittest.TestCase):
         self.assertIsNotNone(vc.check_person_titles("/x", "referente il prof. Rossi"))
         self.assertIsNone(vc.check_person_titles("/x", "ufficio ricerca dell'università partner"))
 
+    def test_proposal_cycle_formulas(self):
+        """Lotto S2: prontezza della proposta, formati a memoria, cronoprogramma a ritroso, previsioni sull'esito; descrizioni
+        neutre ammesse; la citazione della proposta incollata è testo citato."""
+        rules = vc.READINESS_CLAIM + vc.FORMAT_MEMORY + vc.BACKWARD_SCHEDULE + vc.OUTCOME_FORECAST
+        for text in ("la proposta è pronta per l'invio", "potete inviare la domanda", "il pacchetto risulta completo",
+                     "nessun problema per l'invio", "limite standard di pagine", "di solito il formato è PDF",
+                     "chiudere la parte B due settimane prima della scadenza", "cronoprogramma proposto dalla skill",
+                     "la proposta passerà la valutazione", "esito positivo atteso", "sopra la soglia"):
+            self.assertTrue(vc.check_forbidden({"descrizione": text}, extra_merit=rules), text)
+        for text in ("limite di pagine come scritto nel modello incollato", "file della parte B fornito dall'utente",
+                     "formato del file come scritto nella guida", "invio della proposta dichiarato dall'utente",
+                     "esito della valutazione come scritto nella lettera incollata", "sezione 1 del modello: Excellence"):
+            self.assertEqual(vc.check_forbidden({"descrizione": text}, extra_merit=rules), [], text)
+        self.assertEqual(vc.check_forbidden({"citazione_proposta": "il progetto porterà a una riduzione del 20%"},
+                                            extra_merit=rules + vc.CAUSAL_CLAIM), [])
+
     def test_merit_design_allows_project_savings(self):
         self.assertTrue(vc.check_forbidden({"descrizione": "volume d'acqua risparmiato nel distretto"}))
         self.assertEqual(vc.check_forbidden({"descrizione": "volume d'acqua risparmiato nel distretto"}, merit=vc.MERIT_DESIGN), [])
