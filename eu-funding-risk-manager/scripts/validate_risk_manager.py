@@ -77,7 +77,7 @@ def validate(doc, skills=None):
     open_items, targets, _ = vc.check_register(
         doc["rischi"], errs, label="rischio", keys=RISK_KEYS, by_id=by_id, docs=docs, required_text=("evento",),
         optional_text=("causa", "effetto", "wp", "misure") + SCALE_FIELDS, as_written=SCALE_FIELDS,
-        null_when_unresolved=("causa", "effetto", "wp", "misure") + SCALE_FIELDS, closed=("VERIFICATO", "DICHIARATO", "NON_APPLICABILE"))
+        null_when_unresolved=("causa", "effetto", "wp", "misure") + SCALE_FIELDS, null_when_not_applicable=SCALE_FIELDS, closed=("VERIFICATO", "DICHIARATO", "NON_APPLICABILE"))
     for i, r in enumerate(doc["rischi"], 1):
         if not isinstance(r, dict):
             continue

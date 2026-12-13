@@ -677,6 +677,12 @@ def unique_ids(items, label, errs):
 
 
 FONTE_ITEM_KEYS = {"id", "categoria", "descrizione", "testo_incollato", "riferimento_fonte"} | META
+# Documento annunciato dall'utente («la scriveremo», «potrebbe arrivare», «te lo incollo dopo»): resta PROPOSTA.
+FUTURE_DOC_RE = re.compile(
+    r"\b(?:scriver(?:emo|ò|anno|à)|la scriviamo|lo scriviamo|arriver(?:à|anno)|potrebbe(?:ro)? arrivare|"
+    r"incoller(?:ò|emo)|mander(?:ò|emo)|invier(?:ò|emo)|girer(?:ò|emo)|"
+    r"(?:incoll|mand|gir|pass|invi)(?:o|iamo)\s+(?:dopo|più avanti|domani|appena|la prossima))", re.I)
+
 FONTE_ITEM_STATUSES = {"PROPOSTA", "VERIFICATO", "DA_CONFERMARE", "NON_VERIFICABILE", "CONFLITTO_FONTI", "NON_APPLICABILE"}
 
 
@@ -713,6 +719,10 @@ def check_fonti_da_consultare(items, categories, errs):
             errs.append(f"{lab}: VERIFICATO richiede riferimento_fonte (dove, nel testo esaminato, si legge ciò che si riporta)")
         if st != "VERIFICATO" and f.get("riferimento_fonte") is not None:
             errs.append(f"{lab}: riferimento_fonte solo per una fonte VERIFICATO: non si cita a memoria")
+        if st == "NON_APPLICABILE" and isinstance(f.get("note"), str) and FUTURE_DOC_RE.search(f["note"]):
+            errs.append(f"{lab}: un testo che l'utente annuncia («la scriveremo», «potrebbe arrivare», «te lo incollo dopo») "
+                        "resta PROPOSTA, non NON_APPLICABILE: NON_APPLICABILE solo se l'utente dichiara che l'atto non esiste "
+                        "o non lo riguarda, o la fase in cui non può esistere")
         if st == "CONFLITTO_FONTI":
             errs.append(f"{lab}: una fonte da consultare è un testo solo e non è CONFLITTO_FONTI: i due testi in conflitto restano "
                         "ciascuno VERIFICATO con la sua data (anche della stessa categoria) e il conflitto si registra sulla voce")
@@ -1319,15 +1329,15 @@ COST_DECIDED = [
 UNRESOLVED = ("CONFLITTO_FONTI", "NON_APPLICABILE")
 
 
-def check_unresolved_item(it, lab, errs, value_fields=()):
+def check_unresolved_item(it, lab, errs, value_fields=(), na_fields=None):
     """Forma unica di una voce in CONFLITTO_FONTI e di una voce NON_APPLICABILE (prima prova cieca UE, Temi 3 e 4).
 
     CONFLITTO_FONTI: restano compilati i campi che identificano la voce (nome, descrizione, titolo, codice, tipo: quelli
     non elencati in `value_fields`); vanno a null SOLO i campi di valore che divergono (almeno uno di `value_fields`);
     `examined` true, `testo_letto` null, `source_ref` con entrambi i punti, `data_fonte` null (check_meta), le due fonti in
     `fonti`, ciascuna con la sua data. La skill non decide quale prevale.
-    NON_APPLICABILE (per dichiarazione dell'utente): i campi di valore null; i campi identificativi restano; la voce può
-    essere stata letta (`examined` true con testo e punto)."""
+    NON_APPLICABILE (per dichiarazione dell'utente): i campi di valore null (`na_fields`, se indicati, altrimenti
+    `value_fields`); i campi identificativi restano; la voce può essere stata letta (`examined` true con testo e punto)."""
     st = it.get("status")
     vals = [f for f in value_fields if f in it]
     if st == "CONFLITTO_FONTI":
@@ -1341,14 +1351,14 @@ def check_unresolved_item(it, lab, errs, value_fields=()):
             errs.append(f"{lab}: CONFLITTO_FONTI: va a null il campo di valore che diverge fra i due testi (fra "
                         f"{', '.join(vals)}); restano compilati solo i campi che identificano la voce e quelli concordi")
     elif st == "NON_APPLICABILE":
-        for f in vals:
+        for f in (vals if na_fields is None else [f for f in na_fields if f in it]):
             if it.get(f) is not None:
                 errs.append(f"{lab}: NON_APPLICABILE: {f} null (per dichiarazione dell'utente la voce non ha valore; restano "
                             "i campi che la identificano e, se letta nel testo incollato, examined true con testo e punto)")
 
 
 def check_register(items, errs, *, label, keys, by_id, docs, enums=None, required_text=("descrizione",),
-                   optional_text=(), as_written=(), null_when_unresolved=(), read_only_fields=(),
+                   optional_text=(), as_written=(), null_when_unresolved=(), null_when_not_applicable=None, read_only_fields=(),
                    allowed=None, read_only=False, closed=("VERIFICATO", "NON_APPLICABILE"), proposta=None, as_said=()):
     """Registro di voci LETTE in un testo incollato ed esaminato, con parole (`testo_letto`) e punto (`riferimento_fonte`),
     o DICHIARATE dall'utente (aperte, salvo `closed`); mai MANCANTE (la skill non apre voci attese).
@@ -1357,7 +1367,8 @@ def check_register(items, errs, *, label, keys, by_id, docs, enums=None, require
     `as_written`: campi riportati come scritti (in una voce letta i loro numeri compaiono nel testo letto);
     `null_when_unresolved`: campi di VALORE (check_unresolved_item): con CONFLITTO_FONTI va a null quello che diverge (ciò
     che ciascun testo riporta sta in fonti[].riportato), con NON_APPLICABILE tutti; i campi non elencati identificano la
-    voce e restano compilati (anche se in `required_text`); `read_only_fields`: campi valorizzati solo in una voce letta (examined true);
+    voce e restano compilati (anche se in `required_text`); `null_when_not_applicable`: se indicato, i soli campi che
+    vanno a null con NON_APPLICABILE (gli altri campi di `null_when_unresolved` descrivono la voce); `read_only_fields`: campi valorizzati solo in una voce letta (examined true);
     `read_only`: la voce si legge solo in un testo (mai dichiarata);
     `proposta`: campi di contenuto della voce; se indicato, la voce può essere una casella PROPOSTA della skill (struttura
     senza contenuto: quei campi null, vedi `check_proposta_slot`), che resta aperta;
@@ -1405,7 +1416,7 @@ def check_register(items, errs, *, label, keys, by_id, docs, enums=None, require
             check_as_said(it, field, lab, errs)
         if proposta is not None:
             check_proposta_slot(it, lab, errs, proposta)
-        check_unresolved_item(it, lab, errs, null_when_unresolved)
+        check_unresolved_item(it, lab, errs, null_when_unresolved, null_when_not_applicable)
         if st not in closed:
             open_items = True
         if isinstance(it.get("id"), str):

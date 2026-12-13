@@ -233,6 +233,24 @@ class Functions(unittest.TestCase):
         vc.check_fonti_da_consultare([f], {"linee_guida"}, e)
         self.assertTrue(any("non è CONFLITTO_FONTI" in m for m in e))
 
+    def test_phase_declared_and_announced_text(self):
+        """Tema 5 e 6: fase dichiarata o atto inesistente: NON_APPLICABILE con la citazione; testo annunciato: PROPOSTA."""
+        f = {"id": "f3", "categoria": "allegati_ga", "descrizione": "descrizione dell'azione allegata al Grant Agreement",
+             "testo_incollato": False, "riferimento_fonte": None, "status": "NON_APPLICABILE",
+             "note": "l'utente dichiara la fase nel messaggio del 2026-12-12: «proposta AQUAVALLE in preparazione, nessun Grant "
+                     "Agreement»", "examined": False, "source_ref": None, "data_fonte": None, "fonti": []}
+        e = []
+        vc.check_fonti_da_consultare([f], {"allegati_ga"}, e)
+        self.assertEqual(e, [])
+        for said in ("«La bozza della proposta non c'è ancora, ma la scriveremo»", "«non c'è ancora, ma potrebbe arrivare»",
+                     "«il topic te lo incollo dopo»"):
+            e = []
+            vc.check_fonti_da_consultare([dict(f, note="l'utente scrive " + said)], {"allegati_ga"}, e)
+            self.assertTrue(any("resta PROPOSTA, non NON_APPLICABILE" in m for m in e), (said, e))
+            e = []
+            vc.check_fonti_da_consultare([dict(f, status="PROPOSTA", note="annunciato: " + said)], {"allegati_ga"}, e)
+            self.assertEqual(e, [])
+
     def test_not_applicable_read_item_message(self):
         """Tema 4: voce NON_APPLICABILE letta: examined true con testo e punto, campi di valore null con un messaggio che
         parla della dichiarazione dell'utente (non di fonti[].riportato)."""

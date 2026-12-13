@@ -81,6 +81,15 @@ def validate(doc, skills=None):
             errs.append(f"politica {i}: si legge nella call, nel work programme o nel documento politico incollati (fonti_ids "
                         "con una fonte call_o_topic, work_programme o documento_politico esaminata): nessuna politica o target "
                         "UE a memoria, né presa dalla proposta")
+    seen_names = {}
+    for i, p in enumerate(doc["politiche"], 1):
+        if isinstance(p, dict) and isinstance(p.get("nome"), str) and p["nome"].strip():
+            key = " ".join(p["nome"].lower().split())
+            if key in seen_names:
+                errs.append(f"politica {i}: stesso nome della politica {seen_names[key]}: una politica, una voce (le altre "
+                            "fonti in fonti_ids e i punti in source_ref)")
+            else:
+                seen_names[key] = i
     open_l, t_l, links = vc.check_register(
         doc["collegamenti"], errs, label="collegamento", keys=LINK_KEYS, by_id=by_id, docs=docs, required_text=(),
         optional_text=LINK_CONTENT, as_written=("passaggio",), as_said=LINK_CONTENT, null_when_unresolved=LINK_CONTENT,

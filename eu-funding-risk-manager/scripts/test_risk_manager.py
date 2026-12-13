@@ -135,6 +135,15 @@ class RiskManager(Base):
                 r[k] = "come scritto nel testo"
         self.assertRejected(s, "va a null il campo di valore che diverge")
 
+    def test_not_applicable_risk_keeps_description(self):
+        s = base(); r = item(s, "rischi", "r1")
+        r.update(status="NON_APPLICABILE", note="l'utente dichiara nel messaggio del 2026-12-12: «il rischio 1 non vale più»",
+                 probabilita_dichiarata=None, impatto_dichiarato=None)
+        partial(s)
+        self.assertNotIn(True, ["NON_APPLICABILE:" in x for x in self.errs(s)])  # causa, effetto, wp, misure restano
+        r["impatto_dichiarato"] = "alto"
+        self.assertRejected(s, "NON_APPLICABILE: impatto_dichiarato null")
+
     def test_critical_risks_table_name_allowed(self):
         s = base(); s["fonti_da_consultare"][0]["descrizione"] = "tabella dei rischi critici della proposta"
         self.assertValid(s)

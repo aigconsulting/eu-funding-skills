@@ -36,6 +36,7 @@ Numeri: in una voce letta (`examined` true) i numeri di nome, descrizione, sezio
 - Solo lette nella call, nel work programme o nel documento politico incollati ed esaminati (`fonti_ids` con una fonte `call_o_topic`, `work_programme` o `documento_politico` esaminata): VERIFICATO, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, NON_APPLICABILE (per dichiarazione dell'utente). Mai DICHIARATO, mai a memoria, mai presa dalla sola proposta.
 - `nome` come scritto; `descrizione` neutra, senza giudizi; i numeri di entrambi compaiono nel testo letto.
 - Con la call, il work programme o il documento politico esaminati, almeno una politica.
+- Una politica, una voce: la stessa politica letta in più testi incollati (citata nel topic e contenuta nel documento politico) si registra una volta sola, dal documento politico se incollato, con le altre fonti in `fonti_ids` e i punti in `source_ref`; due voci con lo stesso `nome` non sono ammesse.
 
 ## `collegamenti[]`
 `id`, `politica_id`, `sezione`, `passaggio`, `testo_letto`, `riferimento_fonte`, `fonti_ids`, `documenti_ids`, più i campi di stato e fonte.
@@ -52,6 +53,7 @@ Numeri: in una voce letta (`examined` true) i numeri di nome, descrizione, sezio
 ## `fonti_da_consultare[]`
 Categorie: `call_o_topic`, `work_programme`, `documento_politico`, `proposta`, tutte elencate anche nella scheda bloccata. Campi: `id`, `categoria`, `descrizione` (senza contenuti a memoria), `testo_incollato`, `riferimento_fonte`, più i campi di stato e fonte. Stati: PROPOSTA, VERIFICATO, DA_CONFERMARE, NON_VERIFICABILE, NON_APPLICABILE (mai CONFLITTO_FONTI: il conflitto si registra sulla voce).
 - Testo non incollato (anche se scaricato dal portale, ricevuto o consultato): `testo_incollato` false, `examined` false, PROPOSTA (o NON_APPLICABILE con nota che cita il messaggio dell'utente), `riferimento_fonte` null.
+- Fase o atto dichiarati: se l'utente dichiara la fase (proposta in preparazione o in valutazione, bozza della proposta, call non ancora pubblicata) o che l'atto non esiste o non lo riguarda, la fonte che in quella fase non può esistere (Grant Agreement firmato, suoi allegati, amendment durante la proposta) o l'atto dichiarato inesistente è NON_APPLICABILE con nota che cita il messaggio; senza dichiarazione resta PROPOSTA. Un testo che in quella fase esiste già (modello, topic, guida) non è NON_APPLICABILE per la sola fase. Un documento annunciato («la scriveremo», «potrebbe arrivare», «te lo incollo dopo») resta PROPOSTA: la nota di una fonte NON_APPLICABILE non annuncia il testo.
 - Testo incollato: `testo_incollato` true, `examined` true, `source_ref`, `data_fonte`; VERIFICATO con `riferimento_fonte`; senza data DA_CONFERMARE con nota.
 
 ## Domande, rinvii, rifiuti
