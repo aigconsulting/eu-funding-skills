@@ -217,13 +217,18 @@
     },
     {
       "name": "eu-funding-hierarchy",
-      "version": "3e3a9e43cc9d",
+      "version": "604171cf1720",
       "files": [
         "SKILL.md",
+        "references/example-hierarchy.json",
+        "references/hierarchy-template.md",
         "references/official-sources.md",
-        "references/output-template.md",
         "references/taxonomy.md",
-        "scripts/check_skill.py"
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/test_hierarchy.py",
+        "scripts/validate_hierarchy.py",
+        "scripts/validator_common.py"
       ]
     },
     {
