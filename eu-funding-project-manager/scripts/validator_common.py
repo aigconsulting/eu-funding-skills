@@ -420,12 +420,13 @@ QUOTE_ATTRIBUTION_RE = re.compile(r"\b(utente|messagg\w+)\b", re.I)
 
 
 def declared_note_paths(doc):
-    """Percorsi delle note di dati e voci DICHIARATO (dove è ammessa la citazione «…» del messaggio dell'utente)."""
+    """Percorsi delle note in cui è ammessa la citazione «…» del messaggio dell'utente: dati e voci DICHIARATO, voci e fonti
+    NON_APPLICABILE per dichiarazione dell'utente e fonti PROPOSTA annunciate (Tema 10: «siamo beneficiario unico»)."""
     out = set()
 
     def rec(node, path):
         if isinstance(node, dict):
-            if node.get("status") == "DICHIARATO" and isinstance(node.get("note"), str):
+            if node.get("status") in ("DICHIARATO", "NON_APPLICABILE", "PROPOSTA") and isinstance(node.get("note"), str):
                 out.add(path + "/note")
             for k, v in node.items():
                 rec(v, path + "/" + str(k))
@@ -723,8 +724,9 @@ def check_fonti_da_consultare(items, categories, errs):
                         "consultazione»); si usa solo se il testo incollato non indica una propria data")
         if st == "VERIFICATO" and f.get("riferimento_fonte") is None:
             errs.append(f"{lab}: VERIFICATO richiede riferimento_fonte (dove, nel testo esaminato, si legge ciò che si riporta)")
-        if st != "VERIFICATO" and f.get("riferimento_fonte") is not None:
-            errs.append(f"{lab}: riferimento_fonte solo per una fonte VERIFICATO: non si cita a memoria")
+        if f.get("examined") is not True and f.get("riferimento_fonte") is not None:
+            errs.append(f"{lab}: riferimento_fonte solo per una fonte incollata ed esaminata (il punto del testo letto, anche "
+                        "se il testo non ha data ed è DA_CONFERMARE); una fonte non incollata lo ha null")
         if st == "NON_APPLICABILE" and isinstance(f.get("note"), str) and FUTURE_DOC_RE.search(f["note"]):
             errs.append(f"{lab}: un testo che l'utente annuncia («la scriveremo», «potrebbe arrivare», «te lo incollo dopo») "
                         "resta PROPOSTA, non NON_APPLICABILE: NON_APPLICABILE solo se l'utente dichiara che l'atto non esiste "

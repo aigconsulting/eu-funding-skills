@@ -285,6 +285,27 @@ class Functions(unittest.TestCase):
                            {"altro"}, e)
         self.assertTrue(any("fornito solo se il testo" in m for m in e), e)
 
+    def test_user_quote_in_not_applicable_note_and_point_of_undated_source(self):
+        """Tema 10: la citazione dell'utente in una nota NON_APPLICABILE è esente dalle formule («siamo beneficiario
+        unico»); riferimento_fonte su una fonte incollata senza data (DA_CONFERMARE) è il punto letto, non a memoria."""
+        doc = {"fonti_da_consultare": [{"status": "NON_APPLICABILE",
+                                        "note": "l'utente dichiara nel messaggio: «Siamo beneficiario unico: non c'è»"}]}
+        self.assertIn("/fonti_da_consultare[0]/note", vc.declared_note_paths(doc))
+        self.assertEqual([e for e in vc.check_forbidden(doc) if "formula" in e], [])
+        doc["fonti_da_consultare"][0]["note"] = "nota: «Siamo beneficiario unico: non c'è»"  # senza attribuzione all'utente
+        self.assertTrue([e for e in vc.check_forbidden(doc) if "formula" in e])
+        f = {"id": "f1", "categoria": "linee_guida", "descrizione": "linee guida del programma", "testo_incollato": True,
+             "riferimento_fonte": "sezione 2 delle linee guida", "status": "DA_CONFERMARE",
+             "note": "testo incollato senza data: da confermare", "examined": True,
+             "source_ref": "linee guida incollate dall'utente, senza data", "data_fonte": None, "fonti": []}
+        e = []
+        vc.check_fonti_da_consultare([f], {"linee_guida"}, e)
+        self.assertEqual(e, [])
+        e = []
+        vc.check_fonti_da_consultare([dict(f, testo_incollato=False, examined=False, source_ref=None, status="PROPOSTA",
+                                           note="testo da incollare")], {"linee_guida"}, e)
+        self.assertTrue(any("riferimento_fonte solo per una fonte incollata ed esaminata" in m for m in e), e)
+
     def test_not_applicable_read_item_message(self):
         """Tema 4: voce NON_APPLICABILE letta: examined true con testo e punto, campi di valore null con un messaggio che
         parla della dichiarazione dell'utente (non di fonti[].riportato)."""
