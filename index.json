@@ -83,9 +83,16 @@
     },
     {
       "name": "eu-funding-dissemination-planner",
-      "version": "939f96d87665",
+      "version": "c54af77040fb",
       "files": [
-        "SKILL.md"
+        "SKILL.md",
+        "references/dissemination-planner-template.md",
+        "references/example-dissemination-planner.json",
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/test_dissemination_planner.py",
+        "scripts/validate_dissemination_planner.py",
+        "scripts/validator_common.py"
       ]
     },
     {

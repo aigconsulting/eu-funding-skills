@@ -1,0 +1,170 @@
+{
+  "scheda_version": "1.0",
+  "request_summary": "Piano di comunicazione, disseminazione e sfruttamento della proposta AQUAVALLE: obblighi come letti nel modello di Grant Agreement incollato e azioni come lette nella bozza di proposta o dichiarate dall'utente; dati inventati.",
+  "outcome": "COMPLETO",
+  "outcome_reason": null,
+  "progetto": {
+    "value": "proposta AQUAVALLE sul topic indicato dall'utente (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2026-12-10",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "organizzazione": {
+    "value": "Consorzio irriguo Valle Serena, coordinatore della proposta (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2026-12-10",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "obblighi": [
+    {
+      "id": "v1",
+      "tema": "visibilita_finanziamento_ue",
+      "descrizione": "emblema dell'Unione e dichiarazione di finanziamento nelle attività di comunicazione",
+      "testo_letto": "Communication activities must display the EU emblem and the funding statement.",
+      "riferimento_fonte": "articolo 17 del modello di Grant Agreement (esempio)",
+      "fonti_ids": [
+        "f2"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel modello di Grant Agreement incollato, come scritto",
+      "examined": true,
+      "source_ref": "modello di Grant Agreement del programma incollato dall'utente, versione del 2025-04-01 (esempio), articolo 17",
+      "data_fonte": "2025-04-01",
+      "fonti": []
+    },
+    {
+      "id": "v2",
+      "tema": "open_access",
+      "descrizione": "accesso aperto alle pubblicazioni scientifiche sottoposte a revisione paritaria",
+      "testo_letto": "Beneficiaries must ensure open access to peer-reviewed scientific publications relating to their results.",
+      "riferimento_fonte": "articolo 17, Annex 5 del modello di Grant Agreement (esempio)",
+      "fonti_ids": [
+        "f2"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel modello di Grant Agreement incollato, come scritto",
+      "examined": true,
+      "source_ref": "modello di Grant Agreement del programma incollato dall'utente, versione del 2025-04-01 (esempio), articolo 17, Annex 5",
+      "data_fonte": "2025-04-01",
+      "fonti": []
+    }
+  ],
+  "azioni": [
+    {
+      "id": "a1",
+      "tipo": "comunicazione",
+      "descrizione": "pagina web del progetto con le notizie sui lavori",
+      "pubblico": "cittadini del comprensorio",
+      "canale": "sito del consorzio",
+      "periodo": "M1-M36",
+      "responsabile": "Consorzio irriguo Valle Serena",
+      "indicatore_dichiarato": null,
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "documenti_ids": [],
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-10: «apriamo una pagina sul sito del consorzio da M1 a M36 con le notizie sui lavori, per i cittadini del comprensorio»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "a2",
+      "tipo": "disseminazione",
+      "descrizione": "articolo scientifico sul metodo di monitoraggio delle perdite",
+      "pubblico": "comunità scientifica dell'ingegneria idraulica",
+      "canale": "rivista ad accesso aperto",
+      "periodo": "M30",
+      "responsabile": "Università di Valmora",
+      "indicatore_dichiarato": null,
+      "testo_letto": "Open access journal article on the leak monitoring method (M30), led by Università di Valmora, for the hydraulic engineering community.",
+      "riferimento_fonte": "sezione 2.2, tabella delle misure di disseminazione (esempio)",
+      "fonti_ids": [
+        "f3"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nella bozza di proposta incollata, come scritto",
+      "examined": true,
+      "source_ref": "bozza della parte B della proposta incollata dall'utente, versione del 2026-11-30 (esempio), sezione 2.2",
+      "data_fonte": "2026-11-30",
+      "fonti": []
+    },
+    {
+      "id": "a3",
+      "tipo": "sfruttamento",
+      "descrizione": "linee guida sul rivestimento dei canali per altri consorzi",
+      "pubblico": "consorzi irrigui della regione",
+      "canale": "seminario regionale",
+      "periodo": "M34",
+      "responsabile": "Consorzio irriguo Valle Serena",
+      "indicatore_dichiarato": "almeno 5 consorzi presenti al seminario",
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "documenti_ids": [],
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-10: «a M34 facciamo un seminario regionale con le linee guida sul rivestimento per gli altri consorzi, vogliamo almeno 5 consorzi presenti»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    }
+  ],
+  "documenti": [],
+  "fonti_da_consultare": [
+    {
+      "id": "f1",
+      "categoria": "call_o_topic",
+      "descrizione": "testo del topic del work programme, con le condizioni su disseminazione e sfruttamento",
+      "testo_incollato": true,
+      "riferimento_fonte": "sezione sulle condizioni del topic (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "testo del topic incollato dall'utente, work programme pubblicato il 2026-05-20 (esempio)",
+      "data_fonte": "2026-05-20",
+      "fonti": []
+    },
+    {
+      "id": "f2",
+      "categoria": "grant_agreement",
+      "descrizione": "modello di Grant Agreement del programma, con gli obblighi di visibilità e accesso aperto",
+      "testo_incollato": true,
+      "riferimento_fonte": "articolo 17 del modello di Grant Agreement (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "modello di Grant Agreement del programma incollato dall'utente, versione del 2025-04-01 (esempio)",
+      "data_fonte": "2025-04-01",
+      "fonti": []
+    },
+    {
+      "id": "f3",
+      "categoria": "proposta",
+      "descrizione": "bozza della parte B della proposta, sezione su comunicazione e disseminazione",
+      "testo_incollato": true,
+      "riferimento_fonte": "sezione 2.2 della bozza di proposta (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "bozza della parte B della proposta incollata dall'utente, versione del 2026-11-30 (esempio)",
+      "data_fonte": "2026-11-30",
+      "fonti": []
+    }
+  ],
+  "questions": [],
+  "rinvii": [],
+  "not_covered": [],
+  "refused": []
+}
