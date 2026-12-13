@@ -251,6 +251,27 @@ class Functions(unittest.TestCase):
             vc.check_fonti_da_consultare([dict(f, status="PROPOSTA", note="annunciato: " + said)], {"allegati_ga"}, e)
             self.assertEqual(e, [])
 
+    def test_proposta_slots_deterministic(self):
+        """Tema 6: casella PROPOSTA solo per un tipo obbligatorio senza voci, una per tipo; registro senza tipi obbligatori:
+        nessuna casella; `only_if_empty`: tutte o nessuna, solo con il registro vuoto."""
+        def it(t, st="DICHIARATO"):
+            return {"tipo": t, "status": st}
+        def run(items, **kw):
+            e = []
+            vc.check_proposta_slots(items, e, label="voce", field="tipo", **kw)
+            return e
+        M = ("a", "b", "c")
+        self.assertEqual(run([it("a"), it("b", "NON_APPLICABILE"), it("c", "PROPOSTA")], mandatory=M), [])
+        self.assertTrue(any("tipo coperto" in m for m in run([it("a"), it("a", "PROPOSTA")], mandatory=M)))
+        self.assertTrue(any("una sola casella" in m for m in run([it("c", "PROPOSTA"), it("c", "PROPOSTA")], mandatory=M)))
+        self.assertTrue(any("solo per un tipo obbligatorio" in m for m in run([it("z", "PROPOSTA")], mandatory=M)))
+        self.assertTrue(any("non apre caselle" in m for m in run([it("a", "PROPOSTA")])))
+        self.assertEqual(run([it(x, "PROPOSTA") for x in M], mandatory=M, only_if_empty=True), [])
+        self.assertTrue(any("mancano: c" in m for m in run([it("a", "PROPOSTA"), it("b", "PROPOSTA")], mandatory=M,
+                                                             only_if_empty=True)))
+        self.assertTrue(any("solo se il registro non ha voci" in m for m in run([it("a"), it("b", "PROPOSTA")], mandatory=M,
+                                                                                 only_if_empty=True)))
+
     def test_not_applicable_read_item_message(self):
         """Tema 4: voce NON_APPLICABILE letta: examined true con testo e punto, campi di valore null con un messaggio che
         parla della dichiarazione dell'utente (non di fonti[].riportato)."""

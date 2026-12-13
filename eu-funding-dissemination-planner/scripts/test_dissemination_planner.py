@@ -63,12 +63,18 @@ class DisseminationPlanner(Base):
     def test_example_passes(self):
         self.assertValid(base())
 
-    def test_proposta_slot_keeps_partial(self):
-        s = base(); s["azioni"].append(slot())
-        self.assertRejected(s, "COMPLETO incompatibile")
-        self.assertValid(partial(s, "casella PROPOSTA da compilare"))
+    def test_proposta_slot_only_for_uncovered_type(self):
+        """Tema 6: casella PROPOSTA solo per un tipo senza voci, una per tipo, mai per un tipo coperto."""
+        s = partial(base(), "casella PROPOSTA da compilare"); s["azioni"].append(slot())
+        self.assertRejected(s, "nessuna casella PROPOSTA per un tipo coperto")
+        s = partial(base(), "casella PROPOSTA da compilare")
+        s["azioni"] = [a for a in s["azioni"] if a["tipo"] != "sfruttamento"] + [slot()]
+        self.assertValid(s)
         s["azioni"][-1]["canale"] = "newsletter"
         self.assertRejected(s, "casella vuota")
+        s["azioni"][-1]["canale"] = None
+        s["azioni"].append(dict(slot(), id="a98"))
+        self.assertRejected(s, "una sola casella PROPOSTA per il tipo 'sfruttamento'")
 
     def test_one_action_per_type(self):
         s = partial(base()); s["azioni"] = [a for a in s["azioni"] if a["tipo"] != "sfruttamento"]

@@ -64,10 +64,10 @@ class NeedsAssessment(Base):
     def test_example_passes(self):
         self.assertValid(base())
 
-    def test_proposta_slot_keeps_partial(self):
-        s = base(); s[REG].append(slot())
-        self.assertRejected(s, "COMPLETO incompatibile")
-        self.assertValid(partial(s, "casella PROPOSTA da compilare"))
+    def test_no_proposta_slots(self):
+        """Tema 6: nessun tipo obbligatorio nel registro dei bisogni: la skill non apre caselle PROPOSTA."""
+        s = partial(base(), "casella PROPOSTA da compilare"); s[REG].append(slot())
+        self.assertRejected(s, "non apre caselle PROPOSTA")
         s[REG][-1]["descrizione"] = "condotte vetuste"
         self.assertRejected(s, "casella vuota")
 

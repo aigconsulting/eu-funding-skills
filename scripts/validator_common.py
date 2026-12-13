@@ -1493,6 +1493,46 @@ def check_proposta_slot(it, lab, errs, fields):
         errs.append(f"{lab}: PROPOSTA è una casella della skill: examined false, nessuna fonte o documento collegato")
 
 
+def check_proposta_slots(items, errs, *, label, field, mandatory=(), only_if_empty=False):
+    """Regola deterministica delle caselle PROPOSTA facoltative (prima prova cieca UE, Tema 6): una casella PROPOSTA si
+    apre solo per un tipo obbligatorio (`mandatory`, valori di `field`) che non ha alcuna voce (dichiarata, letta o
+    NON_APPLICABILE), una sola per tipo, mai altrove. Con `mandatory` vuoto il registro non ha caselle PROPOSTA.
+    `only_if_empty`: le caselle si aprono solo se il registro non ha alcuna voce dichiarata o letta, e allora una per
+    ciascun tipo di `mandatory` (tutte o nessuna)."""
+    rows = [it for it in items if isinstance(it, dict)]
+    slots = [(i, it) for i, it in enumerate(items, 1) if isinstance(it, dict) and it.get("status") == "PROPOSTA"]
+    if not slots:
+        return
+    if not mandatory:
+        for i, _ in slots:
+            errs.append(f"{label} {i}: questo registro non ha tipi obbligatori: la skill non apre caselle PROPOSTA (le voci "
+                        "le dichiara l'utente o si leggono in un testo incollato; un registro vuoto si chiede con una domanda)")
+        return
+    covered = {it.get(field) for it in rows if it.get("status") != "PROPOSTA"}
+    if only_if_empty and covered:
+        for i, _ in slots:
+            errs.append(f"{label} {i}: le caselle PROPOSTA si aprono solo se il registro non ha voci dichiarate o lette "
+                        "(qui ce ne sono): nessuna casella per gli altri tipi")
+        return
+    seen = set()
+    for i, it in slots:
+        v = it.get(field)
+        if v not in mandatory:
+            errs.append(f"{label} {i}: casella PROPOSTA solo per un tipo obbligatorio ({', '.join(mandatory)}), non per "
+                        f"{field} '{v}'")
+        elif v in covered:
+            errs.append(f"{label} {i}: il tipo '{v}' ha già una voce (dichiarata, letta o NON_APPLICABILE): nessuna "
+                        "casella PROPOSTA per un tipo coperto")
+        elif v in seen:
+            errs.append(f"{label} {i}: una sola casella PROPOSTA per il tipo '{v}'")
+        seen.add(v)
+    if only_if_empty:
+        missing = [m for m in mandatory if m not in seen]
+        if missing:
+            errs.append(f"{label}: con il registro senza voci le caselle PROPOSTA sono una per tipo (mancano: "
+                        f"{', '.join(missing)})")
+
+
 def check_links(items, index, label, errs, field="collegata_a"):
     """Collegamenti fra voci dello stesso registro (`index`: {id: voce}): id esistenti, non ripetuti, mai la voce stessa."""
     for i, it in enumerate(items, 1):

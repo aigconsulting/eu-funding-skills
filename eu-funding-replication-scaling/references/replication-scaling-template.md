@@ -36,6 +36,7 @@ Numeri: in una voce letta (`examined` true) i numeri della descrizione compaiono
 - `descrizione` come detta o scritta (obbligatoria salvo PROPOSTA).
 - Nella scheda operativa almeno una condizione (anche come casella PROPOSTA).
 - PROPOSTA: casella vuota della skill con solo `tipo`, `descrizione` null, nota che dice che è da compilare, nessun testo letto, fonte o documento. Non chiude la scheda.
+- Regola deterministica delle caselle: si aprono solo se il registro non ha alcuna condizione dichiarata o letta, e allora una per ciascun tipo tranne `altro` (tutte o nessuna); con una condizione dichiarata o letta, nessuna casella.
 - Stati: VERIFICATO, DICHIARATO, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, NON_APPLICABILE, PROPOSTA. Mai MANCANTE.
 
 ## `contesti_target[]`

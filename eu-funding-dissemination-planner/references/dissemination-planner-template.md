@@ -45,6 +45,7 @@ Numeri: in una voce letta (`examined` true) i numeri dei contenuti compaiono nel
 - Stati: VERIFICATO, DICHIARATO (chiude la voce), DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI (null solo i campi che divergono; la descrizione resta), NON_APPLICABILE (per dichiarazione dell'utente; anche un'azione letta, con `examined` true, testo e punto), PROPOSTA (casella vuota). Mai MANCANTE.
 
 ## Caselle PROPOSTA
+Regola deterministica: una casella PROPOSTA solo per un tipo che non ha alcuna azione (dichiarata, letta o NON_APPLICABILE), una sola per tipo, mai per un tipo già coperto né altrove; il validatore la rifiuta negli altri casi.
 La skill può proporre la forma, non i contenuti. Una casella PROPOSTA ha `tipo` come proposti dalla skill e **tutti i contenuti `null`** (`descrizione`, `pubblico`, `canale`, `periodo`, `responsabile`, `indicatore_dichiarato`); nota che dice che è una casella proposta da compilare o confermare dall'utente; `examined` false, `testo_letto`, `riferimento_fonte` null, nessuna fonte o documento collegato. Non chiude la scheda, non si eleva per silenzio dell'utente, non compare in una scheda bloccata e non è oggetto di una domanda (la sintesi leggibile la elenca fra le caselle da compilare).
 
 ## `documenti[]`

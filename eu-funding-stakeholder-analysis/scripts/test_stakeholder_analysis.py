@@ -64,10 +64,10 @@ class StakeholderAnalysis(Base):
     def test_example_passes(self):
         self.assertValid(base())
 
-    def test_proposta_slot_keeps_partial(self):
-        s = base(); s[REG].append(slot())
-        self.assertRejected(s, "COMPLETO incompatibile")
-        self.assertValid(partial(s, "casella PROPOSTA da compilare"))
+    def test_no_proposta_slots(self):
+        """Tema 6: nessuna categoria obbligatoria nel registro dei portatori: la skill non apre caselle PROPOSTA."""
+        s = partial(base(), "casella PROPOSTA da compilare"); s[REG].append(slot())
+        self.assertRejected(s, "non apre caselle PROPOSTA")
         s[REG][-1]["soggetto"] = "camera di commercio locale"
         self.assertRejected(s, "casella vuota")
 

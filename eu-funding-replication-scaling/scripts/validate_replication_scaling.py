@@ -23,6 +23,9 @@ ESSENZIALI = ("progetto", "organizzazione")  # in ordine di priorità delle doma
 TIPI = {"requisito_tecnico", "requisito_normativo", "capacita_organizzativa", "risorse", "adattamento_necessario",
         "dipendenza", "altro"}
 MODALITA = {"replicazione", "trasferimento", "aumento_di_scala", None}
+# Caselle PROPOSTA (Tema 6): solo con il registro senza voci, una per ciascun tipo tranne `altro`.
+SLOT_TIPI = ("requisito_tecnico", "requisito_normativo", "capacita_organizzativa", "risorse", "adattamento_necessario",
+             "dipendenza")
 DOC_CATEGORIE = {"rapporto_pilota", "studio_o_evidenza", "accordo_o_lettera_di_interesse", "documento_interno", "altro"}
 FONTI = {"call_o_topic", "proposta"}
 LISTS = ("condizioni", "contesti_target", "documenti", "fonti_da_consultare", "questions", "rinvii", "not_covered",
@@ -75,6 +78,7 @@ def validate(doc, skills=None):
     open_c, targets, condizioni = vc.check_register(
         doc["condizioni"], errs, label="condizione", keys=COND_KEYS, by_id=by_id, docs=docs, enums={"tipo": TIPI},
         as_written=("descrizione",), as_said=("descrizione",), closed=CLOSED, proposta=("descrizione",))
+    vc.check_proposta_slots(doc["condizioni"], errs, label="condizione", field="tipo", mandatory=SLOT_TIPI, only_if_empty=True)
     # Contesti target: solo dichiarati dall'utente o letti (mai proposti dalla skill).
     open_t, t_t, contesti = vc.check_register(
         doc["contesti_target"], errs, label="contesto target", keys=CTX_KEYS, by_id=by_id, docs=docs,
