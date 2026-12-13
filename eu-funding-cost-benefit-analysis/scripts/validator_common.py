@@ -1414,9 +1414,10 @@ def check_register(items, errs, *, label, keys, by_id, docs, enums=None, require
             if it.get("status") in UNRESOLVED and field in null_when_unresolved:
                 continue  # campo di valore: null se diverge (CONFLITTO_FONTI) o se la voce non si applica
             if is_placeholder(it.get(field)) and it.get("status") in UNRESOLVED:
+                why = ("sintesi neutra, senza il valore che diverge, che sta in fonti[].riportato"
+                       if it.get("status") == "CONFLITTO_FONTI" else "sintesi neutra della voce che non si applica")
                 errs.append(f"{lab}: {field} reale richiesto: in una voce {it.get('status')} restano compilati i campi che "
-                            "identificano la voce (sintesi neutra, senza il valore che diverge, che sta in fonti[].riportato); "
-                            "vanno a null solo i campi di valore")
+                            f"identificano la voce ({why}); vanno a null solo i campi di valore")
             elif is_placeholder(it.get(field)):
                 errs.append(f"{lab}: {field} reale richiesto (sintesi neutra, senza giudizi né valori calcolati)")
         for field in tuple(optional_text) + ("testo_letto", "riferimento_fonte"):
