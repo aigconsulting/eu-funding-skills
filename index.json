@@ -62,9 +62,16 @@
     },
     {
       "name": "eu-funding-cost-benefit-analysis",
-      "version": "e843f9ee708d",
+      "version": "c7282c513987",
       "files": [
-        "SKILL.md"
+        "SKILL.md",
+        "references/cost-benefit-analysis-template.md",
+        "references/example-cost-benefit-analysis.json",
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/test_cost_benefit_analysis.py",
+        "scripts/validate_cost_benefit_analysis.py",
+        "scripts/validator_common.py"
       ]
     },
     {

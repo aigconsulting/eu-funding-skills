@@ -1,0 +1,238 @@
+{
+  "scheda_version": "1.0",
+  "request_summary": "Registro dei parametri e delle voci di costo e di beneficio della ciclovia CICLOVIA-VALLE come letti nelle linee guida, nell'avviso e nello studio di fattibilità incollati o dichiarati dall'utente, con aritmetica sui soli valori indicati; dati inventati.",
+  "outcome": "COMPLETO",
+  "outcome_reason": null,
+  "progetto": {
+    "value": "progetto CICLOVIA-VALLE, ciclovia di fondovalle candidata al programma regionale FESR (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2026-12-12",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "organizzazione": {
+    "value": "Comune di Valle Esempio, proponente (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2026-12-12",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "parametri": [
+    {
+      "id": "p1",
+      "parametro": "orizzonte_temporale",
+      "valore": "30 anni",
+      "testo_letto": "L'orizzonte di riferimento per le infrastrutture di trasporto è di 30 anni. Si applica un tasso di sconto sociale del 3% in termini reali. L'analisi economica utilizza prezzi contabili.",
+      "riferimento_fonte": "paragrafo 2.3 delle linee guida (esempio)",
+      "fonti_ids": [
+        "f2"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "linee guida regionali per l'analisi costi-benefici incollate dall'utente, versione del 2025-03-01 (esempio), paragrafo 2.3 delle linee guida (esempio)",
+      "data_fonte": "2025-03-01",
+      "fonti": []
+    },
+    {
+      "id": "p2",
+      "parametro": "tasso_di_sconto",
+      "valore": "3% in termini reali",
+      "testo_letto": "L'orizzonte di riferimento per le infrastrutture di trasporto è di 30 anni. Si applica un tasso di sconto sociale del 3% in termini reali. L'analisi economica utilizza prezzi contabili.",
+      "riferimento_fonte": "paragrafo 2.3 delle linee guida (esempio)",
+      "fonti_ids": [
+        "f2"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "linee guida regionali per l'analisi costi-benefici incollate dall'utente, versione del 2025-03-01 (esempio), paragrafo 2.3 delle linee guida (esempio)",
+      "data_fonte": "2025-03-01",
+      "fonti": []
+    },
+    {
+      "id": "p3",
+      "parametro": "metodo",
+      "valore": "analisi economica con prezzi contabili, come scritto",
+      "testo_letto": "L'orizzonte di riferimento per le infrastrutture di trasporto è di 30 anni. Si applica un tasso di sconto sociale del 3% in termini reali. L'analisi economica utilizza prezzi contabili.",
+      "riferimento_fonte": "paragrafo 2.3 delle linee guida (esempio)",
+      "fonti_ids": [
+        "f2"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "linee guida regionali per l'analisi costi-benefici incollate dall'utente, versione del 2025-03-01 (esempio), paragrafo 2.3 delle linee guida (esempio)",
+      "data_fonte": "2025-03-01",
+      "fonti": []
+    },
+    {
+      "id": "p4",
+      "parametro": "prospettiva",
+      "valore": "costi e benefici per la collettività della valle",
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "documenti_ids": [],
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-12: «guardiamo costi e benefici per la collettività della valle»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    }
+  ],
+  "voci": [
+    {
+      "id": "v1",
+      "tipo": "costo",
+      "categoria": "investimento",
+      "descrizione": "realizzazione della ciclovia e delle passerelle",
+      "periodo": "anni 1 e 2",
+      "importo": "EUR 4.200.000",
+      "numero": 4200000,
+      "unita": "euro",
+      "testo_letto": "Costo di investimento: EUR 4.200.000, da sostenere negli anni 1 e 2.",
+      "riferimento_fonte": "tabella 5 dello studio di fattibilità (esempio)",
+      "fonti_ids": [],
+      "documenti_ids": [
+        "d1"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "studio di fattibilità della ciclovia fornito dall'utente, datato 2026-07-10 (esempio), tabella 5 dello studio di fattibilità (esempio)",
+      "data_fonte": "2026-07-10",
+      "fonti": []
+    },
+    {
+      "id": "v2",
+      "tipo": "costo",
+      "categoria": "esercizio_e_manutenzione",
+      "descrizione": "manutenzione ordinaria della ciclovia",
+      "periodo": "dagli anni 3 a 30",
+      "importo": "EUR 60.000 all'anno",
+      "numero": 60000,
+      "unita": "euro",
+      "testo_letto": "Manutenzione ordinaria: EUR 60.000 all'anno dagli anni 3 a 30.",
+      "riferimento_fonte": "tabella 6 dello studio di fattibilità (esempio)",
+      "fonti_ids": [],
+      "documenti_ids": [
+        "d1"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "studio di fattibilità della ciclovia fornito dall'utente, datato 2026-07-10 (esempio), tabella 6 dello studio di fattibilità (esempio)",
+      "data_fonte": "2026-07-10",
+      "fonti": []
+    },
+    {
+      "id": "v3",
+      "tipo": "beneficio",
+      "categoria": "beneficio_monetizzato",
+      "descrizione": "minor tempo di spostamento degli utenti pendolari",
+      "periodo": "dagli anni 3 a 30",
+      "importo": "EUR 310.000 all'anno",
+      "numero": 310000,
+      "unita": "euro",
+      "testo_letto": "Beneficio per minor tempo di spostamento: EUR 310.000 all'anno dagli anni 3 a 30.",
+      "riferimento_fonte": "tabella 8 dello studio di fattibilità (esempio)",
+      "fonti_ids": [],
+      "documenti_ids": [
+        "d1"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "studio di fattibilità della ciclovia fornito dall'utente, datato 2026-07-10 (esempio), tabella 8 dello studio di fattibilità (esempio)",
+      "data_fonte": "2026-07-10",
+      "fonti": []
+    },
+    {
+      "id": "v4",
+      "tipo": "beneficio",
+      "categoria": "beneficio_non_monetizzato",
+      "descrizione": "maggiore sicurezza per chi va a scuola in bicicletta",
+      "periodo": null,
+      "importo": null,
+      "numero": null,
+      "unita": null,
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "documenti_ids": [],
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2026-12-12: «per noi conta anche la maggiore sicurezza per chi va a scuola in bicicletta»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    }
+  ],
+  "aritmetica": [
+    {
+      "id": "x1",
+      "operazione": "differenza",
+      "operandi": [
+        "v3",
+        "v2"
+      ],
+      "risultato": 250000,
+      "descrizione": "aritmetica sui valori letti: differenza fra l'importo annuo del beneficio v3 e l'importo annuo di manutenzione v2, come scritti; non è un esito della valutazione"
+    }
+  ],
+  "documenti": [
+    {
+      "id": "d1",
+      "categoria": "studio_di_fattibilita",
+      "descrizione": "studio di fattibilità della ciclovia con le tabelle di costi e benefici",
+      "fornito": true,
+      "status": "VERIFICATO",
+      "note": "documento fornito dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "studio di fattibilità della ciclovia fornito dall'utente, datato 2026-07-10 (esempio)",
+      "data_fonte": "2026-07-10",
+      "fonti": []
+    }
+  ],
+  "fonti_da_consultare": [
+    {
+      "id": "f1",
+      "categoria": "call_o_avviso",
+      "descrizione": "avviso del programma regionale con i requisiti dell'analisi costi-benefici",
+      "testo_incollato": true,
+      "riferimento_fonte": "articolo 7 dell'avviso (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "avviso del programma regionale FESR incollato dall'utente, pubblicato il 2026-09-15 (esempio)",
+      "data_fonte": "2026-09-15",
+      "fonti": []
+    },
+    {
+      "id": "f2",
+      "categoria": "linee_guida_acb",
+      "descrizione": "linee guida regionali per l'analisi costi-benefici",
+      "testo_incollato": true,
+      "riferimento_fonte": "paragrafo 2.3 delle linee guida (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "linee guida regionali per l'analisi costi-benefici incollate dall'utente, versione del 2025-03-01 (esempio)",
+      "data_fonte": "2025-03-01",
+      "fonti": []
+    }
+  ],
+  "questions": [],
+  "rinvii": [],
+  "not_covered": [],
+  "refused": []
+}
