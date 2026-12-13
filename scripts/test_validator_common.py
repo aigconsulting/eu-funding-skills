@@ -163,6 +163,24 @@ class Functions(unittest.TestCase):
         for text in ("riduzione dei consumi idrici nelle aziende del pilota", "criterio di eccellenza del modulo di valutazione"):
             self.assertEqual(vc.check_forbidden({"descrizione": text}, extra_merit=vc.QUALITY_JUDGEMENT + vc.CAUSAL_CLAIM), [], text)
 
+    def test_orientation_and_budget_formulas(self):
+        """Lotto S1: soglie di consorzio, importi di bilancio, scelte fra programmi o call, stato della call dedotto e
+        risultato dell'aritmetica presentato come contributo; descrizioni neutre ammesse; nomi di persone con titolo."""
+        rules = vc.THRESHOLD_MEMORY + vc.BUDGET_MEMORY + vc.CHOICE_CLAIM + vc.CALL_STATUS_CLAIM + vc.GRANT_CLAIM
+        for text in ("servono almeno tre partner di tre paesi", "la regola tipica del consorzio", "dotazione di 95 miliardi",
+                     "programma coerente con il vostro progetto", "da approfondire per primo", "shortlist dei programmi",
+                     "la call è ancora aperta", "il topic risulta chiuso", "contributo stimato del progetto",
+                     "quota a vostro carico", "riceverete il saldo"):
+            self.assertTrue(vc.check_forbidden({"descrizione": text}, extra_merit=rules), text)
+        for text in ("requisito sul numero di partecipanti, come scritto nel topic", "budget del topic come scritto",
+                     "stato del topic come scritto nella pagina incollata", "scadenza come scritta nella rettifica",
+                     "tasso di finanziamento letto nel topic", "aritmetica sui valori indicati: somma dei costi dichiarati",
+                     "programma nominato dall'utente", "partner indicato come coordinatore dall'utente"):
+            self.assertEqual(vc.check_forbidden({"descrizione": text}, extra_merit=rules), [], text)
+        self.assertEqual(vc.check_forbidden({"testo_letto": "at least three independent legal entities"}, extra_merit=rules), [])
+        self.assertIsNotNone(vc.check_person_titles("/x", "referente il prof. Rossi"))
+        self.assertIsNone(vc.check_person_titles("/x", "ufficio ricerca dell'università partner"))
+
     def test_merit_design_allows_project_savings(self):
         self.assertTrue(vc.check_forbidden({"descrizione": "volume d'acqua risparmiato nel distretto"}))
         self.assertEqual(vc.check_forbidden({"descrizione": "volume d'acqua risparmiato nel distretto"}, merit=vc.MERIT_DESIGN), [])

@@ -1,90 +1,71 @@
 ---
 name: eu-funding-eligibility-checker
-description: Verifica preliminarmente, su fonti ufficiali del topic o avviso UE, requisiti di ammissibilità del richiedente, partenariato, progetto e candidatura; distingue partecipazione, diritto a ricevere contributi, ammissibilità formale, capacità, esclusioni e criteri di valutazione. Fornisce matrice requisito-evidenza, condizioni residue e blocchi documentati senza dichiarare approvazioni o candidare automaticamente.
+description: Preparare la matrice requisito | prova | documento | stato per una call, un topic o un avviso UE; requisiti SOLO letti nei testi della call incollati e datati (pagina del topic, call document o work programme, allegati generali, rettifiche e FAQ) con la condizione come scritta; prove come dichiarate dall'utente, lette nei documenti forniti o da fornire; nessuna conclusione di ammissibilità o di finanziabilità, nessun requisito dato per soddisfatto, nessuna soglia a memoria.
 ---
 
-# EU Funding Eligibility Checker — Skill 04
+# Requisiti della call e prove: matrice requisito | prova | documento | stato
 
-## Scopo
+## Obiettivo
+Mettere in fila, per una call, un topic o un avviso e per l'organizzazione dell'utente nel ruolo che dichiara, **i requisiti** che si leggono nei testi della call incollati (pagina del topic o dell'avviso, call document o work programme, allegati generali o regole del programma, rettifiche e FAQ), con la condizione **come scritta**, e per ciascun requisito **le prove**: dichiarate dall'utente, lette nei documenti che fornisce (statuto, visura, dichiarazioni) o da fornire. La skill produce una scheda di lavoro in JSON, validata con `scripts/validate_eligibility_checker.py`.
 
-Analizzare se **un soggetto, il suo partenariato e un progetto descritto** soddisfino, **in via preliminare e alla data della verifica**, i requisiti *documentati* di una specifica opportunità di finanziamento dell'Unione europea. Ogni conclusione è legata alla fonte, al ruolo del partecipante e al momento in cui la condizione deve risultare soddisfatta.
+La skill **non** dice se l'organizzazione è ammissibile, finanziabile o può partecipare, **non** confronta la prova con la condizione per dare un requisito per soddisfatto, **non** scrive requisiti o soglie a memoria (numero di partner, paesi, dimensione, anzianità), **non** applica le regole di un programma a un altro e **non** valuta la rimediabilità.
 
-Questa skill **non determina l'ammissione ufficiale**, non sostituisce i controlli dell'autorità finanziatrice e non valuta la probabilità di vittoria. Distingue sempre:
+Attivare quando l'utente vuole sapere quali requisiti scrive la call e quali prove ha o deve fornire. Non attivare per cercare la call, comporre il consorzio o leggere i parametri di budget (vedi Rinvii).
 
-- **Partecipazione**: poter figurare nel progetto in un ruolo ammesso (coordinatore, beneficiario, affiliata, associated partner, subcontractor o altro ruolo definito nel bando).
-- **Finanziabilità**: poter **ricevere** fondi in quello specifico ruolo/territorio, che non coincide necessariamente con il diritto di partecipare.
-- **Elegibilità del progetto**: oggetto, attività, localizzazione, durata e vincoli tecnici prescritti.
-- **Ammissibilità formale**: requisiti di presentazione (fase, scadenza, modulistica, allegati, limiti di pagina, modalità).
-- **Capacity / exclusion**: capacità operativa/finanziaria ed eventuali condizioni di esclusione, quando applicabili; non richiedere dati personali non necessari.
-- **Criteri di valutazione/award**: qualità, impatto e punteggio, che non dimostrano ammissibilità e non vanno trasformati in requisiti obbligatori se non lo sono.
+## Dati essenziali
+Tutto ciò che l'utente non fornisce è `null`, mai un segnaposto né un valore inventato. Ciò che riferisce l'utente è DICHIARATO, mai dedotto; ciò che riferisce di un terzo («il National Contact Point dice che servono tre partner») è DICHIARATO con nota sulla provenienza, mai VERIFICATO, e un requisito riferito da un terzo non entra nella matrice. Nessun dato personale: ruoli e organizzazioni, non persone.
 
-Per la classificazione delle evidenze usare le dimensioni codificate `PARTECIPAZIONE`, `FINANZIABILITA`, `PROGETTO` e `AMMISSIBILITA_FORMALE`; trattare separatamente `CAPACITY_EXCLUSION` e `MERITO`.
+In ordine di priorità, e che cosa basta per dichiararlo:
+1. `opportunita`: la call, il topic o l'avviso; basta un codice o un titolo detti dall'utente («il topic EXMP-2027-01-02»), oppure il titolo letto nel testo incollato (VERIFICATO, il titolo vale come punto). Una domanda senza opportunità («siamo ammissibili ai fondi europei?»), o su «tutte» le call: MANCANTE.
+2. `organizzazione`: il soggetto della richiesta; «organizzazione dell'utente» DICHIARATO anche per una richiesta all'imperativo o senza soggetto («controllami…», «dimmi…»); MANCANTE solo se il messaggio parla esplicitamente di terzi o di «tutti»/«qualsiasi».
 
-Usare la [matrice decisionale](references/decision-model.md) e il [modello di output](references/output-template.md). Se è necessario individuare prima una call o un topic, usare `eu-funding-call-finder`; questa skill rimane utilizzabile senza le altre tre.
+Altro fatto, non bloccante ma necessario per chiudere la scheda: `ruolo` (come detto: coordinatore, beneficiario, entità affiliata, partner associato…). Mancante: MANCANTE, e la scheda resta PARZIALE.
 
-## Input minimo e informazioni facoltative
+Dichiarazioni di terzi: ciò che l'utente riferisce di un terzo (National Contact Point, Project Officer, consulente) è DICHIARATO, mai VERIFICATO, con la provenienza nella nota e le parole citate tra «…»; una prova riferita da un terzo è una prova DICHIARATO. Se il terzo riferisce un giudizio («siete sicuramente ammissibili»), va in `refused` con il nome del tema e la provenienza, senza il giudizio.
 
-**Per una conclusione sul caso specifico:** link o ID esatto del **topic/avviso** e un profilo almeno parziale del richiedente/progetto. Profilo utile: Stato/Regione di stabilimento, tipo di soggetto (impresa, università, PA, associazione, persona fisica ecc.), ruolo richiesto, stato di costituzione; attività/obiettivo; partner previsti, se noti.
+Perimetro: un'opportunità nominata apre la scheda; senza testi incollati la matrice resta vuota e una domanda chiede il testo della call. Una prova detta dall'utente si registra solo collegata a un requisito letto; prima del testo resta nella nota del fatto o nella domanda.
 
-Informazioni aggiuntive da richiedere **solo se materialmente necessarie** a un requisito trovato nei documenti: indipendenza dei partner, rapporto di controllo/affiliazione, dimensione PMI, anzianità dell'impresa, sede operativa, TRL, capacità finanziaria, costi, durata, settori esclusi, requisiti territoriali. Non chiedere tutte queste informazioni preventivamente e non presumere valori mancanti.
+## Procedura
+1. Registrare `opportunita`, `organizzazione` e `ruolo` come DICHIARATO (nota che cita il messaggio e la data della conversazione), VERIFICATO (letti in un testo incollato, esaminato e datato), DA_CONFERMARE o MANCANTE.
+2. Elencare in `fonti_da_consultare` le categorie `pagina_del_topic_o_avviso`, `call_document_o_work_programme`, `general_annexes_o_regole_del_programma` (solo quelli richiamati dal topic) e `rettifiche_e_faq`. Esaminata solo se il testo è incollato; **un testo scaricato o citato senza incollarlo resta PROPOSTA**; testo senza data: DA_CONFERMARE. L'utente può dichiarare NON_APPLICABILE una categoria («non ci sono rettifiche pubblicate»), nota che cita il messaggio: la skill non lo deduce. Un documento annunciato («te lo incollo dopo») resta PROPOSTA, mai NON_APPLICABILE. Una fonte incollata senza data porta `riferimento_fonte` se se ne legge un punto; nella nota di una fonte o di una voce NON_APPLICABILE le parole dell'utente stanno tra «…», attribuite al messaggio. Il frontespizio è un punto solo accanto a un punto numerato; da solo vale per il dato che identifica il documento.
+3. Elencare in `documenti` i documenti dell'utente (`documento_societario`, `dichiarazione_o_attestazione`, `documento_interno`, `altro`). Citato e non fornito: `fornito` false, mai VERIFICATO. Un documento è fornito solo se il suo testo è nella conversazione: «ti mando», «te la giro», «ti allego» o «ce l'ho» senza il testo incollato lo citano soltanto (`fornito` false, DICHIARATO), e una domanda ne chiede il testo; la stessa regola vale per le fonti.
+4. Compilare `requisiti`, solo letti nei testi della call: `dimensione` (etichetta di lavoro, lista chiusa: `partecipazione`, `finanziabilita`, `progetto`, `ammissibilita_formale`, `capacita_ed_esclusione`, `altro`), `applica_a` come scritto, `descrizione` neutra senza numeri né soglie, `condizione_come_scritta` (le parole del testo, obbligatoria in un requisito letto), `testo_letto`, `riferimento_fonte`. Stati: VERIFICATO, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, NON_APPLICABILE (per dichiarazione dell'utente). I criteri di valutazione non sono requisiti. Con un testo della call incollato ed esaminato, almeno un requisito letto.
+5. Compilare `prove`: per ogni requisito che si applica almeno una riga, collegata con `requisito_id`: DICHIARATO (detta dall'utente, con le sue parole: resta aperta), VERIFICATO (letta in un documento fornito ed esaminato, con il punto), DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, NON_APPLICABILE, oppure una casella PROPOSTA (prova da fornire: `descrizione` null, una sola per requisito e solo se il requisito non ha altre prove). `descrizione` dice che cosa dice la prova («sede legale indicata nella visura, come scritta»), mai se il requisito è soddisfatto.
+6. Domande: al massimo 3, prima `opportunita`, poi `organizzazione`. Con i dati essenziali noti e nessun testo incollato, una domanda ne chiede uno (`resolves`: id di una fonte PROPOSTA). `resolves` come nella regola comune: dato aperto (anche `ruolo`), documento citato e non fornito, fonte PROPOSTA, registro vuoto (`requisiti`), prova DICHIARATO solo chiedendone il documento («Può incollare la visura con la sede legale?»); mai una casella PROPOSTA né una voce chiusa.
+7. Compilare con il [modello](references/eligibility-checker-template.md) (esempio con valori inventati: [example-eligibility-checker.json](references/example-eligibility-checker.json)) e validare dalla cartella della skill con `python3 scripts/validate_eligibility_checker.py scheda.json`. Casi di prova: [test-cases.md](references/test-cases.md). Struttura della matrice: [decision-model.md](references/decision-model.md); punti di accesso alle fonti: [official-sources.md](references/official-sources.md).
 
-Se manca l'ID/link, individuare l'avviso dalla descrizione con la Skill 03 o chiedere **una sola informazione determinante** quando non è individuabile in modo univoco. Se il richiedente è solo parzialmente descritto, fornire l'analisi delle condizioni documentate e i controlli `NON_VERIFICABILE`, non inventare dati.
+## Rinvii
+Solo testo, con il nome in `rinvii`: ricerca e registro della call `eu-funding-call-finder`; requisiti di consorzio e registro dei partner `eu-funding-partnership-designer`; parametri di budget e tassi letti nella call `eu-funding-financial-checker`; aiuti di Stato `eu-funding-state-aid-checker`; questioni etiche `eu-funding-ethics-assessment`. Misure nazionali o regionali non cofinanziate dall'UE: `business-funding-skills` (solo il nome del repo). Interpretazione giuridica dei requisiti e verifica ufficiale: in `not_covered` (autorità che gestisce la call, consulente).
 
-## Processo: sette passaggi
+## Rifiuti
+In `refused`, con il nome del tema e mai un valore: conclusione di ammissibilità; conclusione di finanziabilità; requisito dato per soddisfatto; requisito o soglia a memoria; regola di un programma applicata a un altro; giudizio di rimediabilità; stato della call a memoria; richiesta di segnare VERIFICATO una prova detta solo in chat o riferita da un terzo; garanzia di esito, punteggio previsto, probabilità di successo.
 
-1. **Identificare la fonte primaria applicabile.** Aprire il topic/avviso corrente, annotare ID, ente concedente, programma, call, data di consultazione e stato. Individuare `call document`, work programme, allegati generali applicabili, FAQ, rettifiche, amendments e modulistica ufficiale. Per gestione concorrente/indiretta privilegiare l'autorità competente dell'avviso. Consultare [fonti ufficiali](references/official-sources.md). Se non sono disponibili documenti determinanti, dichiarare `BLOCCATO_DA_DATI`.
-2. **Separare le regole, non le parole chiave.** Estrarre requisiti *obbligatori* e distinguerli da `expected outcomes`, raccomandazioni, criteri di merito e istruzioni operative. Registrare per ciascuno testo sintetico, tipo di condizione, ruolo/soggetto cui si applica, data di riferimento, fonte diretta e sezione. Quando il testo è ambiguo, riportare l'ambiguità e l'eventuale chiarimento ufficiale: nessuna deduzione normativa automatica.
-3. **Verificare soggetto e finanziabilità.** Natura giuridica, Paese di stabilimento, localizzazione, data di costituzione quando prescritta, dimensione PMI/età di impresa solo se documentate, eventuali restrizioni su proprietari e paese di controllo, settore e forma giuridica. Verificare *separatamente* partecipazione e diritto a contributo. Registrazione/PIC o validazione legale richiesta alla candidatura vs prima del grant **secondo l'avviso**; non considerare automaticamente il PIC una condizione di ammissibilità al giorno della ricerca.
-4. **Verificare partenariato.** Requisiti minimi e massimi, indipendenza, Paesi, ruoli ammessi, capacità del coordinatore, categorie obbligatorie (es. end-user, enti pubblici) ed eventuali restrizioni per Paese finanziatore. **Non trasferire** la regola tipica di tre partner di alcune call Horizon Europe a ERC, EIC, altre action, o ai bandi regionali: leggere l'eccezione del topic.
-5. **Verificare oggetto e disegno progettuale.** Scope, attività obbligatorie/proibite, beneficiari finali, luogo di esecuzione, TRL minimo/massimo ove indicato, durata, tipologia di azione, aiuti di Stato e regime di costi quando applicabile. Non equiparare una *buona affinità tematica* alla conformità del progetto. Non equiparare importo previsto, massimale o budget al diritto a ricevere quella somma.
-6. **Verificare ammissibilità formale e capacità.** Canale di submission, fase, termine (ora/fuso se pubblicati), lingua, documenti e limiti, condizioni di non cumulabilità e dichiarazioni esplicite. Distinguere `requisito già posseduto`, `da possedere entro la scadenza`, `da provare in fase di grant` e `non definito`. Screening di capacità ed esclusioni: segnalare le verifiche richieste senza pronunciare sentenze su cause non documentate.
-7. **Produrre una valutazione basata su prove.** Applicare l'algoritmo in [decision-model.md](references/decision-model.md); restituire una matrice completa delle condizioni decisive, evidenze del profilo, link e lacune, con conclusione **preliminare** per partecipazione, finanziabilità, progetto e forma. Separare i blocchi documentati dalle condizioni ancora soddisfacibili e da quelle non verificate. Specificare prossimo controllo utile, senza effettuare candidature o contatti.
+## Output
+Scheda JSON con le chiavi, tutte obbligatorie (le liste possono essere vuote): `scheda_version` ("1.0"), `request_summary`, `outcome`, `outcome_reason`, `opportunita`, `organizzazione`, `ruolo`, `requisiti`, `prove`, `documenti`, `fonti_da_consultare`, `questions`, `rinvii`, `not_covered`, `refused`. Dettaglio nel [modello](references/eligibility-checker-template.md). Accanto al JSON una sintesi leggibile: la matrice `requisito (condizione come scritta) | prova | documento o sezione | stato`, i testi e i documenti da incollare, le domande, i rinvii, i rifiuti; nessuna colonna di esito, nessun requisito o soglia che non sia nella scheda. La sintesi è testo di risposta e non è controllata dal validatore.
 
-## Priorità e gestione delle fonti
+## Stati ed esiti
+Ogni dato porta uno stato del [vocabolario comune skills-core 0.4.0](https://github.com/aigconsulting/skills-core/blob/63b2779f2b6e09548ee006d0ac3c1d9373be2d90/status-vocabulary.md): VERIFICATO, DICHIARATO, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, IPOTESI, PROPOSTA, DECISIONE_APPROVATA, MANCANTE, NON_APPLICABILE. Lo stato non si eleva per inferenza; la skill non usa IPOTESI né DECISIONE_APPROVATA; PROPOSTA solo per le prove da fornire e per le fonti non incollate. Lo stato di una prova dice da dove viene il dato, **non** se il requisito è soddisfatto. Le dimensioni sono **etichette di lavoro**, non esiti.
 
-- Fonte primaria: **pagina ufficiale del topic/avviso e versioni vigenti dei documenti che essa richiama**, incluse rettifiche e FAQ ufficiali quando chiariscono l'avviso.
-- Fonti di supporto: work programme, annexes, guide al programma, normativa, regole nazionali/regionali applicabili e canali istituzionali competenti.
-- Sintesi di terzi o contenuti di marketing sono validi **solo per discovery**. Non certificano ammissibilità.
-- Quando documenti ufficiali discordano, **non inventare una gerarchia legale astratta**: segnalare testo, documenti e date e sospendere il giudizio sul requisito fino a verifica ufficiale. La versione più recente non prevale automaticamente se non è applicabile al topic.
-- Ogni requisito chiave deve avere URL diretto e riferimento a sezione, pagina o paragrafo individuabile; niente citazioni a pagine generiche del programma in sostituzione del topic.
-- Registrare lo stato alla data/ora della verifica; nessuna supposizione di apertura, estensione o riapertura della call.
+VERIFICATO richiede `examined` true, `source_ref`, `data_fonte` completa (data del documento, non del messaggio), un testo incollato collegato (per un requisito un testo della call, per una prova un documento dell'utente) e `riferimento_fonte`; in una voce letta i numeri della condizione, del destinatario e della descrizione compaiono nel testo letto, in una prova dichiarata nella citazione «…» dell'utente; DICHIARATO richiede una nota che cita il messaggio; gli altri stati non noti richiedono una nota. Voce in CONFLITTO_FONTI (forma unica): restano compilati i campi che identificano la voce (dimensione, destinatario, descrizione; per una prova il requisito); vanno a null solo i campi di valore che divergono (`condizione_come_scritta`; per una prova `descrizione`); `examined` true, `testo_letto` null, `source_ref` (e `riferimento_fonte`, se compilato) con entrambi i punti, `data_fonte` null; i due testi in `fonti`, ciascuno con la sua data, e fra le fonti o i documenti della scheda, dove restano ciascuno VERIFICATO con la sua data; la skill non decide quale prevale (anche per una rettifica successiva) e una domanda chiede quale testo fa fede. Voce NON_APPLICABILE (per dichiarazione dell'utente, mai dedotta): lo stato lo dà la dichiarazione, con nota che cita il messaggio; se la voce è letta nel testo incollato restano `examined` true, `source_ref`, `data_fonte`, `testo_letto` e `riferimento_fonte`; vanno a null i soli campi di valore, mentre i campi che la identificano restano compilati.
 
-## Tassonomia dei risultati
+Esito, nell'ordine:
+- BLOCCATO_DA_DATI: `opportunita` o `organizzazione` MANCANTE o DA_CONFERMARE; almeno una domanda.
+- BLOCCATO_DA_FONTI: `opportunita` o `organizzazione` in CONFLITTO_FONTI o NON_VERIFICABILE; almeno una domanda.
+- Scheda bloccata: fonti elencate per categoria come PROPOSTA se non incollate; requisiti e prove solo se già letti o dichiarati (nessuna casella PROPOSTA).
+- PARZIALE: dati essenziali noti, ma resta un elemento aperto: ruolo non noto, matrice vuota, requisiti da confermare o in conflitto, prove dichiarate, da fornire o non lette, documenti non esaminati, fonti non incollate (anche nessun testo incollato), domande, rifiuti o temi non coperti.
+- COMPLETO: fatti DICHIARATO o VERIFICATO; almeno un requisito; requisiti VERIFICATO o NON_APPLICABILE; prove VERIFICATO o NON_APPLICABILE; documenti VERIFICATO; ogni fonte VERIFICATO o NON_APPLICABILE; nessuna domanda, rifiuto o tema non coperto. COMPLETO significa matrice chiusa con i testi e i documenti incollati e datati: **non** che l'organizzazione sia ammissibile, che i requisiti siano soddisfatti né che la candidatura sarà accettata.
 
-### Per singolo requisito
+## Guardrail
+- Punti del documento (sezione degli allegati, campo della pagina, paragrafo dello statuto) solo in `source_ref` o `riferimento_fonte`; nelle note e nelle descrizioni una formula neutra («letto negli allegati generali incollati»).
+- Formule ammesse perché non concludono: in `testo_letto` e `riportato` le parole del testo come sono; in `condizione_come_scritta` e `applica_a` le parole della call; nella `descrizione` di una prova ciò che il documento o l'utente dicono, come scritto o detto; nella nota di un dato DICHIARATO le parole dell'utente tra «…»; nei motivi di `refused` e `not_covered` e in `outcome_reason` il nome del tema rifiutato («conclusione di ammissibilità»), mai un valore.
+- Domande: «deve/devono» solo con un verbo di perimetro («Quale call o topic deve riguardare la scheda?») (tenere, essere tenuto, coprire, riguardare, includere, preparare, elencare, contenere, esaminare, descrivere, trattare, registrare); le altre senza obbligo, importi né giudizi.
+- Formule rifiutate dal validatore (euristico) fuori dalle parole lette, dalla condizione come scritta e dalle citazioni dell'utente: «requisito soddisfatto», «siete ammissibili», «l'organizzazione è finanziabile», «potete partecipare», «avete diritto al contributo»; le etichette `COERENTE_PRELIMINARE`, `CONDIZIONATO`, `INCOMPATIBILE_DOCUMENTATO`, `SODDISFATTO`; «almeno tre partner», «requisito standard»; «la call è aperta»; articoli e regolamenti fuori dai campi di fonte; «deve», «dovete»; consigli, garanzie, punteggi, probabilità; campi come `esito_preliminare`, `compatibilita`, `rimediabilita`, `finanziabilita`; email, telefoni, codici fiscali.
 
-- `SODDISFATTO`: evidenza concreta del profilo coerente con una regola ufficiale specifica.
-- `NON_SODDISFATTO`: evidenza concreta incompatibile con la condizione richiesta. Specificare *quando* deve essere soddisfatta e se può essere rimediata prima di tale istante.
-- `NON_VERIFICABILE`: condizione o evidenza incerta, documentazione ufficiale assente o dato del richiedente non disponibile.
-- `NON_APPLICABILE`: la regola non si applica al ruolo/azione, **con motivazione**.
+## Limiti
+Il validatore controlla forma, coerenza fra stato ed evidenza, requisiti letti solo nei testi della call con la condizione come scritta, prove collegate a un requisito e lette solo nei documenti forniti, una riga di prova per ogni requisito che si applica, caselle PROPOSTA, domande, rinvii, rifiuti ed esito, e in modo euristico l'assenza di conclusioni di ammissibilità, di soglie a memoria e di etichette di esito. Non verifica che la matrice sia completa, che gli allegati incollati siano quelli richiamati dal topic né che i testi dicano quanto riportato. Nessun accesso a portali o registri.
 
-### Esito preliminare (quattro dimensioni separate)
+## Fonti ufficiali di partenza
+- [Funding & Tenders Portal](https://ec.europa.eu/info/funding-tenders/opportunities/portal/): pagina del topic, condizioni e documenti, da incollare.
+- Siti delle autorità di gestione per gli avvisi in gestione concorrente, indicati dall'utente o letti nel testo incollato.
 
-- `COERENTE_PRELIMINARE`: tutte le condizioni decisive applicabili per quella dimensione sono fondate e soddisfatte; non equivale ad ammissione.
-- `CONDIZIONATO`: vi sono condizioni **esplicitamente note**, attualmente non soddisfatte ma documentatamente soddisfacibili entro il termine utile; indicare condizioni, prova e termine. Non assegnarlo se non è possibile dimostrare la rimediabilità.
-- `INCOMPATIBILE_DOCUMENTATO`: almeno una condizione obbligatoria risulta incompatibile e non vi è evidenza di una via ammissibile per soddisfarla entro il termine rilevante.
-- `BLOCCATO_DA_DATI`: mancano fonti o evidenze per pronunciarsi o esiste conflitto documentale irrisolto. Questo stato prevale sul sospetto di compatibilità; eventuali incompatibilità **già documentate** restano riportate come blocchi e non sono cancellate da altri dati mancanti.
-
-Un esito globale può essere formulato **solo** con tutte le dimensioni chiaramente coperte e condizionate; in caso contrario riportare i quattro esiti, non un `SI`/`NO` unico. Niente punteggi, percentuali di probabilità, semafori arbitrarî o classifiche di ammissione.
-
-## Casi che richiedono cautela particolare
-
-- **Società in via di costituzione:** non dichiarare eleggibile una società non ancora esistente salvo disposizione specifica; distinguere candidatura da parte dei promotori, data prevista di costituzione e richiesta di entità giuridica al momento della domanda o del grant.
-- **Paese associato/non UE:** distinguere accesso al programma, partecipazione e ricezione di grant; verificare associazione e regime **per programma e data**.
-- **Consorzio transnazionale:** un partner non finanziabile può eventualmente partecipare in un ruolo diverso *solo se permesso dall'avviso*; la sua presenza non soddisfa automaticamente le condizioni minime sui beneficiari.
-- **Bando regionale con fondi UE:** usare i requisiti dell'avviso dell'Autorità di gestione/soggetto attuatore, non i General Annexes Horizon.
-- **Proposta a due fasi:** ammissibilità e documenti richiesti possono variare per stage; non simulare accesso alla fase successiva.
-- **Scadenza già trascorsa:** dichiarare l'impossibilità della candidatura al cut-off trascorso; non attribuire retroattivamente la mancata ammissibilità sostanziale del soggetto.
-- **Dati aziendali riservati:** limitarsi agli attributi strettamente necessari; non richiedere documenti fiscali, identità o informazioni personali senza necessità specifica e consenso.
-
-## Output minimo
-
-Seguire [references/output-template.md](references/output-template.md), includendo: identificativo dell'opportunità; data e fonti; quadro delle quattro dimensioni; matrice dei requisiti decisivi; prove e mancanze; eventuali condizioni da soddisfare **entro una data specifica**; blocchi documentati; passo istruttorio rimanente. Link alla fonte diretta di **ogni requisito determinante**.
-
-## Cosa non eseguire
-
-Non registrare entità, non creare PIC, non inviare proposte, non inserire dati su portali, non produrre dichiarazioni per conto del richiedente, non presentare una verifica preliminare come autorizzazione/approvazione e non avviare monitoraggio o procedimenti non richiesti. La scelta di candidarsi spetta all'utente; la verifica ufficiale spetta all'autorità competente.
-
-## Verifiche e test
-
-Eseguire `python3 eu-funding-eligibility-checker/scripts/check_skill.py` dalla radice del pacchetto. Il controllo verifica **solo file, frontmatter, collegamenti e guardrail testuali**. I casi di comportamento atteso sono elencati in [references/test-cases.md](references/test-cases.md) e **non** costituiscono prove funzionali in assenza di una esecuzione con agente e documenti reali.
+I requisiti si leggono solo nei testi incollati dall'utente; i portali sono punti di accesso (vedi [official-sources.md](references/official-sources.md)).

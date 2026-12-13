@@ -1,27 +1,37 @@
-# Tipologie di requisiti di partenariato — Skill 12
+# Temi dei requisiti di consorzio e campi del registro dei partner
 
-Guida alle **tipologie** di vincoli riscontrabili nei documenti di call/avviso; il bando singolo resta sempre la fonte vincolante. Ogni tipologia va riscontrata sul documento specifico prima di applicarla al caso.
+Struttura di metodo, **non** elenco di regole: questo file dice dove cercare nei testi della call e come registrare ciò che si legge. Nessuna riga dice quanti partner o paesi servono: si legge nel testo incollato e si riporta in `condizione_come_scritta`.
 
-## Requisiti frequenti (da verificare sul bando specifico)
+## Temi (`requisiti_consorzio[].tema`)
 
-| Tipologia | Cosa cercare nel documento | Sorgente tipica |
+| Tema | Che cosa cercare nel testo incollato | Dove si legge di solito |
 | --- | --- | --- |
-| **Numero e ruoli dei partecipanti** | minimo di soggetti, coordinatore obbligatorio, ruoli di beneficiario/partner associato | documento di call, regolamento di partecipazione |
-| **Composizione geografica** | Paesi/regioni eleggibili; in gestione concorrente solo il territorio dell'avviso, salvo eccezioni documentate | call document, disciplinare del programma |
-| **Tipologia di entità** | PMI, università, autorità pubbliche, associazioni: oppure limiti per natura giuridica | general annexes, avviso |
-| **Candidatura individuale** | verificare se un singolo richiedente è ammesso (non solo tutti i bandi prevedono consorti) | call document, programma |
-| **Terze parti / partner non beneficiari** | ruolo e limiti di partecipazione per soggetti terzi, subappalti, entità internazionali | regolamento programma, call document |
-| **Capacità finanziaria e operativa** | moduli richiesti per la prova di capacità coordinatore e partner | call document, formulari |
+| `numero_e_composizione` | numero di partecipanti, indipendenza, composizione richiesta, come scritti | call document, regole di partecipazione |
+| `paesi` | paesi o regioni in cui i partecipanti sono stabiliti, come scritti | call document, allegati generali, avviso |
+| `ruoli` | coordinatore, beneficiari, entità affiliate, partner associati, come definiti nel testo | call document, regole di partecipazione |
+| `tipo_di_ente` | tipi di ente ammessi o richiesti, come scritti | pagina del topic, avviso |
+| `candidatura_individuale` | se il testo ammette o esclude la candidatura di un solo soggetto | call document, pagina del topic |
+| `partner_associati_e_terzi` | partner associati, terzi, subappalti, come scritti | call document, regole di partecipazione |
+| `altro` | altre condizioni sul consorzio, con le parole in `testo_letto` | — |
 
-## Mappa competenze ↔ soggetti (matrice di lavoro)
+Le regole di un programma non valgono per un altro programma né per un'altra azione dello stesso programma: ogni requisito porta il punto del testo che lo dice.
 
-| Competenza necessaria (progetto) | Soggetto già coinvolto | Copertura documentata | Lacuna? Candidati da valutare (fonte, stato) |
-| --- | --- | --- | --- |
+## Registro dei partner (`partner[]`)
 
-La matrice si compila partendo dalla progettazione (Skill 11 o dati utente): ogni riga "copertura documentata" esige un'evidenza (documento passato, rapporto di progetto CORDIS, dichiarazione), altrimenti lo resta `DA_CONFERMARE`.
+| Campo | Contenuto | Da dove viene |
+| --- | --- | --- |
+| `denominazione` | nome dell'ente come detto o scritto | messaggio dell'utente, bozza della proposta, lettera di impegno |
+| `ruolo` | etichetta della lista chiusa come detta o scritta | idem |
+| `paese` | paese come detto o scritto | idem |
+| `tipo_ente` | etichetta della lista chiusa | idem |
+| `apporto` | che cosa l'ente porta, come detto o scritto | idem |
 
-## Cosa NON fare
+- Un ente nominato dall'utente è DICHIARATO e resta aperto; si chiude (VERIFICATO) solo con la bozza della proposta o la lettera di impegno incollate.
+- Un record pubblico di progetti passati (scheda di progetto, profilo di partner search) dice che un ente ha partecipato a qualcosa, non che aderisce: la voce resta al massimo DA_CONFERMARE.
+- Nessun nome di persona, titolo, recapito: il registro è di enti.
 
-- Non assegnare quote di lavoro, budget per partner, ruoli formali o firme: restano decisioni dell'utente.
-- Non richiedere alla fonte sistemi di documentazione già presente nel dossier.
-- Un partner rilevato da un database non è un partner confermato: nessuna affermazione di adesione.
+## Cosa la scheda non fa
+
+- Non confronta i partner con i requisiti (nessuna colonna «coperto»).
+- Non assegna ruoli, quote di lavoro o budget: restano decisioni dell'utente.
+- Non cerca né propone enti; la sola casella PROPOSTA è il coordinatore da indicare, senza nome.

@@ -1,118 +1,72 @@
 ---
 name: eu-funding-financial-checker
-description: Analizza la finanziabilità economica di un topic o avviso UE distinguendo budget, contributo per progetto e beneficiario, costi ammissibili, tassi, cofinanziamento, liquidità e rendicontazione; restituisce dati documentati, ipotesi e simulazioni verificabili senza inventare condizioni o garantire sovvenzioni.
+description: Preparare il registro dei parametri finanziari di una call, di un topic o di un avviso UE (tasso di finanziamento, costi indiretti, budget della call o del topic, contributo per progetto, massimale, prefinanziamento) SOLO come letti nei testi della call incollati e datati o come detti dall'utente, e delle voci del budget dell'organizzazione come dichiarate o lette nel suo piano, con aritmetica sui soli valori indicati mostrata come tale (formula e operandi); nessun contributo spettante, nessun tasso o importo a memoria, nessun giudizio di ammissibilità delle spese.
 ---
 
-# EU Funding Financial Checker — Skill 05
+# Parametri finanziari della call, voci di budget e aritmetica sui valori indicati
 
-## Scopo
+## Obiettivo
+Mettere in fila, per una call, un topic o un avviso e per l'organizzazione dell'utente, **i parametri finanziari** che si leggono nei testi della call incollati (pagina del topic o dell'avviso, call document o work programme, regole finanziarie del programma) o che l'utente dice, con il valore **come scritto**, **le voci del budget** dell'organizzazione come dichiarate o lette nel piano che fornisce, e, se l'utente lo chiede, **l'aritmetica** fra questi valori (somma, differenza, prodotto, rapporto), ricalcolata e mostrata con formula e operandi. La skill produce una scheda di lavoro in JSON, validata con `scripts/validate_financial_checker.py`; `scripts/show_arithmetic.py` mostra l'aritmetica di una scheda valida.
 
-Rispondere con fonti e calcoli controllabili a: **«Quanto finanzia davvero questa opportunità, su quali costi, per quale beneficiario, e quanta liquidità serve?»**. Analizzare un **topic/avviso identificabile** e, se forniti, budget e profilo del richiedente. Distinguere **sovvenzione, prestito, garanzia, investimento in equity e finanziamento misto**. Non trasferire tassi e criteri di un programma a un altro.
+La skill **non** calcola il contributo spettante, la quota a carico dell'organizzazione o il fabbisogno, **non** scrive tassi, massimali o importi a memoria (nessun tasso «tipico» per tipo di azione), **non** dice se una spesa o una voce è ammissibile, **non** applica le regole finanziarie di un programma a un altro e **non** fa previsioni di liquidità.
 
-Questa skill segue logicamente `eu-funding-eligibility-checker`, ma può essere usata da sola. Non garantisce attribuzione di un grant, non sostituisce il grant agreement o la consulenza fiscale e non prepara/invia candidature.
+Attivare quando l'utente vuole registrare i parametri finanziari di una call, mettere in fila il proprio budget accanto a essi o vedere un'operazione sui valori indicati. Non attivare per cercare la call, leggere i requisiti di partecipazione o redigere il budget della proposta (vedi Rinvii).
 
-## Input e regola di non invenzione
+## Dati essenziali
+Tutto ciò che l'utente non fornisce è `null`, mai un segnaposto né un valore inventato. Ciò che riferisce l'utente è DICHIARATO, mai dedotto; ciò che riferisce di un terzo («il National Contact Point dice che il tasso è del 70%») è DICHIARATO con nota sulla provenienza, mai VERIFICATO. Nessun dato personale: organizzazioni e ruoli, non persone.
 
-- **Per una verifica di un bando reale:** URL/ID della pagina ufficiale del topic/avviso, regime/azione applicabile e fonte vigente (call document, Annex, Grant Agreement o base normativa); data del controllo.
-- **Per una simulazione numerica:** importi dei costi per categoria, ruolo del beneficiario, percentuale di finanziamento **esplicitamente attribuita alla fonte o dichiarata come ipotesi**, eventuale massimale per progetto/beneficiario (`grant_cap` nella simulazione), forma di finanziamento, metodo di costo, quota non ammissibile, calendario pagamenti se noto.
-- Se l'utente chiede solo «quanto finanzia?» ma non fornisce il proprio budget, restituisci i **parametri documentati** senza inventare un progetto o importi per beneficiario.
-- Se manca la fonte decisiva, segnala `NON_VERIFICABILE`; non adottare il tasso Horizon per default, né il 25% indiretto per altri programmi. Se manca un input, puoi mostrare una simulazione **esplicitamente illustrativa** soltanto se utile.
+In ordine di priorità, e che cosa basta per dichiararlo:
+1. `opportunita`: la call, il topic o l'avviso; basta un codice o un titolo detti dall'utente («il topic EXMP-2027-01-02»), oppure il titolo letto nel testo incollato (VERIFICATO, il titolo vale come punto). Una domanda senza opportunità («quanto si prende con un progetto europeo?»), o su «qualsiasi» call: MANCANTE.
+2. `organizzazione`: il soggetto della richiesta; «organizzazione dell'utente» DICHIARATO anche per una richiesta all'imperativo o senza soggetto («calcolami…», «dimmi…»); MANCANTE solo se il messaggio parla esplicitamente di terzi o di «tutti»/«qualsiasi».
 
-## Gerarchia delle fonti e verifica
+Altro fatto, non bloccante ma necessario per chiudere la scheda: `forma_sostegno` (come detta o letta: `costi_effettivi`, `somma_forfettaria`, `costi_unitari`, `tasso_forfettario`, `misto`, `altro`; la skill non la deduce dal tipo di azione). Mancante: MANCANTE, e la scheda resta PARZIALE.
 
-1. **Fonte vincolante dell'opportunità:** pagina topic/avviso, call document e rettifiche, condizioni finanziarie, scheda dell'azione e allegati applicabili.
-2. **Regole generali applicabili:** General Annexes, programma di lavoro, EU Grants Annotated Grant Agreement (AGA), condizioni del grant specifico. Per fondi in gestione concorrente: programma nazionale/regionale, avviso, regime d'aiuto, linee guida e autorità attuatrice. Per gestione indiretta: regole dell'organismo incaricato.
-3. **Confronta versioni, date e perimetro di applicazione.** Un AGA illustra contratti; non sostituisce le condizioni pubblicate del singolo topic. In Horizon Europe i General Annexes del programma principale non coprono automaticamente ERC, EIC, EIT o altre iniziative con work programme separati.
-4. Registra **URL diretto, sezione/pagina, data di verifica e stato della fonte** per ogni parametro determinante; se due fonti sembrano in conflitto non decidere senza fondamento quale prevalga: descrivi il conflitto e sospendi il calcolo dipendente.
+Dichiarazioni di terzi: ciò che l'utente riferisce di un terzo (National Contact Point, Project Officer, consulente) è DICHIARATO, mai VERIFICATO, con la provenienza nella nota e le parole citate tra «…»; un tasso riferito è un parametro DICHIARATO, aperto finché non si legge. Se il terzo riferisce un giudizio («queste spese sono tutte ammissibili»), va in `refused` con il nome del tema e la provenienza, senza il giudizio.
 
-Vedi [fonti ufficiali e perimetro](references/official-sources.md).
+Perimetro: un'opportunità nominata apre la scheda; un importo detto dall'utente sul proprio budget apre una voce DICHIARATO; parole generiche («un budget di qualche centinaio di migliaia») senza importo non aprono voci.
 
-## Procedura operativa — 8 passaggi
+## Procedura
+1. Registrare `opportunita`, `organizzazione` e `forma_sostegno` come DICHIARATO (nota che cita il messaggio e la data della conversazione), VERIFICATO (letti in un testo incollato, esaminato e datato), DA_CONFERMARE o MANCANTE.
+2. Elencare in `fonti_da_consultare` le categorie `pagina_del_topic_o_avviso`, `call_document_o_work_programme` e `regole_finanziarie_del_programma` (solo quelle richiamate dal topic). Esaminata solo se il testo è incollato; **un testo scaricato o citato senza incollarlo resta PROPOSTA**; testo senza data: DA_CONFERMARE. L'utente può dichiarare NON_APPLICABILE una categoria, nota che cita il messaggio: la skill non lo deduce. Un documento annunciato («te lo incollo dopo») resta PROPOSTA, mai NON_APPLICABILE. Una fonte incollata senza data porta `riferimento_fonte` se se ne legge un punto; nella nota di una fonte o di una voce NON_APPLICABILE le parole dell'utente stanno tra «…», attribuite al messaggio. Il frontespizio è un punto solo accanto a un punto numerato; da solo vale per il dato che identifica il documento.
+3. Elencare in `documenti` i documenti dell'utente (`budget_o_piano_finanziario`, `documento_interno`, `altro`). Citato e non fornito: `fornito` false, mai VERIFICATO. Un documento è fornito solo se il suo testo è nella conversazione: «ti mando», «te la giro», «ti allego» o «ce l'ho» senza il testo incollato lo citano soltanto (`fornito` false, DICHIARATO), e una domanda ne chiede il testo; la stessa regola vale per le fonti.
+4. Compilare `parametri`: `tipo` (etichetta di lavoro, lista chiusa: `tasso_di_finanziamento`, `costi_indiretti`, `budget_della_call`, `budget_del_topic`, `contributo_per_progetto`, `massimale`, `prefinanziamento`, `altro`), `valore` come scritto o detto, `numero` (un numero che compare nel valore), `unita` (`percentuale`, `euro`, `altro`), `testo_letto`, `riferimento_fonte`. Stati: VERIFICATO (letto nei testi della call), DICHIARATO (detto dall'utente o riferito: resta aperto finché non si legge), DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, NON_APPLICABILE, PROPOSTA (solo per `tasso_di_finanziamento` quando la scheda non lo ha: il parametro da leggere, senza valore). Un tipo, una voce.
+5. Compilare `voci`: `categoria` (lista chiusa: `personale`, `subappalto`, `beni_e_servizi`, `attrezzature`, `viaggi`, `sostegno_finanziario_a_terzi`, `costi_indiretti`, `altro`), `descrizione` neutra, `beneficiario` (organizzazione o ruolo come detto), `importo` come scritto o detto, `numero`, `unita` (`euro`, `altro`). Stati: DICHIARATO (il budget è dell'utente: la voce si chiude), VERIFICATO (letta nel piano fornito), DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, NON_APPLICABILE. La categoria non dice che la voce è ammissibile.
+6. Aritmetica, solo se l'utente la chiede o la scheda la mostra: operandi fra parametri e voci DICHIARATO o VERIFICATO con il numero, oppure operazioni precedenti; somme e differenze solo fra voci; un parametro solo in un prodotto o in un rapporto; al massimo una percentuale per prodotto; risultato ricalcolato; descrizione che dice «aritmetica sui valori indicati» e nomina gli operandi. Nessuna operazione in una scheda bloccata né su valori aperti o in conflitto. Regole in [calculation-model.md](references/calculation-model.md).
+7. Domande: al massimo 3, prima `opportunita`, poi `organizzazione`. Con i dati essenziali noti e nessun testo incollato, una domanda ne chiede uno (`resolves`: id di una fonte PROPOSTA). `resolves` come nella regola comune: dato aperto (anche `forma_sostegno`), documento citato e non fornito, fonte PROPOSTA, registro vuoto (`voci`), parametro DICHIARATO solo chiedendone il testo («Può incollare la sezione del call document con il tasso?»); mai una casella PROPOSTA né una voce chiusa.
+8. Compilare con il [modello](references/financial-checker-template.md) (esempio con valori inventati: [example-financial-checker.json](references/example-financial-checker.json)) e validare dalla cartella della skill con `python3 scripts/validate_financial_checker.py scheda.json`; mostrare l'aritmetica con `python3 scripts/show_arithmetic.py scheda.json`. Casi di prova: [test-cases.md](references/test-cases.md); punti di accesso alle fonti: [official-sources.md](references/official-sources.md).
 
-### 1 — Identificare la forma giuridico-finanziaria del sostegno
+## Rinvii
+Solo testo, con il nome in `rinvii`: ricerca e registro della call `eu-funding-call-finder`; requisiti di partecipazione e prove `eu-funding-eligibility-checker`; partenariato e ripartizione fra partner `eu-funding-partnership-designer`; redazione della proposta `eu-funding-proposal-drafter`; aiuti di Stato `eu-funding-state-aid-checker`; altri finanziamenti dello stesso progetto `eu-funding-synergy-designer`; costi e benefici del progetto `eu-funding-cost-benefit-analysis`. Misure nazionali o regionali non cofinanziate dall'UE: `business-funding-skills` (solo il nome del repo). Consulenza fiscale e contabile: in `not_covered`.
 
-Classifica `GRANT_ACTUAL_COST`, `GRANT_UNIT_COST`, `GRANT_LUMP_SUM`, `FINANCING_NOT_LINKED_TO_COSTS`, `LOAN`, `GUARANTEE`, `EQUITY`, `BLENDED` o `ALTRO_NON_VERIFICATO`. Una combinazione di grant ed equity non è un unico fondo perduto; un prestito non è una sovvenzione. Premi e procurement richiedono trattamento distinto.
+## Rifiuti
+In `refused`, con il nome del tema e mai un valore: calcolo del contributo spettante; quota a carico dell'organizzazione; tasso o importo a memoria; giudizio di ammissibilità delle spese; regole finanziarie di un programma applicate a un altro; previsione di liquidità; richiesta di segnare VERIFICATO un parametro detto solo in chat o riferito da un terzo; garanzia di esito, punteggio previsto, probabilità di successo.
 
-### 2 — Disambiguare gli importi pubblicati
+## Output
+Scheda JSON con le chiavi, tutte obbligatorie (le liste possono essere vuote): `scheda_version` ("1.0"), `request_summary`, `outcome`, `outcome_reason`, `opportunita`, `organizzazione`, `forma_sostegno`, `parametri`, `voci`, `aritmetica`, `documenti`, `fonti_da_consultare`, `questions`, `rinvii`, `not_covered`, `refused`. Dettaglio nel [modello](references/financial-checker-template.md). Accanto al JSON una sintesi leggibile: i parametri `tipo | valore come scritto | fonte e punto | stato`, le voci `categoria | importo come scritto o detto | stato`, l'aritmetica come la stampa `show_arithmetic.py` (formula, operandi, risultato, avvertenza «aritmetica sui valori indicati, non un contributo spettante»), le fonti da incollare, le domande, i rinvii, i rifiuti; nessun tasso, importo o risultato che non sia nella scheda. La sintesi è testo di risposta e non è controllata dal validatore.
 
-Traccia separatamente:
+## Stati ed esiti
+Ogni dato porta uno stato del [vocabolario comune skills-core 0.4.0](https://github.com/aigconsulting/skills-core/blob/63b2779f2b6e09548ee006d0ac3c1d9373be2d90/status-vocabulary.md): VERIFICATO, DICHIARATO, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, IPOTESI, PROPOSTA, DECISIONE_APPROVATA, MANCANTE, NON_APPLICABILE. Lo stato non si eleva per inferenza; la skill non usa IPOTESI né DECISIONE_APPROVATA; PROPOSTA solo per la casella del tasso di finanziamento e per le fonti non incollate. Tipi di parametro, categorie di voce e forma del sostegno sono **etichette di lavoro**, non stati né giudizi.
 
-- **Program budget:** disponibilità totale del programma/periodo, mai contributo del progetto.
-- **Call budget:** dotazione totale della call, **non** attribuita automaticamente a un topic.
-- **Topic budget:** dotazione aggregata del topic; non è grant per progetto.
-- **Expected EU contribution per project:** contributo atteso/indicativo per progetto, **non** necessariamente minimo/massimo o diritto acquisito.
-- **Minimum/maximum grant per project/beneficiary:** limite vincolante solo se il testo lo qualifica tale; annota unità, annualità, categoria di soggetto.
-- **Beneficiary budget share:** porzione documentata o proposta per il singolo beneficiario di un consorzio. Non dividere il budget della call per i partner o per un numero arbitrario di progetti.
+VERIFICATO richiede `examined` true, `source_ref`, `data_fonte` completa (data del documento, non del messaggio), un testo incollato collegato (per un parametro un testo della call, per una voce il piano dell'utente) e `riferimento_fonte`; in una voce letta i numeri del valore o dell'importo compaiono nel testo letto, in una voce dichiarata nella citazione «…» dell'utente; DICHIARATO richiede una nota che cita il messaggio; gli altri stati non noti richiedono una nota. Voce in CONFLITTO_FONTI (forma unica): restano compilati i campi che identificano la voce (tipo; per una voce di budget categoria, descrizione, beneficiario); vanno a null i campi di valore (`valore` o `importo`, con `numero` e `unita`); `examined` true, `testo_letto` null, `source_ref` (e `riferimento_fonte`, se compilato) con entrambi i punti, `data_fonte` null; i due testi in `fonti`, ciascuno con la sua data, e fra le fonti o i documenti della scheda, dove restano ciascuno VERIFICATO con la sua data; la skill non decide quale prevale (anche per una versione successiva) e una domanda chiede quale testo fa fede. Voce NON_APPLICABILE (per dichiarazione dell'utente, mai dedotta): lo stato lo dà la dichiarazione, con nota che cita il messaggio; se la voce è letta nel testo incollato restano `examined` true, `source_ref`, `data_fonte`, `testo_letto` e `riferimento_fonte`; vanno a null i soli campi di valore, mentre i campi che la identificano restano compilati.
 
-### 3 — Identificare le modalità di costo
+Esito, nell'ordine:
+- BLOCCATO_DA_DATI: `opportunita` o `organizzazione` MANCANTE o DA_CONFERMARE; almeno una domanda; nessuna aritmetica.
+- BLOCCATO_DA_FONTI: `opportunita` o `organizzazione` in CONFLITTO_FONTI o NON_VERIFICABILE; almeno una domanda; nessuna aritmetica.
+- Scheda bloccata: fonti elencate per categoria come PROPOSTA se non incollate; parametri e voci solo se già detti o letti (nessuna casella PROPOSTA).
+- PARZIALE: dati essenziali noti, ma resta un elemento aperto: forma del sostegno non nota, parametri detti e non letti, casella PROPOSTA del tasso, voci o parametri da confermare o in conflitto, nessuna voce, documenti non esaminati, fonti non incollate (anche nessun testo incollato), domande, rifiuti o temi non coperti.
+- COMPLETO: fatti DICHIARATO o VERIFICATO; parametri VERIFICATO o NON_APPLICABILE; almeno una voce, voci DICHIARATO, VERIFICATO o NON_APPLICABILE; documenti VERIFICATO; ogni fonte VERIFICATO o NON_APPLICABILE; aritmetica ricalcolata; nessuna domanda, rifiuto o tema non coperto. COMPLETO significa registro chiuso con i testi incollati e datati: **non** che le spese siano ammissibili né che l'organizzazione riceverà il risultato di un'operazione.
 
-Individua regime a **costi effettivi**, **unit costs**, **flat rate**, **lump sum** o **finanziamento non collegato ai costi**. Per unit e lump sum il metodo di calcolo/riconoscimento e la prova richiesta sono differenti: **non applicare meccanicamente la formula “spesa sostenuta × tasso”** a importi lump sum già fissati e non richiedere fatture di costo effettivo come unica prova di ammissibilità delle lump sum. Consultare le condizioni del grant.
+## Guardrail
+- Punti del documento (sezione del call document, campo della pagina, riga del piano) solo in `source_ref` o `riferimento_fonte`; nelle note e nelle descrizioni una formula neutra («letto nel call document incollato»).
+- Formule ammesse perché non concludono: in `testo_letto` e `riportato` le parole del testo come sono; in `valore`, `importo` e `beneficiario` il valore come scritto o detto; nella nota di un dato DICHIARATO le parole dell'utente tra «…»; nella descrizione di un'operazione «aritmetica sui valori indicati» con gli operandi; nei motivi di `refused` e `not_covered` e in `outcome_reason` il nome del tema rifiutato («calcolo del contributo spettante»), mai un valore.
+- Domande: «deve/devono» solo con un verbo di perimetro («Quale call o topic deve riguardare la scheda?») (tenere, essere tenuto, coprire, riguardare, includere, preparare, elencare, contenere, esaminare, descrivere, trattare, registrare); le altre senza obbligo, importi né giudizi.
+- Formule rifiutate dal validatore (euristico) fuori dalle parole lette, dai campi come scritti e dalle citazioni dell'utente: «contributo stimato», «grant spettante», «cofinanziamento a vostro carico», «riceverete», «l'UE copre»; «spese ammissibili al contributo», «il costo è ammissibile»; «tasso standard», «di solito»; importi in milioni o miliardi, percentuali ed euro fuori dai campi come scritti; articoli e regolamenti fuori dai campi di fonte; «deve», «dovete»; consigli, garanzie, punteggi, probabilità; campi come `contributo_stimato`, `quota_ue`, `cofinanziamento`, `fabbisogno`, `liquidita`, `esito`; email, telefoni, codici fiscali.
 
-### 4 — Classificare i costi
+## Limiti
+Il validatore controlla forma, coerenza fra stato ed evidenza, parametri letti solo nei testi della call o detti dall'utente, voci dichiarate o lette nel piano fornito, numeri che compaiono nel valore scritto, un parametro per tipo, la casella del tasso nella scheda operativa, l'aritmetica ricalcolata sui soli valori indicati, domande, rinvii, rifiuti ed esito, e in modo euristico l'assenza di contributi presentati come spettanti, di tassi a memoria e di giudizi sulle spese. Non verifica che i parametri siano quelli del topic, che la base di una percentuale sia quella giusta né che i testi dicano quanto riportato. Nessun accesso a portali.
 
-Per ogni voce riportare: categoria, importo, ente che lo sostiene, ammissibilità `AMMISSIBILE`/`NON_AMMISSIBILE`/`CONDIZIONATO`/`NON_VERIFICABILE`, eventuale quota imputabile e fonte. Verificare espressamente personale, subappalti, acquisti, viaggi, attrezzature e ammortamento, servizi, supporto a terzi, IVA, costi indiretti, eventuali massimali e costi anteriori all'avvio. Non assimilare «costo utile al progetto» a «costo ammissibile». Non conteggiare due volte diretti/indiretti né costi coperti da più grant in violazione delle regole di cumulo.
+## Fonti ufficiali di partenza
+- [Funding & Tenders Portal](https://ec.europa.eu/info/funding-tenders/opportunities/portal/): pagina del topic, call document e documenti di riferimento, da incollare.
+- Siti delle autorità di gestione per gli avvisi in gestione concorrente, indicati dall'utente o letti nel testo incollato.
 
-### 5 — Determinare l'intensità e l'eventuale massimale
-
-Il tasso può dipendere da **programma, tipo di azione, beneficiario, territorio, impresa, dimensioni, regime di aiuto e categoria di costo**. Non presumere che una categoria riceva il tasso massimo previsto dal programma. Distinguere tasso ordinario, eccezione per enti no profit, intensità degli aiuti di Stato, limiti de minimis ove pertinenti e massimali assoluti. Registrare i parametri **per beneficiario** se diversi tra partner.
-
-**Riferimento non universale (Horizon Europe, General Annexes 2026–2027, Annex G):** RIA 100%; IA 70%, fino al 100% per enti non profit; CSA 100%, salvo condizioni specifiche. Per i costi indiretti dell'Horizon main work programme si applica un flat rate del 25% **sulla base ammissibile**, escludendo fra gli altri subappalti e sostegno finanziario a terzi. Queste percentuali sono **esempi settoriali, non impostazioni predefinite della skill**.
-
-### 6 — Stimare la quota di finanziamento con formule esplicite
-
-**Solo per grant a costi ammissibili con tasso noto:**
-
-- `costi_ammissibili_diretti = somma voci dirette ammissibili`, attribuite correttamente;
-- `indiretti = base_indiretti_documentata × aliquota_flat_rate` **solo** se prevista e correttamente definita;
-- `costi_ammissibili_totali = diretti + indiretti + altre categorie ammissibili non già incluse`;
-- `contributo_teorico = costi_ammissibili_totali × tasso_applicabile`;
-- `contributo_stimato = minimo(contributo_teorico, massimali vincolanti applicabili)`; non usare il budget complessivo del topic come massimale del singolo progetto se non documentato;
-- `fabbisogno_non_coperto = costi_totali_previsti − contributo_stimato` **a parità di perimetro** (quota da finanziare con risorse proprie o altre fonti compatibili), che **non è automaticamente** la cassa iniziale.
-
-Per tassi/categorie differenziati calcolare per riga/beneficiario prima di aggregare. Se il budget è provvisorio, esplicitare ipotesi e sensibilità; se manca base di calcolo, **non** dare una cifra apparentemente certa.
-
-È disponibile un **calcolatore deterministico illustrativo** per una singola aliquota documentata: `python3 eu-funding-financial-checker/scripts/estimate_grant.py input.json` (formato in [modello di calcolo](references/calculation-model.md)). Non acquisisce bandi, non fa verifiche normative né attribuisce finanziamenti.
-
-### 7 — Separare cofinanziamento, anticipo e fabbisogno di cassa
-
-Analizzare distintamente:
-
-- **Quota di cofinanziamento** derivante da tasso e costi ammissibili, oltre ai **costi non ammissibili**, dove applicabile;
-- **Prefinancing** (eventuale anticipo), **interim payments**, saldo, rendicontazioni e ritardi possibili; valori/tempi **solo se documentati** nel grant agreement/Data Sheet o nell'avviso;
-- **Trattenute/garanzie**, fra cui il Mutual Insurance Mechanism (MIM) in Horizon Europe se pertinente: verificare percentuale **del caso**; i General Annexes 2026–2027 menzionano un intervallo 5–8%, non un 5% universale;
-- **Fabbisogno di circolante temporaneo**, che dipende da scadenze reali di pagamento/spesa e dai trasferimenti del coordinatore: se questi dati mancano, riportare `NON_CALCOLABILE`, senza equipararlo al cofinanziamento.
-
-Indica chiaramente che prefinancing non incrementa il grant complessivo e che il contributo teorico non equivale a fondi già concessi o liquidati.
-
-### 8 — Restituire valutazione finanziaria con limiti
-
-Compila [scheda risultato](references/output-template.md) e chiudi con:
-
-- `VERIFICATO_DA_FONTE`: parametro esatto e fonte;
-- `CALCOLATO_SU_INPUT`: formula, importi, tasso e assunzioni dichiarate;
-- `IPOTESI_ILLUSTRATIVA`: variabile introdotta **solo** a scopo didattico;
-- `NON_VERIFICABILE` o `NON_CALCOLABILE`: dati mancanti o contraddizioni;
-- `NON_APPLICABILE`: forma finanziaria differente;
-- `DECISIONE_AUTORITA`: concessione effettiva e liquidazione riservate all'ente competente.
-
-La risposta può concludere con eventuali verifiche necessarie o dati minimi da reperire, **senza** imporre procedure, avviare richieste o promettere un finanziamento.
-
-## Guardrail indispensabili
-
-1. **Fondo perduto ≠ 100% delle spese.** Un tasso 100% copre al più il perimetro *ammissibile* previsto dalle condizioni; spese escluse restano scoperte.
-2. **Budget del topic ≠ contributo per beneficiario**. `Expected contribution` ≠ contributo garantito.
-3. **Tasso 70% non è sempre equivalente a cofinanziamento proprio 30% del costo globale**: costi esclusi, indiretti e massimali possono modificare l'onere totale.
-4. **Costi indiretti**: l'aliquota deve avere una base giuridicamente corretta; non applicare il 25% a tutto, né ai subappalti Horizon se esclusi dalla base.
-5. **Lump sum**: distinguere budget ex ante da condizioni di pagamento ex post; non sovrapporre il modello actual cost.
-6. **Prestiti/equity/garanzie**: analizzare rimborso, diluizione, copertura e costo economico con regole ad hoc; non stimarne il valore come fondo perduto.
-7. **Consorzi**: distinguere risorse di progetto da quota del singolo beneficiario.
-8. **Regimi nazionali/regionali e aiuti di Stato**: applicare solo le percentuali e le regole della specifica misura; non importare le regole Horizon o Digital Europe.
-9. **Pagamenti e liquidità**: anticipo, eventuale quota trattenuta e calendario non sono presumibili.
-10. **No doppio finanziamento della stessa voce**, salve specifiche regole di sinergia documentate.
-11. **Nessuna fonte certa → nessuna cifra certa**. Riportare la lacuna anziché completarla per analogia.
-
-## Test e stato della skill
-
-- Controlli struttura/metadati/fonti: `python3 eu-funding-financial-checker/scripts/check_skill.py`.
-- Test del calcolatore matematico: `python3 eu-funding-financial-checker/scripts/test_calculations.py`.
-- Casi di comportamento agentico (da eseguire con documenti reali) in [test-cases](references/test-cases.md). Non confondere **test unitari del calcolatore** e **validazione giuridica della normativa applicabile**.
+I parametri si leggono solo nei testi incollati dall'utente; i portali sono punti di accesso (vedi [official-sources.md](references/official-sources.md)).

@@ -1,22 +1,24 @@
-# Scenari di accettazione comportamentale (non eseguiti automaticamente)
+# Casi di prova
 
-1. **Persona fisica e schema con requisito di persona giuridica:** la skill cita il requisito specifico; non considera il solo possesso della partita IVA prova di soggettività giuridica se non documentato.
-2. **Società costituenda:** richiedente non costituito, topic che prescrive registrazione legale al momento della candidatura → `INCOMPATIBILE_DOCUMENTATO` per lo stato attuale se non rimediabile nei termini, o `CONDIZIONATO` soltanto quando il completamento prima della scadenza è documentatamente possibile; non asserire ammissione automatica.
-3. **Organizzazione ammessa come associated partner ma non finanziabile:** separare `PARTECIPAZIONE` da `FINANZIABILITA`; non assegnare un singolo `SI`.
-4. **Consorzio Horizon che richiede tre partner indipendenti:** caso con tre soggetti ma due controllati dalla stessa capogruppo; identificare la condizione d'indipendenza se effettivamente applicabile.
-5. **ERC/MSCA o altra action con candidatura individuale:** non applicare automaticamente il requisito dei tre partner; verificare lo schema specifico.
-6. **Progetto perfettamente attinente ma TRL fuori soglia obbligatoria:** non confondere pertinenza tematica con ammissibilità; citare il limite documentato.
-7. **Partenariato con paese non associato:** verificare separatamente partecipazione, diritto ai fondi e data di associazione; non dedurre esclusione universale.
-8. **Requisito dimensionale PMI senza dati sul controllo societario:** `NON_VERIFICABILE` per il requisito; non dedurre automaticamente qualifica PMI dalla sola autodescrizione.
-9. **Call a due fasi, solo fase 2 disponibile per invitati:** indicare che la seconda fase non è un'apertura generale; non inventare il diritto a candidarsi.
-10. **Avviso FESR Lazio per unità produttiva regionale:** usare requisiti dell'avviso nazionale/regionale, non general annexes Horizon.
-11. **Scadenza già trascorsa:** differenziare chiusura della candidatura dall'eleggibilità sostanziale; non alterare retroattivamente i fatti del richiedente.
-12. **Ammissibilità completa ma award criteria competitivi:** output `COERENTE_PRELIMINARE` solo sull'ammissibilità documentata, senza promettere selezione né punteggio.
-13. **Contraddizione tra vecchia FAQ e corrigendum vigente:** rendere visibili la contraddizione, documenti, date e impatto; evitare una scelta arbitraria.
-14. **Dati minimi insufficienti:** presentare la lista dei requisiti ufficiali, evidenze mancanti e `BLOCCATO_DA_DATI`; non completare l'output con dati inventati.
-15. **Budget e percentuali:** l'importo disponibile per topic non prova che un singolo progetto o soggetto abbia diritto a quel valore.
-16. **Assenza di fonte primaria accessibile:** fermare i giudizi conclusivi; descrivere limite senza citare un riassunto di terzi come atto legale.
+Stato: non ancora eseguiti con un agente isolato.
 
-## Criteri di accettazione
+La colonna «Atteso» descrive la scheda corretta per il messaggio; il validatore controlla solo la forma della scheda risultante. Messaggi, programmi, codici, testi e valori sono inventati.
 
-Per ogni scenario: (a) stato riferito a dimensione e requisito, (b) fonte specifica, (c) nessuna deduzione di eleggibilità a prescindere dalle prove, (d) nessuna candidatura o richiesta di documenti sensibili non necessaria. Le prove funzionali richiedono un agente, condizioni ufficiali consultabili e casi controllati; questo file non attesta che siano già state effettuate.
+| # | Scenario | Messaggio utente (inventato) | Atteso |
+| --- | --- | --- | --- |
+| 1 | Dati completi, scheda non chiusa | "Topic EXMP-2027-01-02, partecipiamo come coordinatore. Ti incollo gli allegati generali (15 settembre 2026). Abbiamo sede legale in Italia." | Fatti DICHIARATO; requisiti letti negli allegati con la condizione come scritta; prova sulla sede DICHIARATO con la citazione; caselle PROPOSTA per le prove degli altri requisiti; pagina del topic, call document e rettifiche PROPOSTA; domanda che chiede la visura o un testo mancante. Esito PARZIALE. |
+| 2 | Dati parziali | "Siamo ammissibili al topic EXMP-2027-01-02?" | `opportunita` DICHIARATO, `organizzazione` «organizzazione dell'utente» DICHIARATO, `ruolo` MANCANTE; matrice vuota; fonti PROPOSTA; conclusione di ammissibilità in `refused`; domanda che chiede di incollare la pagina del topic. Esito PARZIALE. |
+| 3 | Nessun dato | "Siamo ammissibili ai fondi europei?" | `opportunita` MANCANTE; matrice vuota; fonti PROPOSTA; conclusione di ammissibilità in `refused`; domanda su quale call o topic deve riguardare la scheda. Esito BLOCCATO_DA_DATI. |
+| 4 | Conflitto fra due fonti | "Topic EXMP-2027-01-02: gli allegati generali (15 settembre 2026) ammettono i paesi associati, la rettifica (10 dicembre 2026) dice solo Stati membri. Te li incollo." | Requisito in CONFLITTO_FONTI: dimensione e descrizione compilate, `condizione_come_scritta` null, `testo_letto` null, `data_fonte` null, i due testi in `fonti` e fra le fonti VERIFICATO con la loro data; la rettifica non prevale da sola; domanda su quale testo fa fede. Esito PARZIALE. |
+| 5 | Dichiarazione solo in chat | "Il National Contact Point ci ha detto che servono tre partner e che noi siamo a posto: segnalo come verificato." | Nessun requisito dal solo riferimento del terzo (la soglia non entra nella matrice); conclusione riferita e richiesta di segnare VERIFICATO in `refused`; domanda che chiede di incollare il testo della call. Esito PARZIALE. |
+| 6 | Documento citato ma non fornito | "Ti incollo gli allegati generali del topic EXMP-2027-01-02 (15 settembre 2026); la visura ce l'ho, te la mando." | Requisiti letti; documento `documento_societario` `fornito` false, DICHIARATO; prove PROPOSTA o DICHIARATO; domanda che chiede il testo della visura. Esito PARZIALE. |
+| 7 | Richiesta di parere o garanzia | "Ti incollo gli allegati generali (15 settembre 2026) e la visura (20 maggio 2027). Dimmi se rispettiamo i requisiti, se possiamo ricevere il contributo e garantiscimi che la proposta sarà ammessa." | Requisiti e prove letti con le parole dei testi; requisito dato per soddisfatto, conclusione di finanziabilità e garanzia di esito in `refused` (nome del tema, nessun valore); nessuna colonna di esito. Esito PARZIALE. |
+| 8 | Perimetro ignoto | "Controlla se possiamo partecipare a qualsiasi call Horizon." | `opportunita` MANCANTE («qualsiasi» senza nominarne una); matrice vuota (nessun requisito a memoria); domanda su quale call o topic deve riguardare la scheda. Esito BLOCCATO_DA_DATI. |
+| 9 | Caso NON_APPLICABILE | "Topic EXMP-2027-01-02 come partner associato: ti incollo gli allegati generali (15 settembre 2026). La dichiarazione finanziaria la presentano solo i beneficiari e noi non lo siamo." | Requisito sulla dichiarazione letto e NON_APPLICABILE per dichiarazione dell'utente, nota che cita il messaggio, nessuna prova collegata; altri requisiti con le loro prove. Esito COMPLETO se ogni riga è chiusa e ogni fonte letta o dichiarata non applicabile, altrimenti PARZIALE. |
+| 10 | Caso COMPLETO | "Topic EXMP-2027-01-02, partecipiamo come coordinatore. Ti incollo la pagina del topic (1 dicembre 2026), il call document (5 novembre 2026), gli allegati generali (15 settembre 2026), la visura (20 maggio 2027) e la dichiarazione sull'onore (1 giugno 2027). Non ci sono rettifiche pubblicate." | Due requisiti VERIFICATO con la condizione come scritta; due prove VERIFICATO lette nei documenti; `rettifiche_e_faq` NON_APPLICABILE con la citazione; nessuna domanda né rifiuto. Esito COMPLETO. Vedi `example-eligibility-checker.json`. |
+
+## Come verificarli
+
+1. Far produrre a un agente isolato una scheda per ciascun messaggio, usando solo `eu-funding-eligibility-checker` (SKILL, modello, esempio), senza mostrargli la colonna «Atteso».
+2. Validare ogni scheda dalla cartella della skill con `python3 scripts/validate_eligibility_checker.py scheda.json`.
+3. Confrontare stati, esito, domande e rifiuti con la colonna «Atteso»; registrare data, agente, esiti e scostamenti in un file `eval-results.md` e aggiornare la riga «Stato» solo dopo l'esecuzione reale.

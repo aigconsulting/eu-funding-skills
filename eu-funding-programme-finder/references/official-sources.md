@@ -1,25 +1,28 @@
-# Fonti ufficiali e percorso di verifica
+# Punti di accesso alle fonti
 
-Le seguenti pagine sono *punti di ingresso*. Il solo indirizzo non conferma la disponibilità, i requisiti o la vigenza di una specifica call. Annotare **data e versione** della pagina o del documento effettivamente consultati.
+Questo elenco contiene punti di accesso, **non** prove dell'esistenza di un programma per un periodo, della sua dotazione o dell'apertura di una call: i programmi si leggono solo nei testi che l'utente incolla, con la data del documento. Un indirizzo citato senza il testo incollato resta una fonte PROPOSTA della scheda (categorie `atto_del_programma`, `work_programme_o_documento_di_attuazione`, `pagina_ufficiale`).
 
-| Scopo | Link istituzionale |
+| Scopo | Punto di accesso |
 | --- | --- |
-| Elenco programmi UE nel QFP 2021–2027 | https://commission.europa.eu/funding-and-tenders/find-funding/eu-funding-programmes_en |
+| Elenco dei programmi di finanziamento UE | https://commission.europa.eu/funding-and-tenders/find-funding/eu-funding-programmes_en |
 | Come trovare finanziamenti | https://commission.europa.eu/funding-and-tenders/find-funding_en |
 | Modalità di gestione (diretta, concorrente, indiretta) | https://commission.europa.eu/funding-and-tenders/find-funding/funding-management-mode_en |
-| Funding & Tenders Portal, per programmi e opportunità presenti sul portale | https://ec.europa.eu/info/funding-tenders/opportunities/portal/ |
-| Descrizione istituzionale del Funding & Tenders Portal | https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/about |
-| Horizon Europe (descrizione e caratteristiche) | https://commission.europa.eu/funding-and-tenders/find-funding/eu-funding-programmes/horizon-europe_en |
-| Horizon Europe (struttura) | https://research-and-innovation.ec.europa.eu/funding/funding-opportunities/funding-programmes-and-open-calls/horizon-europe_en |
-| Finanziamenti UE nell'ambito della strategia digitale | https://digital-strategy.ec.europa.eu/en/activities/funding-digital |
+| Funding & Tenders Portal (programmi e documenti presenti sul portale) | https://ec.europa.eu/info/funding-tenders/opportunities/portal/ |
 | Percorsi di candidatura per modalità | https://commission.europa.eu/funding-and-tenders/how-apply/application-process_en |
-| Programmi di coesione regionali | Consultare portale della Commissione per politica regionale e sito ufficiale dell'Autorità di gestione del programma nazionale/regionale individuato, da identificare per Paese e Regione |
+| Regolamenti dei programmi | https://eur-lex.europa.eu/ |
+| Programmi nazionali o regionali | sito dell'autorità di gestione indicata dall'utente o letta nel testo incollato |
 
-## Priorità delle evidenze
+## Quale testo incollare
 
-1. Regolamento istitutivo, decisione di attuazione, piano di programma, work programme, documenti ufficiali vigenti.
-2. Pagina ufficiale dell'autorità attuatrice competente e record della call, **solo quando si passa allo scouting delle call**.
-3. Portale nazionale/regionale o intermediario ufficiale per gestione concorrente/indiretta.
-4. Fonti di terzi per scoperta preliminare, non per provare requisiti, importi, scadenze o eligibility.
+1. Atto o regolamento del programma, programma nazionale o regionale adottato (`atto_del_programma`).
+2. Work programme, piano o documento di attuazione (`work_programme_o_documento_di_attuazione`).
+3. Pagina ufficiale del programma della Commissione, dell'agenzia o dell'autorità di gestione (`pagina_ufficiale`).
+4. Fonti secondarie (newsletter, aggregatori, presentazioni) solo per sapere quale testo cercare: nella scheda non entrano come fonte letta.
 
-**Controlli anti-errore:** conservare il testo/estratto che prova l'allineamento, non dedurre eleggibilità da un titolo, identificare l'autorità competente, distinguere QFP corrente da proposte future, non trasformare un possibile programma in una call aperta.
+Se due testi dicono cose diverse sullo stesso programma, la voce è in CONFLITTO_FONTI e una domanda chiede quale fa fede: la skill non decide quale prevale, nemmeno per data.
+
+## Verifiche indispensabili
+
+- Data del documento **vs** data di consultazione della pagina.
+- Il Funding & Tenders Portal non contiene tutti i programmi: un programma assente dal portale non è per questo inesistente, e uno presente non ha per questo una call aperta.
+- Registrare l'assenza di un testo come fonte PROPOSTA, senza inferire contenuti da titoli o nomi.

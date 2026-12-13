@@ -1,6 +1,6 @@
-# Registro delle fonti istituzionali iniziali
+# Punti di accesso alle fonti
 
-Questo elenco contiene punti di accesso, **non** prova anticipata dell'esistenza o dell'apertura di una specifica opportunità. Le pagine e i documenti possono essere aggiornati: verificare sempre il record pertinente al momento della risposta.
+Questo elenco contiene punti di accesso, **non** prove dell'esistenza o dell'apertura di una specifica opportunità: i livelli e i nessi si leggono solo nei testi che l'utente incolla, con la data del documento. Un indirizzo citato senza il testo incollato resta una fonte PROPOSTA della scheda (categorie `atto_o_programma`, `work_programme_o_documento_di_attuazione`, `pagina_call_o_avviso`).
 
 | Livello / scopo | Fonte ufficiale |
 | --- | --- |
@@ -13,16 +13,18 @@ Questo elenco contiene punti di accesso, **non** prova anticipata dell'esistenza
 | Piano strategico Horizon Europe | https://research-and-innovation.ec.europa.eu/funding/funding-opportunities/funding-programmes-and-open-calls/horizon-europe/strategic-plan_en |
 | Work programme ufficiali Horizon Europe | https://research-and-innovation.ec.europa.eu/funding/funding-opportunities/funding-programmes-and-open-calls/horizon-europe/horizon-europe-work-programmes_en |
 
-## Ordine di affidabilità
+## Quale testo incollare
 
 1. Atto/regolamento e documenti/programmi adottati; record ufficiale della call/topic e relativi allegati e modifiche.
 2. Pagine istituzionali dell'autorità responsabile o dell'agenzia di attuazione.
 3. Portali nazionali/regionali dell'autorità di gestione, per fondi a gestione concorrente.
-4. Fonti secondarie solo per scoprire piste, mai per confermare in via esclusiva requisiti o stato di un bando.
+4. Fonti secondarie (newsletter, aggregatori) solo per sapere quale testo cercare: nella scheda non entrano come fonte letta.
+
+Se due testi dicono cose diverse sullo stesso livello o nesso, la voce è in CONFLITTO_FONTI e una domanda chiede quale fa fede: la skill non decide quale prevale, nemmeno per data.
 
 ## Verifiche indispensabili
 
 - Distinguere documento iniziale da rettifiche/amendments.
 - Data del documento **vs** data di apertura/scadenza del topic **vs** data di consultazione.
 - Verificare che link e identificativo portino allo stesso record.
-- Registrare l'eventuale assenza di dati ufficiali, senza inferire contenuti da titoli o codici.
+- Registrare l'assenza di un testo come fonte PROPOSTA, senza inferire contenuti da titoli o codici.

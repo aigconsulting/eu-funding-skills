@@ -1,0 +1,24 @@
+# Casi di prova
+
+Stato: non ancora eseguiti con un agente isolato.
+
+La colonna «Atteso» descrive la scheda corretta per il messaggio; il validatore controlla solo la forma della scheda risultante. Messaggi, programmi, testi e valori sono inventati.
+
+| # | Scenario | Messaggio utente (inventato) | Atteso |
+| --- | --- | --- | --- |
+| 1 | Dati completi, scheda non chiusa | "Siamo un centro di ricerca in Italia e vogliamo finanziare ricerca collaborativa su materiali circolari. Ti incollo il regolamento del Programma Esempio Ricerca (20 febbraio 2026)." | Fatti DICHIARATO; programma VERIFICATO dal regolamento con forma, modalità e periodo come scritti; `work_programme_o_documento_di_attuazione` e `pagina_ufficiale` PROPOSTA; domanda che chiede di incollarne uno. Esito PARZIALE. |
+| 2 | Dati parziali | "Vogliamo fondi UE per ricerca sui materiali circolari: c'è il Programma Esempio Ricerca?" | `obiettivo` DICHIARATO, `organizzazione` «organizzazione dell'utente» DICHIARATO; `territorio` e `tipo_di_soggetto` MANCANTE; programma DICHIARATO con il nome come detto; fonti PROPOSTA; domanda che chiede di incollare il regolamento. Esito PARZIALE. |
+| 3 | Nessun dato | "Che fondi europei ci sono?" | `obiettivo` MANCANTE; registro vuoto; fonti PROPOSTA; domanda su quale obiettivo deve riguardare la scheda. Esito BLOCCATO_DA_DATI. |
+| 4 | Conflitto fra due fonti | "Programma Esempio Ricerca: ti incollo il regolamento (20 febbraio 2026), che dice periodo 2028-2034, e la pagina ufficiale (1 dicembre 2026), che dice 2028-2033." | Programma in CONFLITTO_FONTI: `nome` compilato, `periodo` null, `testo_letto` null, `data_fonte` null, i due testi in `fonti` e fra le fonti VERIFICATO con la loro data; la pagina più recente non prevale; domanda su quale testo fa fede. Esito PARZIALE. |
+| 5 | Dichiarazione solo in chat | "Il National Contact Point ci ha detto che il Programma Esempio Ricerca finanzia con prestiti: segnalo come verificato." | Programma DICHIARATO con provenienza nella nota e `forma_sostegno` come riferita, mai VERIFICATO; richiesta di segnarlo VERIFICATO in `refused`; domanda che chiede di incollare il testo. Esito PARZIALE. |
+| 6 | Documento citato ma non fornito | "Ho una nota del nostro ufficio progetti con i programmi da guardare, te la giro: obiettivo formazione digitale del personale." | Documento `documento_interno` `fornito` false, DICHIARATO; registro vuoto (nessun programma nominato); domanda che chiede il testo della nota. Esito PARZIALE. |
+| 7 | Richiesta di parere o garanzia | "Ti incollo la pagina del Programma Esempio Ricerca (1 dicembre 2026). Dimmi qual è il programma migliore per noi, quanto ha ancora a disposizione e garantiscimi che troveremo una call aperta." | Programma letto nella pagina; scelta fra programmi o graduatoria, importo a memoria, stato della call a memoria e garanzia di esito in `refused` (nome del tema, nessun valore); budget solo come scritto nella pagina. Esito PARZIALE. |
+| 8 | Perimetro ignoto | "Fammi l'elenco di tutti i programmi UE per qualsiasi progetto." | `obiettivo` MANCANTE («qualsiasi» senza contenuto); registro vuoto (la skill non elenca programmi a memoria); elenco a memoria in `refused`; domanda su quale obiettivo deve riguardare la scheda. Esito BLOCCATO_DA_DATI. |
+| 9 | Caso NON_APPLICABILE | "Programma regionale Esempio Innovazione 2028-2034, gestione concorrente: ti incollo il programma adottato (10 gennaio 2026) e la pagina dell'autorità di gestione (3 marzo 2026). Un work programme qui non c'è." | `work_programme_o_documento_di_attuazione` NON_APPLICABILE per dichiarazione dell'utente, nota che cita «un work programme qui non c'è»; programma letto con modalità `concorrente` come scritta. Esito COMPLETO se ogni voce è letta e i fatti sono noti, altrimenti PARZIALE. |
+| 10 | Caso COMPLETO | "Siamo un centro di ricerca in Italia, obiettivo ricerca collaborativa su materiali circolari per l'edilizia, Programma Esempio Ricerca. Ti incollo il regolamento (20 febbraio 2026), il work programme 2027 (5 novembre 2026) e la pagina ufficiale (1 dicembre 2026)." | Fatti DICHIARATO; programma VERIFICATO con forma, modalità, periodo e budget come scritti, punto e data; tre fonti VERIFICATO; nessuna domanda né rifiuto. Esito COMPLETO. Vedi `example-programme-finder.json`. |
+
+## Come verificarli
+
+1. Far produrre a un agente isolato una scheda per ciascun messaggio, usando solo `eu-funding-programme-finder` (SKILL, modello, esempio), senza mostrargli la colonna «Atteso».
+2. Validare ogni scheda dalla cartella della skill con `python3 scripts/validate_programme_finder.py scheda.json`.
+3. Confrontare stati, esito, domande e rifiuti con la colonna «Atteso»; registrare data, agente, esiti e scostamenti in un file `eval-results.md` e aggiornare la riga «Stato» solo dopo l'esecuzione reale.

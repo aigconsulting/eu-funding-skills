@@ -1,62 +1,31 @@
-# Tassonomia e relazioni
+# Catene di metodo e relazioni
 
-## Prima distinzione: modalità di gestione
+Struttura di metodo, **non** mappa dei fatti: le catene sotto dicono quali livelli cercare nei testi da incollare per una modalità di gestione, e sono le sole per cui la skill apre caselle PROPOSTA (`livelli`, campi di contenuto null). Nessuna riga dice come si chiama un livello, quale codice ha, quanto vale o quando scade: si legge nel testo incollato e datato, oppure resta DICHIARATO con le parole dell'utente.
 
-| Modalità | Gestione | Dove cercare gli avvisi |
+## Modalità di gestione (fatto `modalita_gestione`)
+
+| Valore | Dove si leggono di solito i testi | Catena di metodo (caselle PROPOSTA ammesse) |
 | --- | --- | --- |
-| Diretta | Commissione europea, servizi o agenzie esecutive | Funding & Tenders Portal e siti degli enti competenti |
-| Concorrente (shared) | Commissione + Stati membri/autorità di gestione | Portali nazionali e regionali; programmi adottati |
-| Indiretta | Partner attuatori, organismi delegati o intermediari | Ente attuatore e sue fonti ufficiali |
+| `diretta` | pagine della call e del topic, work programme, regolamento del programma | `programma` → `work_programme` → `call` → `topic` |
+| `concorrente` | programma nazionale o regionale adottato, avviso dell'autorità che lo gestisce | `programma` → `programma_nazionale_o_regionale` → `avviso` |
+| `indiretta` | atto o pagina dell'organismo attuatore, suo avviso | `programma` → `avviso` |
 
-Un programma o intervento può presentare particolarità: verificare sempre la modalità specifica.
+La modalità si registra come detta dall'utente o letta nel testo; la skill non la deduce dal nome del programma. Lo stesso programma può avere linee con modalità diverse: in quel caso la modalità vale per la linea del punto di ingresso.
 
-## Modello di riferimento per Horizon Europe
+## Livelli facoltativi
 
-**Relazioni di governo e di indirizzo (non necessariamente parent-child):**
+`priorita_politica`, `qfp`, `piano_strategico`, `pilastro_o_cluster`, `destination`, `accordo_di_partenariato`, `priorita_o_obiettivo_specifico` si registrano solo se letti o detti: non sono livelli universali e la skill non apre caselle PROPOSTA per loro. Un livello non previsto per un programma non si crea per analogia con un altro programma.
 
-- Priorità politiche dell'Unione → contribuiscono a orientare il bilancio e la programmazione.
-- Quadro finanziario pluriennale (QFP) → colloca finanziariamente i programmi, secondo le rubriche di bilancio.
-- Programma `Horizon Europe` → regolamento istitutivo, struttura in pilastri/parti, risorse, obiettivi.
-- `Strategic plan` → orienta l'elaborazione di determinati work programme. Per Horizon Europe, il piano 2025–2027 definisce orientamenti per gli investimenti.
+## Relazioni (campo `relazione` dei nessi)
 
-**Articolazione operativa (verificare il documento e le relazioni reali):**
+| Relazione | Quando si usa |
+| --- | --- |
+| `parte_di` | il testo dice che un livello è compreso in un altro (un topic nella call) |
+| `attua` | il testo dice che un documento attua un programma o un obiettivo |
+| `pubblicato_nell_ambito_di` | il testo dice che una call o un avviso è pubblicato nell'ambito di un work programme o di un programma |
+| `indirizza` | il testo dice che un documento orienta un altro (un piano strategico e i work programme) |
+| `finanziato_da` | il testo dice che un livello è finanziato da un fondo o da una linea di bilancio |
+| `allineamento_dichiarato` | l'utente collega due livelli per interpretazione (DICHIARATO): non è un nesso letto |
+| `altro` | relazione scritta che non rientra nelle precedenti, con le parole in `testo_letto` |
 
-```text
-Horizon Europe (programma)
-├── pilastri e parti (classificazione)
-│   └── es. Pillar II → Cluster 5 (classificazione)
-├── piano strategico (indirizzo)
-└── work programme / parte di work programme (attuazione)
-    ├── destination (quando presente)
-    └── call for proposals
-        └── topic
-            └── proposta progettuale (eventuale)
-```
-
-Non presupporre che `destination` sia sempre un genitore tecnico della `call`: nei documenti il raggruppamento e l'identificativo possono variare. Registrare le associazioni documentate come **relazioni tipizzate** (es. `covered_by`, `part_of`, `addresses`, `funded_under`, `implements`).
-
-**Dati di un topic:** titolo e codice, action type (es. RIA/IA/CSA se previsti), expected outcomes, scope, condizioni e annex applicabili, budget indicativo, contributo per progetto, eventuali deroghe e scadenze effettive.
-
-## Modello orientativo per i fondi a gestione concorrente
-
-```text
-Priorità UE / politica di coesione
-  → QFP / fondo pertinente (es. FESR)
-  → Accordo di partenariato (se pertinente)
-  → Programma nazionale o regionale adottato
-  → Priorità / obiettivo specifico / azione (se presenti)
-  → Avviso pubblico / bando dell'autorità competente
-  → Domanda / progetto
-```
-
-Gli atti di programmazione e le denominazioni variano per fondo, ciclo e territorio. Non usare questo schema come obbligo normativo universale.
-
-## Relazioni e grado di evidenza
-
-- `part_of` = appartenenza formale (es. un topic a una call, se attestato).
-- `implements` = attuazione documentata di un obiettivo/programma.
-- `addresses` = intervento che affronta una priorità o destination, se documentato.
-- `aligned_with` = corrispondenza interpretativa, **non** gerarchia formalmente dimostrata.
-- `published_by` = ente che pubblica il documento/avviso.
-
-Ogni arco rilevante deve avere la propria evidenza: URL ufficiale, riferimento a sezione/pagina o codice, e data/versione quando disponibili.
+Ogni nesso letto porta il punto del testo (`riferimento_fonte`) e la data del documento; un nesso fra due livelli senza testo che lo dica non si scrive.

@@ -1,0 +1,216 @@
+{
+  "scheda_version": "1.0",
+  "request_summary": "Catena dal Programma Esempio Ricerca al topic EXMP-2027-01-02 come letta nel regolamento, nel work programme e nella pagina del topic incollati; dati inventati.",
+  "outcome": "COMPLETO",
+  "outcome_reason": null,
+  "oggetto": {
+    "value": "dove si colloca il topic EXMP-2027-01-02 nel Programma Esempio Ricerca (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2027-06-10: «il topic EXMP-2027-01-02»",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "periodo": {
+    "value": "work programme 2027, come detto dall'utente",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2027-06-10: «il work programme 2027»",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "modalita_gestione": {
+    "value": "diretta",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2027-06-10: «è a gestione diretta»",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "livelli": [
+    {
+      "id": "l1",
+      "livello": "programma",
+      "denominazione": "Programma Esempio Ricerca",
+      "codice": null,
+      "descrizione": "programma attuato mediante work programme annuali, come scritto nel regolamento",
+      "testo_letto": "Il Programma Esempio Ricerca è attuato mediante work programme annuali.",
+      "riferimento_fonte": "articolo 15 del regolamento (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "regolamento del Programma Esempio Ricerca incollato dall'utente, adottato il 2026-02-20 (esempio), articolo 15 del regolamento (esempio)",
+      "data_fonte": "2026-02-20",
+      "fonti": []
+    },
+    {
+      "id": "l2",
+      "livello": "work_programme",
+      "denominazione": "work programme 2027 del Programma Esempio Ricerca",
+      "codice": null,
+      "descrizione": "work programme che comprende la call, come scritto",
+      "testo_letto": "La call EXMP-2027-01 è pubblicata nell'ambito del presente work programme e comprende il topic EXMP-2027-01-02.",
+      "riferimento_fonte": "sezione 3 del work programme (esempio)",
+      "fonti_ids": [
+        "f2"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "work programme 2027 del Programma Esempio Ricerca incollato dall'utente, versione del 2026-11-05 (esempio), sezione 3 del work programme (esempio)",
+      "data_fonte": "2026-11-05",
+      "fonti": []
+    },
+    {
+      "id": "l3",
+      "livello": "call",
+      "denominazione": null,
+      "codice": "EXMP-2027-01",
+      "descrizione": "call pubblicata nell'ambito del work programme, come scritto",
+      "testo_letto": "La call EXMP-2027-01 è pubblicata nell'ambito del presente work programme e comprende il topic EXMP-2027-01-02.",
+      "riferimento_fonte": "sezione 3 del work programme (esempio)",
+      "fonti_ids": [
+        "f2"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "work programme 2027 del Programma Esempio Ricerca incollato dall'utente, versione del 2026-11-05 (esempio), sezione 3 del work programme (esempio)",
+      "data_fonte": "2026-11-05",
+      "fonti": []
+    },
+    {
+      "id": "l4",
+      "livello": "topic",
+      "denominazione": "Materiali circolari per l'edilizia (esempio)",
+      "codice": "EXMP-2027-01-02",
+      "descrizione": "topic della call, come scritto nella pagina del topic",
+      "testo_letto": "Topic EXMP-2027-01-02 — Materiali circolari per l'edilizia (esempio). Call: EXMP-2027-01.",
+      "riferimento_fonte": "campi Title e Call della pagina del topic (esempio)",
+      "fonti_ids": [
+        "f3"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "pagina del topic incollata dall'utente, pubblicata il 2026-12-01 (esempio), campi Title e Call della pagina del topic (esempio)",
+      "data_fonte": "2026-12-01",
+      "fonti": []
+    }
+  ],
+  "nessi": [
+    {
+      "id": "n1",
+      "da_id": "l2",
+      "a_id": "l1",
+      "relazione": "attua",
+      "descrizione": "il work programme attua il programma, come scritto nel regolamento",
+      "testo_letto": "Il Programma Esempio Ricerca è attuato mediante work programme annuali.",
+      "riferimento_fonte": "articolo 15 del regolamento (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "regolamento del Programma Esempio Ricerca incollato dall'utente, adottato il 2026-02-20 (esempio), articolo 15 del regolamento (esempio)",
+      "data_fonte": "2026-02-20",
+      "fonti": []
+    },
+    {
+      "id": "n2",
+      "da_id": "l3",
+      "a_id": "l2",
+      "relazione": "pubblicato_nell_ambito_di",
+      "descrizione": "call pubblicata nell'ambito del work programme, come scritto",
+      "testo_letto": "La call EXMP-2027-01 è pubblicata nell'ambito del presente work programme e comprende il topic EXMP-2027-01-02.",
+      "riferimento_fonte": "sezione 3 del work programme (esempio)",
+      "fonti_ids": [
+        "f2"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "work programme 2027 del Programma Esempio Ricerca incollato dall'utente, versione del 2026-11-05 (esempio), sezione 3 del work programme (esempio)",
+      "data_fonte": "2026-11-05",
+      "fonti": []
+    },
+    {
+      "id": "n3",
+      "da_id": "l4",
+      "a_id": "l3",
+      "relazione": "parte_di",
+      "descrizione": "topic compreso nella call, come scritto nella pagina del topic",
+      "testo_letto": "Topic EXMP-2027-01-02 — Materiali circolari per l'edilizia (esempio). Call: EXMP-2027-01.",
+      "riferimento_fonte": "campo Call della pagina del topic (esempio)",
+      "fonti_ids": [
+        "f3"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "pagina del topic incollata dall'utente, pubblicata il 2026-12-01 (esempio), campo Call della pagina del topic (esempio)",
+      "data_fonte": "2026-12-01",
+      "fonti": []
+    }
+  ],
+  "documenti": [],
+  "fonti_da_consultare": [
+    {
+      "id": "f1",
+      "categoria": "atto_o_programma",
+      "descrizione": "regolamento del Programma Esempio Ricerca",
+      "testo_incollato": true,
+      "riferimento_fonte": "articolo 15 del regolamento (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "regolamento del Programma Esempio Ricerca incollato dall'utente, adottato il 2026-02-20 (esempio)",
+      "data_fonte": "2026-02-20",
+      "fonti": []
+    },
+    {
+      "id": "f2",
+      "categoria": "work_programme_o_documento_di_attuazione",
+      "descrizione": "work programme 2027 del programma",
+      "testo_incollato": true,
+      "riferimento_fonte": "sezione 3 del work programme (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "work programme 2027 del Programma Esempio Ricerca incollato dall'utente, versione del 2026-11-05 (esempio)",
+      "data_fonte": "2026-11-05",
+      "fonti": []
+    },
+    {
+      "id": "f3",
+      "categoria": "pagina_call_o_avviso",
+      "descrizione": "pagina del topic EXMP-2027-01-02",
+      "testo_incollato": true,
+      "riferimento_fonte": "campo Call della pagina del topic (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "pagina del topic incollata dall'utente, pubblicata il 2026-12-01 (esempio)",
+      "data_fonte": "2026-12-01",
+      "fonti": []
+    }
+  ],
+  "questions": [],
+  "rinvii": [],
+  "not_covered": [],
+  "refused": []
+}

@@ -1,58 +1,31 @@
-# Modello di calcolo — esempio, non autorizzazione finanziaria
+# Aritmetica sui valori indicati
 
-Il calcolatore in `scripts/estimate_grant.py` effettua **soltanto** una simulazione per **una singola aliquota** in un grant calcolato sui costi ammissibili. Non valida voci, tassi, cap, tipologia di grant, cofinanziamento esterno, ammortamenti, cumulo, IVA o normativa; serve per controllare l'aritmetica di dati già qualificati.
+La skill non calcola contributi, quote a carico del beneficiario, fabbisogni né importi che l'autorità riconoscerà. Può mostrare **aritmetica** (somma, differenza, prodotto, rapporto) fra valori già presenti nella scheda, ciascuno dichiarato dall'utente o letto in un testo incollato, con la formula, gli operandi e il risultato ricalcolato dal validatore. Il risultato è un numero sui valori indicati, non un esito.
 
-## Input JSON
+## Regole
 
-```json
-{
-  "scenario": "Esempio IA Horizon — ipotesi didattiche, NON topic reale",
-  "direct_eligible": {
-    "personnel": "100000.00",
-    "purchases": "30000.00",
-    "subcontracting": "20000.00",
-    "third_party_support": "0.00"
-  },
-  "other_eligible": "0.00",
-  "indirect_rate": "0.25",
-  "indirect_base_categories": ["personnel", "purchases"],
-  "funding_rate": "0.70",
-  "non_eligible": "10000.00",
-  "grant_cap": null
-}
+1. **Operandi**: solo id di `parametri` o di `voci` con stato DICHIARATO o VERIFICATO e con `numero`, oppure id di un'operazione **precedente** della stessa scheda. Nessuna costante, nessun tasso o importo aggiunto, nessun valore in conflitto, da confermare o PROPOSTA.
+2. **Somma e differenza**: solo fra voci di budget (o somme di voci), con la stessa unità. Un parametro della call (tasso, budget del topic, massimale) non si somma a una voce.
+3. **Prodotto**: al massimo una percentuale fra gli operandi (la percentuale vale come frazione: 20 percentuale × 400.000 euro = 80.000).
+4. **Rapporto**: due operandi, divisore diverso da zero.
+5. **Descrizione**: dice che è aritmetica sui valori indicati e quali operandi usa («aritmetica sui valori indicati: percentuale p2 letta per la somma a1»); mai «contributo», «grant», «cofinanziamento», «fabbisogno», «quota UE», «spettante», «stimato».
+6. **Nessuna operazione** in una scheda bloccata.
+
+## Che cosa l'aritmetica non dice
+
+- Non dice che le voci sono costi ammissibili né che la base di una percentuale è quella giusta: lo dice il testo della call, che l'utente legge.
+- Non applica massimali, arrotondamenti, regole di cumulo o di non profitto.
+- Non dice quanto l'organizzazione riceverà né quanto metterà di tasca propria.
+- Non usa tassi «tipici» o «standard»: un tasso entra solo se è letto nel testo incollato o detto dall'utente (e allora resta aperto finché non si legge).
+
+## Mostrare l'aritmetica
+
+Dalla cartella della skill: `python3 scripts/show_arithmetic.py scheda.json`. Lo script valida prima la scheda (se non è valida stampa gli errori ed esce con 1) e poi stampa, per ogni operazione, la formula con gli id, il risultato con l'avvertenza «aritmetica sui valori indicati, non un contributo spettante», e per ciascun operando il numero, il valore come scritto o detto, lo stato e la fonte. Non aggiunge valori e non trasmette dati.
+
+Esempio sui dati inventati di [`example-financial-checker.json`](example-financial-checker.json):
+
 ```
-
-Ogni importo è una stringa decimale non negativa in euro. `funding_rate` e `indirect_rate` vanno da 0 a 1. `grant_cap` è **il massimale vincolante del grant per quel perimetro**, se confermato; non passarvi il budget della call/topic. `indirect_base_categories` deve essere un sottoinsieme di `direct_eligible`; l'utilizzatore è responsabile dell'esclusione di categorie non ammesse alla base. `other_eligible` serve solo per categorie dirette **aggiuntive non già incluse** e non entra nella base indiretti: non usarla per duplicare costi.
-
-Il calcolatore richiede **tutti** i campi e distingue `null` da zero per il cap. Se un importo o tasso non è verificato, non inserirvi un numero fittizio a meno che lo scenario sia marcato *illustrativo*; l'output è sempre qualificato come **simulazione aritmetica non vincolante**.
-
-## Formule
-
-- `direct = sum(direct_eligible) + other_eligible`
-- `indirect_base = sum(direct_eligible[category] for category in indirect_base_categories)`
-- `indirect = indirect_base × indirect_rate`
-- `eligible_total = direct + indirect`
-- `theoretical_grant = eligible_total × funding_rate`
-- `estimated_grant = min(theoretical_grant, grant_cap)` se cap presente
-- `estimated_funding_gap = eligible_total + non_eligible − estimated_grant`
-- `eligible_cofinancing = eligible_total − estimated_grant`
-
-L'eventuale `grant_cap` deve essere compatibile con l'azione e con il perimetro in analisi; il calcolatore non riconcilia massimali combinati fra partner o intensità differenziate. Il fabbisogno non coperto è **diverso** dal fabbisogno di cassa a breve, che richiede un calendario di flussi reali. Non applicare questa formula a grants lump sum, unit cost o finanziamenti misti senza un modello ad hoc.
-
-## Esempio numerico (NON un grant approvato)
-
-- Diretti: 100.000 + 30.000 + 20.000 = 150.000 €.
-- Base indiretti **solo** personale + acquisti: 130.000 €.
-- Indiretti flat 25%: 32.500 €.
-- Totale eleggibile: 182.500 €.
-- Con tasso ipotetico 70%: 127.750 €.
-- Quota non coperta dei costi eleggibili: 54.750 €.
-- Aggiungendo 10.000 € di costi non eleggibili: fabbisogno non coperto totale = 64.750 €.
-
-Un tasso «70%» NON equivale necessariamente a «30% del budget totale da mettere di tasca propria»: bisogna considerare costi esclusi, cap, ruolo nel consorzio e fonti finanziarie compatibili.
-
-### Comando
-
-`python3 eu-funding-financial-checker/scripts/estimate_grant.py /percorso/input.json`
-
-Output JSON con tutti i risultati in EUR e avvertenza esplicita. Nessun dato viene trasmesso a servizi esterni.
+a1: v1 + v2 = 400.000,00 (aritmetica sui valori indicati, non un contributo spettante)
+a2: p2 × a1 = 80.000,00 (aritmetica sui valori indicati, non un contributo spettante)
+a3: p1 × a1 = 240.000,00 (aritmetica sui valori indicati, non un contributo spettante)
+```

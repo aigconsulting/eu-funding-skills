@@ -1,21 +1,15 @@
-# Fonti primarie — Skill 00
+# Punti di accesso alle fonti
 
-Fonti per verificare quadro istituzionale, mandati e organizzazione dell'UE. Alcuni indirizzi riportati sono **riferimenti tipo da riscontrare all'uso**: controllare l'URL diretto, la versione/data e l'ambito di ogni informazione prima di trattarla come verificata.
+Punti di accesso, **non** prove: i soggetti, i ruoli e i nessi si leggono solo nei testi che l'utente incolla, con la data del documento (o, per una pagina senza data, la data di consultazione dichiarata dall'utente). Un indirizzo citato senza il testo incollato resta una fonte PROPOSTA.
 
-## Repertori trasversali
+| Categoria della scheda | Dove trovare il testo da incollare |
+| --- | --- |
+| `atto_istitutivo` | [EUR-Lex](https://eur-lex.europa.eu): Trattati, regolamenti e decisioni di istituzione o di delega, nella versione applicabile al periodo |
+| `pagina_istituzionale` | [Portale dell'Unione europea](https://europa.eu) e [sito della Commissione](https://commission.europa.eu): pagine dei servizi e organigrammi, con la data di aggiornamento |
+| `atto_del_programma` | EUR-Lex per i regolamenti dei programmi; per la gestione concorrente, il programma nazionale o regionale adottato pubblicato dall'autorità che lo gestisce |
 
-- **Repertorio ufficiale delle istituzioni e degli organismi UE** (pubblicato nel Quaderno istituzionale, equivalente elettronico sul portale della Commissione): elenca ogni istituzione, organo e organismo con sede e cariche.
-- **EU Whoiswho** (https://commission.europa.eu/about-european-commission/organisational-structure/who-does-what): chi ricopre ciascuna carica; consultare la versione storica per ricerche su periodi passati.
-- **EUR-Lex** (https://eur-lex.europa.eu): atti istitutivi e modifiche (Trattati per le istituzioni; regolamenti di fondazione e conferimento di mandato per agenzie e organismi), bilanci e QFP.
-- **Portale dell'Unione europea** (https://europa.eu) e **sito istituzionale della Commissione** (https://commission.europa.eu): organigramma delle DG (pagina «Organisational structure»), mission letters e portafogli.
-## Pagine delle istituzioni (riferimenti tipo)
+## Regole d'uso
 
-- Commissione europea, Parlamento europeo, Consiglio europeo, Consiglio dell'Unione, Corte di giustizia UE, Banca centrale europea, Corte dei conti: ciascuna mantiene il proprio sito istituzionale ufficiale; usare la pagina istituzionale diretta, non repertori di terzi.
-- Comitato economico e sociale europeo e Comitato europeo delle regioni (organi consultivi): siti istituzionali con mandato e composizione.
-- Agenzie esecutive e descentrate: sito ufficiale di ogni soggetto, atti di fondazione su EUR-Lex, sezione della DG competente su commission.europa.eu.
-
-## Note di verifica
-
-- Le versioni del **QFP** e le modifiche ai trattati risiedono su EUR-Lex; la pagina della Commissione sul bilancio (https://commission.europa.eu/about-european-commission/departments-and-executive-agencies) elenca DG e agenzie esecutive, da integrare con gli atti istitutivi.
-- Per programmi e gestione: risalire alla pagina del programma sul portale istituzionale competente, mai a pagine promozionali.
-- I link e le denominazioni valgono **alla data di consultazione**, da registrare sempre nella risposta.
+- Un repertorio o un elenco generale non prova il nesso specifico: serve il testo che lo dice, con il punto (`riferimento_fonte`).
+- Pagine e denominazioni valgono alla data del testo: la scheda la registra in `data_fonte` e la domanda dell'utente in `periodo`.
+- Se due testi dicono cose diverse sullo stesso soggetto o nesso, la voce è in CONFLITTO_FONTI e una domanda chiede quale fa fede.
