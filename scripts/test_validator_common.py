@@ -320,6 +320,21 @@ class PilotSkills(unittest.TestCase):
                 s["refused"] = [{"request": "richiesta dell'utente citata", "reason": f"{n}: fuori dal perimetro della skill"}]
                 self.assertEqual(mod.validate(s), [], (name, n))
 
+    def test_third_party_value_refused_without_value(self):
+        """Tema 7: un valore riferito da un terzo che la scheda non ospita si rifiuta con tema e provenienza, senza valore."""
+        skills = pilot_skills()
+        if not skills:
+            self.skipTest("nessuna skill pilotata nel repository")
+        for name, (d, v, ex) in skills.items():
+            mod = load_validator(d, v)
+            s = json.loads(ex.read_text(encoding="utf-8"))
+            s["outcome"], s["outcome_reason"] = "PARZIALE", "richiesta rifiutata"
+            s["refused"] = [{"request": "punteggio sull'impatto riferito dal Project Officer",
+                             "reason": "punteggio riferito da terzi: non viene da un'autovalutazione né da un ESR incollato"}]
+            self.assertEqual(mod.validate(s), [], name)
+            s["refused"][0]["request"] = "punteggio 4 sull'impatto riferito dal Project Officer"
+            self.assertTrue(any("senza il valore" in e for e in mod.validate(s)), name)
+
     def test_validators_run_from_isolated_skill_copy(self):
         with tempfile.TemporaryDirectory() as tmp:
             for name, (d, v, ex) in pilot_skills().items():

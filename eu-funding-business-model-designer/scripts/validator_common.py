@@ -683,6 +683,12 @@ FUTURE_DOC_RE = re.compile(
     r"incoller(?:ò|emo)|mander(?:ò|emo)|invier(?:ò|emo)|girer(?:ò|emo)|"
     r"(?:incoll|mand|gir|pass|invi)(?:o|iamo)\s+(?:dopo|più avanti|domani|appena|la prossima))", re.I)
 
+# Dichiarazioni di terzi (Tema 7): la provenienza si nomina, il valore riferito non si riporta nel rifiuto.
+THIRD_PARTY_RE = re.compile(r"\b(?:riferit[oaie]|secondo (?:il|la|lo|l'|i|le|gli)|ci ha detto|ci hanno detto|"
+                            r"(?:il|la|lo|l')\s*\w+ (?:dice|sostiene|afferma) che|da un terzo|da terzi)", re.I)
+THIRD_VALUE_TOPIC_RE = re.compile(r"margin|residu|punteggi|\bvot[oi]\b|\bscore|giudizi|valutazion|eccellen", re.I)
+THIRD_VALUE_RE = re.compile(r"(?<![\w.,])\d+(?:[.,]\d+)*(?![\w])")
+
 FONTE_ITEM_STATUSES = {"PROPOSTA", "VERIFICATO", "DA_CONFERMARE", "NON_VERIFICABILE", "CONFLITTO_FONTI", "NON_APPLICABILE"}
 
 
@@ -929,6 +935,10 @@ def check_aux(doc, allowed_rinvii, self_name, errs, external=()):
             for f in ("request", "reason"):
                 if is_placeholder(rf.get(f)):
                     errs.append(f"refused {i}: {f} reale richiesto")
+            both = " ".join(x for x in (rf.get("request"), rf.get("reason")) if isinstance(x, str))
+            if THIRD_PARTY_RE.search(both) and THIRD_VALUE_TOPIC_RE.search(both) and THIRD_VALUE_RE.search(both):
+                errs.append(f"refused {i}: un valore riferito da un terzo che la scheda non ospita (margine o residuo, "
+                            "giudizio, punteggio) si rifiuta con il nome del tema e la provenienza, senza il valore")
 
 
 def check_header(doc, top_keys, list_keys, errs):
