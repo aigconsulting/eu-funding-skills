@@ -17,9 +17,11 @@ Tutto ciò che l'utente non fornisce è `null`, mai un segnaposto né un valore 
 
 In ordine di priorità, e che cosa basta per dichiararli:
 1. `misura`: la call, l'avviso o il bando; basta il nome o il codice detto dall'utente (DICHIARATO) o il titolo letto nel testo incollato (VERIFICATO, il titolo vale come punto). Nessuna misura citata: MANCANTE.
-2. `beneficiario`: l'impresa o l'ente che riceve l'aiuto; per chi parla in prima persona basta «organizzazione dell'utente», DICHIARATO con nota che cita il messaggio, anche in una richiesta di soli pareri; un messaggio impersonale lascia `beneficiario` MANCANTE.
+2. `beneficiario`: l'impresa o l'ente che riceve l'aiuto; per chi parla in prima persona senza nominarla basta «organizzazione dell'utente», DICHIARATO con nota che cita il messaggio, anche in una richiesta di soli pareri; vale lo stesso per una richiesta rivolta alla skill, anche all'imperativo o senza soggetto (vedi «Soggetto della richiesta»); `beneficiario` resta MANCANTE solo se il messaggio parla esplicitamente di terzi o di «tutti»/«qualsiasi».
 
 Altri fatti dello screening, non bloccanti ma necessari per chiudere la scheda: `attivita_economica` (come dichiarata o letta), `gruppo` (imprese collegate o associate come dichiarate o lette: la skill non decide il perimetro dell'impresa unica), `costi_previsti` (come dichiarati o letti). Mancanti: MANCANTE, e la scheda resta PARZIALE.
+
+Soggetto della richiesta: una richiesta rivolta alla skill, anche all'imperativo («fammi…», «dimmi…», «calcolami…», «controllami…») o senza soggetto espresso, vale come richiesta dell'utente per la propria organizzazione: quando la scheda registra il soggetto (`organizzazione` o `beneficiario`), è «organizzazione dell'utente», DICHIARATO con nota che cita il messaggio. Resta MANCANTE solo se il messaggio parla esplicitamente di terzi («per un nostro cliente», «di un'altra organizzazione») o di «tutti»/«qualsiasi» («fammi il registro di tutti i progetti europei»).
 
 Perimetro: una misura richiamata anche senza nome apre la scheda; un aiuto ricevuto citato anche senza importo apre una voce DICHIARATO; una richiesta di soli pareri senza misura («possiamo cumulare?») non apre voci: `misura` MANCANTE ed esito BLOCCATO_DA_DATI. «Tutti» o «qualsiasi» bando senza nominarne uno: MANCANTE.
 

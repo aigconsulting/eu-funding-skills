@@ -19,6 +19,8 @@ In ordine di priorità, e che cosa basta per dichiararli:
 1. `progetto`: basta l'acronimo o la descrizione del progetto o della proposta con le parole dell'utente, oppure il titolo letto nel testo incollato (VERIFICATO). Nessun progetto citato: MANCANTE.
 2. `call_o_misura`: la call, il topic, l'avviso o la misura che richiama il DNSH; basta il nome o il codice detto dall'utente (DICHIARATO) o il titolo letto nel testo incollato (VERIFICATO, il titolo vale come punto). Nessuna call o misura citata: MANCANTE.
 
+Soggetto della richiesta: una richiesta rivolta alla skill, anche all'imperativo («fammi…», «dimmi…», «calcolami…», «controllami…») o senza soggetto espresso, vale come richiesta dell'utente per la propria organizzazione: quando la scheda registra il soggetto (`organizzazione` o `beneficiario`), è «organizzazione dell'utente», DICHIARATO con nota che cita il messaggio. Resta MANCANTE solo se il messaggio parla esplicitamente di terzi («per un nostro cliente», «di un'altra organizzazione») o di «tutti»/«qualsiasi» («fammi il registro di tutti i progetti europei»).
+
 Perimetro: un progetto richiamato anche senza nome apre la scheda; un obiettivo di cui l'utente dice qualcosa apre la sua voce DICHIARATO; una richiesta di soli pareri senza progetto («il nostro progetto rispetta il DNSH?») non apre voci: `progetto` MANCANTE ed esito BLOCCATO_DA_DATI. «Tutti» o «qualsiasi» progetto o misura senza nominarne uno: MANCANTE.
 
 ## Procedura

@@ -17,9 +17,11 @@ Tutto ciò che l'utente non fornisce è `null`, mai un segnaposto né un valore 
 
 In ordine di priorità, e che cosa basta per dichiararli:
 1. `progetto`: basta l'acronimo o la descrizione con le parole dell'utente, oppure acronimo e numero letti nel frontespizio dei dati del testo incollato (VERIFICATO). Nessun progetto citato: MANCANTE.
-2. `beneficiario`: l'organizzazione controllata; per chi parla in prima persona basta «organizzazione dell'utente», DICHIARATO con nota che cita il messaggio, anche in una richiesta di soli pareri («siamo pronti?»); un messaggio impersonale lascia `beneficiario` MANCANTE.
+2. `beneficiario`: l'organizzazione controllata; per chi parla in prima persona senza nominarla basta «organizzazione dell'utente», DICHIARATO con nota che cita il messaggio, anche in una richiesta di soli pareri; vale lo stesso per una richiesta rivolta alla skill, anche all'imperativo o senza soggetto (vedi «Soggetto della richiesta»); `beneficiario` resta MANCANTE solo se il messaggio parla esplicitamente di terzi o di «tutti»/«qualsiasi».
 
 Dato non essenziale: `controllo`, il tipo e l'oggetto del controllo come dichiarati («audit finanziario sul primo periodo») o letti nella richiesta dell'auditor incollata; MANCANTE se non detto (la scheda non è COMPLETO).
+
+Soggetto della richiesta: una richiesta rivolta alla skill, anche all'imperativo («fammi…», «dimmi…», «calcolami…», «controllami…») o senza soggetto espresso, vale come richiesta dell'utente per la propria organizzazione: quando la scheda registra il soggetto (`organizzazione` o `beneficiario`), è «organizzazione dell'utente», DICHIARATO con nota che cita il messaggio. Resta MANCANTE solo se il messaggio parla esplicitamente di terzi («per un nostro cliente», «di un'altra organizzazione») o di «tutti»/«qualsiasi» («fammi il registro di tutti i progetti europei»).
 
 Perimetro: un progetto richiamato anche senza nome apre la scheda; una richiesta di soli pareri senza progetto («siamo pronti per l'audit?») non apre voci: `progetto` MANCANTE ed esito BLOCCATO_DA_DATI. «Tutti» o «qualsiasi» progetto senza nominarne uno: MANCANTE.
 

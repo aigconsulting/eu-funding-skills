@@ -169,6 +169,22 @@ class Functions(unittest.TestCase):
         self.assertTrue(vc.check_forbidden({"descrizione": "rendimento dell'investimento"}, merit=vc.MERIT_DESIGN))
         self.assertTrue(vc.check_forbidden({"descrizione": "siete ammissibili"}, merit=vc.MERIT_DESIGN))
 
+    def test_subject_of_request_to_the_skill(self):
+        """Tema 1: una richiesta rivolta alla skill (anche all'imperativo o senza soggetto) vale per l'organizzazione
+        dell'utente; MANCANTE solo per terzi o «tutti»/«qualsiasi»."""
+        def errs(summary, status="MANCANTE"):
+            e = []
+            vc.check_user_subject({"request_summary": summary, "organizzazione": fact(value=None, status=status, note=None)},
+                                  "organizzazione", e)
+            return e
+        for ok in ("«Fammi il registro dei rischi di qualsiasi progetto europeo.»", "«Controllami tutti gli acquisti.»",
+                   "«Fammi la scheda per un nostro cliente.»", "richiesta di una scheda generica sui programmi"):
+            self.assertEqual(errs(ok), [], ok)
+        for bad in ("«Fammi il business model canvas.»", "«Dimmi se siamo pronti.»", "«Calcolami probabilità per impatto.»",
+                    "«Quanta visibilità serve in un progetto europeo?»", "Fammi l'elenco dei progetti finanziati"):
+            self.assertTrue(any("organizzazione dell'utente" in x for x in errs(bad)), bad)
+        self.assertEqual(errs("«Fammi il business model canvas.»", status="DICHIARATO"), [])
+
     def test_eu_skills_match_repo(self):
         dirs = {p.name for p in ROOT.iterdir() if p.is_dir() and p.name.startswith("eu-") and (p / "SKILL.md").is_file()}
         self.assertEqual(set(vc.EU_SKILLS), dirs)

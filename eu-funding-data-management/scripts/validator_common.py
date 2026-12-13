@@ -1473,12 +1473,46 @@ def examined_categories(by_id):
     return {f.get("categoria") for f in by_id.values() if f.get("examined") is True}
 
 
+# Soggetto della richiesta (prima prova cieca UE, Tema 1): una richiesta rivolta alla skill, anche all'imperativo
+# («fammi…», «dimmi…», «calcolami…», «controllami…») o senza soggetto espresso, vale come richiesta dell'utente per la
+# propria organizzazione: il soggetto è «organizzazione dell'utente», DICHIARATO. Resta MANCANTE solo se il messaggio
+# parla esplicitamente di terzi o di «tutti»/«qualsiasi». Il controllo legge `request_summary` (euristico).
+SUBJECT_KEYS = ("organizzazione", "beneficiario")
+USER_REQUEST_RE = re.compile(
+    r"\b(?:fam|dim|dam|calcola|controlla|scrivi|elenca|prepara|compila|verifica|mostra|indica|metti|segna|spiega|"
+    r"analizza|organizza|trova|costruisci|redigi|tieni|aggiorna|aggiungi|garantisci|fai|da|di)(?:mi|ci)\b|"
+    r"\b(?:noi|nostr[oaie]|abbiamo|siamo|vogliamo|possiamo|dobbiamo|facciamo|abbiam|io|mio|mia|miei|mie)\b|"
+    r"(?:^|[.!?«\"]\s*)(?:aggiungi|fai|controlla|elenca|prepara|scrivi|compila|metti|segna|tieni|calcola|verifica|"
+    r"registra|crea|costruisci|dimmi|fammi|dammi)\b", re.I)
+THIRD_SUBJECT_RE = re.compile(
+    r"\b(?:tutt[iaeo]|qualsiasi|qualunque|ogni)\b|\bper\s+conto\s+(?:di|del|della|dell')|"
+    r"\b(?:per|di|del|della)\s+(?:(?:un|una|un'|il|la|lo|i|le|gli|nostr\w+|vostr\w+)\s*)*(?:client\w+|altr\w+\s+(?:ent\w+|"
+    r"organizzazion\w+|impres\w+|beneficiar\w+|soggett\w+))\b", re.I)
+
+
+def check_user_subject(doc, key, errs):
+    """Soggetto MANCANTE per una richiesta rivolta alla skill (il messaggio citato tra «…» in `request_summary`, oppure
+    una sintesi in prima persona o all'imperativo) che non parla di terzi né di «tutti»/«qualsiasi»: errore (il soggetto è
+    «organizzazione dell'utente»)."""
+    o, rs = doc.get(key), doc.get("request_summary")
+    if not isinstance(o, dict) or o.get("status") != "MANCANTE" or not isinstance(rs, str):
+        return
+    quoted = " ".join(QUOTE_RE.findall(rs))  # messaggio citato tra «…»: vale com'è, anche senza prima persona
+    if (quoted or USER_REQUEST_RE.search(rs)) and not THIRD_SUBJECT_RE.search(quoted or rs):
+        errs.append(f"{key}: richiesta rivolta alla skill (anche all'imperativo, «fammi…», «dimmi…», o senza soggetto) che "
+                    "non parla di terzi né di «tutti»/«qualsiasi»: vale per l'organizzazione dell'utente («organizzazione dell'utente» DICHIARATO "
+                    "con nota che cita il messaggio), non MANCANTE")
+
+
 def outcome_rules(doc, errs, *, facts_status, essentials, fonti, by_id, registers, open_items, open_reason,
                   primary=None, require_primary_read=False, ask_text=True, extra_blockers=()):
     """Esito della scheda, nell'ordine: BLOCCATO_DA_DATI (dato essenziale MANCANTE o DA_CONFERMARE), BLOCCATO_DA_FONTI
     (dato essenziale in CONFLITTO_FONTI o NON_VERIFICABILE oppure, con `require_primary_read`, testo della fonte `primary`
     non incollato), poi PARZIALE o COMPLETO. Con i dati essenziali noti e nessun testo da leggere incollato (`ask_text`),
     una domanda ne chiede il testo. Restituisce True se la scheda è bloccata."""
+    for key in essentials:
+        if key in SUBJECT_KEYS:
+            check_user_subject(doc, key, errs)
     blocked_data, blocked_fonti = blocked_by(facts_status, essentials)
     read = examined_categories(by_id)
     if require_primary_read and not blocked_fonti and primary not in read:

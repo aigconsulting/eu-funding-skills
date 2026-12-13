@@ -19,6 +19,8 @@ In ordine di priorità, e che cosa basta per dichiararli:
 1. `proposta`: basta l'acronimo o la descrizione della proposta con le parole dell'utente (meglio con la versione), oppure il titolo letto nella proposta incollata (VERIFICATO). Nessuna proposta citata: MANCANTE.
 2. `call`: basta l'identificativo della call o del topic detto dall'utente, oppure letto nel titolo del testo incollato (VERIFICATO). Nessuna call: MANCANTE (senza call non si sa quali criteri valgono; nessun criterio preso da un altro programma).
 
+Soggetto della richiesta: una richiesta rivolta alla skill, anche all'imperativo («fammi…», «dimmi…», «calcolami…», «controllami…») o senza soggetto espresso, vale come richiesta dell'utente per la propria organizzazione: quando la scheda registra il soggetto (`organizzazione` o `beneficiario`), è «organizzazione dell'utente», DICHIARATO con nota che cita il messaggio. Resta MANCANTE solo se il messaggio parla esplicitamente di terzi («per un nostro cliente», «di un'altra organizzazione») o di «tutti»/«qualsiasi» («fammi il registro di tutti i progetti europei»).
+
 Perimetro: una proposta richiamata anche senza nome apre la scheda; una richiesta di soli pareri senza proposta né call («che voto prenderemmo?») non apre voci: `proposta` e `call` MANCANTE ed esito BLOCCATO_DA_DATI. «Tutte le call» o «qualsiasi programma» senza nominarne uno: `call` MANCANTE.
 
 ## Procedura
