@@ -169,6 +169,157 @@ class Functions(unittest.TestCase):
         self.assertTrue(vc.check_forbidden({"descrizione": "rendimento dell'investimento"}, merit=vc.MERIT_DESIGN))
         self.assertTrue(vc.check_forbidden({"descrizione": "siete ammissibili"}, merit=vc.MERIT_DESIGN))
 
+    def test_subject_of_request_to_the_skill(self):
+        """Tema 1: una richiesta rivolta alla skill (anche all'imperativo o senza soggetto) vale per l'organizzazione
+        dell'utente; MANCANTE solo per terzi o «tutti»/«qualsiasi»."""
+        def errs(summary, status="MANCANTE"):
+            e = []
+            vc.check_user_subject({"request_summary": summary, "organizzazione": fact(value=None, status=status, note=None)},
+                                  "organizzazione", e)
+            return e
+        for ok in ("«Fammi il registro dei rischi di qualsiasi progetto europeo.»", "«Controllami tutti gli acquisti.»",
+                   "«Fammi la scheda per un nostro cliente.»", "richiesta di una scheda generica sui programmi"):
+            self.assertEqual(errs(ok), [], ok)
+        for bad in ("«Fammi il business model canvas.»", "«Dimmi se siamo pronti.»", "«Calcolami probabilità per impatto.»",
+                    "«Quanta visibilità serve in un progetto europeo?»", "Fammi l'elenco dei progetti finanziati"):
+            self.assertTrue(any("organizzazione dell'utente" in x for x in errs(bad)), bad)
+        self.assertEqual(errs("«Fammi il business model canvas.»", status="DICHIARATO"), [])
+
+    def test_content_opens_project(self):
+        """Tema 2: con una voce dichiarata o letta, o con un testo incollato, `progetto` non è MANCANTE."""
+        def errs(status, voci, lette=False):
+            doc = {"progetto": fact(value=None if status == "MANCANTE" else "proposta sull'acqua", status=status,
+                                    note=None if status == "MANCANTE" else NOTE), "voci": voci}
+            by_id = {"f1": {"examined": lette}}
+            e = []
+            vc.check_content_opens_project(doc, "progetto", ("voci",), by_id, e)
+            return e
+        self.assertEqual(errs("MANCANTE", []), [])
+        self.assertEqual(errs("DICHIARATO", [{"status": "DICHIARATO"}], lette=True), [])
+        self.assertTrue(any("voce minima" in x for x in errs("MANCANTE", [{"status": "DICHIARATO"}])))
+        self.assertTrue(any("testo incollato" in x for x in errs("MANCANTE", [], lette=True)))
+
+    def test_conflict_single_form_in_register(self):
+        """Tema 3: voce in CONFLITTO_FONTI: campi identificativi compilati (anche se obbligatori), null solo il valore che
+        diverge, examined true, testo_letto null, source_ref con entrambi i punti, due fonti datate."""
+        keys = {"id", "nome", "valore", "unita", "testo_letto", "riferimento_fonte", "fonti_ids", "documenti_ids"} | vc.META
+        two = [{"source_ref": "linee guida, paragrafo 2.3", "examined": True, "data_fonte": "2026-05-10", "riportato": "4%"},
+               {"source_ref": "circolare, punto 1", "examined": True, "data_fonte": "2026-11-02", "riportato": "3%"}]
+        it = {"id": "p2", "nome": "tasso di sconto", "valore": None, "unita": "percentuale", "testo_letto": None,
+              "riferimento_fonte": "paragrafo 2.3 delle linee guida e punto 1 della circolare", "fonti_ids": [],
+              "documenti_ids": [], "status": "CONFLITTO_FONTI", "note": "i due testi divergono sul tasso", "examined": True,
+              "source_ref": "linee guida, paragrafo 2.3; circolare, punto 1", "data_fonte": None, "fonti": two}
+
+        def errs(x, req=("nome", "valore")):
+            e = []
+            vc.check_register([x], e, label="parametro", keys=keys, by_id={}, docs={}, required_text=req,
+                              null_when_unresolved=("valore", "unita"))
+            return [m for m in e if "voce esaminata" not in m]
+        self.assertEqual(errs(it), [])  # valore obbligatorio ma in conflitto: null (bug di cost-benefit 04)
+        self.assertTrue(any("nome reale richiesto" in m and "identificano la voce" in m for m in errs(dict(it, nome=None))))
+        self.assertTrue(any("va a null il campo di valore" in m for m in errs(dict(it, valore="4%"))))
+        self.assertTrue(any("testo_letto null" in m for m in errs(dict(it, testo_letto="tasso del 4%"))))
+        self.assertTrue(any("examined true" in m for m in errs(dict(it, examined=False))))
+        na = dict(it, status="NON_APPLICABILE", note="dichiarato non applicabile nel messaggio dell'utente", fonti=[],
+                  source_ref="linee guida, paragrafo 2.3", data_fonte="2026-05-10", unita=None, testo_letto="tasso del 4%")
+        self.assertEqual(errs(na), [])  # Tema 4: letta e dichiarata non applicabile, campi identificativi compilati
+        self.assertTrue(any("NON_APPLICABILE: unita null" in m for m in errs(dict(na, unita="percentuale"))))
+
+    def test_source_never_in_conflict(self):
+        f = {"id": "f2", "categoria": "linee_guida", "descrizione": "rettifica delle linee guida", "testo_incollato": True,
+             "riferimento_fonte": None, "status": "CONFLITTO_FONTI", "note": "diverge", "examined": True,
+             "source_ref": "rettifica, punto 1", "data_fonte": None, "fonti": []}
+        e = []
+        vc.check_fonti_da_consultare([f], {"linee_guida"}, e)
+        self.assertTrue(any("non è CONFLITTO_FONTI" in m for m in e))
+
+    def test_phase_declared_and_announced_text(self):
+        """Tema 5 e 6: fase dichiarata o atto inesistente: NON_APPLICABILE con la citazione; testo annunciato: PROPOSTA."""
+        f = {"id": "f3", "categoria": "allegati_ga", "descrizione": "descrizione dell'azione allegata al Grant Agreement",
+             "testo_incollato": False, "riferimento_fonte": None, "status": "NON_APPLICABILE",
+             "note": "l'utente dichiara la fase nel messaggio del 2026-12-12: «proposta AQUAVALLE in preparazione, nessun Grant "
+                     "Agreement»", "examined": False, "source_ref": None, "data_fonte": None, "fonti": []}
+        e = []
+        vc.check_fonti_da_consultare([f], {"allegati_ga"}, e)
+        self.assertEqual(e, [])
+        for said in ("«La bozza della proposta non c'è ancora, ma la scriveremo»", "«non c'è ancora, ma potrebbe arrivare»",
+                     "«il topic te lo incollo dopo»"):
+            e = []
+            vc.check_fonti_da_consultare([dict(f, note="l'utente scrive " + said)], {"allegati_ga"}, e)
+            self.assertTrue(any("resta PROPOSTA, non NON_APPLICABILE" in m for m in e), (said, e))
+            e = []
+            vc.check_fonti_da_consultare([dict(f, status="PROPOSTA", note="annunciato: " + said)], {"allegati_ga"}, e)
+            self.assertEqual(e, [])
+
+    def test_proposta_slots_deterministic(self):
+        """Tema 6: casella PROPOSTA solo per un tipo obbligatorio senza voci, una per tipo; registro senza tipi obbligatori:
+        nessuna casella; `only_if_empty`: tutte o nessuna, solo con il registro vuoto."""
+        def it(t, st="DICHIARATO"):
+            return {"tipo": t, "status": st}
+        def run(items, **kw):
+            e = []
+            vc.check_proposta_slots(items, e, label="voce", field="tipo", **kw)
+            return e
+        M = ("a", "b", "c")
+        self.assertEqual(run([it("a"), it("b", "NON_APPLICABILE"), it("c", "PROPOSTA")], mandatory=M), [])
+        self.assertTrue(any("tipo coperto" in m for m in run([it("a"), it("a", "PROPOSTA")], mandatory=M)))
+        self.assertTrue(any("una sola casella" in m for m in run([it("c", "PROPOSTA"), it("c", "PROPOSTA")], mandatory=M)))
+        self.assertTrue(any("solo per un tipo obbligatorio" in m for m in run([it("z", "PROPOSTA")], mandatory=M)))
+        self.assertTrue(any("non apre caselle" in m for m in run([it("a", "PROPOSTA")])))
+        self.assertEqual(run([it(x, "PROPOSTA") for x in M], mandatory=M, only_if_empty=True), [])
+        self.assertTrue(any("mancano: c" in m for m in run([it("a", "PROPOSTA"), it("b", "PROPOSTA")], mandatory=M,
+                                                             only_if_empty=True)))
+        self.assertTrue(any("solo se il registro non ha voci" in m for m in run([it("a"), it("b", "PROPOSTA")], mandatory=M,
+                                                                                 only_if_empty=True)))
+
+    def test_document_sent_but_not_pasted(self):
+        """Tema 8: «ti mando» senza testo incollato non è un documento fornito."""
+        d = {"id": "e1", "categoria": "altro", "descrizione": "fattura delle attrezzature", "fornito": True,
+             "status": "VERIFICATO", "note": "documento incollato dall'utente ed esaminato", "examined": True,
+             "source_ref": "fattura incollata dall'utente, emessa il 2028-03-12", "data_fonte": "2028-03-12", "fonti": []}
+        e = []
+        vc.check_documenti([d], {"altro"}, e)
+        self.assertEqual(e, [])
+        e = []
+        vc.check_documenti([dict(d, note="l'utente scrive «ti mando la fattura»", source_ref="fattura mandata dall'utente")],
+                           {"altro"}, e)
+        self.assertTrue(any("fornito solo se il testo" in m for m in e), e)
+
+    def test_user_quote_in_not_applicable_note_and_point_of_undated_source(self):
+        """Tema 10: la citazione dell'utente in una nota NON_APPLICABILE è esente dalle formule («siamo beneficiario
+        unico»); riferimento_fonte su una fonte incollata senza data (DA_CONFERMARE) è il punto letto, non a memoria."""
+        doc = {"fonti_da_consultare": [{"status": "NON_APPLICABILE",
+                                        "note": "l'utente dichiara nel messaggio: «Siamo beneficiario unico: non c'è»"}]}
+        self.assertIn("/fonti_da_consultare[0]/note", vc.declared_note_paths(doc))
+        self.assertEqual([e for e in vc.check_forbidden(doc) if "formula" in e], [])
+        doc["fonti_da_consultare"][0]["note"] = "nota: «Siamo beneficiario unico: non c'è»"  # senza attribuzione all'utente
+        self.assertTrue([e for e in vc.check_forbidden(doc) if "formula" in e])
+        f = {"id": "f1", "categoria": "linee_guida", "descrizione": "linee guida del programma", "testo_incollato": True,
+             "riferimento_fonte": "sezione 2 delle linee guida", "status": "DA_CONFERMARE",
+             "note": "testo incollato senza data: da confermare", "examined": True,
+             "source_ref": "linee guida incollate dall'utente, senza data", "data_fonte": None, "fonti": []}
+        e = []
+        vc.check_fonti_da_consultare([f], {"linee_guida"}, e)
+        self.assertEqual(e, [])
+        e = []
+        vc.check_fonti_da_consultare([dict(f, testo_incollato=False, examined=False, source_ref=None, status="PROPOSTA",
+                                           note="testo da incollare")], {"linee_guida"}, e)
+        self.assertTrue(any("riferimento_fonte solo per una fonte incollata ed esaminata" in m for m in e), e)
+
+    def test_not_applicable_read_item_message(self):
+        """Tema 4: voce NON_APPLICABILE letta: examined true con testo e punto, campi di valore null con un messaggio che
+        parla della dichiarazione dell'utente (non di fonti[].riportato)."""
+        it = {"id": "d3", "descrizione": "domanda sugli embrioni umani", "evidenze": "parere del comitato",
+              "testo_letto": "Does the project involve human embryos?", "riferimento_fonte": "riga 2.1 del modulo",
+              "status": "NON_APPLICABILE", "note": "dichiarato non applicabile nel messaggio dell'utente", "examined": True,
+              "source_ref": "modulo etico, riga 2.1", "data_fonte": "2026-10-01", "fonti": []}
+        e = []
+        vc.check_unresolved_item(it, "domanda 3", e, ("evidenze",))
+        self.assertTrue(e and "dichiarazione dell'utente" in e[0] and "riportato" not in e[0], e)
+        e = []
+        vc.check_unresolved_item(dict(it, evidenze=None), "domanda 3", e, ("evidenze",))
+        self.assertEqual(e, [])
+
     def test_eu_skills_match_repo(self):
         dirs = {p.name for p in ROOT.iterdir() if p.is_dir() and p.name.startswith("eu-") and (p / "SKILL.md").is_file()}
         self.assertEqual(set(vc.EU_SKILLS), dirs)
@@ -202,6 +353,51 @@ class PilotSkills(unittest.TestCase):
                 s["outcome"], s["outcome_reason"] = "PARZIALE", f"richiesta di {n} rifiutata"
                 s["refused"] = [{"request": "richiesta dell'utente citata", "reason": f"{n}: fuori dal perimetro della skill"}]
                 self.assertEqual(mod.validate(s), [], (name, n))
+
+    def test_third_party_value_refused_without_value(self):
+        """Tema 7: un valore riferito da un terzo che la scheda non ospita si rifiuta con tema e provenienza, senza valore."""
+        skills = pilot_skills()
+        if not skills:
+            self.skipTest("nessuna skill pilotata nel repository")
+        for name, (d, v, ex) in skills.items():
+            mod = load_validator(d, v)
+            s = json.loads(ex.read_text(encoding="utf-8"))
+            s["outcome"], s["outcome_reason"] = "PARZIALE", "richiesta rifiutata"
+            s["refused"] = [{"request": "punteggio sull'impatto riferito dal Project Officer",
+                             "reason": "punteggio riferito da terzi: non viene da un'autovalutazione né da un ESR incollato"}]
+            self.assertEqual(mod.validate(s), [], name)
+            s["refused"][0]["request"] = "punteggio 4 sull'impatto riferito dal Project Officer"
+            self.assertTrue(any("senza il valore" in e for e in mod.validate(s)), name)
+
+    def test_example_questions_pass(self):
+        """Tema 9: ogni domanda d'esempio della skill («Quale…?», «Puoi…?»: tra «…», con l'iniziale maiuscola) nella SKILL e
+        nel modello passa come testo di una domanda; i verbi di ambito (tenere, essere tenuto, coprire, riguardare,
+        includere, preparare, elencare, contenere) dopo «deve» non sono formule di obbligo."""
+        skills = pilot_skills()
+        if not skills:
+            self.skipTest("nessuna skill pilotata nel repository")
+        qre = re.compile(r"«([A-Z][^«»]{8,}?\?)»")
+        extra = ["Per quale organizzazione deve essere tenuto il registro?", "Quale progetto deve tenere il registro?",
+                 "Quale progetto devono riguardare le voci?", "Quali voci deve includere il registro?",
+                 "Quali documenti deve elencare la scheda?", "Che cosa deve contenere la scheda?",
+                 "Per quale progetto deve essere preparato il registro?"]
+        seen = 0
+        for name, (d, v, ex) in skills.items():
+            mod = load_validator(d, v)
+            texts = (d / "SKILL.md").read_text(encoding="utf-8") + "".join(
+                p.read_text(encoding="utf-8") for p in (d / "references").glob("*-template.md"))
+            for q in sorted(set(qre.findall(texts))) + extra:
+                s = json.loads(ex.read_text(encoding="utf-8"))
+                s["outcome"], s["outcome_reason"] = "PARZIALE", "domanda aperta"
+                s["questions"] = [{"id": "q1", "text": q, "resolves": "x"}]
+                bad = [e for e in mod.validate(s) if "/questions[0]/text" in e]
+                self.assertEqual(bad, [], (name, q))
+                seen += 1
+            s = json.loads(ex.read_text(encoding="utf-8"))
+            s["outcome"], s["outcome_reason"] = "PARZIALE", "domanda aperta"
+            s["questions"] = [{"id": "q1", "text": "Il documento deve essere notificato all'agenzia?", "resolves": "x"}]
+            self.assertTrue([e for e in mod.validate(s) if "/questions[0]/text" in e], name)  # obbligo: rifiutato
+        self.assertGreater(seen, 29 * len(extra))
 
     def test_validators_run_from_isolated_skill_copy(self):
         with tempfile.TemporaryDirectory() as tmp:

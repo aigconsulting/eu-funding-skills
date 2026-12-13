@@ -117,7 +117,11 @@ class SustainabilityPlanner(Base):
         s["questions"] = [{"id": "q1", "text": "Quale dei due testi fa fede per il responsabile del monitoraggio?", "resolves": "m2"}]
         self.assertValid(s)
         m["responsabile"] = "ufficio tecnico"
-        self.assertRejected(s, "responsabile null")
+        self.assertValid(s)  # Tema 3: un campo concorde resta compilato; va a null solo quello che diverge
+        for k, v in list(m.items()):
+            if v is None and k not in ("testo_letto", "riferimento_fonte", "data_fonte", "note", "source_ref"):
+                m[k] = "come scritto nel testo"
+        self.assertRejected(s, "va a null il campo di valore che diverge")
 
     def test_third_party_never_verified(self):
         s = base(); item(s, "m2")["note"] = "l'assessorato ci ha detto che i fondi ci sono"

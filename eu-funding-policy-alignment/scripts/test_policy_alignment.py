@@ -69,6 +69,15 @@ class PolicyAlignment(Base):
         item(s, "collegamenti", "c2")["passaggio"] = "alberature urbane"
         self.assertRejected(s, "casella vuota")
 
+    def test_one_policy_one_item(self):
+        s = base()
+        p = copy.deepcopy(s["politiche"][0])
+        p["id"] = "p99"
+        s["politiche"].append(p)
+        self.assertRejected(s, "una politica, una voce")
+        s["politiche"][-1]["nome"] = "altra priorità come scritta"
+        self.assertNotIn(True, ["una politica, una voce" in x for x in vv.validate(s)])
+
     def test_no_alignment_judgement(self):
         for text in ("forte allineamento con il Green Deal", "pienamente allineato alla strategia", "il progetto è coerente con la priorità",
                      "contribuisce in modo significativo all'adattamento", "risponde pienamente alle priorità del topic",

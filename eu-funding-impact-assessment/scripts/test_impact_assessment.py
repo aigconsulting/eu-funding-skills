@@ -123,7 +123,11 @@ class ImpactAssessment(Base):
         s["questions"] = [{"id": "q1", "text": "Quale dei due testi fa fede per i destinatari del percorso economico?", "resolves": "p2"}]
         self.assertValid(s)
         p["destinatari"] = "altri consorzi"
-        self.assertRejected(s, "destinatari null")
+        self.assertValid(s)  # Tema 3: un campo concorde resta compilato; va a null solo quello che diverge
+        for k, v in list(p.items()):
+            if v is None and k not in ("testo_letto", "riferimento_fonte", "data_fonte", "note", "source_ref"):
+                p[k] = "come scritto nel testo"
+        self.assertRejected(s, "va a null il campo di valore che diverge")
 
     def test_third_party_never_verified(self):
         s = base(); get(s, "percorsi", "p2")["note"] = "il consulente ci ha detto che è così"

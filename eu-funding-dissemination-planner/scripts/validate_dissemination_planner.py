@@ -80,6 +80,7 @@ def validate(doc, skills=None):
         doc["azioni"], errs, label="azione", keys=AZIONE_KEYS, by_id=by_id, docs=docs, enums={"tipo": set(TIPI)},
         optional_text=CONTENT[1:], as_written=CONTENT, as_said=CONTENT, null_when_unresolved=CONTENT[1:], closed=CLOSED,
         proposta=CONTENT)
+    vc.check_proposta_slots(doc["azioni"], errs, label="azione", field="tipo", mandatory=TIPI)
     dup = set(obblighi) & set(azioni)
     if dup:
         errs.append("id ripetuti fra obblighi e azioni: " + ", ".join(sorted(dup)))

@@ -7,8 +7,8 @@ Controlla struttura, stati del vocabolario skills-core 0.4.0, coerenza fra stato
 (progetto, organizzazione), il registro dei portatori di interesse SOLO come dichiarati dall'utente o letti in un testo
 incollato ed esaminato (call o topic, proposta, verbali di consultazione, lettere di sostegno forniti): organizzazione o
 gruppo (mai persone nominate), ruolo, interesse, coinvolgimento previsto e periodo come detti o scritti (numeri nel testo
-letto o nella citazione «…» dell'utente), influenza solo se dichiarata dall'utente o scritta nel testo, caselle PROPOSTA
-della skill senza contenuto, documenti, fonti da consultare per categoria, domande, rinvii e rifiuti, l'esito determinato
+letto o nella citazione «…» dell'utente), influenza solo se dichiarata dall'utente o scritta nel testo, nessuna casella
+PROPOSTA (nessuna categoria obbligatoria), documenti, fonti da consultare per categoria, domande, rinvii e rifiuti, l'esito determinato
 dalle regole e, in modo euristico, l'assenza di valutazioni di influenza o potere attribuite dalla skill, di adesioni
 date per acquisite, di dati personali e di promesse. NON verifica che il registro comprenda tutti i portatori di
 interesse e NON verifica che i testi dicano quanto riportato.
@@ -98,6 +98,7 @@ def validate(doc, skills=None):
         doc["portatori"], errs, label="portatore", keys=ITEM_KEYS, by_id=by_id, docs=docs, enums={"categoria": CATEGORIE},
         required_text=("soggetto",), optional_text=CONTENT[1:], as_written=CONTENT, as_said=CONTENT,
         null_when_unresolved=CONTENT[1:], closed=("VERIFICATO", "DICHIARATO", "NON_APPLICABILE"), proposta=CONTENT)
+    vc.check_proposta_slots(doc["portatori"], errs, label="portatore", field="categoria")  # nessuna categoria obbligatoria
     for i, it in enumerate(doc["portatori"], 1):
         if isinstance(it, dict):
             check_declared_word(it, f"portatore {i}", errs)

@@ -51,9 +51,22 @@ class ReplicationScaling(Base):
                  descrizione=None)
         self.assertRejected(s, "COMPLETO incompatibile")
         partial(s, "requisito normativo da indicare")
-        self.assertValid(s)
+        self.assertRejected(s, "solo se il registro non ha voci dichiarate o lette")  # Tema 6
         c["descrizione"] = "concessione di derivazione"
         self.assertRejected(s, "casella vuota")
+        # Registro senza voci: una casella per ciascun tipo tranne `altro` (tutte o nessuna).
+        s = base()
+        for t in s["contesti_target"]:
+            t["condizioni_ids"] = []
+        tipi = vv.SLOT_TIPI
+        s["condizioni"] = [{"id": f"c{k}", "tipo": tp, "descrizione": None, "testo_letto": None, "riferimento_fonte": None,
+                            "fonti_ids": [], "documenti_ids": [], "status": "PROPOSTA",
+                            "note": "casella proposta dalla skill, da compilare dall'utente", "examined": False,
+                            "source_ref": None, "data_fonte": None, "fonti": []} for k, tp in enumerate(tipi, 1)]
+        partial(s, "condizioni da indicare")
+        self.assertValid(s)
+        s["condizioni"].pop()
+        self.assertRejected(s, "una per tipo (mancano: dipendenza)")
         s = base(); s["condizioni"] = []
         for t in s["contesti_target"]:
             t["condizioni_ids"] = []

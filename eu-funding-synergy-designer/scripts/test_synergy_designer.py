@@ -105,7 +105,7 @@ class SynergyDesigner(Base):
                      {"source_ref": "rettifica, punto 1", "examined": True, "data_fonte": "2027-03-03", "riportato": "EUR 430.000"}])
         partial(s, "contributo regionale in conflitto")
         s["questions"] = [{"id": "q1", "text": "Quale testo fa fede sull'importo del contributo regionale?", "resolves": "fin2"}]
-        self.assertRejected(s, "importo null")
+        self.assertRejected(s, "va a null il campo di valore che diverge")
         f.update(periodo=None, importo=None, numero=None, unita=None, testo_letto=None)
         self.assertValid(s)
 
@@ -122,11 +122,12 @@ class SynergyDesigner(Base):
         self.assertValid(s)
 
     def test_no_arithmetic_in_blocked_sheet(self):
-        s = unpasted(base(), keep_na=False); s["regole"] = []; s["progetto"] = missing()
+        s = unpasted(base(), keep_na=False); s["regole"] = []
+        s["progetto"] = {"value": None, "status": "DA_CONFERMARE", "note": "l'utente nomina due progetti senza dire quale (messaggio del 2027-04-02)", "examined": False, "source_ref": None, "data_fonte": None, "fonti": []}  # con voci dichiarate il progetto non è MANCANTE (Tema 2)
         for coll in ("finanziamenti", "voci_di_costo"):
             for v in s[coll]:
                 declared(v)
-        s["outcome"], s["outcome_reason"] = "BLOCCATO_DA_DATI", "progetto non indicato"
+        s["outcome"], s["outcome_reason"] = "BLOCCATO_DA_DATI", "progetto da confermare fra i due nominati"
         s["questions"] = [{"id": "q1", "text": "Quale progetto deve coprire il registro?", "resolves": "progetto"}]
         self.assertRejected(s, "nessuna operazione in una scheda bloccata")
         s["aritmetica"] = []

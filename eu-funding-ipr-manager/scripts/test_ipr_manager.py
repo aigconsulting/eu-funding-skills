@@ -95,7 +95,7 @@ class IprManager(Base):
                      {"source_ref": "emendamento, punto 3", "examined": True, "data_fonte": "2027-04-10", "riportato": "a condizioni eque"}])
         partial(s, "background in conflitto")
         s["questions"] = [{"id": "q1", "text": "Quale testo fa fede sulle condizioni di accesso alla libreria?", "resolves": "a1"}]
-        self.assertRejected(s, "condizioni_di_accesso null")
+        self.assertRejected(s, "va a null il campo di valore che diverge")
         a.update(titolari=None, condizioni_di_accesso=None, testo_letto=None)
         self.assertValid(s)
 

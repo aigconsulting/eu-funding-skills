@@ -83,9 +83,9 @@ class ProjectManager(Base):
 
     def test_blocked_sheet_opens_no_items(self):
         s = unpasted(base()); s["documenti"] = []
-        s["progetto"] = missing()
+        s["progetto"] = {"value": None, "status": "DA_CONFERMARE", "note": "l'utente nomina due progetti senza dire quale (messaggio del 2027-04-02)", "examined": False, "source_ref": None, "data_fonte": None, "fonti": []}  # con una voce dichiarata il progetto non è MANCANTE (Tema 2)
         s["voci"] = [declared(item(base(), "voci", "v2"), codice=None, data_prevista=None, avanzamento=missing())]
-        s["outcome"], s["outcome_reason"] = "BLOCCATO_DA_DATI", "manca il progetto da registrare"
+        s["outcome"], s["outcome_reason"] = "BLOCCATO_DA_DATI", "progetto da confermare fra i due nominati"
         s["questions"] = [{"id": "q1", "text": "Quale progetto deve coprire il registro?", "resolves": "progetto"}]
         s["voci"][0]["wp_id"] = None
         self.assertValid(s)
@@ -100,6 +100,14 @@ class ProjectManager(Base):
         self.assertValid(s)
         s["questions"] = []
         self.assertRejected(s, "una domanda che ne chieda il testo")
+
+    def test_code_without_title(self):
+        """Tema 11: «il D1.1 è approvato»: basta il codice, il titolo non si inventa (project-manager 05)."""
+        s = base(); v = s["voci"][0]
+        v["titolo"] = None
+        self.assertNotIn(True, ["titolo" in x and "reale richiesto" in x for x in vv.validate(s)])
+        v["codice"] = None
+        self.assertTrue(any("titolo o codice reale richiesto" in x for x in vv.validate(s)))
 
     def test_planned_date_as_written(self):
         s = base(); item(s, "voci", "v2")["data_prevista"] = "31 ottobre 2027"
@@ -154,7 +162,7 @@ class ProjectManager(Base):
         s["questions"] = [{"id": "q1", "text": "Quale dei due testi fa fede per il mese del D1.1?", "resolves": "v2"}]
         self.assertValid(s)
         v["data_prevista"] = "mese 6"
-        self.assertRejected(s, "data_prevista null")
+        self.assertRejected(s, "va a null il campo di valore che diverge")
 
     def test_point_only_in_source_fields(self):
         s = base(); item(s, "voci", "v1")["note"] = "letto nell'Annex 1 incollato"

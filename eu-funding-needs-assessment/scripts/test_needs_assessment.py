@@ -64,10 +64,10 @@ class NeedsAssessment(Base):
     def test_example_passes(self):
         self.assertValid(base())
 
-    def test_proposta_slot_keeps_partial(self):
-        s = base(); s[REG].append(slot())
-        self.assertRejected(s, "COMPLETO incompatibile")
-        self.assertValid(partial(s, "casella PROPOSTA da compilare"))
+    def test_no_proposta_slots(self):
+        """Tema 6: nessun tipo obbligatorio nel registro dei bisogni: la skill non apre caselle PROPOSTA."""
+        s = partial(base(), "casella PROPOSTA da compilare"); s[REG].append(slot())
+        self.assertRejected(s, "non apre caselle PROPOSTA")
         s[REG][-1]["descrizione"] = "condotte vetuste"
         self.assertRejected(s, "casella vuota")
 
@@ -125,7 +125,11 @@ class NeedsAssessment(Base):
         s["questions"] = [{"id": "q1", "text": "Quale dei due studi fa fede per le perdite della rete?", "resolves": "b2"}]
         self.assertValid(s)
         b["evidenza"] = "perdite del 35%"
-        self.assertRejected(s, "evidenza null")
+        self.assertValid(s)  # Tema 3: un campo concorde resta compilato; va a null solo quello che diverge
+        for k, v in list(b.items()):
+            if v is None and k not in ("testo_letto", "riferimento_fonte", "data_fonte", "note", "source_ref"):
+                b[k] = "come scritto nel testo"
+        self.assertRejected(s, "va a null il campo di valore che diverge")
 
     def test_third_party_never_verified(self):
         s = base(); b = item(s, "b1"); b["note"] = "il Comune ci ha detto che è così"

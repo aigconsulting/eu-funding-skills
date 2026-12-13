@@ -70,8 +70,9 @@ def validate(doc, skills=None):
 
     open_items, targets, index = vc.check_register(
         doc["voci"], errs, label="voce", keys=VOCE_KEYS, by_id=by_id, docs=docs, enums={"tipo_voce": TIPI},
-        required_text=("titolo",), optional_text=("codice", "data_prevista", "wp_id"),
+        required_text=(), optional_text=("titolo", "codice", "data_prevista", "wp_id"),
         as_written=("codice", "data_prevista"), null_when_unresolved=("data_prevista",))
+    vc.check_title_or_code(doc["voci"], "voce", errs)
     wps = {i for i, v in index.items() if v.get("tipo_voce") == "work_package"}
     for n, v in enumerate(doc["voci"], 1):
         if not isinstance(v, dict) or not isinstance(v.get("avanzamento"), dict):

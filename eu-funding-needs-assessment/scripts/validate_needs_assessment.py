@@ -7,8 +7,8 @@ Controlla struttura, stati del vocabolario skills-core 0.4.0, coerenza fra stato
 (progetto, organizzazione), il registro di problemi, cause, effetti e bisogni SOLO come dichiarati dall'utente o letti in
 un testo incollato ed esaminato (call o topic, proposta, studio, statistica o indagine forniti, con data): gruppo
 interessato, territorio ed evidenza come detti o scritti (in una voce letta i numeri compaiono nel testo letto, in una
-voce dichiarata nella citazione «…» dell'utente), priorità solo se dichiarata dall'utente o scritta nel testo, caselle
-PROPOSTA della skill senza contenuto, collegamenti fra voci, documenti, fonti da consultare per categoria, domande,
+voce dichiarata nella citazione «…» dell'utente), priorità solo se dichiarata dall'utente o scritta nel testo, nessuna
+casella PROPOSTA (il registro non ha tipi obbligatori), collegamenti fra voci, documenti, fonti da consultare per categoria, domande,
 rinvii e rifiuti, l'esito determinato dalle regole e, in modo euristico, l'assenza di dati di contesto a memoria, di
 gerarchie di priorità decise dalla skill, di giudizi di qualità e di promesse. NON verifica che il registro comprenda
 tutti i bisogni e NON verifica che i testi dicano quanto riportato.
@@ -86,6 +86,7 @@ def validate(doc, skills=None):
         doc["bisogni"], errs, label="voce", keys=ITEM_KEYS, by_id=by_id, docs=docs, enums={"tipo": TIPI},
         optional_text=CONTENT[1:], as_written=CONTENT, as_said=CONTENT, null_when_unresolved=CONTENT[1:],
         closed=("VERIFICATO", "DICHIARATO", "NON_APPLICABILE"), proposta=CONTENT)
+    vc.check_proposta_slots(doc["bisogni"], errs, label="voce", field="tipo")  # nessun tipo obbligatorio: nessuna casella
     vc.check_links(doc["bisogni"], index, "voce", errs)
     for i, it in enumerate(doc["bisogni"], 1):
         if isinstance(it, dict):

@@ -140,7 +140,9 @@ class TheoryOfChange(Base):
         s["questions"] = [{"id": "q1", "text": "Quale dei due testi fa fede per l'output dei rivestimenti?", "resolves": "a3"}]
         self.assertValid(s)
         a["destinatari"] = "aziende"
-        self.assertRejected(s, "destinatari null")
+        self.assertRejected(s, "va a null il campo di valore che diverge")
+        a["descrizione"] = None  # Tema 11: il contenuto dell'anello diverge; livello e collegamenti lo identificano
+        self.assertValid(s)
 
     def test_third_party_never_verified(self):
         s = base(); get(s, "collegamenti", "c2")["note"] = "il valutatore ci ha detto che il nesso regge"

@@ -129,7 +129,7 @@ class GrantAgreementManager(unittest.TestCase):
         s["questions"] = [{"id": "q1", "text": "Quale dei due testi fa fede per la durata?", "resolves": "k1"}]
         self.assertValid(s)
         c["valore"] = "durata di 36 mesi"
-        self.assertRejected(s, "valore null")
+        self.assertRejected(s, "va a null il campo di valore che diverge")
         c["valore"] = None; c["data_fonte"] = "2027-03-15"
         self.assertRejected(s, "CONFLITTO_FONTI ha data_fonte null")
 
