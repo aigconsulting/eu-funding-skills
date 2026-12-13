@@ -1,45 +1,30 @@
-# Modello di valutazione dell'ammissibilità (preliminare)
+# Matrice requisito | prova | documento | stato
 
-## Unità della verifica
+Struttura di metodo della scheda, **non** modello di decisione: la skill non decide se un requisito è soddisfatto né se l'organizzazione è ammissibile. Mette in fila che cosa dicono i testi della call e che cosa dicono i documenti dell'utente, riga per riga, con lo stato di ciascun dato.
 
-Una valutazione è riferita a una tupla:
-`(opportunity_id, versione_atti, fase/cutoff, data_verifica, soggetto, ruolo, progetto, partenariato)`.
-Se cambiano ruolo, fase o fonte, **rifare il controllo**, senza ereditare automaticamente l'esito precedente.
+## Unità della scheda
 
-## Record di ogni requisito
+Una scheda riguarda una tupla: opportunità (call, topic o avviso), organizzazione, ruolo detto dall'utente, testi incollati con la loro data. Se cambia il ruolo, la fase o il testo, si prepara una nuova scheda; la precedente non si eredita.
 
-| Campo | Descrizione |
-|---|---|
-| id_requisito | Identificativo locale stabile `R01`, `R02` ... |
-| dimensione | `PARTECIPAZIONE`, `FINANZIABILITA`, `PROGETTO`, `AMMISSIBILITA_FORMALE`, `CAPACITY_EXCLUSION` o `MERITO` |
-| obbligatorieta | `OBBLIGATORIO`, `VALUTATIVO`, `RACCOMANDATO`, `DA_CHIARIRE` |
-| applica_a | Beneficiario, coordinatore, partner, progetto, consorzio, richiedente ecc. |
-| regola | Requisito sintetizzato fedelmente, senza estensioni |
-| termine | Presentazione, prima fase, seconda fase, grant agreement, durante esecuzione, non determinato |
-| fonte | URL primario, titolo/versione/data, sezione, data verifica |
-| evidenza | Fatto dichiarato dall'utente o documento verificato, distinguendo la provenienza |
-| stato | `SODDISFATTO`, `NON_SODDISFATTO`, `NON_VERIFICABILE`, `NON_APPLICABILE` |
-| rimediabilita | Solo se supportata da fonte + data; altrimenti `NON_DETERMINATA` |
-| impatto | Blocco, condizione, lacuna documentale o informazione |
+## Riga della matrice
 
-## Regola di decisione
+| Colonna | Campo della scheda | Contenuto |
+| --- | --- | --- |
+| Requisito | `requisiti[].dimensione`, `applica_a`, `condizione_come_scritta` | la condizione come scritta nel testo della call, con il destinatario come scritto |
+| Fonte del requisito | `requisiti[].source_ref`, `riferimento_fonte`, `data_fonte` | il punto del testo incollato e la sua data |
+| Prova | `prove[].descrizione`, `status` | ciò che l'utente dichiara (DICHIARATO), ciò che si legge in un documento fornito (VERIFICATO), oppure la prova da fornire (PROPOSTA) |
+| Documento o sezione | `prove[].documenti_ids`, `riferimento_fonte` | il documento dell'utente e il punto in cui si legge |
+| Stato | `status` della prova e del requisito | uno stato del vocabolario skills-core; nessuna colonna di esito |
 
-1. Filtrare le condizioni `OBBLIGATORIO` applicabili al ruolo, alla data e alla fase. Non trasformare i criteri `MERITO` in veto.
-2. Se un requisito obbligatorio è documentalmente **non soddisfatto e non rimediabile nei termini**, dichiarare `INCOMPATIBILE_DOCUMENTATO` per la dimensione interessata; continuare a elencare i restanti non verificati senza occultarli.
-3. Se non vi sono incompatibilità documentate ma fonti decisive, profilo o condizioni temporali sono insufficienti, assegnare `BLOCCATO_DA_DATI` alla relativa dimensione. Non usare `CONDIZIONATO` come sinonimo di sconosciuto.
-4. Solo se l'insieme dei requisiti è coperto e l'unico ostacolo è una o più condizioni **esplicitamente rimediabili** entro una data documentata, assegnare `CONDIZIONATO`, elencando l'azione necessaria senza eseguirla.
-5. Se tutti i requisiti obbligatori di una dimensione sono soddisfatti e verificati, usare `COERENTE_PRELIMINARE` con la precisazione che l'autorità svolge la decisione formale.
-6. Non creare una decisione unica quando partecipazione, finanziabilità, progetto o ammissibilità formale differiscono. Un partner può essere ammesso a partecipare **senza** ricevere finanziamento.
-7. I requisiti di capacity/exclusion possono essere oggetto di verifica successiva; non stimare l'esito senza documenti, né ritardare artificialmente una conclusione già supportata per un altro blocco documentato.
+## Dimensioni (etichette di lavoro)
 
-## Checklist antifalsi positivi
+`partecipazione` (chi può figurare nella proposta, come scritto), `finanziabilita` (chi riceve il contributo, come scritto), `progetto` (oggetto, attività, luogo, durata, come scritti), `ammissibilita_formale` (presentazione, documenti, limiti, come scritti), `capacita_ed_esclusione` (capacità e dichiarazioni, come scritte), `altro`. I criteri di valutazione non sono requisiti e non entrano nella matrice.
 
-- Il titolo della call non basta a dimostrare compatibilità con scope del topic.
-- Una società «costituenda» non equivale a un'entità legalmente costituita.
-- Almeno tre partner è una regola **frequente**, non universale: verificare la singola action.
-- `eligible to participate` ≠ `eligible to receive EU funding`.
-- `topic budget` ≠ `contribution per project` ≠ `costi ammissibili`.
-- `award criteria` ≠ `eligibility`; nessuna previsione di successo.
-- `closing date` e *cutoff* devono riferirsi alla fase corretta e alla fonte attuale.
-- Una FAQ informale o un sito terzo non modifica il bando ufficiale.
-- Una regola senza URL diretto applicabile non è `SODDISFATTO` o `NON_SODDISFATTO` in modo conclusivo.
+## Regole di compilazione
+
+1. Ogni requisito porta il punto del testo incollato che lo dice; un requisito non letto non si scrive.
+2. Ogni requisito che si applica ha almeno una riga di prova; se l'utente non ha detto né fornito nulla, la riga è una casella PROPOSTA (prova da fornire).
+3. Un requisito NON_APPLICABILE lo è solo per dichiarazione dell'utente, con le sue parole nella nota; non ha prove.
+4. Una prova dichiarata resta aperta finché il documento non è incollato; un documento citato e non fornito non chiude la prova.
+5. Due testi della call che dicono cose diverse: requisito in CONFLITTO_FONTI e domanda su quale testo fa fede; due documenti dell'utente che dicono cose diverse: prova in CONFLITTO_FONTI e domanda.
+6. Nessuna riga confronta la prova con la condizione: il confronto e la decisione spettano all'utente e all'autorità che gestisce la call.

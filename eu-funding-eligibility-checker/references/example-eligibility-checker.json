@@ -1,0 +1,193 @@
+{
+  "scheda_version": "1.0",
+  "request_summary": "Matrice dei requisiti del topic EXMP-2027-01-02 letti negli allegati generali incollati, con le prove lette nella visura e nella dichiarazione fornite; dati inventati.",
+  "outcome": "COMPLETO",
+  "outcome_reason": null,
+  "opportunita": {
+    "value": "topic EXMP-2027-01-02 della call EXMP-2027-01 (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2027-06-10: «il topic EXMP-2027-01-02»",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "organizzazione": {
+    "value": "organizzazione dell'utente",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2027-06-10: «la nostra organizzazione»",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "ruolo": {
+    "value": "coordinatore",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2027-06-10: «partecipiamo come coordinatore»",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "requisiti": [
+    {
+      "id": "r1",
+      "dimensione": "partecipazione",
+      "applica_a": "legal entities",
+      "descrizione": "stabilimento dei soggetti che partecipano, come scritto negli allegati generali",
+      "condizione_come_scritta": "legal entities established in an EU Member State or in an Associated Country",
+      "testo_letto": "Eligible to participate: legal entities established in an EU Member State or in an Associated Country (example).",
+      "riferimento_fonte": "sezione B degli allegati generali (esempio)",
+      "fonti_ids": [
+        "f3"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "allegati generali del Programma Esempio Ricerca incollati dall'utente, versione del 2026-09-15 (esempio), sezione B degli allegati generali (esempio)",
+      "data_fonte": "2026-09-15",
+      "fonti": []
+    },
+    {
+      "id": "r2",
+      "dimensione": "capacita_ed_esclusione",
+      "applica_a": "Applicants",
+      "descrizione": "dichiarazione sull'onore richiesta ai richiedenti, come scritto negli allegati generali",
+      "condizione_come_scritta": "declaration on honour signed by their legal representative",
+      "testo_letto": "Applicants must submit a declaration on honour signed by their legal representative (example).",
+      "riferimento_fonte": "sezione C degli allegati generali (esempio)",
+      "fonti_ids": [
+        "f3"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "allegati generali del Programma Esempio Ricerca incollati dall'utente, versione del 2026-09-15 (esempio), sezione C degli allegati generali (esempio)",
+      "data_fonte": "2026-09-15",
+      "fonti": []
+    }
+  ],
+  "prove": [
+    {
+      "id": "p1",
+      "requisito_id": "r1",
+      "descrizione": "sede legale indicata nella visura, come scritta",
+      "testo_letto": "Sede legale: Italia (esempio).",
+      "riferimento_fonte": "sezione Sede della visura (esempio)",
+      "fonti_ids": [],
+      "documenti_ids": [
+        "d1"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "visura camerale dell'organizzazione incollata dall'utente, estratta il 2027-05-20 (esempio), sezione Sede della visura (esempio)",
+      "data_fonte": "2027-05-20",
+      "fonti": []
+    },
+    {
+      "id": "p2",
+      "requisito_id": "r2",
+      "descrizione": "dichiarazione sull'onore fornita, come scritta",
+      "testo_letto": "Dichiarazione sull'onore resa dal legale rappresentante dell'organizzazione ai fini della call EXMP-2027-01 (esempio).",
+      "riferimento_fonte": "paragrafo 1 della dichiarazione (esempio)",
+      "fonti_ids": [],
+      "documenti_ids": [
+        "d2"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "dichiarazione sull'onore dell'organizzazione incollata dall'utente, datata 2027-06-01 (esempio), paragrafo 1 della dichiarazione (esempio)",
+      "data_fonte": "2027-06-01",
+      "fonti": []
+    }
+  ],
+  "documenti": [
+    {
+      "id": "d1",
+      "categoria": "documento_societario",
+      "descrizione": "visura camerale dell'organizzazione",
+      "fornito": true,
+      "status": "VERIFICATO",
+      "note": "documento incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "visura camerale dell'organizzazione incollata dall'utente, estratta il 2027-05-20 (esempio), sezione Sede",
+      "data_fonte": "2027-05-20",
+      "fonti": []
+    },
+    {
+      "id": "d2",
+      "categoria": "dichiarazione_o_attestazione",
+      "descrizione": "dichiarazione sull'onore dell'organizzazione",
+      "fornito": true,
+      "status": "VERIFICATO",
+      "note": "documento incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "dichiarazione sull'onore dell'organizzazione incollata dall'utente, datata 2027-06-01 (esempio), paragrafo 1",
+      "data_fonte": "2027-06-01",
+      "fonti": []
+    }
+  ],
+  "fonti_da_consultare": [
+    {
+      "id": "f1",
+      "categoria": "pagina_del_topic_o_avviso",
+      "descrizione": "pagina del topic EXMP-2027-01-02",
+      "testo_incollato": true,
+      "riferimento_fonte": "campo Conditions and documents della pagina del topic (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "pagina del topic EXMP-2027-01-02 incollata dall'utente, aggiornata il 2026-12-01 (esempio)",
+      "data_fonte": "2026-12-01",
+      "fonti": []
+    },
+    {
+      "id": "f2",
+      "categoria": "call_document_o_work_programme",
+      "descrizione": "call document della call EXMP-2027-01",
+      "testo_incollato": true,
+      "riferimento_fonte": "sezione 2 del call document (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "call document della call EXMP-2027-01 incollato dall'utente, versione del 2026-11-05 (esempio)",
+      "data_fonte": "2026-11-05",
+      "fonti": []
+    },
+    {
+      "id": "f3",
+      "categoria": "general_annexes_o_regole_del_programma",
+      "descrizione": "allegati generali del Programma Esempio Ricerca",
+      "testo_incollato": true,
+      "riferimento_fonte": "sezioni B e C degli allegati generali (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "allegati generali del Programma Esempio Ricerca incollati dall'utente, versione del 2026-09-15 (esempio)",
+      "data_fonte": "2026-09-15",
+      "fonti": []
+    },
+    {
+      "id": "f4",
+      "categoria": "rettifiche_e_faq",
+      "descrizione": "rettifiche e FAQ della call EXMP-2027-01",
+      "testo_incollato": false,
+      "riferimento_fonte": null,
+      "status": "NON_APPLICABILE",
+      "note": "l'utente dichiara nel messaggio del 2027-06-10: «non ci sono rettifiche pubblicate»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    }
+  ],
+  "questions": [],
+  "rinvii": [],
+  "not_covered": [],
+  "refused": []
+}

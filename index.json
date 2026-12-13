@@ -135,14 +135,18 @@
     },
     {
       "name": "eu-funding-eligibility-checker",
-      "version": "560a40499ea2",
+      "version": "e78e0216306b",
       "files": [
         "SKILL.md",
         "references/decision-model.md",
+        "references/eligibility-checker-template.md",
+        "references/example-eligibility-checker.json",
         "references/official-sources.md",
-        "references/output-template.md",
         "references/test-cases.md",
-        "scripts/check_skill.py"
+        "scripts/check_skill.py",
+        "scripts/test_eligibility_checker.py",
+        "scripts/validate_eligibility_checker.py",
+        "scripts/validator_common.py"
       ]
     },
     {
