@@ -1,0 +1,278 @@
+{
+  "scheda_version": "1.0",
+  "request_summary": "Griglia dei criteri del topic per la proposta AQUAREUSE: criteri, sottocriteri, soglie e scala letti nei testi incollati, passaggi della proposta collegati a ciascun criterio, autovalutazione dichiarata dall'utente; dati inventati.",
+  "outcome": "COMPLETO",
+  "outcome_reason": null,
+  "proposta": {
+    "value": "proposta AQUAREUSE, parte B nella versione del 2026-12-05 (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2026-12-12",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "call": {
+    "value": "topic HORIZON-CL6-2027-EXAMPLE-01-05 (esempio inventato)",
+    "status": "VERIFICATO",
+    "note": "identificativo letto nel titolo del topic incollato",
+    "examined": true,
+    "source_ref": "testo del topic e delle condizioni generali del work programme incollato dall'utente, versione pubblicata il 2026-10-15 (esempio), titolo del topic",
+    "data_fonte": "2026-10-15",
+    "fonti": []
+  },
+  "criteri": [
+    {
+      "id": "c1",
+      "livello": "criterio",
+      "criterio_padre_id": null,
+      "nome": "Excellence",
+      "peso_letto": null,
+      "soglia_letta": "3",
+      "scala_letta": "da 0 a 5, con mezzi punti",
+      "testo_letto": "Award criteria: 1. Excellence; 2. Impact; 3. Quality and efficiency of the implementation. Each criterion is scored from 0 to 5; half-point scores may be given. Threshold for each criterion: 3.",
+      "riferimento_fonte": "condizioni generali, sezione sui criteri di aggiudicazione (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "testo del topic e delle condizioni generali del work programme incollato dall'utente, versione pubblicata il 2026-10-15 (esempio), condizioni generali, sezione sui criteri di aggiudicazione (esempio)",
+      "data_fonte": "2026-10-15",
+      "fonti": []
+    },
+    {
+      "id": "c1a",
+      "livello": "sottocriterio",
+      "criterio_padre_id": "c1",
+      "nome": "Clarity and pertinence of the project's objectives, and the extent to which the proposed work is ambitious",
+      "peso_letto": null,
+      "soglia_letta": null,
+      "scala_letta": null,
+      "testo_letto": "1.1 Clarity and pertinence of the project's objectives, and the extent to which the proposed work is ambitious.",
+      "riferimento_fonte": "punto 1.1 del modello di valutazione (esempio)",
+      "fonti_ids": [
+        "f2"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "modello di valutazione della proposta incollato dall'utente, versione del 2026-09-30 (esempio), punto 1.1 del modello di valutazione (esempio)",
+      "data_fonte": "2026-09-30",
+      "fonti": []
+    },
+    {
+      "id": "c2",
+      "livello": "criterio",
+      "criterio_padre_id": null,
+      "nome": "Impact",
+      "peso_letto": null,
+      "soglia_letta": "3",
+      "scala_letta": "da 0 a 5, con mezzi punti",
+      "testo_letto": "Award criteria: 1. Excellence; 2. Impact; 3. Quality and efficiency of the implementation. Each criterion is scored from 0 to 5; half-point scores may be given. Threshold for each criterion: 3.",
+      "riferimento_fonte": "condizioni generali, sezione sui criteri di aggiudicazione (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "testo del topic e delle condizioni generali del work programme incollato dall'utente, versione pubblicata il 2026-10-15 (esempio), condizioni generali, sezione sui criteri di aggiudicazione (esempio)",
+      "data_fonte": "2026-10-15",
+      "fonti": []
+    },
+    {
+      "id": "c3",
+      "livello": "criterio",
+      "criterio_padre_id": null,
+      "nome": "Quality and efficiency of the implementation",
+      "peso_letto": null,
+      "soglia_letta": "3",
+      "scala_letta": "da 0 a 5, con mezzi punti",
+      "testo_letto": "Award criteria: 1. Excellence; 2. Impact; 3. Quality and efficiency of the implementation. Each criterion is scored from 0 to 5; half-point scores may be given. Threshold for each criterion: 3.",
+      "riferimento_fonte": "condizioni generali, sezione sui criteri di aggiudicazione (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "testo del topic e delle condizioni generali del work programme incollato dall'utente, versione pubblicata il 2026-10-15 (esempio), condizioni generali, sezione sui criteri di aggiudicazione (esempio)",
+      "data_fonte": "2026-10-15",
+      "fonti": []
+    }
+  ],
+  "collegamenti": [
+    {
+      "id": "l1",
+      "criterio_id": "c1a",
+      "sezione": "sezione 1.1",
+      "descrizione": "obiettivi del progetto come scritti nella proposta",
+      "testo_letto": "AQUAREUSE aims to demonstrate the safe reuse of treated wastewater for irrigation in three pilot districts.",
+      "riferimento_fonte": "sezione 1.1 della parte B (esempio)",
+      "fonti_ids": [
+        "f3"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "parte B della proposta AQUAREUSE incollata dall'utente, versione del 2026-12-05 (esempio), sezione 1.1 della parte B (esempio)",
+      "data_fonte": "2026-12-05",
+      "fonti": []
+    },
+    {
+      "id": "l2",
+      "criterio_id": "c2",
+      "sezione": "sezione 2.1",
+      "descrizione": "percorsi d'impatto come scritti nella proposta",
+      "testo_letto": "The project contributes to the expected outcomes of the topic through the uptake of the reuse protocol by water utilities.",
+      "riferimento_fonte": "sezione 2.1 della parte B (esempio)",
+      "fonti_ids": [
+        "f3"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "parte B della proposta AQUAREUSE incollata dall'utente, versione del 2026-12-05 (esempio), sezione 2.1 della parte B (esempio)",
+      "data_fonte": "2026-12-05",
+      "fonti": []
+    },
+    {
+      "id": "l3",
+      "criterio_id": "c3",
+      "sezione": "sezione 3.1",
+      "descrizione": "piano di lavoro e work package come scritti nella proposta",
+      "testo_letto": "The work plan is organised in six work packages; WP2 covers the pilot districts.",
+      "riferimento_fonte": "sezione 3.1 della parte B (esempio)",
+      "fonti_ids": [
+        "f3"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "parte B della proposta AQUAREUSE incollata dall'utente, versione del 2026-12-05 (esempio), sezione 3.1 della parte B (esempio)",
+      "data_fonte": "2026-12-05",
+      "fonti": []
+    }
+  ],
+  "punteggi": [
+    {
+      "id": "p1",
+      "criterio_id": "c1",
+      "punteggio": "4",
+      "numero": 4,
+      "provenienza": "autovalutazione_utente",
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "documenti_ids": [],
+      "status": "DICHIARATO",
+      "note": "autovalutazione dell'utente, dichiarata nel messaggio del 2026-12-12: «per l'eccellenza ci diamo 4»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "p2",
+      "criterio_id": "c2",
+      "punteggio": "3,5",
+      "numero": 3.5,
+      "provenienza": "autovalutazione_utente",
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "documenti_ids": [],
+      "status": "DICHIARATO",
+      "note": "autovalutazione dell'utente, dichiarata nel messaggio del 2026-12-12: «sull'impatto ci diamo 3,5»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "p3",
+      "criterio_id": "c3",
+      "punteggio": "4",
+      "numero": 4,
+      "provenienza": "autovalutazione_utente",
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "documenti_ids": [],
+      "status": "DICHIARATO",
+      "note": "autovalutazione dell'utente, dichiarata nel messaggio del 2026-12-12: «per l'attuazione ci diamo 4»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    }
+  ],
+  "aritmetica": [
+    {
+      "id": "x1",
+      "operazione": "somma",
+      "operandi": [
+        "p1",
+        "p2",
+        "p3"
+      ],
+      "risultato": 11.5,
+      "descrizione": "aritmetica sui valori dichiarati dall'utente come autovalutazione: somma dei tre valori, senza confronto con soglie né graduatorie"
+    }
+  ],
+  "documenti": [],
+  "fonti_da_consultare": [
+    {
+      "id": "f1",
+      "categoria": "call_o_work_programme",
+      "descrizione": "testo del topic e condizioni generali del work programme con criteri, soglie e scala",
+      "testo_incollato": true,
+      "riferimento_fonte": "sezione sui criteri di aggiudicazione delle condizioni generali (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "testo del topic e delle condizioni generali del work programme incollato dall'utente, versione pubblicata il 2026-10-15 (esempio)",
+      "data_fonte": "2026-10-15",
+      "fonti": []
+    },
+    {
+      "id": "f2",
+      "categoria": "modello_di_valutazione",
+      "descrizione": "modello di valutazione con i sottocriteri",
+      "testo_incollato": true,
+      "riferimento_fonte": "punto 1.1 del modello di valutazione (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "modello di valutazione della proposta incollato dall'utente, versione del 2026-09-30 (esempio)",
+      "data_fonte": "2026-09-30",
+      "fonti": []
+    },
+    {
+      "id": "f3",
+      "categoria": "proposta",
+      "descrizione": "parte B della proposta AQUAREUSE",
+      "testo_incollato": true,
+      "riferimento_fonte": "sezioni 1.1, 2.1 e 3.1 della parte B (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "parte B della proposta AQUAREUSE incollata dall'utente, versione del 2026-12-05 (esempio)",
+      "data_fonte": "2026-12-05",
+      "fonti": []
+    }
+  ],
+  "questions": [],
+  "rinvii": [],
+  "not_covered": [],
+  "refused": []
+}

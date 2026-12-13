@@ -137,9 +137,16 @@
     },
     {
       "name": "eu-funding-evaluator-simulator",
-      "version": "b18686416978",
+      "version": "773ce9e6ca20",
       "files": [
-        "SKILL.md"
+        "SKILL.md",
+        "references/evaluator-simulator-template.md",
+        "references/example-evaluator-simulator.json",
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/test_evaluator_simulator.py",
+        "scripts/validate_evaluator_simulator.py",
+        "scripts/validator_common.py"
       ]
     },
     {

@@ -90,7 +90,7 @@ Il catalogo comprende **43 skill: 18 del ciclo principale e 25 specialistiche**,
 
 #### Qualità della candidatura (1)
 
-- [`eu-funding-evaluator-simulator`](eu-funding-evaluator-simulator/SKILL.md) — Simulazione della valutazione.
+- [`eu-funding-evaluator-simulator`](eu-funding-evaluator-simulator/SKILL.md) — Griglia dei criteri di valutazione: criteri, sottocriteri, pesi, soglie e scala letti nella call, nel work programme o nel modello incollati, con i passaggi della proposta collegati a ciascun criterio; punteggi solo come autovalutazione dichiarata dall'utente o letti in un Evaluation Summary Report incollato; nessun punteggio, punto forte o debole, soglia o graduatoria decisi dalla skill (il nome della skill resta per compatibilità). Validatore formale della scheda.
 
 ## Ordine operativo
 

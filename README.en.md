@@ -76,7 +76,7 @@ The catalog contains **43 skills: 18 core lifecycle skills and 25 specialist ski
 
 #### Proposal quality (1)
 
-- [`eu-funding-evaluator-simulator`](eu-funding-evaluator-simulator/SKILL.md) — Evaluation simulation.
+- [`eu-funding-evaluator-simulator`](eu-funding-evaluator-simulator/SKILL.md) — Evaluation criteria grid: criteria, sub-criteria, weights, thresholds and scale as read in the pasted call, work programme or template, with the proposal passages linked to each criterion; scores only as the user's declared self-assessment or as read in a pasted Evaluation Summary Report; no score, strength or weakness, threshold or ranking decided by the skill (the skill name is kept for compatibility). Formal validator of the sheet.
 
 ## Operating sequence
 

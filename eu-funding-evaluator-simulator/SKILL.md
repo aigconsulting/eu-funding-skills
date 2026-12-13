@@ -1,38 +1,71 @@
 ---
 name: eu-funding-evaluator-simulator
-description: Simulazione motivata del giudizio di valutazione per progetti finanziati dall'UE; produce evidenze tracciabili e risultati adattati alla call senza inventare dati.
+description: Griglia dei criteri di valutazione di una proposta UE: criteri, sottocriteri, pesi, soglie e scala letti nella call, nel work programme o nel modello di valutazione incollati, con i passaggi della proposta collegati a ciascun criterio (sezione e citazione breve); punteggi registrati solo come autovalutazione dichiarata dall'utente o letti in un Evaluation Summary Report incollato. Nessun punteggio attribuito dalla skill, nessun punto forte o debole giudicato, nessuna previsione di soglia o di graduatoria.
 ---
 
-# EU Funding Evaluator Simulator
+# Griglia dei criteri di valutazione di una proposta UE
 
-## Scopo
-Simulazione motivata del giudizio di valutazione. Specializzazione autonoma a supporto delle skill di progettazione, redazione e gestione esistenti; non sostituisce verifica di ammissibilità, budget ammissibile o formulario ufficiale.
+## Obiettivo
+Mettere in fila, per una proposta UE, **i criteri di aggiudicazione** come scritti nei testi che l'utente incolla (call o topic, condizioni generali del work programme, modello di valutazione o template della proposta): criterio, sottocriterio, peso, soglia e scala **come letti**, e accanto a ciascun criterio **i passaggi della proposta** che l'utente o la proposta incollata vi collegano (sezione e citazione breve). La skill produce una scheda di lavoro in JSON, validata con `scripts/validate_evaluator_simulator.py`.
 
-## Input
-Versione proposta, call, criteri, pesi, soglie e istruzioni ufficiali. Identificare versione e fonte del materiale; se manca la call dichiarare NON_VERIFICABILE.
+Il nome della skill resta per compatibilità con il catalogo e con l'orchestratore, ma la skill **non simula il valutatore**: non attribuisce punteggi, non giudica punti forti o deboli, non dice se una soglia sarà superata né prevede una posizione in graduatoria. Registra punteggi **solo** se (a) l'utente li dà come propria autovalutazione (DICHIARATO, con la citazione «…» e la provenienza «autovalutazione dell'utente») o (b) li legge in un Evaluation Summary Report (ESR) incollato (VERIFICATO, con punto e data); i commenti dell'ESR si riportano come scritti. La somma di punteggi è solo aritmetica sui valori registrati, mostrata come tale.
+
+Attivare quando l'utente vuole confrontare la propria proposta con i criteri della call, preparare un'autovalutazione strutturata o rileggere un ESR. Non attivare per la revisione critica della proposta o per il controllo documentale prima dell'invio (vedi Rinvii).
+
+## Dati essenziali
+Tutto ciò che l'utente non fornisce è `null`, mai un segnaposto né un valore inventato. Ciò che riferisce l'utente è DICHIARATO, mai dedotto; ciò che riferisce di un terzo («il Project Officer ci ha detto che l'impatto era debole») è DICHIARATO con nota sulla provenienza, mai VERIFICATO. Nessun dato personale: valutatori, persone e partner per ruolo o come organizzazioni.
+
+In ordine di priorità, e che cosa basta per dichiararli:
+1. `proposta`: basta l'acronimo o la descrizione della proposta con le parole dell'utente (meglio con la versione), oppure il titolo letto nella proposta incollata (VERIFICATO). Nessuna proposta citata: MANCANTE.
+2. `call`: basta l'identificativo della call o del topic detto dall'utente, oppure letto nel titolo del testo incollato (VERIFICATO). Nessuna call: MANCANTE (senza call non si sa quali criteri valgono; nessun criterio preso da un altro programma).
+
+Perimetro: una proposta richiamata anche senza nome apre la scheda; una richiesta di soli pareri senza proposta né call («che voto prenderemmo?») non apre voci: `proposta` e `call` MANCANTE ed esito BLOCCATO_DA_DATI. «Tutte le call» o «qualsiasi programma» senza nominarne uno: `call` MANCANTE.
 
 ## Procedura
-1. Estrarre rubriche e scale dalla fonte applicabile, senza usare criteri di altri programmi.
-2. Valutare ogni criterio con citazioni puntuali della proposta, punti forti, debolezze e lacune.
-3. Attribuire punteggio simulato solo con scala verificata, calcolare pesi e soglie secondo regole documentate.
-4. Distinguere valutazione individuale, consenso e graduatoria.
-5. Proporre miglioramenti ordinati per effetto plausibile senza garantire finanziamento.
+1. Registrare `proposta` e `call` come DICHIARATO (nota che cita il messaggio e la data della conversazione), VERIFICATO (letti in un testo incollato, esaminato e datato: per questi due dati identificativi basta il titolo o il frontespizio), DA_CONFERMARE o MANCANTE.
+2. Elencare in `fonti_da_consultare` le categorie `call_o_work_programme` (topic e condizioni generali con criteri, soglie e scala), `modello_di_valutazione` (modello o template con i sottocriteri) e `proposta` (testo della proposta). Esaminata solo se il testo è incollato; **un testo scaricato o citato senza incollarlo resta PROPOSTA**; testo senza data: DA_CONFERMARE. L'utente può dichiarare NON_APPLICABILE una categoria («per questo bando non c'è un modello separato»), nota che cita il messaggio: la skill non lo deduce.
+3. Elencare in `documenti` i documenti dell'utente (`evaluation_summary_report`, `autovalutazione_interna`, `documento_interno`, `altro`). Citato e non fornito: `fornito` false, mai VERIFICATO; un ESR citato e non incollato non dà punteggi.
+4. Compilare `criteri` solo con ciò che si legge nella call, nel work programme o nel modello incollati (`fonti_ids` con una di queste fonti esaminata): `livello` (`criterio`, `sottocriterio`), `criterio_padre_id` (per il sottocriterio), `nome`, `peso_letto`, `soglia_letta`, `scala_letta` come scritti (i loro numeri compaiono nel testo letto) o `null`, `testo_letto`, `riferimento_fonte`. Stati: VERIFICATO, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, NON_APPLICABILE (per dichiarazione dell'utente). Mai DICHIARATO né a memoria. Con la call o il modello esaminati, almeno un criterio.
+5. Compilare `collegamenti`, almeno uno per ogni criterio senza sottocriteri e per ogni sottocriterio: `criterio_id`, `sezione` (come detta o scritta), `descrizione` neutra del passaggio, `testo_letto` (citazione **breve** della proposta, al massimo 300 caratteri) e `riferimento_fonte` se letto. Stati: VERIFICATO (letto nella proposta incollata), DICHIARATO (l'utente indica il passaggio), DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, NON_APPLICABILE, PROPOSTA (casella vuota: solo `criterio_id`, sezione e descrizione `null`, nota che dice che è da compilare). Un collegamento dichiarato o letto indica la sezione.
+6. Compilare `punteggi` solo nei due casi ammessi, con `criterio_id`, `punteggio` (come detto o scritto), `numero` (il numero che vi compare) e `provenienza`:
+   - `autovalutazione_utente`: DICHIARATO, nota che dice «autovalutazione dell'utente» e cita tra «…» le sue parole con il punteggio;
+   - `esr`: VERIFICATO (o DA_CONFERMARE, CONFLITTO_FONTI) letto nell'ESR incollato, con `testo_letto` che riporta punteggio e commento come scritti, `riferimento_fonte`, `documenti_ids` con l'ESR fornito, `data_fonte`.
+   Un punteggio senza provenienza, con un'altra provenienza o con un altro stato è un punteggio attribuito dalla skill: rifiutato.
+7. `aritmetica`: solo somme fra punteggi registrati della stessa provenienza (mai autovalutazione con ESR), con il risultato ricalcolato; la descrizione dice «aritmetica sui valori indicati» e non confronta il risultato con soglie o graduatorie; nessuna ponderazione, media o differenza; nessuna operazione in una scheda bloccata.
+8. Domande: al massimo 3, prima `proposta`, `call`. Con i dati essenziali noti e nessun testo incollato, una domanda ne chiede uno (`resolves`: id di una fonte PROPOSTA). `resolves` come nella regola comune: dato aperto, documento citato e non fornito, fonte PROPOSTA, registro vuoto (`criteri`, `collegamenti`), voce DICHIARATO solo chiedendone il testo o il documento; mai una casella PROPOSTA né una voce chiusa.
+9. Compilare con il [modello](references/evaluator-simulator-template.md) (esempio con valori inventati: [example-evaluator-simulator.json](references/example-evaluator-simulator.json)) e validare dalla cartella della skill con `python3 scripts/validate_evaluator_simulator.py scheda.json`. Casi di prova: [test-cases.md](references/test-cases.md).
+
+## Rinvii
+Solo testo, con il nome in `rinvii`: revisione critica della proposta rispetto ai requisiti `eu-funding-proposal-reviewer`; redazione o modifica della proposta `eu-funding-proposal-drafter`; controllo documentale prima dell'invio `eu-funding-submission-checker`; lettura degli esiti e delle comunicazioni dopo l'invio `eu-funding-post-submission-tracker`; percorsi d'impatto richiesti dal topic `eu-funding-impact-assessment`. Finanziamenti non UE: `business-funding-skills` (solo il nome del repo). Giudizio di merito sulla proposta: in `not_covered` (esperti, valutatori, agenzia).
+
+## Rifiuti
+In `refused`, con il nome del tema e mai un valore: punteggio attribuito dalla skill; punti forti o deboli giudicati dalla skill; previsione di soglia superata; previsione di graduatoria; simulazione del giudizio dei valutatori; criteri o pesi presi da un altro programma; richiesta di segnare VERIFICATO un punteggio detto solo in chat o riferito da un terzo; garanzia di esito, punteggio previsto, probabilità di successo.
 
 ## Output
-Scheda simulata per criterio, evidenze, motivazioni, punteggi condizionati, soglie, incertezza e priorità di revisione.
-Per ogni elemento indicare ID, fonte, data, stato e motivazione; registrare lacune e decisioni pendenti. Usare il dossier condiviso solo per campi compatibili, mantenendo l'output specialistico separato.
+Scheda JSON con le chiavi, tutte obbligatorie (le liste possono essere vuote): `scheda_version` ("1.0"), `request_summary`, `outcome`, `outcome_reason`, `proposta`, `call`, `criteri`, `collegamenti`, `punteggi`, `aritmetica`, `documenti`, `fonti_da_consultare`, `questions`, `rinvii`, `not_covered`, `refused`. Dettaglio nel [modello](references/evaluator-simulator-template.md). Accanto al JSON una sintesi leggibile: la griglia `criterio | sottocriterio | peso, soglia, scala come scritti | passaggi della proposta (sezione) | stato`, i punteggi registrati con la provenienza, l'aritmetica dichiarata come tale, le caselle PROPOSTA da compilare, le fonti da incollare, le domande, i rinvii, i rifiuti; nessuna colonna di giudizio, di punteggio della skill o di soglia superata. La sintesi è testo di risposta e non è controllata dal validatore.
 
-## Fonti
-- https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/home
-Punti di accesso da verificare al momento dell'uso; individuare il documento preciso e la versione. Le regole della call e del contratto prevalgono sulle guide metodologiche.
+## Stati ed esiti
+Ogni dato porta uno stato del [vocabolario comune skills-core 0.4.0](https://github.com/aigconsulting/skills-core/blob/63b2779f2b6e09548ee006d0ac3c1d9373be2d90/status-vocabulary.md): VERIFICATO, DICHIARATO, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, IPOTESI, PROPOSTA, DECISIONE_APPROVATA, MANCANTE, NON_APPLICABILE. Lo stato non si eleva per inferenza; la skill non usa IPOTESI né DECISIONE_APPROVATA; PROPOSTA solo per le caselle di collegamento vuote e per le fonti non incollate. Livelli e provenienze sono **etichette di lavoro**, non stati.
+
+VERIFICATO richiede `examined` true, `source_ref`, `data_fonte` completa (data del documento, non del messaggio), un testo incollato o un documento fornito collegato e `riferimento_fonte`; DICHIARATO richiede una nota che cita il messaggio (con la citazione «…» se porta numeri); gli altri stati non noti richiedono una nota. Voce in CONFLITTO_FONTI: `examined` true, `source_ref` con entrambi i punti, `data_fonte` null, peso, soglia, scala o punteggio null, i due testi in `fonti` ciascuno con la sua data; la skill non decide quale prevale (anche per una rettifica successiva) e una domanda chiede quale testo fa fede.
+
+Esito, nell'ordine:
+- BLOCCATO_DA_DATI: `proposta` o `call` MANCANTE o DA_CONFERMARE; almeno una domanda.
+- BLOCCATO_DA_FONTI: uno di essi in CONFLITTO_FONTI o NON_VERIFICABILE; almeno una domanda.
+- Scheda bloccata: fonti elencate per categoria come PROPOSTA se non incollate; criteri, collegamenti e punteggi solo se già letti o dichiarati (nessuna PROPOSTA); nessuna aritmetica.
+- PARZIALE: dati essenziali noti, ma resta un elemento aperto: criteri da confermare o in conflitto, nessun criterio letto, criteri senza un passaggio collegato e chiuso, caselle PROPOSTA, documenti non esaminati, fonti non incollate (anche nessun testo incollato), domande, rifiuti o temi non coperti.
+- COMPLETO: fatti DICHIARATO o VERIFICATO; almeno un criterio; criteri VERIFICATO o NON_APPLICABILE; ogni criterio con un collegamento VERIFICATO, DICHIARATO o NON_APPLICABILE; documenti VERIFICATO; ogni fonte VERIFICATO o NON_APPLICABILE, con il testo della call o del work programme VERIFICATO; nessuna domanda, rifiuto o tema non coperto. COMPLETO significa griglia chiusa con i testi incollati e datati: **non** che la proposta superi le soglie né che sarà finanziata.
 
 ## Guardrail
-Non inventare dati, fonti, risultati, punteggi, partner o obblighi. Stati: VERIFICATO, DA_CONFERMARE, IPOTESI, PROPOSTA, DECISIONE_APPROVATA, MANCANTE, NON_APPLICABILE. Nessuna azione esterna o invio di candidature. Non elevare stati per inferenza.
+- Punti del documento (sezione, articolo, paragrafo, Annex) solo in `source_ref` o `riferimento_fonte`; nelle note e nelle descrizioni una formula neutra («letto nel modello incollato»).
+- Formule ammesse perché non concludono: in `testo_letto` e `riportato` le parole del testo come sono (anche i commenti dell'ESR, «The proposal is convincing», «shortcoming»); in `nome`, `peso_letto`, `soglia_letta`, `scala_letta`, `sezione` e `punteggio` il valore come scritto o detto; nella nota di un dato DICHIARATO le parole dell'utente tra «…», anche con il suo punteggio; descrizioni neutre di un passaggio («piano di lavoro come scritto nella proposta»); nei motivi di `refused` e `not_covered` e in `outcome_reason` il nome del tema rifiutato («punteggio attribuito dalla skill», «previsione di soglia superata»), mai un valore.
+- Domande: «deve/devono» solo con un verbo di perimetro («Su quale call deve essere preparata la griglia?»); le altre senza obbligo né giudizi.
+- Formule rifiutate dal validatore (euristico): «supera la soglia», «sopra soglia», «soglia raggiunta», «posizione in graduatoria», «graduatoria prevista», «il valutatore darebbe», «otterrebbe 4 punti», «punteggio simulato», «la sezione è ben coperta», «punto di forza», «debolezza», «la proposta è solida»; giudizi di qualità («eccellente», «ambiziosa», «convincente»); «deve», «dovete»; consigli, garanzie, probabilità; importi e percentuali fuori dai campi di valore e di fonte; campi come `punto_debole`, `punti_forti`, `graduatoria`, `simulazione`, `previsto`, `esito`, `giudizio`; email, telefoni, codici fiscali.
 
-## Esiti
-COMPLETO per output documentato, PARZIALE per lacune, BLOCCATO_DA_FONTI per conflitti decisivi. Nessuna certificazione di finanziabilità.
+## Limiti
+Il validatore controlla forma, coerenza fra stato ed evidenza, criteri solo letti nella call o nel modello con peso, soglia e scala come scritti, sottocriteri collegati al loro criterio, ogni criterio collegato ad almeno un passaggio, citazioni brevi, punteggi solo con una provenienza ammessa e con il numero come detto o letto, aritmetica ricalcolata sui soli valori registrati della stessa provenienza, domande, rinvii, rifiuti ed esito, e in modo euristico l'assenza di punteggi, giudizi e previsioni della skill. Non verifica che la griglia comprenda tutti i criteri, che un passaggio risponda davvero al criterio né che i testi dicano quanto riportato. Non sostituisce la valutazione degli esperti né il parere di un consulente.
 
-## Scenari da verificare (non eseguiti)
-- Scala assente: nessun punteggio numerico
-- superare soglie non implica aggiudicazione.
-- Call non identificata: fornire solo metodologia, senza obblighi inventati.
+## Fonti ufficiali di partenza
+- [Funding & Tenders Portal](https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/home): accesso ai work programme, ai topic, ai modelli di proposta e ai documenti di riferimento per la valutazione.
+
+I criteri si leggono solo nei testi incollati dall'utente; il portale è un punto di accesso.
