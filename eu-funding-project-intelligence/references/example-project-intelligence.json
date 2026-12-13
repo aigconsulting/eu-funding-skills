@@ -1,0 +1,118 @@
+{
+  "scheda_version": "1.0",
+  "request_summary": "Registro dei progetti finanziati sul riuso delle acque reflue in agricoltura come letti nelle due schede incollate dall'utente, con fonte e data; dati inventati.",
+  "outcome": "COMPLETO",
+  "outcome_reason": null,
+  "perimetro": {
+    "value": "progetti UE finanziati sul riuso delle acque reflue depurate in agricoltura (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2026-12-12",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "organizzazione": {
+    "value": "Consorzio di Bonifica Esempio, che prepara una proposta sul tema (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2026-12-12",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "progetti": [
+    {
+      "id": "pr1",
+      "titolo_o_acronimo": "AGROWATER",
+      "identificativo": "LIFE21-ENV-IT-AGROWATER",
+      "programma": "LIFE",
+      "periodo": "dal 2022-09-01 al 2026-08-31",
+      "contributo_ue": "EUR 1.450.000",
+      "costo_totale": "EUR 2.600.000",
+      "partecipanti": "Consorzio Irriguo Esempio (coordinatore), Università di Esempio",
+      "sintesi": "riuso delle acque reflue depurate per l'irrigazione, come scritto nella scheda",
+      "testo_letto": "AGROWATER - Reuse of treated wastewater for irrigation. Reference: LIFE21-ENV-IT-AGROWATER. Programme: LIFE. Start date: 2022-09-01. End date: 2026-08-31. Total budget: EUR 2.600.000. EU contribution: EUR 1.450.000. Coordinator: Consorzio Irriguo Esempio. Partners: Università di Esempio.",
+      "riferimento_fonte": "riquadro dei dati del progetto della scheda (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "scheda del progetto AGROWATER della banca dati dei progetti LIFE incollata dall'utente, aggiornata il 2026-03-12 (esempio), riquadro dei dati del progetto della scheda (esempio)",
+      "data_fonte": "2026-03-12",
+      "fonti": []
+    },
+    {
+      "id": "pr2",
+      "titolo_o_acronimo": "REUSE-NET",
+      "identificativo": "101099999",
+      "programma": "Horizon Europe",
+      "periodo": "1 October 2023 - 30 September 2027",
+      "contributo_ue": "EUR 4.980.000",
+      "costo_totale": "EUR 4.980.000",
+      "partecipanti": "Fondazione Acqua Esempio (coordinatore), Comune di Esempio, Water Tech Example SRL",
+      "sintesi": "rete di impianti per il riuso delle acque, come descritta nella scheda",
+      "testo_letto": "REUSE-NET. Grant agreement ID: 101099999. Programme: Horizon Europe. Start date 1 October 2023, end date 30 September 2027. Overall budget: EUR 4.980.000. EU contribution: EUR 4.980.000. Coordinated by: Fondazione Acqua Esempio. Participants: Comune di Esempio, Water Tech Example SRL.",
+      "riferimento_fonte": "riquadro dei dati del progetto della scheda CORDIS (esempio)",
+      "fonti_ids": [
+        "f2"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "scheda CORDIS del progetto REUSE-NET incollata dall'utente, aggiornata il 2026-05-20 (esempio), riquadro dei dati del progetto della scheda CORDIS (esempio)",
+      "data_fonte": "2026-05-20",
+      "fonti": []
+    }
+  ],
+  "documenti": [],
+  "fonti_da_consultare": [
+    {
+      "id": "f1",
+      "categoria": "scheda_progetto_finanziato",
+      "descrizione": "scheda del progetto AGROWATER nella banca dati LIFE",
+      "testo_incollato": true,
+      "riferimento_fonte": "riquadro dei dati del progetto (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "scheda del progetto AGROWATER della banca dati dei progetti LIFE incollata dall'utente, aggiornata il 2026-03-12 (esempio)",
+      "data_fonte": "2026-03-12",
+      "fonti": []
+    },
+    {
+      "id": "f2",
+      "categoria": "scheda_progetto_finanziato",
+      "descrizione": "scheda CORDIS del progetto REUSE-NET",
+      "testo_incollato": true,
+      "riferimento_fonte": "riquadro dei dati del progetto (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "scheda CORDIS del progetto REUSE-NET incollata dall'utente, aggiornata il 2026-05-20 (esempio)",
+      "data_fonte": "2026-05-20",
+      "fonti": []
+    },
+    {
+      "id": "f3",
+      "categoria": "call_o_topic",
+      "descrizione": "call o topic su cui l'utente prepara la proposta",
+      "testo_incollato": false,
+      "riferimento_fonte": null,
+      "status": "NON_APPLICABILE",
+      "note": "l'utente dichiara nel messaggio del 2026-12-12 che non ha ancora scelto una call",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    }
+  ],
+  "questions": [],
+  "rinvii": [],
+  "not_covered": [],
+  "refused": []
+}

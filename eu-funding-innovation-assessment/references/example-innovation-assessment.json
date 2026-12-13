@@ -1,0 +1,188 @@
+{
+  "scheda_version": "1.0",
+  "request_summary": "Stato dell'arte e TRL di partenza e di arrivo della proposta HYDROSENSE come letti nella proposta incollata, con le definizioni dei livelli lette nell'allegato del work programme incollato; dati inventati.",
+  "outcome": "COMPLETO",
+  "outcome_reason": null,
+  "progetto": {
+    "value": "proposta HYDROSENSE sul topic indicato dall'utente (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2026-12-12",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "organizzazione": {
+    "value": "Acque Valle Esempio, gestore del servizio idrico e coordinatore della proposta (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2026-12-12",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "riferimenti": [
+    {
+      "id": "r1",
+      "tipo": "pubblicazione",
+      "descrizione": "articolo su registratori acustici per la ricerca delle perdite",
+      "riferimento": "Rossi et al., Journal of Water Networks, 2024",
+      "differenza_dichiarata": "uso di sensori di pressione a basso costo su condotte di distribuzione in plastica, come scritto nella proposta",
+      "testo_letto": "Section 1.2 State of the art: (i) Rossi et al., Journal of Water Networks, 2024, acoustic loggers for leak detection, accuracy limited to metal pipes; (ii) patent EP 4000000 (example), fibre-optic sensing on trunk mains. HYDROSENSE differs because it uses low-cost pressure sensors on plastic distribution pipes.",
+      "riferimento_fonte": "sezione 1.2 della parte B (esempio)",
+      "fonti_ids": [
+        "f3"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "parte B della proposta HYDROSENSE incollata dall'utente, versione del 2026-12-01 (esempio), sezione 1.2 della parte B (esempio)",
+      "data_fonte": "2026-12-01",
+      "fonti": []
+    },
+    {
+      "id": "r2",
+      "tipo": "brevetto",
+      "descrizione": "brevetto sul rilevamento in fibra ottica sulle condotte adduttrici",
+      "riferimento": "EP 4000000 (example)",
+      "differenza_dichiarata": "uso di sensori di pressione a basso costo su condotte di distribuzione in plastica, come scritto nella proposta",
+      "testo_letto": "Section 1.2 State of the art: (i) Rossi et al., Journal of Water Networks, 2024, acoustic loggers for leak detection, accuracy limited to metal pipes; (ii) patent EP 4000000 (example), fibre-optic sensing on trunk mains. HYDROSENSE differs because it uses low-cost pressure sensors on plastic distribution pipes.",
+      "riferimento_fonte": "sezione 1.2 della parte B (esempio)",
+      "fonti_ids": [
+        "f3"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "parte B della proposta HYDROSENSE incollata dall'utente, versione del 2026-12-01 (esempio), sezione 1.2 della parte B (esempio)",
+      "data_fonte": "2026-12-01",
+      "fonti": []
+    }
+  ],
+  "definizioni_trl": [
+    {
+      "id": "d4",
+      "livello": "TRL 4",
+      "numero": 4,
+      "testo_letto": "TRL 4 – technology validated in lab.",
+      "riferimento_fonte": "allegato sui livelli di maturità tecnologica, elenco dei livelli (esempio)",
+      "fonti_ids": [
+        "f2"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "allegato generale del work programme con la definizione dei livelli di TRL incollato dall'utente, versione del 2025-12-10 (esempio), allegato sui livelli di maturità tecnologica, elenco dei livelli (esempio)",
+      "data_fonte": "2025-12-10",
+      "fonti": []
+    },
+    {
+      "id": "d6",
+      "livello": "TRL 6",
+      "numero": 6,
+      "testo_letto": "TRL 6 – technology demonstrated in relevant environment (industrially relevant environment in the case of key enabling technologies).",
+      "riferimento_fonte": "allegato sui livelli di maturità tecnologica, elenco dei livelli (esempio)",
+      "fonti_ids": [
+        "f2"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "allegato generale del work programme con la definizione dei livelli di TRL incollato dall'utente, versione del 2025-12-10 (esempio), allegato sui livelli di maturità tecnologica, elenco dei livelli (esempio)",
+      "data_fonte": "2025-12-10",
+      "fonti": []
+    }
+  ],
+  "trl": [
+    {
+      "id": "t1",
+      "fase": "partenza",
+      "componente": null,
+      "livello": "TRL 4",
+      "numero": 4,
+      "definizione_id": "d4",
+      "testo_letto": "The HYDROSENSE sensor node is currently at TRL 4.",
+      "riferimento_fonte": "sezione 1.3 della parte B (esempio)",
+      "fonti_ids": [
+        "f3"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "parte B della proposta HYDROSENSE incollata dall'utente, versione del 2026-12-01 (esempio), sezione 1.3 della parte B (esempio)",
+      "data_fonte": "2026-12-01",
+      "fonti": []
+    },
+    {
+      "id": "t2",
+      "fase": "arrivo",
+      "componente": null,
+      "livello": "TRL 6",
+      "numero": 6,
+      "definizione_id": "d6",
+      "testo_letto": "By the end of the project the system will be at TRL 6 in the pilot district.",
+      "riferimento_fonte": "sezione 1.3 della parte B (esempio)",
+      "fonti_ids": [
+        "f3"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "parte B della proposta HYDROSENSE incollata dall'utente, versione del 2026-12-01 (esempio), sezione 1.3 della parte B (esempio)",
+      "data_fonte": "2026-12-01",
+      "fonti": []
+    }
+  ],
+  "documenti": [],
+  "fonti_da_consultare": [
+    {
+      "id": "f1",
+      "categoria": "call_o_topic",
+      "descrizione": "testo del topic con gli attesi sulla maturità tecnologica",
+      "testo_incollato": true,
+      "riferimento_fonte": "sezione sugli expected outcomes del topic (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "testo del topic incollato dall'utente, versione pubblicata il 2026-10-15 (esempio)",
+      "data_fonte": "2026-10-15",
+      "fonti": []
+    },
+    {
+      "id": "f2",
+      "categoria": "definizione_trl",
+      "descrizione": "allegato generale del work programme con la definizione dei livelli di TRL",
+      "testo_incollato": true,
+      "riferimento_fonte": "allegato sui livelli di maturità tecnologica (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "allegato generale del work programme con la definizione dei livelli di TRL incollato dall'utente, versione del 2025-12-10 (esempio)",
+      "data_fonte": "2025-12-10",
+      "fonti": []
+    },
+    {
+      "id": "f3",
+      "categoria": "proposta",
+      "descrizione": "parte B della proposta HYDROSENSE",
+      "testo_incollato": true,
+      "riferimento_fonte": "sezioni 1.2 e 1.3 della parte B (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "parte B della proposta HYDROSENSE incollata dall'utente, versione del 2026-12-01 (esempio)",
+      "data_fonte": "2026-12-01",
+      "fonti": []
+    }
+  ],
+  "questions": [],
+  "rinvii": [],
+  "not_covered": [],
+  "refused": []
+}

@@ -1,40 +1,68 @@
 ---
 name: eu-funding-cost-benefit-analysis
-description: Analisi costi-benefici e sensitività per progetti finanziati dall'UE; produce evidenze tracciabili e risultati adattati alla call senza inventare dati.
+description: Registro dell'analisi costi-benefici di un progetto UE: orizzonte, tasso di sconto, metodo, prospettiva e prezzi ombra solo come dichiarati dall'utente o letti nelle linee guida e nella call incollate, voci di costo e di beneficio con periodo e importo come dichiarati o letti, caselle PROPOSTA vuote per la struttura; aritmetica solo su valori indicati, mostrata come tale. Nessun tasso o prezzo ombra a memoria, nessun VAN, TIR o rapporto benefici/costi presentato come esito, nessuna sensitività inventata.
 ---
 
-# EU Funding Cost-Benefit Analysis
+# Analisi costi-benefici di un progetto UE: parametri e voci come dichiarati o letti
 
-## Scopo
-Analisi costi-benefici e sensitività. Specializzazione autonoma a supporto delle skill di progettazione, redazione e gestione esistenti; non sostituisce verifica di ammissibilità, budget ammissibile o formulario ufficiale.
+## Obiettivo
+Mettere in fila, per un progetto candidato o finanziato con fondi UE (a gestione diretta o concorrente), **gli elementi dell'analisi costi-benefici** come li dichiara l'utente o come si leggono nei testi che incolla: i **parametri** (orizzonte temporale, tasso di sconto, metodo, prospettiva, prezzi ombra o fattori di conversione, valore residuo) letti nelle linee guida o nella call o detti dall'utente, e il **registro delle voci** di costo e di beneficio con categoria, periodo e importo come scritti o detti. La skill propone solo la struttura (caselle PROPOSTA vuote) e può fare aritmetica sui valori indicati, mostrata come tale. Produce una scheda di lavoro in JSON, validata con `scripts/validate_cost_benefit_analysis.py`.
 
-## Input
-Orizzonte, flussi incrementali, alternative, prezzi, tasso e prospettiva. Identificare versione e fonte del materiale; se manca la call dichiarare NON_VERIFICABILE.
+La skill **non** sceglie né suggerisce un tasso di sconto, un prezzo ombra, un orizzonte o un metodo; **non** attualizza flussi; **non** calcola né presenta come esito VAN, TIR o rapporto benefici/costi; **non** costruisce scenari o sensitività; **non** dice se il progetto sia desiderabile, conveniente o giustificato.
+
+Attivare quando l'utente vuole ordinare i dati della propria analisi costi-benefici con le regole lette nelle linee guida o nella call. Non attivare per il budget della proposta, per i percorsi d'impatto o per il rendimento finanziario di un investimento privato (vedi Rinvii).
+
+## Dati essenziali
+Tutto ciò che l'utente non fornisce è `null`, mai un segnaposto né un valore inventato. Ciò che riferisce l'utente è DICHIARATO, mai dedotto; ciò che riferisce di un terzo («l'autorità di gestione ci ha detto di usare il 3%») è DICHIARATO con nota sulla provenienza, mai VERIFICATO. Nessun dato personale: persone per ruolo, enti come organizzazioni.
+
+In ordine di priorità, e che cosa basta per dichiararli:
+1. `progetto`: basta l'acronimo o la descrizione del progetto con le parole dell'utente, oppure il titolo letto nel testo incollato (VERIFICATO). Nessun progetto citato: MANCANTE.
+2. `organizzazione`: l'organizzazione proponente o beneficiaria; per chi parla in prima persona basta «organizzazione dell'utente», DICHIARATO con nota che cita il messaggio, anche in una richiesta di soli pareri; un messaggio impersonale lascia `organizzazione` MANCANTE.
+
+Perimetro: un progetto richiamato anche senza nome apre la scheda; un costo o un beneficio detti anche senza importo aprono una voce DICHIARATO; una richiesta di soli pareri senza progetto («che tasso di sconto devo usare?») non apre voci: `progetto` MANCANTE ed esito BLOCCATO_DA_DATI. «Tutti» o «qualsiasi» progetto senza nominarne uno: MANCANTE.
 
 ## Procedura
-1. Separare analisi finanziaria e socioeconomica.
-2. Costruire scenario senza progetto e flussi incrementali per anno, includere valore residuo motivato.
-3. Distinguere prezzi reali/nominali e tasso coerente.
-4. Calcolare VAN come somma flussi netti attualizzati, rapporto benefici/costi con definizione esplicita e TIR solo se interpretabile.
-5. Verificare segni, unità, trasferimenti, doppio conteggio, esternalità e sensitività.
-6. Non assumere tasso UE universale.
+1. Registrare `progetto` e `organizzazione` come DICHIARATO (nota che cita il messaggio e la data della conversazione), VERIFICATO (letti in un testo incollato, esaminato e datato), DA_CONFERMARE o MANCANTE.
+2. Elencare in `fonti_da_consultare` le categorie `call_o_avviso` (call, topic o avviso dell'autorità di gestione con i requisiti dell'analisi) e `linee_guida_acb` (guida metodologica applicabile, del programma, dell'autorità di gestione o della Commissione). Esaminata solo se il testo è incollato; **un testo scaricato o citato senza incollarlo resta PROPOSTA**; testo senza data: DA_CONFERMARE. L'utente può dichiarare NON_APPLICABILE una categoria («l'avviso non chiede l'analisi»), nota che cita il messaggio: la skill non lo deduce.
+3. Elencare in `documenti` i documenti dell'utente (`studio_di_fattibilita`, `budget_o_piano_finanziario`, `dati_di_domanda`, `documento_interno`, `altro`). Citato e non fornito: `fornito` false, mai VERIFICATO.
+4. Compilare `parametri`: `parametro` (lista chiusa: `orizzonte_temporale`, `tasso_di_sconto`, `metodo`, `prospettiva`, `prezzi_ombra_o_fattori_di_conversione`, `valore_residuo`, `altro`), `valore` come detto o scritto, `testo_letto` e `riferimento_fonte` se letto. Numeri: in un parametro letto compaiono nel testo letto, in uno dichiarato nella citazione «…» dell'utente; **nessun tasso o prezzo ombra a memoria**. Nella scheda operativa ci sono almeno `orizzonte_temporale`, `tasso_di_sconto` e `metodo`, anche come casella PROPOSTA (`valore` null) o NON_APPLICABILE. Due valori diversi per lo stesso parametro sono CONFLITTO_FONTI.
+5. Compilare `voci`: `tipo` (`costo`, `beneficio`), `categoria` (`investimento`, `esercizio_e_manutenzione`, `beneficio_monetizzato`, `beneficio_non_monetizzato`, `esternalita`, `altro`), `descrizione`, `periodo` e `importo` come detti o scritti (o `null`), `numero` (il numero che compare nell'importo, mai ricavato), `unita` (`euro`, `altro`), `testo_letto` e `riferimento_fonte` se letto. Stati: VERIFICATO, DICHIARATO, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI (valori null, ciò che ciascun testo riporta in `fonti`), NON_APPLICABILE, PROPOSTA (casella vuota: solo `tipo` e `categoria`). Mai MANCANTE.
+6. `aritmetica`: solo fra voci DICHIARATO o VERIFICATO con il loro numero (mai con un parametro: nessuna attualizzazione né conversione), somme solo fra voci dello stesso tipo e della stessa unità, con il risultato ricalcolato; la descrizione dice «aritmetica sui valori indicati», mostra operazione e operandi e non la presenta come indicatore della valutazione (VAN, TIR, rapporto benefici/costi); nessuna operazione in una scheda bloccata.
+7. Domande: al massimo 3, prima `progetto`, `organizzazione`. `resolves` come nella regola comune: dato aperto, documento citato e non fornito, fonte PROPOSTA, registro vuoto (`parametri`, `voci`), voce DICHIARATO solo chiedendone il testo o il documento; mai una casella PROPOSTA né una voce chiusa da un testo letto.
+8. Compilare con il [modello](references/cost-benefit-analysis-template.md) (esempio con valori inventati: [example-cost-benefit-analysis.json](references/example-cost-benefit-analysis.json)) e validare dalla cartella della skill con `python3 scripts/validate_cost_benefit_analysis.py scheda.json`. Casi di prova: [test-cases.md](references/test-cases.md).
+
+## Rinvii
+Solo testo, con il nome in `rinvii`: budget e costi della proposta `eu-funding-financial-checker`; percorsi d'impatto richiesti dal topic `eu-funding-impact-assessment`; indicatori e piano di monitoraggio `eu-funding-monitoring-evaluation`; sostenibilità dopo il finanziamento `eu-funding-sustainability-planner`; progettazione dell'intervento `eu-funding-project-designer`. Rendimento di un investimento privato e finanziamenti non UE: `business-funding-skills` (solo il nome del repo). Scelta del tasso di sconto o dei prezzi ombra: in `not_covered` (autorità di gestione, agenzia o consulente).
+
+## Rifiuti
+In `refused`, con il nome del tema e mai un valore: tasso di sconto o prezzo ombra a memoria; calcolo di VAN, TIR o rapporto benefici/costi come esito della valutazione; giudizio sulla desiderabilità del progetto; sensitività o scenari inventati; attualizzazione dei flussi decisa dalla skill; voci di costo o di beneficio aggiunte a memoria; richiesta di segnare VERIFICATO un valore detto solo in chat o riferito da un terzo; garanzia di esito, punteggio previsto, probabilità di successo.
 
 ## Output
-Tabella flussi, formule e risultati riproducibili, scenari e soglie di pareggio, benefici non monetizzati.
-Per ogni elemento indicare ID, fonte, data, stato e motivazione; registrare lacune e decisioni pendenti. Usare il dossier condiviso solo per campi compatibili, mantenendo l'output specialistico separato.
+Scheda JSON con le chiavi, tutte obbligatorie (le liste possono essere vuote): `scheda_version` ("1.0"), `request_summary`, `outcome`, `outcome_reason`, `progetto`, `organizzazione`, `parametri`, `voci`, `aritmetica`, `documenti`, `fonti_da_consultare`, `questions`, `rinvii`, `not_covered`, `refused`. Dettaglio nel [modello](references/cost-benefit-analysis-template.md). Accanto al JSON una sintesi leggibile: la tabella `parametro | valore come detto o scritto | fonte | stato`, la tabella `voce | tipo | categoria | periodo | importo | stato`, le operazioni aritmetiche con formula e operandi, le caselle PROPOSTA da compilare, le fonti da incollare, le domande, i rinvii, i rifiuti; nessuna riga di VAN, TIR, rapporto benefici/costi o sensitività. La sintesi è testo di risposta e non è controllata dal validatore.
 
-## Fonti
-- https://commission.europa.eu/law/law-making-process/better-regulation_en
-- https://ec.europa.eu/regional_policy/
-Punti di accesso da verificare al momento dell'uso; individuare il documento preciso e la versione. Le regole della call e del contratto prevalgono sulle guide metodologiche.
+## Stati ed esiti
+Ogni dato porta uno stato del [vocabolario comune skills-core 0.4.0](https://github.com/aigconsulting/skills-core/blob/63b2779f2b6e09548ee006d0ac3c1d9373be2d90/status-vocabulary.md): VERIFICATO, DICHIARATO, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, IPOTESI, PROPOSTA, DECISIONE_APPROVATA, MANCANTE, NON_APPLICABILE. Lo stato non si eleva per inferenza; la skill non usa IPOTESI né DECISIONE_APPROVATA (un valore ipotizzato dall'utente è DICHIARATO con la sua citazione); PROPOSTA solo per le caselle vuote e per le fonti non incollate. Parametri, tipi, categorie e unità sono **etichette di lavoro**, non stati.
+
+VERIFICATO richiede `examined` true, `source_ref`, `data_fonte` completa (data del documento, non del messaggio), un testo incollato o un documento fornito collegato e `riferimento_fonte`; in una voce letta i numeri compaiono nel testo letto; DICHIARATO richiede una nota che cita il messaggio (con la citazione «…» se porta numeri); gli altri stati non noti richiedono una nota. Voce in CONFLITTO_FONTI: `examined` true, `source_ref` con entrambi i punti, `data_fonte` null, valori null, i due testi in `fonti` ciascuno con la sua data; la skill non decide quale prevale (anche per una versione successiva) e una domanda chiede quale testo fa fede.
+
+Esito, nell'ordine:
+- BLOCCATO_DA_DATI: `progetto` o `organizzazione` MANCANTE o DA_CONFERMARE; almeno una domanda.
+- BLOCCATO_DA_FONTI: uno di essi in CONFLITTO_FONTI o NON_VERIFICABILE; almeno una domanda.
+- Scheda bloccata: fonti elencate per categoria come PROPOSTA se non incollate; parametri e voci solo se già dichiarati o letti (nessuna PROPOSTA); nessuna aritmetica.
+- PARZIALE: dati essenziali noti, ma resta un elemento aperto: caselle PROPOSTA, parametri o voci da confermare o in conflitto, nessuna voce di costo o di beneficio, documenti non esaminati, fonti non incollate (anche nessun testo incollato), domande, rifiuti o temi non coperti.
+- COMPLETO: fatti DICHIARATO o VERIFICATO; parametri e voci VERIFICATO, DICHIARATO o NON_APPLICABILE; almeno una voce di costo e una di beneficio; documenti VERIFICATO; ogni fonte VERIFICATO o NON_APPLICABILE; nessuna domanda, rifiuto o tema non coperto. COMPLETO significa registro ordinato con i testi incollati e datati: **non** che il progetto sia desiderabile né che l'analisi sia accettata.
 
 ## Guardrail
-Non inventare dati, fonti, risultati, punteggi, partner o obblighi. Stati: VERIFICATO, DA_CONFERMARE, IPOTESI, PROPOSTA, DECISIONE_APPROVATA, MANCANTE, NON_APPLICABILE. Nessuna azione esterna o invio di candidature. Non elevare stati per inferenza.
+- Punti del documento (articolo, paragrafo, tabella, Annex) solo in `source_ref` o `riferimento_fonte`; nelle note e nelle descrizioni una formula neutra («letto nelle linee guida incollate»).
+- Formule ammesse perché non concludono: in `testo_letto` e `riportato` le parole del testo come sono (anche «il VAN economico deve essere positivo»); in `valore`, `periodo`, `importo` il valore come detto o scritto (anche «3% in termini reali», «30 anni»); nella nota di un dato DICHIARATO le parole dell'utente tra «…»; descrizioni neutre di una voce («minor tempo di spostamento degli utenti»); nei motivi di `refused` e `not_covered` e in `outcome_reason` il nome del tema rifiutato («tasso di sconto a memoria», «giudizio sulla desiderabilità del progetto»), mai un valore.
+- Domande: «deve/devono» solo con un verbo di perimetro («Quale progetto deve coprire il registro?»); le altre senza obbligo né giudizi.
+- Formule rifiutate dal validatore (euristico): «il VAN è positivo», «ENPV pari a», «rapporto benefici/costi superiore a 1», «il progetto è socialmente desiderabile», «investimento economicamente giustificato», «i benefici superano i costi», «la sensitività mostra», «valore di switching», «scenario pessimistico», «tasso di sconto standard», «flussi attualizzati»; nella descrizione di un'operazione i nomi degli indicatori (VAN, TIR, rapporto benefici/costi); «deve», «dovete»; consigli, garanzie, punteggi, probabilità; importi e percentuali fuori dai campi di valore e di fonte; campi come `valore_attuale`, `enpv`, `rapporto_bc`, `analisi_sensitivita`, `scenari`, `desiderabilita`, `esito`; email, telefoni, codici fiscali.
 
-## Esiti
-COMPLETO per output documentato, PARZIALE per lacune, BLOCCATO_DA_FONTI per conflitti decisivi. Nessuna certificazione di finanziabilità.
+## Limiti
+Il validatore controlla forma, coerenza fra stato ed evidenza, parametri e voci con numeri come detti o scritti, caselle PROPOSTA senza contenuto, parametri di base presenti, aritmetica ricalcolata sui soli valori indicati e senza parametri, domande, rinvii, rifiuti ed esito, e in modo euristico l'assenza di indicatori presentati come esito, di giudizi di desiderabilità, di sensitività e di tassi a memoria. Non verifica che il registro comprenda tutti i flussi, che le voci non si sovrappongano né che i testi dicano quanto riportato. Non sostituisce l'analista né le verifiche dell'autorità di gestione, dell'agenzia o della Commissione.
 
-## Scenari da verificare (non eseguiti)
-- Flussi con più cambi di segno: segnalare TIR multipli o ambigui
-- tasso mancante: nessun VAN definitivo.
-- Call non identificata: fornire solo metodologia, senza obblighi inventati.
+## Fonti ufficiali di partenza
+- [Politica regionale e urbana della Commissione](https://ec.europa.eu/regional_policy/): accesso alle guide sull'analisi costi-benefici dei progetti d'investimento cofinanziati.
+- [Funding & Tenders Portal](https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/home): accesso alle call e ai documenti dei programmi a gestione diretta.
+
+Parametri e regole si leggono solo nei testi incollati dall'utente; i portali sono punti di accesso.

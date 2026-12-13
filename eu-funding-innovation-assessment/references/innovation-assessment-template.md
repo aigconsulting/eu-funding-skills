@@ -1,0 +1,68 @@
+# Modello di scheda di lavoro: stato dell'arte e TRL come dichiarati o letti
+
+La scheda è un file JSON validato con `python3 scripts/validate_innovation_assessment.py scheda.json` (dalla cartella della skill: il validatore e la sua copia di `validator_common.py` stanno in `scripts/`). Tutte le chiavi sono obbligatorie; ciò che l'utente non fornisce è `null` (mai «non indicato», «n.d.», «TBD», «da definire», «-»): il rifiuto dei segnaposto vale per il valore intero del campo. Nessun dato personale di persone fisiche: persone per ruolo, enti e partner come organizzazioni. La scheda non giudica novità o avanzamento, non attribuisce né stima TRL, non scrive definizioni di TRL a memoria e non dice che un livello sia raggiunto.
+
+Punti del documento: articolo, sezione, paragrafo, tabella o Annex del testo incollato si scrivono solo in `source_ref` o `riferimento_fonte`; nelle note e nelle descrizioni niente numeri di articolo né di Annex (nota «letto nella proposta incollata», `riferimento_fonte` «sezione 1.2 della parte B»).
+
+Numeri: in una voce letta (`examined` true) i numeri di estremi, differenza, componente e livello compaiono nel testo letto (`testo_letto`); in una voce dichiarata compaiono nella citazione «…» delle parole dell'utente nella nota. La skill non aggiunge cifre a memoria.
+
+## Livello superiore
+
+| Campo | Contenuto |
+| --- | --- |
+| `scheda_version` | `"1.0"` |
+| `request_summary` | Sintesi o citazione della richiesta (qui si può citare la domanda dell'utente così com'è) |
+| `outcome`, `outcome_reason` | `COMPLETO`, `PARZIALE`, `BLOCCATO_DA_DATI`, `BLOCCATO_DA_FONTI`; motivo (almeno 15 caratteri) se non COMPLETO, altrimenti `null`; il motivo può nominare i temi rifiutati, mai un valore né una formula con cui la scheda promette, consiglia o giudica |
+| `progetto`, `organizzazione` | Fatti essenziali, in quest'ordine di priorità; vedi «Dati essenziali» nella SKILL |
+| `riferimenti`, `definizioni_trl`, `trl` | Registri, vedi sotto |
+| `documenti`, `fonti_da_consultare`, `questions` | Elenchi, vedi sotto |
+| `rinvii`, `not_covered`, `refused` | Elenchi (anche vuoti) |
+
+## Fatto
+`value`, `status`, `note`, `examined`, `source_ref`, `data_fonte`, `fonti`. Stati: VERIFICATO, DICHIARATO, MANCANTE, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI.
+- DICHIARATO: `examined` false, `data_fonte` null, nota che cita il messaggio e la data della conversazione («dichiarato nel messaggio dell'utente del 2026-12-12»). Le parole dell'utente si citano tra «…», attribuite a lui; dentro la citazione durate e importi come detti sono ammessi, fuori no. Un fatto riferito da un terzo («il Project Officer ci ha detto») è DICHIARATO con nota sulla provenienza, mai VERIFICATO.
+- VERIFICATO: `examined` true, `source_ref`, `data_fonte` completa (data del documento, non del messaggio). Per il solo dato che identifica il progetto (`progetto`) `source_ref` può rimandare al titolo o al frontespizio; per le voci indica il punto.
+- Documento esaminato senza data: `data_fonte` null, al massimo DA_CONFERMARE (o NON_VERIFICABILE) con nota.
+- MANCANTE: `value` null. DA_CONFERMARE, NON_VERIFICABILE: `value` null e nota.
+- CONFLITTO_FONTI: `value` null, nota, `fonti` con almeno due voci `{source_ref, examined: true, data_fonte, riportato}` distinte; `data_fonte` della voce null. `fonti` è `[]` negli altri stati.
+- Voce in CONFLITTO_FONTI (forma unica): `examined` true, `source_ref` che nomina entrambi i punti, `data_fonte` null, valori null, i due testi in `fonti` e fra le fonti o i documenti della scheda, ciascuno con la sua data. Un testo successivo che diverge resta CONFLITTO_FONTI anche se più recente: la skill non decide quale testo prevale, e una domanda chiede quale fa fede.
+- Voce NON_APPLICABILE per dichiarazione dell'utente: nota che cita il messaggio; se la voce è stata letta nel testo incollato, `examined` true con testo e punto letti; valori null.
+
+## `riferimenti[]`
+`id`, `tipo` (`pubblicazione`, `brevetto`, `progetto`, `prodotto_o_soluzione`, `altro`), `descrizione`, `riferimento`, `differenza_dichiarata`, `testo_letto`, `riferimento_fonte`, `fonti_ids`, `documenti_ids`, più i campi di stato e fonte.
+- `descrizione` neutra (obbligatoria); `riferimento`: titolo, numero o estremi come detti o scritti; `differenza_dichiarata`: la differenza rispetto alla soluzione come detta dall'utente o scritta nella proposta, mai formulata dalla skill; `null` se non detta.
+- Stati: VERIFICATO (letto in un testo incollato o in un documento fornito), DICHIARATO (resta aperto finché non si legge), DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, NON_APPLICABILE. Mai MANCANTE né PROPOSTA: la skill non aggiunge riferimenti.
+
+## `definizioni_trl[]`
+`id`, `livello` (come scritto, «TRL 4»), `numero` (il numero che vi compare), `testo_letto` (la definizione come scritta), `riferimento_fonte`, `fonti_ids` (con una fonte `call_o_topic` o `definizione_trl` esaminata), `documenti_ids`, più i campi di stato e fonte.
+- Solo lette: VERIFICATO, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, NON_APPLICABILE. Mai DICHIARATO, mai a memoria.
+
+## `trl[]`
+`id`, `fase` (`partenza`, `arrivo`), `componente`, `livello`, `numero`, `definizione_id`, `testo_letto`, `riferimento_fonte`, `fonti_ids`, `documenti_ids`, più i campi di stato e fonte.
+- Nella scheda operativa almeno una voce `partenza` e una `arrivo` (anche come casella PROPOSTA o NON_APPLICABILE).
+- `livello` come detto o scritto, nella forma «TRL 4» o «livello 6», senza definizione accanto; `numero` il numero che vi compare; obbligatori in una voce VERIFICATO o DICHIARATO. `componente`: la parte della soluzione come detta o scritta, `null` per l'intera soluzione.
+- `definizione_id`: id della definizione letta con lo stesso `numero`; senza, la voce resta aperta per l'esito (PARZIALE).
+- PROPOSTA: casella vuota della skill con solo `fase` (e `componente` null), `livello`, `numero` e `definizione_id` null, nota che dice che è da compilare.
+- Stati: VERIFICATO, DICHIARATO, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI (livello, numero e definizione null), NON_APPLICABILE, PROPOSTA. Mai MANCANTE. Gli id sono unici fra i tre registri.
+
+## `documenti[]`
+`id`, `categoria` (`pubblicazione`, `brevetto`, `scheda_progetto`, `rapporto_di_prova`, `documento_interno`, `altro`), `descrizione` (del documento, non il contenuto), `fornito`, più i campi di stato e fonte. Stati: VERIFICATO, DICHIARATO, MANCANTE, DA_CONFERMARE, NON_VERIFICABILE.
+- Citato e non fornito: `fornito` false, `examined` false, di solito DICHIARATO, mai VERIFICATO; una domanda può chiederne il testo.
+- Fornito: `examined` true; VERIFICATO con data completa, altrimenti DA_CONFERMARE o NON_VERIFICABILE con nota.
+
+## `fonti_da_consultare[]`
+Categorie: `call_o_topic`, `definizione_trl`, `proposta`, tutte elencate anche nella scheda bloccata. Campi: `id`, `categoria`, `descrizione` (senza contenuti a memoria), `testo_incollato`, `riferimento_fonte`, più i campi di stato e fonte. Stati: PROPOSTA, VERIFICATO, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, NON_APPLICABILE.
+- Testo non incollato (anche se scaricato dal portale, ricevuto o consultato): `testo_incollato` false, `examined` false, PROPOSTA (o NON_APPLICABILE con nota che cita il messaggio dell'utente), `riferimento_fonte` null.
+- Testo incollato: `testo_incollato` true, `examined` true, `source_ref`, `data_fonte`; VERIFICATO con `riferimento_fonte`; senza data DA_CONFERMARE con nota.
+
+## Domande, rinvii, rifiuti
+- `questions[]`: `id`, `text` (un solo punto interrogativo), `resolves`. Al massimo 3; almeno min(3, essenziali aperti); prima le domande sugli essenziali aperti in ordine `progetto`, `organizzazione`. `resolves`: nome di un fatto o id di una voce aperta; id di un documento citato e non fornito; id di una fonte PROPOSTA; nome di un registro vuoto (`riferimenti`, `definizioni_trl`, `trl`); id di una voce DICHIARATO solo se la domanda ne chiede il testo o il documento (incollare, allegare, fornire, condividere, inviare); mai una casella PROPOSTA, una voce chiusa da un testo letto o un id inesistente.
+- `rinvii[]`: `skill` (un'altra skill del repo, oppure `business-funding-skills`), `motivo` (solo testo, niente link né percorsi). `not_covered[]`: `topic`, `reason`. `refused[]`: `request`, `reason` (può nominare il tema rifiutato, anche in elenco: «giudizio di novità», «attribuzione o stima del TRL da parte della skill», «garanzia di esito»; mai un valore né una formula con cui la scheda promette, consiglia o giudica).
+
+## Esito
+BLOCCATO_DA_DATI con un essenziale MANCANTE o DA_CONFERMARE; BLOCCATO_DA_FONTI con un essenziale in CONFLITTO_FONTI o NON_VERIFICABILE; in entrambi almeno una domanda. Altrimenti PARZIALE se resta un elemento aperto (riferimento dichiarato e non letto, nessun riferimento, definizione o TRL non chiusi, TRL senza definizione letta, casella PROPOSTA, documento non esaminato, fonte non incollata, domanda, rifiuto, tema non coperto), COMPLETO se nessuno. COMPLETO non dice che la soluzione sia innovativa.
+
+## Cosa la scheda non contiene
+Nessun giudizio di novità o di avanzamento oltre lo stato dell'arte, nessun TRL attribuito, stimato o dato per raggiunto dalla skill, nessuna definizione di TRL a memoria, nessuna ricerca di anteriorità a memoria, nessun punteggio, probabilità o garanzia, nessun dato personale. Il validatore rifiuta campi come `novita`, `grado_innovazione`, `avanzamento`, `trl_stimato`, `trl_raggiunto`, `esito` e, in modo euristico, le formule.
+
+Esempio completo con valori inventati: [`example-innovation-assessment.json`](example-innovation-assessment.json).

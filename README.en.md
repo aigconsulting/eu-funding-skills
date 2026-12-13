@@ -37,8 +37,8 @@ The catalog contains **43 skills: 18 core lifecycle skills and 25 specialist ski
 
 #### Intelligence and orientation (3)
 
-- [`eu-funding-project-intelligence`](eu-funding-project-intelligence/SKILL.md) — Funded-project benchmarking.
-- [`eu-funding-policy-alignment`](eu-funding-policy-alignment/SKILL.md) — EU policy alignment.
+- [`eu-funding-project-intelligence`](eu-funding-project-intelligence/SKILL.md) — Register of already funded EU projects as pasted by the user (CORDIS, KEEP or programme database sheets) or declared, with identifier, programme, period, contribution and participants as written, source and date; no project or amount from memory, no benchmark, average or quality comparison. Formal validator of the sheet.
+- [`eu-funding-policy-alignment`](eu-funding-policy-alignment/SKILL.md) — Register of the EU policies and priorities cited in the pasted call, work programme or policy documents, with the project passage that the user or the proposal links to each; no EU policy or target from memory, no judgement on the degree of alignment. Formal validator of the sheet.
 - [`eu-funding-synergy-designer`](eu-funding-synergy-designer/SKILL.md) — Register of other funding and cost items with amounts and periods as declared or read, and rules on double funding and cumulation read in the pasted GA and grant decisions; arithmetic only on stated amounts, no conclusion on double funding and no recommended combination. Formal sheet validator.
 
 #### Project design methods (5)
@@ -52,17 +52,17 @@ The catalog contains **43 skills: 18 core lifecycle skills and 25 specialist ski
 #### Economic and impact assessment (5)
 
 - [`eu-funding-impact-assessment`](eu-funding-impact-assessment/SKILL.md) — Call expected outcomes and impacts read in the pasted text and impact pathways per dimension (scientific, economic-technological, societal) as declared or read; no quantitative estimate or impact judgement by the skill. Formal validator of the sheet.
-- [`eu-funding-cost-benefit-analysis`](eu-funding-cost-benefit-analysis/SKILL.md) — Cost-benefit and sensitivity analysis.
+- [`eu-funding-cost-benefit-analysis`](eu-funding-cost-benefit-analysis/SKILL.md) — Cost-benefit analysis register: time horizon, discount rate, method and shadow prices only as declared or read in the pasted guidelines and call, cost and benefit items with period and amount as written; arithmetic only on stated values and shown as such, no NPV, IRR or benefit/cost ratio presented as an outcome, no invented sensitivity. Formal validator of the sheet.
 - [`eu-funding-monitoring-evaluation`](eu-funding-monitoring-evaluation/SKILL.md) — Indicators required as read in the call or programme and project indicators with definition, unit, baseline, target, means of verification and frequency as declared or read; no target or baseline proposed by the skill. Formal validator of the sheet.
-- [`eu-funding-innovation-assessment`](eu-funding-innovation-assessment/SKILL.md) — Innovation and TRL.
+- [`eu-funding-innovation-assessment`](eu-funding-innovation-assessment/SKILL.md) — State of the art as a register of references (publications, patents, projects) declared or read, with the difference only as declared or written; starting and target TRL only as declared or read, linked to the level definition read in the pasted text; no novelty or progress judgement, no TRL definition from memory. Formal validator of the sheet.
 - [`eu-funding-sustainability-planner`](eu-funding-sustainability-planner/SKILL.md) — Post-grant sustainability measures per dimension (financial, institutional, technical) as declared or read (commitments, resolutions, plans), with owner and funding source as written; no post-project cost or income estimate and no sustainability forecast. Formal validator of the sheet.
 
 #### Exploitation and dissemination (4)
 
 - [`eu-funding-dissemination-planner`](eu-funding-dissemination-planner/SKILL.md) — Obligations read in the grant agreement or call (visibility, open access, exploitation) and communication, dissemination and exploitation actions as declared or read, with audience, channel and indicator only if declared; no invented indicators and no conclusion on compliance with the obligations. Formal validator of the sheet.
 - [`eu-funding-ipr-manager`](eu-funding-ipr-manager/SKILL.md) — Register of background and results with owners and access conditions as declared or read, and rules read in the pasted GA and consortium agreement; no legal interpretation, no patentability judgement and no allocation of ownership. Formal sheet validator.
-- [`eu-funding-business-model-designer`](eu-funding-business-model-designer/SKILL.md) — Business and adoption models.
-- [`eu-funding-replication-scaling`](eu-funding-replication-scaling/SKILL.md) — Replication and scaling.
+- [`eu-funding-business-model-designer`](eu-funding-business-model-designer/SKILL.md) — Exploitation and adoption model elements (customers or users, value proposition, channels, revenues or coverage, costs, partners) as declared or read, with empty slots to be filled in for the basic elements; no market, price, revenue or share estimate, no break-even point and no judgement of economic sustainability. Formal validator of the sheet.
+- [`eu-funding-replication-scaling`](eu-funding-replication-scaling/SKILL.md) — Replicability and transferability conditions (requirements, capacities, resources, adaptations) as declared or read, with empty slots to be filled in, and target contexts only as declared or read; no uptake forecast and no estimated scaling potential. Formal validator of the sheet.
 
 #### Compliance and assurance (7)
 
@@ -76,7 +76,7 @@ The catalog contains **43 skills: 18 core lifecycle skills and 25 specialist ski
 
 #### Proposal quality (1)
 
-- [`eu-funding-evaluator-simulator`](eu-funding-evaluator-simulator/SKILL.md) — Evaluation simulation.
+- [`eu-funding-evaluator-simulator`](eu-funding-evaluator-simulator/SKILL.md) — Evaluation criteria grid: criteria, sub-criteria, weights, thresholds and scale as read in the pasted call, work programme or template, with the proposal passages linked to each criterion; scores only as the user's declared self-assessment or as read in a pasted Evaluation Summary Report; no score, strength or weakness, threshold or ranking decided by the skill (the skill name is kept for compatibility). Formal validator of the sheet.
 
 ## Operating sequence
 
@@ -158,7 +158,7 @@ python3 scripts/check_index.py
 
 The `check_skill.py` checks attest **only structure, metadata and local consistency**, not agentic capability or legal compliance. Skill 05 adds 10 unit tests for the calculator; Skill 07 adds 16 unit tests for the formal validator, Skill 08 adds 25 for the review report, Skill 09 adds 49 for the pre-check and Skill 10 adds 56 for the post-submission tracking. None of these is a legal-compliance check. Sources must be verified at the time of use; the cases in the `references/test-cases.md` files are not executed agentic tests. No skill submits funding applications, replies to authority requests, performs registrations or runs recurring monitors. The Skill 09 pre-check is not an eligibility certification and is not a submission receipt.
 
-**Pilot batch validators (first batch: skills 15-18, risk-manager, procurement-checker, audit-readiness; second batch: dnsh-checker, ethics-assessment, gender-equality, state-aid-checker, data-management, ipr-manager, synergy-designer; third batch: needs-assessment, stakeholder-analysis, theory-of-change, work-package-designer, monitoring-evaluation, impact-assessment, dissemination-planner, sustainability-planner).** Each skill has its own formal validator for the JSON sheet in `scripts/validate_<name>.py`, with an example in `references/example-<name>.json` (invented data) and unit tests in `scripts/test_<name>.py`. The validator runs from the skill folder alone (`python3 scripts/validate_<name>.py references/example-<name>.json`): the root common module `scripts/validator_common.py` is copied into every pilot skill and the copies are kept identical by `python3 scripts/sync_common.py` (CI runs `--check`, the common tests `scripts/test_validator_common.py` and each validator on its own example, also from an isolated copy). The validator checks form, statuses and forbidden phrases; it does not attest that the content is correct.
+**Pilot batch validators (first batch: skills 15-18, risk-manager, procurement-checker, audit-readiness; second batch: dnsh-checker, ethics-assessment, gender-equality, state-aid-checker, data-management, ipr-manager, synergy-designer; third batch: needs-assessment, stakeholder-analysis, theory-of-change, work-package-designer, monitoring-evaluation, impact-assessment, dissemination-planner, sustainability-planner; fourth batch: evaluator-simulator, cost-benefit-analysis, innovation-assessment, policy-alignment, project-intelligence, replication-scaling, business-model-designer).** With the fourth batch all 29 synthetic skills are at the pilot model. Each skill has its own formal validator for the JSON sheet in `scripts/validate_<name>.py`, with an example in `references/example-<name>.json` (invented data) and unit tests in `scripts/test_<name>.py`. The validator runs from the skill folder alone (`python3 scripts/validate_<name>.py references/example-<name>.json`): the root common module `scripts/validator_common.py` is copied into every pilot skill and the copies are kept identical by `python3 scripts/sync_common.py` (CI runs `--check`, the common tests `scripts/test_validator_common.py` and each validator on its own example, also from an isolated copy). The validator checks form, statuses and forbidden phrases; it does not attest that the content is correct.
 
 ## CI
 

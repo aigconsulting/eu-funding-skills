@@ -28,10 +28,16 @@
     },
     {
       "name": "eu-funding-business-model-designer",
-      "version": "8b335d5b9da8",
+      "version": "b9b0637bb43d",
       "files": [
         "SKILL.md",
-        "scripts/check_skill.py"
+        "references/business-model-designer-template.md",
+        "references/example-business-model-designer.json",
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/test_business_model_designer.py",
+        "scripts/validate_business_model_designer.py",
+        "scripts/validator_common.py"
       ]
     },
     {
@@ -62,9 +68,16 @@
     },
     {
       "name": "eu-funding-cost-benefit-analysis",
-      "version": "e843f9ee708d",
+      "version": "c7282c513987",
       "files": [
-        "SKILL.md"
+        "SKILL.md",
+        "references/cost-benefit-analysis-template.md",
+        "references/example-cost-benefit-analysis.json",
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/test_cost_benefit_analysis.py",
+        "scripts/validate_cost_benefit_analysis.py",
+        "scripts/validator_common.py"
       ]
     },
     {
@@ -137,9 +150,16 @@
     },
     {
       "name": "eu-funding-evaluator-simulator",
-      "version": "b18686416978",
+      "version": "773ce9e6ca20",
       "files": [
-        "SKILL.md"
+        "SKILL.md",
+        "references/evaluator-simulator-template.md",
+        "references/example-evaluator-simulator.json",
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/test_evaluator_simulator.py",
+        "scripts/validate_evaluator_simulator.py",
+        "scripts/validator_common.py"
       ]
     },
     {
@@ -211,10 +231,16 @@
     },
     {
       "name": "eu-funding-innovation-assessment",
-      "version": "826d19574db7",
+      "version": "3a85d81404fc",
       "files": [
         "SKILL.md",
-        "scripts/check_skill.py"
+        "references/example-innovation-assessment.json",
+        "references/innovation-assessment-template.md",
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/test_innovation_assessment.py",
+        "scripts/validate_innovation_assessment.py",
+        "scripts/validator_common.py"
       ]
     },
     {
@@ -284,10 +310,16 @@
     },
     {
       "name": "eu-funding-policy-alignment",
-      "version": "cbc491ff3ca4",
+      "version": "785427554118",
       "files": [
         "SKILL.md",
-        "scripts/check_skill.py"
+        "references/example-policy-alignment.json",
+        "references/policy-alignment-template.md",
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/test_policy_alignment.py",
+        "scripts/validate_policy_alignment.py",
+        "scripts/validator_common.py"
       ]
     },
     {
@@ -343,9 +375,16 @@
     },
     {
       "name": "eu-funding-project-intelligence",
-      "version": "99043b94ea44",
+      "version": "55979946d28a",
       "files": [
-        "SKILL.md"
+        "SKILL.md",
+        "references/example-project-intelligence.json",
+        "references/project-intelligence-template.md",
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/test_project_intelligence.py",
+        "scripts/validate_project_intelligence.py",
+        "scripts/validator_common.py"
       ]
     },
     {
@@ -394,10 +433,16 @@
     },
     {
       "name": "eu-funding-replication-scaling",
-      "version": "e45897fe77ef",
+      "version": "c33f3753e2ee",
       "files": [
         "SKILL.md",
-        "scripts/check_skill.py"
+        "references/example-replication-scaling.json",
+        "references/replication-scaling-template.md",
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/test_replication_scaling.py",
+        "scripts/validate_replication_scaling.py",
+        "scripts/validator_common.py"
       ]
     },
     {
