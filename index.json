@@ -225,10 +225,16 @@
     },
     {
       "name": "eu-funding-innovation-assessment",
-      "version": "826d19574db7",
+      "version": "3a85d81404fc",
       "files": [
         "SKILL.md",
-        "scripts/check_skill.py"
+        "references/example-innovation-assessment.json",
+        "references/innovation-assessment-template.md",
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/test_innovation_assessment.py",
+        "scripts/validate_innovation_assessment.py",
+        "scripts/validator_common.py"
       ]
     },
     {
