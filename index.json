@@ -14,7 +14,7 @@
     },
     {
       "name": "eu-funding-audit-readiness",
-      "version": "02d8b15e46da",
+      "version": "139bf6925531",
       "files": [
         "SKILL.md",
         "references/audit-readiness-template.md",
@@ -54,7 +54,7 @@
     },
     {
       "name": "eu-funding-closure-manager",
-      "version": "cc7ce28505e8",
+      "version": "6dd444afa592",
       "files": [
         "SKILL.md",
         "references/closure-manager-template.md",
@@ -68,7 +68,7 @@
     },
     {
       "name": "eu-funding-cost-benefit-analysis",
-      "version": "2535e93fd80f",
+      "version": "701f3bf3acc4",
       "files": [
         "SKILL.md",
         "references/cost-benefit-analysis-template.md",
@@ -82,7 +82,7 @@
     },
     {
       "name": "eu-funding-data-management",
-      "version": "d9e695d90209",
+      "version": "2a3c0c3bd571",
       "files": [
         "SKILL.md",
         "references/data-management-template.md",
@@ -96,7 +96,7 @@
     },
     {
       "name": "eu-funding-dissemination-planner",
-      "version": "00918c47c0bf",
+      "version": "5a96ebdac788",
       "files": [
         "SKILL.md",
         "references/dissemination-planner-template.md",
@@ -110,7 +110,7 @@
     },
     {
       "name": "eu-funding-dnsh-checker",
-      "version": "bf80dea62563",
+      "version": "3e58f34dcbd5",
       "files": [
         "SKILL.md",
         "references/dnsh-checker-template.md",
@@ -150,7 +150,7 @@
     },
     {
       "name": "eu-funding-evaluator-simulator",
-      "version": "a5b9730e595f",
+      "version": "a6c3989b44c3",
       "files": [
         "SKILL.md",
         "references/evaluator-simulator-template.md",
@@ -178,7 +178,7 @@
     },
     {
       "name": "eu-funding-gender-equality",
-      "version": "11014963c079",
+      "version": "3da24ca79607",
       "files": [
         "SKILL.md",
         "references/example-gender-equality.json",
@@ -284,7 +284,7 @@
     },
     {
       "name": "eu-funding-needs-assessment",
-      "version": "2da7c294d729",
+      "version": "2afb230e48c2",
       "files": [
         "SKILL.md",
         "references/example-needs-assessment.json",
@@ -475,7 +475,7 @@
     },
     {
       "name": "eu-funding-stakeholder-analysis",
-      "version": "152b16ec0316",
+      "version": "dc0160a99531",
       "files": [
         "SKILL.md",
         "references/example-stakeholder-analysis.json",
