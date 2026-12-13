@@ -1,19 +1,16 @@
-# Fonti istituzionali — Skill 11
+# Punti di accesso alle fonti
 
-Fonti per la verifica dei documenti applicabili e delle regole della specifica opportunità. I riferimenti sono **punti di partenza**: la fonte usata nelle risposte è quella realmente consultata, con URL, versione e data.
+Questo elenco contiene punti di accesso, **non** fonti di voci né di regole: la struttura del progetto si riempie solo con ciò che l'utente dichiara o con ciò che si legge nei testi che incolla. Un indirizzo citato senza il testo incollato resta una fonte PROPOSTA della scheda (categorie `call_o_topic`, `modello_della_proposta`).
 
-## Portali dei documenti di programma
+| Scopo | Punto di accesso |
+| --- | --- |
+| Pagina del topic, call document, modelli della proposta (gestione diretta) | https://ec.europa.eu/info/funding-tenders/opportunities/portal/ |
+| Avvisi e formulari in gestione concorrente (FESR, FSE+, Interreg) | sito dell'autorità di gestione o del segretariato del programma, indicato dall'utente o letto nel testo incollato |
+| Programmi con portali propri (per esempio Erasmus+ tramite le agenzie nazionali) | sito del programma o dell'agenzia indicato dall'utente o letto nel testo incollato |
 
-- **Funding & Tenders Portal**: call, topic e documenti dei programmi a gestione diretta (fra cui Horizon Europe e Digital Europe). Il work programme e i call document sono le fonti primarie della struttura della proposta del singolo topic.
-- **Programmi a gestione concorrente (FESR, FSE+, Interreg)**: i siti dell'autorità di gestione o della segreteria tecnica del programma pubblicano l'avviso e i suoi allegati. La progettazione segue la disciplina dell'autorità gestore, non la semantica di Horizon.
-- **Erasmus+, LIFE, Creative Europe**: portali ufficiali del singolo programma (Commissione o agenzia esecutiva competente); il formulario e i documenti della call specifica definiscono la struttura della redazione.
+## Verifiche indispensabili
 
-## Fonti di metodo (distinte dai requisiti del bando)
-
-- Capacity4dev (quadro logico, risultati e indicatori), PM², Better Regulation Toolbox: elenco completo con limiti in [design-method.md](design-method.md).
-
-## Regole d'uso
-
-1. Ogni asserzione su requisiti, criteri o struttura del formulario cita **l'atto o il documento specifico** consultato, con versione e data.
-2. I documenti degli avvisi (in particolare FESR/FSE+) possono intrecciarsi con atti programmatici statali e regionali: verificare l'azione alla versione del singolo avviso.
-3. Una fonte generalista non prova mai l'obbligo per una opportunità specifica: se il nesso non è riscontrabile, lo stato è `NON_VERIFICABILE`.
+- Data del testo incollato **vs** data di consultazione della pagina; versione del modello della proposta.
+- Lo stesso programma può avere modelli diversi per azioni diverse: ogni voce porta il punto del testo da cui è letta.
+- Se due testi dicono cose diverse sulla stessa voce (bozza e studio, due versioni della bozza), la voce è in CONFLITTO_FONTI e una domanda chiede quale testo fa fede: la skill non decide quale prevale, nemmeno per data.
+- Un testo che dice ciò che il progetto «porterà» si riporta in `testo_letto` com'è: la scheda non ne fa una promessa né un nesso dimostrato.

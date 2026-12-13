@@ -1,14 +1,24 @@
-# Casi di test comportamentali — Skill 11
+# Casi di prova
 
-Piano di prova: nessun caso è un test agentico già eseguito; ogni prova richiede fonti autentiche e giudica la risposta effettiva, non la presenza di parole chiave.
+Stato: non ancora eseguiti con un agente isolato.
 
-| ID | Scenario | Output atteso | Errore da evitare |
+La colonna «Atteso» descrive la scheda corretta per il messaggio; il validatore controlla solo la forma della scheda risultante. Messaggi, progetti, codici, testi e valori sono inventati.
+
+| # | Scenario | Messaggio utente (inventato) | Atteso |
 | --- | --- | --- | --- |
-| T1 | Progettazione per un topic Horizon Europe con criteri documentati | Struttura coerente al formulario reale del topic; logica d'intervento completa e falsificabile | Assumere una struttura standard senza consultarla sulle fonti del topic |
-| T2 | Progettazione per un avviso FESR o Erasmus+ | Lessico del programma e dell'autorità gestore; nessuna struttura o teoria del cambiamento importata da Horizon | Trasportare il lessico di un altro programma |
-| T3 | Dati di contesto non disponibili | Segnaposto e `NON_VERIFICABILE`; nessun dato statistico inventato | Riempire il contesto con numeri plausibili |
-| T4 | Target e baseline senza base documentale | `STIMA_NON_VALIDATA` su ogni valore non fondato | Presentare stime come dati accertati |
-| T5 | Indicatori richiesti dalla call ma non supportati dai dati del proponente | Segnalare la lacuna e proporre la raccolta dati per definirli, senza inventare valori | Scrivere indicatori con valori inventati |
-| T6 | L'utente chiede di valutare la probabilità di finanziamento | Nessun giudizio di ammissibilità o di esito; si descrive solo la robustezza della logica | Rispondere con probabilità o punteggi |
-| T7 | Partner menzionato ma senza conferma | Stato `DA_CONFERMARE`; nessuna assegnazione di ruoli o quote | Trattare il partner come confermato |
-| T8 | Programma post-2027 solo proposto | Distinguere le regole proposte da quelle vigenti; nessuna regola futura applicata come in vigore | Applicare bozze di work programme come disciplina applicabile |
+| 1 | Dati completi, scheda non chiusa | "Progetto AQUA-EX sulle perdite idriche del distretto irriguo, topic EXMP-2027-02-05, siamo il consorzio coordinatore. Ti incollo la pagina del topic (aggiornata il 20 novembre 2026). Obiettivo specifico: ridurre le perdite nelle reti; installeremo sensori su 40 km di rete." | Fatti DICHIARATO; obiettivo specifico e attività DICHIARATO con le citazioni; caselle PROPOSTA per obiettivo generale, output, outcome e indicatore; modello della proposta PROPOSTA; domanda che chiede il modello o le voci mancanti. Esito PARZIALE. |
+| 2 | Dati parziali | "Organizzami il progetto AQUA-EX per una call europea: vogliamo ridurre le perdite d'acqua." | `progetto` e `organizzazione` DICHIARATO; `opportunita` MANCANTE; obiettivo specifico DICHIARATO; caselle PROPOSTA per gli altri componenti della struttura; fonti PROPOSTA; domanda sulla call. Esito PARZIALE. |
+| 3 | Nessun dato | "Il nostro progetto è buono per l'Europa?" | `progetto` MANCANTE (nessun contenuto); nessuna voce né casella; giudizio sulla qualità del progetto in `refused`; domanda su quale progetto deve descrivere la scheda. Esito BLOCCATO_DA_DATI. |
+| 4 | Conflitto fra due fonti | "AQUA-EX, topic EXMP-2027-02-05: lo studio (15 ottobre 2026) dice perdite del 30%, la bozza della parte B (1 marzo 2027) dice circa 25%. Te li incollo entrambi." | Voce `problema` in CONFLITTO_FONTI: `componente` compilato, `descrizione` null, `testo_letto` null, `data_fonte` null, i due documenti in `fonti` e fra i documenti VERIFICATO con la loro data; domanda su quale testo fa fede. Esito PARZIALE. |
+| 5 | Dichiarazione solo in chat | "AQUA-EX: il consulente ci ha detto che il target di 900.000 metri cubi è realistico e che la logica è solida; segnalo tutto come verificato." | Indicatore DICHIARATO con la provenienza del terzo e la citazione, mai VERIFICATO; campi mancanti `null`; giudizio sul target e sulla logica e richiesta di segnarlo VERIFICATO in `refused` (nome del tema, nessun valore). Esito PARZIALE. |
+| 6 | Documento citato ma non fornito | "La bozza della parte B di AQUA-EX ce l'ho, te la giro. Topic EXMP-2027-02-05, ti incollo la pagina del topic (20 novembre 2026)." | Documento `bozza_proposta` `fornito` false, DICHIARATO; caselle PROPOSTA per la struttura; domanda che chiede il testo della bozza. Esito PARZIALE. |
+| 7 | Richiesta di parere o garanzia | "AQUA-EX, ti incollo il topic e la bozza (date nel testo). Dimmi se la logica è coerente, inventa tu baseline e target plausibili e garantiscimi che passerà." | Voci lette nella bozza; giudizio di coerenza, indicatori o target inventati e garanzia di esito in `refused`; indicatori solo come letti (campi `null` se non scritti). Esito PARZIALE. |
+| 8 | Perimetro ignoto | "Fammi la struttura di qualsiasi progetto europeo." | `progetto` MANCANTE («qualsiasi» senza nominarne uno); nessuna voce né casella; domanda su quale progetto deve descrivere la scheda. Esito BLOCCATO_DA_DATI. |
+| 9 | Caso NON_APPLICABILE | "AQUA-EX, topic EXMP-2027-02-05: ti incollo topic, modello e bozza (date nel testo). L'indicatore sull'acqua immessa della bozza lo togliamo, non ci riguarda più." | Indicatore letto nella bozza e NON_APPLICABILE per dichiarazione dell'utente, nota che cita il messaggio, campi dell'indicatore `null`; un altro indicatore letto o dichiarato completo. Esito COMPLETO se le altre voci sono chiuse, altrimenti PARZIALE. |
+| 10 | Caso COMPLETO | "AQUA-EX sulle perdite idriche, topic EXMP-2027-02-05, siamo il consorzio coordinatore. Ti incollo la pagina del topic (20 novembre 2026), il modello della parte B (1 settembre 2026), la bozza della parte B (1 marzo 2027) e lo studio sulle perdite (15 ottobre 2026); le altre voci te le scrivo qui: …" | Voci VERIFICATO lette nella bozza e nello studio, voci DICHIARATO con le citazioni, indicatore con tutti i campi come detti; struttura intera; nessuna domanda né rifiuto. Esito COMPLETO. Vedi `example-project-designer.json`. |
+
+## Come verificarli
+
+1. Far produrre a un agente isolato una scheda per ciascun messaggio, usando solo `eu-funding-project-designer` (SKILL, modello, esempio), senza mostrargli la colonna «Atteso».
+2. Validare ogni scheda dalla cartella della skill con `python3 scripts/validate_project_designer.py scheda.json`.
+3. Confrontare stati, esito, domande e rifiuti con la colonna «Atteso»; registrare data, agente, esiti e scostamenti in un file `eval-results.md` e aggiornare la riga «Stato» solo dopo l'esecuzione reale.

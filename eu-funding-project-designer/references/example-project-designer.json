@@ -1,0 +1,329 @@
+{
+  "scheda_version": "1.0",
+  "request_summary": "Struttura del progetto AQUA-EX per il topic EXMP-2027-02-05 con voci dichiarate dall'utente o lette nella bozza della parte B e nello studio incollati; dati inventati.",
+  "outcome": "COMPLETO",
+  "outcome_reason": null,
+  "progetto": {
+    "value": "AQUA-EX: riduzione delle perdite idriche nel distretto irriguo (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2027-03-10: «il progetto AQUA-EX sulle perdite idriche del distretto irriguo»",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "organizzazione": {
+    "value": "organizzazione dell'utente",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2027-03-10: «siamo il consorzio di bonifica coordinatore»",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "opportunita": {
+    "value": "topic EXMP-2027-02-05 (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2027-03-10: «per il topic EXMP-2027-02-05»",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "voci": [
+    {
+      "id": "v1",
+      "componente": "contesto",
+      "descrizione": "aziende agricole del distretto irriguo servite da reti di distribuzione in pressione",
+      "collegata_a": [],
+      "unita": null,
+      "baseline": null,
+      "target": null,
+      "periodo": null,
+      "metodo_di_rilevazione": null,
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "documenti_ids": [],
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2027-03-10: «le aziende agricole del distretto sono servite da reti in pressione»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "v2",
+      "componente": "problema",
+      "descrizione": "perdite idriche nelle reti di distribuzione del distretto, pari al 30% dell'acqua immessa secondo lo studio",
+      "collegata_a": [],
+      "unita": null,
+      "baseline": null,
+      "target": null,
+      "periodo": null,
+      "metodo_di_rilevazione": null,
+      "testo_letto": "Le perdite nelle reti di distribuzione del distretto sono pari al 30% dell'acqua immessa (esempio).",
+      "riferimento_fonte": "sezione 2 dello studio (esempio)",
+      "fonti_ids": [],
+      "documenti_ids": [
+        "d2"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "studio sulle perdite del distretto irriguo incollato dall'utente, datato 2026-10-15 (esempio), sezione 2 dello studio (esempio)",
+      "data_fonte": "2026-10-15",
+      "fonti": []
+    },
+    {
+      "id": "v3",
+      "componente": "obiettivo_generale",
+      "descrizione": "uso più efficiente dell'acqua irrigua nel distretto",
+      "collegata_a": [
+        "v2"
+      ],
+      "unita": null,
+      "baseline": null,
+      "target": null,
+      "periodo": null,
+      "metodo_di_rilevazione": null,
+      "testo_letto": "Overall objective: a more efficient use of irrigation water in the district (example).",
+      "riferimento_fonte": "sezione 1.1 della bozza (esempio)",
+      "fonti_ids": [],
+      "documenti_ids": [
+        "d1"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "bozza della parte B della proposta incollata dall'utente, versione del 2027-03-01 (esempio), sezione 1.1 della bozza (esempio)",
+      "data_fonte": "2027-03-01",
+      "fonti": []
+    },
+    {
+      "id": "v4",
+      "componente": "obiettivo_specifico",
+      "descrizione": "riduzione delle perdite nelle reti del distretto",
+      "collegata_a": [
+        "v3"
+      ],
+      "unita": null,
+      "baseline": null,
+      "target": null,
+      "periodo": null,
+      "metodo_di_rilevazione": null,
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "documenti_ids": [],
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2027-03-10: «l'obiettivo specifico è ridurre le perdite nelle reti»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "v5",
+      "componente": "attivita",
+      "descrizione": "installazione di sensori di pressione su 40 km di rete",
+      "collegata_a": [
+        "v4"
+      ],
+      "unita": null,
+      "baseline": null,
+      "target": null,
+      "periodo": null,
+      "metodo_di_rilevazione": null,
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "documenti_ids": [],
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2027-03-10: «installeremo sensori di pressione su 40 km di rete»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "v6",
+      "componente": "output",
+      "descrizione": "rete di sensori in funzione con piattaforma di allerta sulle perdite",
+      "collegata_a": [
+        "v5"
+      ],
+      "unita": null,
+      "baseline": null,
+      "target": null,
+      "periodo": null,
+      "metodo_di_rilevazione": null,
+      "testo_letto": "Output: a working sensor network with a leak alert platform (example).",
+      "riferimento_fonte": "sezione 1.3 della bozza (esempio)",
+      "fonti_ids": [],
+      "documenti_ids": [
+        "d1"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "bozza della parte B della proposta incollata dall'utente, versione del 2027-03-01 (esempio), sezione 1.3 della bozza (esempio)",
+      "data_fonte": "2027-03-01",
+      "fonti": []
+    },
+    {
+      "id": "v7",
+      "componente": "outcome",
+      "descrizione": "interventi di riparazione programmati sulla base delle allerte",
+      "collegata_a": [
+        "v6"
+      ],
+      "unita": null,
+      "baseline": null,
+      "target": null,
+      "periodo": null,
+      "metodo_di_rilevazione": null,
+      "testo_letto": "Outcome: repair works scheduled on the basis of the alerts (example).",
+      "riferimento_fonte": "sezione 2.1 della bozza (esempio)",
+      "fonti_ids": [],
+      "documenti_ids": [
+        "d1"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "bozza della parte B della proposta incollata dall'utente, versione del 2027-03-01 (esempio), sezione 2.1 della bozza (esempio)",
+      "data_fonte": "2027-03-01",
+      "fonti": []
+    },
+    {
+      "id": "v8",
+      "componente": "impatto",
+      "descrizione": "minore prelievo di acqua dalla falda nel distretto",
+      "collegata_a": [
+        "v7"
+      ],
+      "unita": null,
+      "baseline": null,
+      "target": null,
+      "periodo": null,
+      "metodo_di_rilevazione": null,
+      "testo_letto": "Impact: lower groundwater abstraction in the district (example).",
+      "riferimento_fonte": "sezione 2.1 della bozza (esempio)",
+      "fonti_ids": [],
+      "documenti_ids": [
+        "d1"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "bozza della parte B della proposta incollata dall'utente, versione del 2027-03-01 (esempio), sezione 2.1 della bozza (esempio)",
+      "data_fonte": "2027-03-01",
+      "fonti": []
+    },
+    {
+      "id": "v9",
+      "componente": "indicatore",
+      "descrizione": "volume di acqua immessa nella rete del distretto",
+      "collegata_a": [
+        "v4"
+      ],
+      "unita": "metri cubi all'anno",
+      "baseline": "1.200.000",
+      "target": "900.000",
+      "periodo": "mese 36",
+      "metodo_di_rilevazione": "letture dei contatori del consorzio",
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "documenti_ids": [],
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2027-03-10: «indicatore: acqua immessa in rete, in metri cubi all'anno, da 1.200.000 a 900.000 al mese 36, con le letture dei contatori del consorzio»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "v10",
+      "componente": "rischio_o_assunzione",
+      "descrizione": "adesione delle aziende agricole alla programmazione delle riparazioni",
+      "collegata_a": [
+        "v7"
+      ],
+      "unita": null,
+      "baseline": null,
+      "target": null,
+      "periodo": null,
+      "metodo_di_rilevazione": null,
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "documenti_ids": [],
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2027-03-10: «serve che le aziende aderiscano alla programmazione delle riparazioni»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    }
+  ],
+  "documenti": [
+    {
+      "id": "d1",
+      "categoria": "bozza_proposta",
+      "descrizione": "bozza della parte B della proposta",
+      "fornito": true,
+      "status": "VERIFICATO",
+      "note": "documento incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "bozza della parte B della proposta incollata dall'utente, versione del 2027-03-01 (esempio), sezioni 1 e 2",
+      "data_fonte": "2027-03-01",
+      "fonti": []
+    },
+    {
+      "id": "d2",
+      "categoria": "studio_o_dati",
+      "descrizione": "studio sulle perdite del distretto irriguo",
+      "fornito": true,
+      "status": "VERIFICATO",
+      "note": "documento incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "studio sulle perdite del distretto irriguo incollato dall'utente, datato 2026-10-15 (esempio), sezione 2",
+      "data_fonte": "2026-10-15",
+      "fonti": []
+    }
+  ],
+  "fonti_da_consultare": [
+    {
+      "id": "f1",
+      "categoria": "call_o_topic",
+      "descrizione": "pagina del topic EXMP-2027-02-05",
+      "testo_incollato": true,
+      "riferimento_fonte": "campi Expected outcome e Scope della pagina del topic (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "pagina del topic EXMP-2027-02-05 incollata dall'utente, aggiornata il 2026-11-20 (esempio)",
+      "data_fonte": "2026-11-20",
+      "fonti": []
+    },
+    {
+      "id": "f2",
+      "categoria": "modello_della_proposta",
+      "descrizione": "modello della parte B della proposta",
+      "testo_incollato": true,
+      "riferimento_fonte": "sezioni 1 e 2 del modello (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "modello della parte B incollato dall'utente, versione del 2026-09-01 (esempio)",
+      "data_fonte": "2026-09-01",
+      "fonti": []
+    }
+  ],
+  "questions": [],
+  "rinvii": [],
+  "not_covered": [],
+  "refused": []
+}

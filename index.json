@@ -406,14 +406,18 @@
     },
     {
       "name": "eu-funding-project-designer",
-      "version": "128c22005bf0",
+      "version": "d1ac32ff1bab",
       "files": [
         "SKILL.md",
         "references/design-method.md",
+        "references/example-project-designer.json",
         "references/official-sources.md",
-        "references/output-template.md",
+        "references/project-designer-template.md",
         "references/test-cases.md",
-        "scripts/check_skill.py"
+        "scripts/check_skill.py",
+        "scripts/test_project_designer.py",
+        "scripts/validate_project_designer.py",
+        "scripts/validator_common.py"
       ]
     },
     {
