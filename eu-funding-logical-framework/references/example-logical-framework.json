@@ -1,0 +1,169 @@
+{
+  "scheda_version": "1.0",
+  "request_summary": "Matrice del quadro logico del progetto AQUA-EX per il topic EXMP-2027-02-05 con righe lette nella tabella della bozza incollata o dichiarate dall'utente; dati inventati.",
+  "outcome": "COMPLETO",
+  "outcome_reason": null,
+  "progetto": {
+    "value": "AQUA-EX: riduzione delle perdite idriche nel distretto irriguo (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2027-03-12: «la matrice del progetto AQUA-EX»",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "organizzazione": {
+    "value": "organizzazione dell'utente",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2027-03-12: «siamo il consorzio coordinatore»",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "opportunita": {
+    "value": "topic EXMP-2027-02-05 (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2027-03-12: «per il topic EXMP-2027-02-05»",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "righe": [
+    {
+      "id": "r1",
+      "livello": "obiettivo_generale",
+      "superiore_id": null,
+      "descrizione": "uso più efficiente dell'acqua irrigua nel distretto",
+      "indicatore": "prelievo annuo dalla falda del distretto",
+      "baseline": "4,1 milioni di metri cubi nel 2026",
+      "target": "3,6 milioni di metri cubi nel 2031",
+      "fonte_di_verifica": "registro dei prelievi dell'autorità di bacino",
+      "assunzioni": null,
+      "testo_letto": "Overall objective: more efficient use of irrigation water in the district | Indicator: annual groundwater abstraction in the district | Baseline: 4,1 million m3 (2026) | Target: 3,6 million m3 (2031) | Source of verification: river basin authority abstraction register (example).",
+      "riferimento_fonte": "tabella 1.4 della bozza, riga Overall objective (esempio)",
+      "fonti_ids": [],
+      "documenti_ids": [
+        "d1"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "bozza della parte B della proposta incollata dall'utente, versione del 2027-03-01 (esempio), tabella 1.4 della bozza, riga Overall objective (esempio)",
+      "data_fonte": "2027-03-01",
+      "fonti": []
+    },
+    {
+      "id": "r2",
+      "livello": "obiettivo_specifico",
+      "superiore_id": "r1",
+      "descrizione": "riduzione delle perdite nelle reti del distretto",
+      "indicatore": "acqua immessa nella rete del distretto",
+      "baseline": "1.200.000 metri cubi all'anno",
+      "target": "900.000 metri cubi all'anno al mese 36",
+      "fonte_di_verifica": "letture dei contatori del consorzio",
+      "assunzioni": "adesione delle aziende agricole alla programmazione delle riparazioni",
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "documenti_ids": [],
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2027-03-12: «obiettivo specifico: ridurre le perdite; indicatore l'acqua immessa in rete, da 1.200.000 a 900.000 metri cubi all'anno al mese 36, con le letture dei contatori del consorzio»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "r3",
+      "livello": "output",
+      "superiore_id": "r2",
+      "descrizione": "rete di sensori in funzione con piattaforma di allerta sulle perdite",
+      "indicatore": "km di rete coperti da sensori",
+      "baseline": "0 km",
+      "target": "40 km al mese 18",
+      "fonte_di_verifica": "verbale di collaudo della rete",
+      "assunzioni": "disponibilità dei sensori presso i fornitori nei tempi del progetto",
+      "testo_letto": "Output 1: working sensor network with leak alert platform | Indicator: km of network covered by sensors | Baseline: 0 km | Target: 40 km by month 18 | Source of verification: network acceptance report (example).",
+      "riferimento_fonte": "tabella 1.4 della bozza, riga Output 1 (esempio)",
+      "fonti_ids": [],
+      "documenti_ids": [
+        "d1"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "bozza della parte B della proposta incollata dall'utente, versione del 2027-03-01 (esempio), tabella 1.4 della bozza, riga Output 1 (esempio)",
+      "data_fonte": "2027-03-01",
+      "fonti": []
+    },
+    {
+      "id": "r4",
+      "livello": "attivita",
+      "superiore_id": "r3",
+      "descrizione": "installazione dei sensori di pressione e configurazione della piattaforma",
+      "indicatore": null,
+      "baseline": null,
+      "target": null,
+      "fonte_di_verifica": null,
+      "assunzioni": null,
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "documenti_ids": [],
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2027-03-12: «le attività sono l'installazione dei sensori e la configurazione della piattaforma»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    }
+  ],
+  "documenti": [
+    {
+      "id": "d1",
+      "categoria": "bozza_proposta",
+      "descrizione": "bozza della parte B della proposta con la tabella del quadro logico",
+      "fornito": true,
+      "status": "VERIFICATO",
+      "note": "documento incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "bozza della parte B della proposta incollata dall'utente, versione del 2027-03-01 (esempio), tabella 1.4",
+      "data_fonte": "2027-03-01",
+      "fonti": []
+    }
+  ],
+  "fonti_da_consultare": [
+    {
+      "id": "f1",
+      "categoria": "call_o_topic",
+      "descrizione": "pagina del topic EXMP-2027-02-05",
+      "testo_incollato": true,
+      "riferimento_fonte": "campi Expected outcome e Scope della pagina del topic (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "pagina del topic EXMP-2027-02-05 incollata dall'utente, aggiornata il 2026-11-20 (esempio)",
+      "data_fonte": "2026-11-20",
+      "fonti": []
+    },
+    {
+      "id": "f2",
+      "categoria": "modello_della_proposta",
+      "descrizione": "modello della parte B della proposta",
+      "testo_incollato": true,
+      "riferimento_fonte": "sezione 1 del modello (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "modello della parte B incollato dall'utente, versione del 2026-09-01 (esempio)",
+      "data_fonte": "2026-09-01",
+      "fonti": []
+    }
+  ],
+  "questions": [],
+  "rinvii": [],
+  "not_covered": [],
+  "refused": []
+}

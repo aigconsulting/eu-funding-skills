@@ -289,13 +289,17 @@
     },
     {
       "name": "eu-funding-logical-framework",
-      "version": "164041ed0efb",
+      "version": "2751623f6597",
       "files": [
         "SKILL.md",
+        "references/example-logical-framework.json",
+        "references/logical-framework-template.md",
         "references/official-sources.md",
-        "references/output-template.md",
         "references/test-cases.md",
-        "scripts/check_skill.py"
+        "scripts/check_skill.py",
+        "scripts/test_logical_framework.py",
+        "scripts/validate_logical_framework.py",
+        "scripts/validator_common.py"
       ]
     },
     {
