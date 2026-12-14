@@ -118,6 +118,15 @@ class CallFinder(Base):
         s = base(); topic(s)["livello"] = "bando"
         self.assertRejected(s, "non ammesso")
 
+    def test_call_type_as_written(self):
+        """Seconda prova cieca, Tema 7: `tipo_di_invito` solo se il testo letto (o l'utente) lo scrive; altrimenti null."""
+        s = base()
+        self.assertValid(s)
+        c = item(s, "call", "c2"); c["tipo_di_invito"] = "invito_a_presentare_proposte"
+        self.assertRejected(s, "tipo_di_invito 'invito_a_presentare_proposte' non scritto")
+        c["testo_letto"] = "Call for proposals. " + c["testo_letto"]
+        self.assertValid(s)
+
     def test_needs_code_or_title(self):
         s = base(); topic(s)["codice"] = None; topic(s)["titolo"] = None
         self.assertRejected(s, "titolo o codice reale richiesto")

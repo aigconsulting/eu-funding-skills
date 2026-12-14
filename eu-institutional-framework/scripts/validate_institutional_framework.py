@@ -43,6 +43,16 @@ INSTITUTION_CLAIM = [
     r"(?<!\bnon )\b(?:decide|decidono)\b|\b(?:gestisce\s+tutt\w+|approva\s+(?:il|i)\s+(?:bilanci\w+|finanziament\w+))\b",
 ]
 EXTRA_MERIT = INSTITUTION_CLAIM + vc.BUDGET_MEMORY + vc.LEGAL_READING + vc.PROMISE
+# `tipo` come qualificato nel testo letto o dall'utente (seconda prova cieca, Tema 7): parole che lo qualificano nel nome
+# come scritto («Agenzia esecutiva Esempio»), nel testo letto o nella citazione dell'utente (euristico); mai per somiglianza
+# del nome (la Commissione non è «istituzione» se il testo incollato non lo scrive).
+TIPO_TEXT = {"istituzione": r"\bistituzion\w*|\binstitutions?\b",
+             "organo_consultivo": r"\borgan\w+\s+consultiv\w+|\badvisory\s+bod\w+|\bcomitat\w+|\bcommittee\b",
+             "direzione_generale": r"\bdirezion\w+\s+general\w+|\bDG\b|\bdirectorate[-\s]general\b",
+             "agenzia_esecutiva": r"\bagenzi\w+\s+esecutiv\w+|\bexecutive\s+agenc\w+",
+             "agenzia_decentrata": r"\bagenzi\w+\s+decentrat\w+|\bdecentrali[sz]ed\s+agenc\w+|\bagenzi\w+\s+dell'unione\b",
+             "autorita_nazionale_o_regionale": r"\bautorit\w+|\bauthorit\w+",
+             "organismo_attuatore": r"\borganism\w+\s+(?:attuator\w+|intermedi\w+|di\s+attuazione)|\bimplementing\s+bod\w+"}
 
 
 def lenient(path):
@@ -69,6 +79,16 @@ def validate(doc, skills=None):
         doc["soggetti"], errs, label="soggetto", keys=SOG_KEYS, by_id=by_id, docs=docs, enums={"tipo": TIPI},
         required_text=("nome", "descrizione"), as_written=("descrizione",), as_said=("descrizione",),
         null_when_unresolved=("tipo", "descrizione"))
+    for i, s in enumerate(doc["soggetti"], 1):
+        rx = TIPO_TEXT.get(s.get("tipo")) if isinstance(s, dict) else None
+        if not rx or s.get("status") == "CONFLITTO_FONTI":
+            continue
+        said = " ".join(vc.QUOTE_RE.findall(s.get("note") or "")) if s.get("examined") is not True else ""
+        if not vc.re.search(rx, " ".join(x for x in (s.get("nome"), s.get("testo_letto"), said) if isinstance(x, str)),
+                            vc.re.I):
+            errs.append(f"soggetto {i}: tipo '{s['tipo']}' non qualificato nel nome come scritto, nel testo letto né "
+                        "dall'utente: come qualificato nel testo o detto, altrimenti null; mai per somiglianza del nome "
+                        "(«Commissione» non dice «istituzione»)")
     # Nessi: letti o dichiarati (nessuna casella PROPOSTA).
     open_n, t_n, nessi = vc.check_register(
         doc["nessi"], errs, label="nesso", keys=NESSO_KEYS, by_id=by_id, docs=docs, enums={"relazione": RELAZIONI},

@@ -152,6 +152,15 @@ class InstitutionalFramework(Base):
         s["nessi"][0]["note"] = "la direzione generale decide sul programma"
         self.assertRejected(s, "formula di conclusione")
 
+    def test_type_as_qualified_in_text(self):
+        """Seconda prova cieca, Tema 7: `tipo` come qualificato nel nome come scritto, nel testo letto o dall'utente; la
+        Commissione letta in un testo che non la qualifica ha `tipo` null."""
+        s = base(); c = item(s, "soggetti", "s1")
+        c["testo_letto"] = "Il programma è attuato dalla Commissione, che può affidarne parti a un'agenzia esecutiva."
+        self.assertRejected(s, "tipo 'istituzione' non qualificato")
+        c["tipo"] = None
+        self.assertValid(s)
+
     def test_declared_link_needs_relation(self):
         s = base(); declared(item(s, "nessi", "n2"), relazione=None); partial(s)
         self.assertRejected(s, "riporta la relazione")

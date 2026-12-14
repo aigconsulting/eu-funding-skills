@@ -37,7 +37,7 @@
       "scadenza": null,
       "budget": "EUR 30 000 000 (call budget, come scritto)",
       "descrizione": "call che comprende due topic, come scritto nel call document",
-      "testo_letto": "Call EXMP-2027-01 — Materiali e costruzioni (esempio). Programme: Programma Esempio Ricerca. The call covers topics EXMP-2027-01-01 and EXMP-2027-01-02. Call budget: EUR 30 000 000.",
+      "testo_letto": "Call for proposals EXMP-2027-01 — Materiali e costruzioni (esempio). Programme: Programma Esempio Ricerca. The call covers topics EXMP-2027-01-01 and EXMP-2027-01-02. Call budget: EUR 30 000 000.",
       "riferimento_fonte": "sezione 1 del call document (esempio)",
       "fonti_ids": [
         "f2"
@@ -57,7 +57,7 @@
       "titolo": "Materiali circolari per l'edilizia (esempio)",
       "programma": null,
       "call_padre": "EXMP-2027-01",
-      "tipo_di_invito": "invito_a_presentare_proposte",
+      "tipo_di_invito": null,
       "tipo_di_azione": "RIA",
       "procedura": "Single-stage",
       "stato_come_scritto": "Open for submission",
