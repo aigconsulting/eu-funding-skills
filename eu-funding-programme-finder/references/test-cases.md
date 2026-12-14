@@ -1,6 +1,6 @@
 # Casi di prova
 
-Stato: non ancora eseguiti con un agente isolato.
+Stato: eseguiti con un agente isolato il 2026-12-14 (prima prova cieca, validatore 10/10 PASS al primo esito, 10/10 al secondo; esito uguale all'atteso 9/10): esiti, scostamenti e decisioni in [`eval-results.md`](eval-results.md). Dopo la prova sono stati corretti i casi 08 e 09 (messaggio o atteso: vedi le decisioni).
 
 La colonna «Atteso» descrive la scheda corretta per il messaggio; il validatore controlla solo la forma della scheda risultante. Messaggi, programmi, testi e valori sono inventati.
 
