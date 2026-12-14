@@ -139,7 +139,7 @@
     },
     {
       "name": "eu-funding-eligibility-checker",
-      "version": "e35f0f84da70",
+      "version": "e305be62c8a8",
       "files": [
         "SKILL.md",
         "references/decision-model.md",
@@ -185,7 +185,7 @@
     },
     {
       "name": "eu-funding-financial-checker",
-      "version": "c51dc055bbc7",
+      "version": "3e3b701d40c7",
       "files": [
         "SKILL.md",
         "references/calculation-model.md",
@@ -293,7 +293,7 @@
     },
     {
       "name": "eu-funding-logical-framework",
-      "version": "7bfcaf670d5a",
+      "version": "18212f31f969",
       "files": [
         "SKILL.md",
         "references/example-logical-framework.json",
@@ -369,7 +369,7 @@
     },
     {
       "name": "eu-funding-post-submission-tracker",
-      "version": "f55f530d628c",
+      "version": "1793dafb7782",
       "files": [
         "SKILL.md",
         "references/evidence-protocol.md",
@@ -416,7 +416,7 @@
     },
     {
       "name": "eu-funding-project-designer",
-      "version": "a8dcaa87cff7",
+      "version": "ec0acec0bc76",
       "files": [
         "SKILL.md",
         "references/design-method.md",
@@ -462,7 +462,7 @@
     },
     {
       "name": "eu-funding-proposal-drafter",
-      "version": "9080c6fb8c15",
+      "version": "44e9842ed74b",
       "files": [
         "SKILL.md",
         "references/evidence-protocol.md",
@@ -479,7 +479,7 @@
     },
     {
       "name": "eu-funding-proposal-reviewer",
-      "version": "8287a6516add",
+      "version": "1b0205ec0ea8",
       "files": [
         "SKILL.md",
         "references/example-proposal-reviewer.json",
@@ -571,7 +571,7 @@
     },
     {
       "name": "eu-funding-submission-checker",
-      "version": "be11ee985f56",
+      "version": "0721c7b503cd",
       "files": [
         "SKILL.md",
         "references/example-submission-checker.json",

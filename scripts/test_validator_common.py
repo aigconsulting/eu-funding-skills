@@ -471,6 +471,18 @@ class PilotSkills(unittest.TestCase):
             seen += 1
         self.assertGreaterEqual(seen, 10)
 
+    def test_case_messages_carry_their_content(self):
+        """Seconda prova cieca, Tema 3: il messaggio di un caso di prova porta il contenuto che annuncia (nessuna ellissi
+        «…» al posto dei fatti «che ti scrivo qui»)."""
+        bad = []
+        for name, (d, v, ex) in pilot_skills().items():
+            tc = (d / "references" / "test-cases.md").read_text(encoding="utf-8")
+            for row in re.findall(r"(?m)^\| (\d+) \| [^|]+ \| (\"[^|]*?\")", tc):
+                if "…" in row[1]:
+                    bad.append((name, row[0]))
+        self.assertEqual(bad, [])
+        self.assertTrue("…" in '"il resto te lo scrivo qui: …"')  # forma rifiutata
+
     def test_example_questions_pass(self):
         """Tema 9: ogni domanda d'esempio della skill («Quale…?», «Puoi…?»: tra «…», con l'iniziale maiuscola) nella SKILL e
         nel modello passa come testo di una domanda; i verbi di ambito (tenere, essere tenuto, coprire, riguardare,
