@@ -56,7 +56,7 @@ Esito, nell'ordine:
 ## Guardrail
 - Punti del documento (sezione dei criteri, campo del topic, sezione della bozza) solo in `source_ref`, `riferimento_fonte` e `punto_proposta`; nelle note e nelle descrizioni una formula neutra («letto nel call document incollato»).
 - Formule ammesse perché non concludono: in `testo_letto`, `riportato` e `citazione_proposta` le parole dei testi come sono (anche «excellent», «will lead to»); nella nota di un dato DICHIARATO le parole dell'utente tra «…»; nei motivi di `refused` e `not_covered` e in `outcome_reason` il nome del tema rifiutato («giudizio di qualità sul testo»), mai un valore.
-- Domande: «deve/devono» solo con un verbo di perimetro («Quale versione della proposta deve esaminare la scheda?») (tenere, essere tenuto, coprire, riguardare, includere, preparare, elencare, contenere, esaminare, descrivere, trattare, registrare); le altre senza obbligo, importi né giudizi.
+- Domande: «deve/devono» solo con un verbo di perimetro («Quale versione della proposta deve esaminare la scheda?») (tenere, essere tenuto, coprire, riguardare, riferirsi, includere, preparare, elencare, contenere, esaminare, descrivere, trattare, registrare); le altre senza obbligo, importi né giudizi.
 - Formule rifiutate dal validatore (euristico) fuori dalle parole citate: «la sezione è debole», «testo eccellente», «argomentazione generica»; «un valutatore darebbe…», «valutazione simulata», «meriterebbe un 4»; «andrebbe rafforzata», «si consiglia di»; «la proposta passerà», «sopra la soglia»; «deve», «dovete»; consigli, garanzie, punteggi, probabilità; campi come `punteggio`, `voto`, `gravita`, `priorita`, `suggerimento`, `punto_debole`, `soglia`; nomi di persone con titolo, email, telefoni, codici fiscali.
 
 ## Limiti

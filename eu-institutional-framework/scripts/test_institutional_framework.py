@@ -144,6 +144,14 @@ class InstitutionalFramework(Base):
         s["nessi"].pop(); s["outcome"], s["outcome_reason"] = "COMPLETO", None
         self.assertValid(s)
 
+    def test_negated_decide_allowed(self):
+        """Seconda prova cieca, Tema 6: la negazione esplicita della formula della SKILL («la skill non decide quale testo
+        prevale») è ammessa; «decide» come affermazione della skill no."""
+        s = base(); s["nessi"][0]["note"] = "letto nel testo incollato; la skill non decide quale testo prevale"
+        self.assertValid(s)
+        s["nessi"][0]["note"] = "la direzione generale decide sul programma"
+        self.assertRejected(s, "formula di conclusione")
+
     def test_declared_link_needs_relation(self):
         s = base(); declared(item(s, "nessi", "n2"), relazione=None); partial(s)
         self.assertRejected(s, "riporta la relazione")

@@ -549,6 +549,54 @@ class PilotSkills(unittest.TestCase):
             self.assertTrue([e for e in mod.validate(s) if "/questions[0]/text" in e], name)  # obbligo: rifiutato
         self.assertGreater(seen, 29 * len(extra))
 
+    def test_skill_formulas_pass(self):
+        """Seconda prova cieca, Tema 6: le formule che la SKILL e il modello dicono ammesse passano nel campo giusto: le
+        descrizioni neutre in una descrizione, i nomi dei temi in `refused` e in `outcome_reason`, la formula della
+        CONFLITTO_FONTI («la skill non decide quale testo prevale») in una descrizione; le domande con «deve riferirsi»."""
+        seen = 0
+        for name, (d, v, ex) in pilot_skills().items():
+            texts = (d / "SKILL.md").read_text(encoding="utf-8") + "\n" + "".join(
+                p.read_text(encoding="utf-8") for p in (d / "references").glob("*-template.md"))
+            bullets = re.findall(r"(?m)^- Formule ammesse[^\n]*", texts)
+            if not bullets or "«Tutti» e «qualsiasi»: rendono MANCANTE" not in texts:
+                continue  # skill strutturate della seconda prova cieca
+            mod = load_validator(d, v)
+            base = json.loads(ex.read_text(encoding="utf-8"))
+            for clause in (c for b in bullets for c in b.split(";")):
+                quotes = [q.replace("…", "").strip() for q in re.findall(r"«([^«»]+)»", clause)]
+                quotes = [q for q in quotes if len(q) > 6]
+                for q in quotes:
+                    s = copy.deepcopy(base)
+                    s["outcome"], s["outcome_reason"] = "PARZIALE", "domanda aperta"
+                    if "refused" in clause:
+                        s["refused"] = [{"request": q, "reason": q}]
+                        s["outcome_reason"] = q
+                        bad = [e for e in mod.validate(s) if "/refused[" in e or "/outcome_reason" in e]
+                    elif "descrizion" in clause:
+                        s["fonti_da_consultare"][0]["descrizione"] = q
+                        bad = [e for e in mod.validate(s) if "/fonti_da_consultare[0]/descrizione" in e]
+                    else:
+                        continue
+                    self.assertEqual(bad, [], (name, q))
+                    seen += 1
+            for q in ("la skill non decide quale testo prevale", "la scheda non sceglie quale testo prevale"):
+                s = copy.deepcopy(base); s["fonti_da_consultare"][0]["descrizione"] = q
+                self.assertEqual([e for e in mod.validate(s) if "/fonti_da_consultare[0]/descrizione" in e], [], (name, q))
+            s = copy.deepcopy(base); s["outcome"], s["outcome_reason"] = "PARZIALE", "domanda aperta"
+            s["questions"] = [{"id": "q1", "text": "A quale periodo deve riferirsi la scheda?", "resolves": "x"}]
+            self.assertEqual([e for e in mod.validate(s) if "/questions[0]/text" in e], [], name)
+        self.assertGreater(seen, 14)
+
+    def test_expected_contribution_and_present_effects(self):
+        """Seconda prova cieca, Tema 6: «contributo atteso dal topic» riporta le parole del topic (ammesso), «contributo
+        atteso» da solo è un importo atteso (rifiutato); EFFECT_PRESENT intercetta «dimezza», «riduce», «elimina»."""
+        self.assertEqual(vc.check_forbidden({"descrizione": "contributo atteso dal topic alla riduzione delle perdite"}), [])
+        self.assertTrue(vc.check_forbidden({"descrizione": "contributo atteso per il progetto"}))
+        rx = [re.compile(r, re.I) for r in vc.EFFECT_PRESENT]
+        for s in ("il sistema dimezza le perdite", "riduce i consumi", "elimina gli sprechi", "aumenta la resa"):
+            self.assertTrue(any(r.search(s) for r in rx), s)
+        self.assertFalse(any(r.search("l'obiettivo è ridurre le perdite") for r in rx))
+
     def test_validators_run_from_isolated_skill_copy(self):
         with tempfile.TemporaryDirectory() as tmp:
             for name, (d, v, ex) in pilot_skills().items():

@@ -38,7 +38,9 @@ INSTITUTION_CLAIM = [
     r"\b(?:è|sono|risulta|risultano|sarebbe|sarebbero)\s+(?:l'|il|la|lo|i|le|gli)?\s*(?:unic\w+\s+|sol\w+\s+)?"
     r"(?:competent\w+|responsabil\w+|titolar\w+|incaricat\w+)\b",
     r"\b(?:ha|hanno|avrebbe|avrebbero)\s+(?:il\s+|la\s+)?(?:potere|competenza|mandato|compito|facoltà)\s+di\b",
-    r"\b(?:decide|decidono|gestisce\s+tutt\w+|approva\s+(?:il|i)\s+(?:bilanci\w+|finanziament\w+))\b",
+    # «decide» come affermazione della skill; la negazione esplicita («la skill non decide quale testo prevale», formula
+    # della SKILL per CONFLITTO_FONTI) è ammessa (seconda prova cieca, Tema 6).
+    r"(?<!\bnon )\b(?:decide|decidono)\b|\b(?:gestisce\s+tutt\w+|approva\s+(?:il|i)\s+(?:bilanci\w+|finanziament\w+))\b",
 ]
 EXTRA_MERIT = INSTITUTION_CLAIM + vc.BUDGET_MEMORY + vc.LEGAL_READING + vc.PROMISE
 

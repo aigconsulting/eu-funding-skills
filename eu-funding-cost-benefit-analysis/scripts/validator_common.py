@@ -174,8 +174,11 @@ MERIT = [
     r"\b(?:previsione|prevediamo|prevedo|si\s+prevede|stimiamo|stimo|stima\s+(?:del|della|dei|delle|di))\b",
     r"\b(?:intensità|aliquota|percentuale|tasso)\s+(?:applicabil\w+|spettant\w+|ottenibil\w+|riconoscibil\w+|"
     r"probabil\w+|attes\w+|stimat\w+)",
+    # «contributo atteso dal topic» riporta le parole del topic (expected outcome), non un importo atteso (seconda prova
+    # cieca, Tema 6): escluso se seguito da dal/dalla/nel… topic, call, avviso, work programme, programma o bando.
     r"\b(?:importo|contributo|agevolazione|finanziamento|credito)\s+(?:spettant\w+|ottenibil\w+|riconoscibil\w+|"
-    r"attes\w+|stimat\w+|probabil\w+|massimo\s+ottenibil\w+)",
+    r"attes\w+(?!\s+(?:dal|dalla|dall'|dai|dagli|nel|nella|nell'|nei|negli)\s*(?:topic|call|avviso|work\s+programme|"
+    r"programm\w+|band\w+))|stimat\w+|probabil\w+|massimo\s+ottenibil\w+)",
 ]
 # Promesse di esito e impegni in un testo redatto dalla skill : «il progetto sarà finanziato», «verrà approvato».
 PROMISE = [
@@ -189,7 +192,7 @@ PROMISE = [
 # l'elenco la scheda?»): preparare, elencare, contenere, trattare, seguire, tracciare, redigere, registrare, raccogliere.
 QUESTION_SCOPE_MODAL_RE = re.compile(r"\b(?:deve|devono)\s+(?:essere\s+)?(?:tenere|tenut[oaie]|coprire|riguardare|includere|comprendere|"
                                      r"considerare|esaminare|descrivere|confrontare|preparare|elencare|contenere|trattare|"
-                                     r"seguire|tracciare|redigere|registrare|raccogliere|"
+                                     r"seguire|tracciare|redigere|registrare|raccogliere|riferirsi|"
                                      r"valutat\w+|considerat\w+|inclus\w+|"
                                      r"esaminat\w+|descritt\w+|analizzat\w+|copert\w+|confrontat\w+|preparat\w+|"
                                      r"elencat\w+|trattat\w+|seguit\w+|tracciat\w+|redatt\w+|raccolt\w+|"
@@ -1711,6 +1714,14 @@ OUTCOME_FORECAST = [
     r"(?:possibilità|chance))",
     r"\besito\s+(?:\w+\s+)?(?:positiv|negativ|favorevol|sfavorevol)\w*\s+(?:attes|previst|probabil|scontat|prevedibil)\w*",
     r"\b(?:sopra|sotto|oltre)\s+(?:la\s+)?(?:soglia|linea\s+di\s+finanziamento)\b",
+]
+
+
+# Effetti al presente in un testo redatto dalla skill (seconda prova cieca, Tema 6): «il sistema dimezza le perdite», «riduce»,
+# «aumenta», «elimina» sono un effetto dato per certo quando non stanno in un fatto collegato (proposal-drafter, frasi).
+EFFECT_PRESENT = [
+    r"\b(?:dimezza|dimezzano|riduce|riducono|aumenta|aumentano|elimina|eliminano|abbatte|abbattono|azzera|azzerano|"
+    r"raddoppia|raddoppiano|triplica|triplicano|migliora|migliorano|previene|prevengono|evita|evitano)\b",
 ]
 
 

@@ -32,7 +32,7 @@ BOZZA_STATUSES = {"VERIFICATO", "DICHIARATO", "DA_CONFERMARE"}
 LINKABLE_FACTS = ("opportunita", "organizzazione")  # fatti di primo livello a cui una frase può rinviare (per nome)
 COMMITMENT_RE = re.compile(r"\bimpegn\w*|\bsi\s+obblig\w+|\bassum\w+\s+(?:l'|gli\s+)?obblig\w+|\bgarantir\w*\b|\bassicur\w+",
                            re.I)
-EFFECT_RES = [re.compile(rx, re.I) for rx in vc.CAUSAL_CLAIM]
+EFFECT_RES = [re.compile(rx, re.I) for rx in vc.CAUSAL_CLAIM + vc.EFFECT_PRESENT]  # anche al presente (Tema 6)
 SENT_RE = [r"\b(?:ho|abbiamo|è\s+stat[ao]|sono\s+stat[ie]|viene|verrà)\s+(?:già\s+)?(?:inviat\w+|trasmess\w+|presentat\w+|"
            r"caricat\w+|protocollat\w+)\b"]
 EXTRA_KEY_PARTS = ("qualita", "punteggio_previsto", "valutazione_bozza", "invio", "pront")
@@ -109,8 +109,9 @@ def check_bozze(doc, linkable, by_id, docs, errs):
                 errs.append(f"{fl}: impegno, obbligo o garanzia nel testo senza un fatto collegato che lo dichiari: nessun "
                             "impegno inventato")
             if effect(testo) and not any(isinstance(s, str) and effect(s) for s in sources):
-                errs.append(f"{fl}: effetto futuro o nesso dato per dimostrato («porterà», «ridurrà», «dimostra che») senza "
-                            "un fatto collegato che lo dichiari: la bozza descrive ciò che il progetto prevede o mira a fare")
+                errs.append(f"{fl}: effetto futuro o presente o nesso dato per dimostrato («porterà», «ridurrà», «dimezza», "
+                            "«dimostra che») senza un fatto collegato che lo dichiari: la bozza descrive ciò che il "
+                            "progetto prevede o mira a fare")
     vc.unique_ids(doc["bozze"], "bozze", errs)
     return aperte
 
