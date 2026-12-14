@@ -1,15 +1,16 @@
-# Fonti istituzionali di metodo — Skill 09
+# Punti di accesso alle fonti
 
-> Questi URL **non sostituiscono** l'avviso, le condizioni della fase, i modelli e le rettifiche ufficiali dell'opportunità esaminata. Gli obblighi devono derivare dal testo vigente dell'autorità competente.
+Questo elenco contiene punti di accesso, **non** fonti di requisiti: i requisiti si leggono solo nei testi che l'utente incolla. Un indirizzo citato senza il testo incollato resta una fonte PROPOSTA della scheda (categorie `call_o_avviso`, `guida_del_portale_o_del_programma`, `modello_della_proposta`).
 
-- Commissione europea — **The application process** (gestione diretta, concorrente e indiretta, procedure specifiche per call): https://commission.europa.eu/funding-and-tenders/how-apply/application-process_en
-- Commissione europea — **Eligibility and admissibility** (domanda, completezza, condizioni e procedure della specifica call): https://commission.europa.eu/funding-tenders/how-eu-funding-works/eligibility-and-admissibility_en
-- Commissione europea — **Award procedure and contract signature** (rispetto dei termini e modalità indicate nella call): https://commission.europa.eu/funding-and-tenders/how-apply/award-procedure-and-contract-signature_en
-- Commissione europea — **EU funding by management mode** (il canale varia secondo modalità di gestione): https://commission.europa.eu/funding-and-tenders/find-funding/funding-management-mode_en
-- Commissione europea — **National single portals** (per i fondi gestiti da autorità nazionali/regionali): https://commission.europa.eu/funding-and-tenders/find-funding/funding-management-mode/national-single-portals_en
-- EU Funding & Tenders Portal — **About** (portale per le opportunità effettivamente trattate tramite tale sistema): https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/about
-- EU Funding & Tenders Portal — **Online Manual** (solo se la procedura usa quel sistema; consultare l'edizione attuale e gli aggiornamenti): https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/om_en.pdf
+| Scopo | Punto di accesso |
+| --- | --- |
+| Pagina del topic, call document, modelli della proposta, guida online (gestione diretta) | https://ec.europa.eu/info/funding-tenders/opportunities/portal/ |
+| Procedura di candidatura descritta dalla Commissione (orientamento generale, non requisiti di una call) | https://commission.europa.eu/funding-tenders/how-apply/application-process_en |
+| Portali nazionali per i fondi in gestione concorrente | https://commission.europa.eu/funding-tenders/find-funding/funding-management-mode/national-single-portals_en |
+| Avvisi in gestione concorrente (FESR, FSE+, Interreg) | sito dell'autorità di gestione o del segretariato del programma, indicato dall'utente o letto nel testo incollato |
 
-**Per ogni verifica concreta:** recuperare prima il testo dell'avviso, rettifiche, allegati, modulo, istruzioni del portale competente e FAQ rilevanti. Verificare data e versione; non applicare procedure di un canale a un altro.
+## Verifiche indispensabili
 
-Consultazione generale delle pagine Commissione: 10 novembre 2026. Le fonti richiedono verifica alla data dell'uso successivo.
+- Data o versione dei testi incollati **vs** data di consultazione; versione dei file del pacchetto.
+- Una guida generale del portale non prova che una call richieda un certo limite o formato: il requisito porta il punto del testo della call, della guida o del modello da cui è letto.
+- Un canale (portale, PEC, cartaceo) si registra solo se scritto nel testo incollato.

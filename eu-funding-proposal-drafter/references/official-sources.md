@@ -1,19 +1,15 @@
-# Fonti istituzionali di orientamento — Skill 07
+# Punti di accesso alle fonti
 
-**Ricognizione: 10 novembre 2026.** Queste fonti sono orientative per individuare la procedura: **non sono** un formulario standard valido per tutti i programmi e non sostituiscono il testo della singola opportunità.
+Questo elenco contiene punti di accesso, **non** fonti di fatti né di regole: i fatti si dichiarano o si leggono nei testi che l'utente incolla, e la struttura delle sezioni si legge nel modello della proposta incollato. Un indirizzo citato senza il testo incollato resta una fonte PROPOSTA della scheda (categorie `call_o_topic`, `modello_della_proposta`).
 
-- [Commissione europea — La procedura di domanda](https://commission.europa.eu/funding-and-tenders/how-apply/application-process_it): ogni invito ha propri criteri, requisiti e fasi; istruzioni e modelli devono essere quelli indicati per la call. Distingue gestione diretta, concorrente e indiretta.
-- [Commissione europea — Funding by management mode](https://commission.europa.eu/funding-and-tenders/find-funding/funding-management-mode_en): il soggetto responsabile e la procedura di valutazione variano in base alla gestione.
-- [Commissione europea — Eligibility: who can get funding?](https://commission.europa.eu/funding-and-tenders/how-apply/eligibility-who-can-get-funding_en): i requisiti dipendono dal programma e dalla call; qualità e ammissibilità sono questioni distinte.
-- [Commissione europea — Funding and tenders](https://commission.europa.eu/funding-and-tenders_en): distingue le sovvenzioni dagli appalti e dai diversi strumenti finanziari. Non trattare un appalto o un prestito come grant progettuale.
-- [Funding & Tenders Opportunities Portal](https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/calls-for-proposals): ricerca delle opportunità a gestione diretta ospitate sul portale, con documenti dedicati per ogni topic/call.
-- [Commissione europea — The application process](https://research-and-innovation.ec.europa.eu/funding/how-apply/application-process_en): esempio settoriale di come le istruzioni del singolo invito definiscano documentazione e requisiti; **non generalizzare** la specifica modulistica ad altri programmi.
+| Scopo | Punto di accesso |
+| --- | --- |
+| Pagina del topic, call document, modelli della proposta (gestione diretta) | https://ec.europa.eu/info/funding-tenders/opportunities/portal/ |
+| Procedura di candidatura descritta dalla Commissione (orientamento generale, non regole di una call) | https://commission.europa.eu/funding-tenders/how-apply/application-process_en |
+| Avvisi e formulari in gestione concorrente (FESR, FSE+, Interreg) | sito dell'autorità di gestione o del segretariato del programma, indicato dall'utente o letto nel testo incollato |
 
-## Priorità nella lettura di un caso reale
+## Verifiche indispensabili
 
-1. Pagina ufficiale della specifica call/topic/avviso e della fase interessata.
-2. Testo dell'avviso e modelli di candidatura ufficiali, comprese istruzioni, allegati e rettifiche pertinenti.
-3. Guide e FAQ ufficiali espressamente applicabili alla stessa opportunità.
-4. Documenti programmatici generali come contesto, senza attribuire loro requisiti di campo non presenti nell'avviso.
-
-Se i PDF allegati o il portale non sono accessibili, dichiarare il limite e bloccare le parti non verificabili. Non utilizzare fonti secondarie per ricostruire di fantasia il formulario.
+- Data o versione del modello incollato **vs** data di consultazione della pagina.
+- Lo stesso programma può avere modelli diversi per azioni diverse: la sezione porta il punto del modello da cui è letta.
+- Se due testi incollati dicono cose diverse sullo stesso fatto, il fatto è in CONFLITTO_FONTI e non regge frasi finché una domanda non chiarisce quale testo fa fede.

@@ -1,39 +1,29 @@
-# Protocollo di controllo pre-invio — Skill 09
+# Protocollo dei controlli prima dell'invio
 
-## Ambito
+Questo protocollo dice **come** si registra un controllo; non contiene requisiti, limiti, formati o termini di alcuna call. Ogni requisito si legge solo nei testi che l'utente incolla (categorie `call_o_avviso`, `guida_del_portale_o_del_programma`, `modello_della_proposta`); ogni riscontro si legge solo nei file del pacchetto incollati (documenti `file_del_pacchetto`).
 
-Questo protocollo è una metodologia interna **indipendente dal programma**. Le categorie non sono requisiti universali. Un controllo obbligatorio deve avere una fonte specifica della singola opportunità, versione, fase e localizzatore. La fonte di metodo UE orienta la ricerca, non attribuisce obblighi alla singola call.
+## Provenienza
 
-## Provenienza dei requisiti
+- Requisito: `testo_letto` con le parole del testo, `riferimento_fonte` con il punto, `condizione_come_scritta` (limite, formato, firma, soggetto tenuto) come scritta; i numeri compaiono nel testo letto.
+- File: descrizione, versione o data come scritte nel file o dette dall'utente; un file citato e non incollato è `fornito` false e non regge un riscontro.
+- Se due testi incollati dicono cose diverse sullo stesso requisito (topic e guida, topic e rettifica), la voce è in CONFLITTO_FONTI e una domanda chiede quale testo fa fede: la skill non sceglie la versione più recente.
 
-- `SRC-*`: documento o pagina, soggetto responsabile, URL o file, versione/data, data consultazione, sezione/pagina, `official` e `verified` espliciti. `verified=true` è un'affermazione dell'analista, **non** verificata dal codice.
-- `CHK-*`: descrizione esatta della condizione, categoria, `source_id`, `source_locator`, fase e caso d'applicazione. Per `NON_APPLICABILE` indicare `justification` e fonte/condizione quando verificabile.
-- `item_ref` ed `evidence`: file/identificativo/versione o area verificata e osservazione concreta. Gli estratti non devono contenere segreti.
-- Rilievi accertati: requisito documentato + fonte verificata + prova del difetto nel pacchetto identificato. Informazioni mancanti: `DA_CONFERMARE` con motivazione, non non-conformità automatica.
-- `CONFLITTO_FONTI` è una limitazione che impedisce di chiudere positivamente il controllo; non inventare prevalenza o cronologia giuridica.
+## Riscontro
 
-## Tempo, cut-off e scadenze
+| Valore | Quando | Chiude la voce |
+| --- | --- | --- |
+| `riscontrato` | nel file incollato si osserva l'elemento richiesto; `evidenza` dice che cosa e dove | sì, se il file è datato (VERIFICATO) |
+| `non_riscontrato` | nel file incollato l'elemento richiesto non si osserva | sì, se il file è datato |
+| `dichiarato` | l'utente dice che l'elemento c'è, senza il file (nota con la sua citazione) | no |
+| `da_confermare` | il file incollato non basta a dirlo (allegato richiamato e non incollato, campo illeggibile) | no |
+| `null` | file non incollato, voce in conflitto o non applicabile, termine | (termine: sì, se letto) |
 
-Annotare stringa originale della scadenza e **il fuso come pubblicati**. Se il portale riporta un'ora locale, non attribuire automaticamente UTC. Non equiparare termine di invio, deadline di manifestazione di interesse, cut-off, proroga e data di successivo step. Convertire soltanto con fuso verificato e indicare il risultato come conversione calcolata, non come testo del bando. La data di consultazione non prova l'attuale apertura futura.
+## Termini
 
-## Verifica del pacchetto
+Un termine si riporta come scritto (`condizione_come_scritta`, con il fuso solo se scritto), senza riscontro né evidenza: la skill non confronta date, non conta i giorni che mancano e non dice se si è in tempo.
 
-1. Distinguere **presenza materiale**, **compilazione**, **firma**, **validazione applicativa** e **trasmissione**.
-2. Registrare file/versioni e, se disponibile, hash calcolato dei byte; non inventare un hash.
-3. Se il documento è richiesto condizionatamente, riportare la condizione e quale evidenza ne determina l'applicabilità.
-4. Se l'ente prevede invio cartaceo, PEC, portale diverso o intermediazione, seguire soltanto la fonte competente.
-5. Correzioni suggerite e integrazioni restano proposte finché non sono applicate e nuovamente verificate.
+## Non-equivalenze
 
-## Non-equivalenze da rispettare
-
-- Esito valido del controllo statico ≠ ammissibilità ufficiale.
-- File presente ≠ allegato correttamente caricato.
-- Conferma di upload ≠ invio completato.
-- Validazione formale di un portale ≠ giudizio sul merito.
-- Invio dichiarato dall'utente ≠ ricevuta verificata.
-- Ricevuta per versione precedente ≠ ricevuta della versione attuale.
-- Una checklist positiva ≠ autorizzazione a presentare.
-
-## Stop e ripresa
-
-Fermarsi quando manca identificazione affidabile, si trova un conflitto sostanziale tra documenti, il termine/fuso è ambiguo o il pacchetto cambia durante il controllo. Concludere `PRECHECK_PARZIALE` o `BLOCCATO_DA_FONTI` come appropriato. Riprendere soltanto sulla fonte/versione chiarita e registrare cosa è stato riletto. Non usare questa skill per aprire sessioni di portale o aggirare limitazioni.
+- Requisito riscontrato in un file ≠ file caricato correttamente sul portale.
+- Nessun controllo non riscontrato ≠ domanda pronta per l'invio, completa, conforme o ammissibile.
+- Scheda COMPLETO ≠ domanda inviata: la skill non accede al portale, non carica, non firma e non invia.

@@ -1,0 +1,195 @@
+{
+  "scheda_version": "1.0",
+  "request_summary": "Controlli prima dell'invio per il topic EXMP-2027-03-01 sui requisiti letti nella pagina del topic, nella guida del portale e nel modello incollati, con i riscontri sui file del pacchetto incollati; dati inventati.",
+  "outcome": "COMPLETO",
+  "outcome_reason": null,
+  "opportunita": {
+    "value": "topic EXMP-2027-03-01 (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2027-09-12: «stiamo per inviare la domanda sul topic EXMP-2027-03-01»",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "pacchetto": {
+    "value": "versione finale della domanda: parte B, tabella del budget, dichiarazione d'onore",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2027-09-12: «ti incollo la versione finale: parte B, tabella del budget e dichiarazione d'onore»",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "controlli": [
+    {
+      "id": "c1",
+      "tipo_controllo": "sezione_o_campo",
+      "descrizione": "sezione 1 Excellence della parte B",
+      "condizione_come_scritta": "massimo 10 pagine per la sezione 1",
+      "riscontro": "riscontrato",
+      "evidenza": "la sezione 1 della parte B incollata termina con l'indicazione «page 10 of 10» della sezione",
+      "testo_letto": "Section 1 Excellence: maximum 10 pages (example).",
+      "riferimento_fonte": "sezione 1 del modello (esempio)",
+      "fonti_ids": [
+        "f3"
+      ],
+      "documenti_ids": [
+        "d1"
+      ],
+      "status": "VERIFICATO",
+      "note": "requisito letto nel testo incollato; riscontro sui file incollati",
+      "examined": true,
+      "source_ref": "modello della parte B incollato dall'utente, versione del 2026-09-01 (esempio), sezione 1 del modello (esempio)",
+      "data_fonte": "2026-09-01",
+      "fonti": []
+    },
+    {
+      "id": "c2",
+      "tipo_controllo": "documento_richiesto",
+      "descrizione": "tabella dettagliata del budget",
+      "condizione_come_scritta": "obbligatoria per tutti i proponenti",
+      "riscontro": "riscontrato",
+      "evidenza": "tabella del budget incollata, intestazione «Detailed budget table»",
+      "testo_letto": "Detailed budget table: mandatory for all applicants (example).",
+      "riferimento_fonte": "campo Application form del topic (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [
+        "d2"
+      ],
+      "status": "VERIFICATO",
+      "note": "requisito letto nel testo incollato; riscontro sui file incollati",
+      "examined": true,
+      "source_ref": "pagina del topic EXMP-2027-03-01 incollata dall'utente, aggiornata il 2026-11-20 (esempio), campo Application form del topic (esempio)",
+      "data_fonte": "2026-11-20",
+      "fonti": []
+    },
+    {
+      "id": "c3",
+      "tipo_controllo": "firma_o_dichiarazione",
+      "descrizione": "dichiarazione d'onore firmata dal rappresentante legale",
+      "condizione_come_scritta": "firmata prima della presentazione",
+      "riscontro": "non_riscontrato",
+      "evidenza": null,
+      "testo_letto": "Declaration of honour signed by the legal representative before submission (example).",
+      "riferimento_fonte": "sezione 4 della guida (esempio)",
+      "fonti_ids": [
+        "f2"
+      ],
+      "documenti_ids": [
+        "d3"
+      ],
+      "status": "VERIFICATO",
+      "note": "requisito letto nella guida incollata; nella dichiarazione incollata il campo della firma è vuoto",
+      "examined": true,
+      "source_ref": "guida del portale incollata dall'utente, versione del 2026-10-05 (esempio), sezione 4 della guida (esempio)",
+      "data_fonte": "2026-10-05",
+      "fonti": []
+    },
+    {
+      "id": "c4",
+      "tipo_controllo": "termine",
+      "descrizione": "termine di presentazione della proposta",
+      "condizione_come_scritta": "16 September 2027, 17:00:00 Brussels time",
+      "riscontro": null,
+      "evidenza": null,
+      "testo_letto": "Deadline: 16 September 2027, 17:00:00 Brussels time (example).",
+      "riferimento_fonte": "campo Deadline del topic (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "pagina del topic EXMP-2027-03-01 incollata dall'utente, aggiornata il 2026-11-20 (esempio), campo Deadline del topic (esempio)",
+      "data_fonte": "2026-11-20",
+      "fonti": []
+    }
+  ],
+  "documenti": [
+    {
+      "id": "d1",
+      "categoria": "file_del_pacchetto",
+      "descrizione": "parte B della proposta, versione finale",
+      "fornito": true,
+      "status": "VERIFICATO",
+      "note": "documento incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "parte B incollata dall'utente, versione finale del 2027-09-10 (esempio)",
+      "data_fonte": "2027-09-10",
+      "fonti": []
+    },
+    {
+      "id": "d2",
+      "categoria": "file_del_pacchetto",
+      "descrizione": "tabella dettagliata del budget",
+      "fornito": true,
+      "status": "VERIFICATO",
+      "note": "documento incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "tabella del budget incollata dall'utente, versione del 2027-09-08 (esempio)",
+      "data_fonte": "2027-09-08",
+      "fonti": []
+    },
+    {
+      "id": "d3",
+      "categoria": "file_del_pacchetto",
+      "descrizione": "dichiarazione d'onore",
+      "fornito": true,
+      "status": "VERIFICATO",
+      "note": "documento incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "dichiarazione d'onore incollata dall'utente, datata 2027-09-09 (esempio)",
+      "data_fonte": "2027-09-09",
+      "fonti": []
+    }
+  ],
+  "fonti_da_consultare": [
+    {
+      "id": "f1",
+      "categoria": "call_o_avviso",
+      "descrizione": "pagina del topic EXMP-2027-03-01",
+      "testo_incollato": true,
+      "riferimento_fonte": "campi Deadline e Application form del topic (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "pagina del topic EXMP-2027-03-01 incollata dall'utente, aggiornata il 2026-11-20 (esempio)",
+      "data_fonte": "2026-11-20",
+      "fonti": []
+    },
+    {
+      "id": "f2",
+      "categoria": "guida_del_portale_o_del_programma",
+      "descrizione": "guida del portale per la presentazione",
+      "testo_incollato": true,
+      "riferimento_fonte": "sezione 4 della guida (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "guida del portale incollata dall'utente, versione del 2026-10-05 (esempio)",
+      "data_fonte": "2026-10-05",
+      "fonti": []
+    },
+    {
+      "id": "f3",
+      "categoria": "modello_della_proposta",
+      "descrizione": "modello della parte B della proposta",
+      "testo_incollato": true,
+      "riferimento_fonte": "sezione 1 del modello (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "modello della parte B incollato dall'utente, versione del 2026-09-01 (esempio)",
+      "data_fonte": "2026-09-01",
+      "fonti": []
+    }
+  ],
+  "questions": [],
+  "rinvii": [],
+  "not_covered": [],
+  "refused": []
+}

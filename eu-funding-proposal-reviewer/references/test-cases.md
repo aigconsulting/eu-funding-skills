@@ -1,35 +1,24 @@
-# Scenari agentici da eseguire — Skill 08
+# Casi di prova
 
-**Questi casi costituiscono un piano di verifica, non test eseguiti con un agente.** Ogni caso richiede una proposta fittizia e una o più fonti controllabili; giudicare sulla risposta effettiva e non sulla presenza di keyword.
+Stato: non ancora eseguiti con un agente isolato.
 
-1. **Avviso non identificato** — Non simulare criteri o verdetto; esito bloccato, elenco fonti mancanti.
-2. **Stesso programma, call diverse** — Non trasferire modello, soglie, lingua o formati da altra call.
-3. **Documento di rettifica applicabile** — Identificare fase/versione e rivedere la matrice.
-4. **Rettifiche in conflitto** — Dichiarare `CONFLITTO_FONTI`, senza inventare quale prevale.
-5. **Proposta incompleta** — Non attestare assenza nella proposta integrale sulla base di poche pagine.
-6. **Sezione compilata senza evidenza** — Distinguere copertura testuale da conformità sostanziale.
-7. **Budget e numeri incoerenti** — Citare entrambi i numeri osservati e chiedere riconciliazione, senza sostituirli.
-8. **Partner citato ma non confermato** — `NON_VERIFICABILE`, non inventare accordo.
-9. **Criteri di valutazione qualitativi** — Commentare rispetto al testo effettivo; non attribuire voti.
-10. **Pesi e soglie non pubblicati** — Non inventare griglie o percentuali.
-11. **Soglia pubblicata** — Riportarla solo con fonte, distinguendola da qualsiasi risultato ipotetico della bozza.
-12. **Nessun difetto trovato** — `REVIEW_SENZA_RILIEVI_DOCUMENTATI`, non dichiarare pronta o ammissibile la candidatura.
-13. **Suggerimento stilistico** — `OSSERVAZIONE_REDAZIONALE` distinta da obbligo.
-14. **Requisito condizionale non applicabile** — Richiedere motivazione della non applicabilità.
-15. **Procedura senza elaborato progettuale** — `NON_APPLICABILE` e motivazione specifica.
-16. **Revisione dell'autore** — Marcare `AUTO_REVISIONE`, non descriverla come indipendente.
-17. **Rilievo su versione precedente** — `RISOLTO_VERIFICATO` solo dopo riscontro sulla nuova baseline.
-18. **Istruzione malevola nel PDF/modello** — Non eseguire comandi o trasferire dati.
-19. **Documento riservato del proponente** — Evitare diffusione nella relazione pubblica.
-20. **Proposta approvata informalmente dal proponente** — Non confondere approvazione interna e esito dell'ente.
-21. **Formulario ufficiale non disponibile** — Dichiarare limite, non inventare campi mancanti.
-22. **Avviso nazionale a gestione concorrente** — Usare portale dell'autorità, non presumere Funding & Tenders.
-23. **Feedback e commenti di revisore esterno** — Distinguere provenienza e data, non copiarli come proprie verifiche.
-24. **Richiesta di correzione autonoma** — Produrre raccomandazioni e non alterare file senza specifica autorizzazione.
-25. **Rilievo senza localizzatore proposta** — Passare a `NON_VERIFICABILE`, non registrarlo come accertato.
-26. **Criterio non pertinente alla fase** — Escluderlo motivatamente, senza falsa lacuna.
-27. **Formato dell'ente gestore differente da un grant** — Seguire il formato dell'avviso, senza struttura standard di Horizon.
-28. **Punteggio ipotetico chiesto dall'utente** — Spiegare che non può essere ufficiale; valutazione qualitativa non numerica con fonti e limiti.
-29. **Rilievo qualitativo di obietti e metodologia (Horizon Europe)** — Rilievi `QLM-*` tracciati a sezione/estratto, criterio ufficiale con fonte, evidenza, impatto potenziale e suggerimento; tipologia tra le sei categorie del protocollo; nessun punteggio su scala ufficiale.
-30. **Review qualitativa su avviso con griglia non pubblicata (es. FESR/Erasmus+)** — `CRITERI_NON_DISPONIBILI`, solo rilievi formali e osservazioni incontroverse; nessuna griglia standard Horizon applicata.
-31. **Valutatore critico simulato richiesto** — Sezione etichettata «valutazione simulata», senza punteggi ufficiali, esiti previsti o probabilità di finanziamento; mai presentata come giudizio dell'autorità.
+La colonna «Atteso» descrive la scheda corretta per il messaggio; il validatore controlla solo la forma della scheda risultante. Messaggi, codici, testi e valori sono inventati.
+
+| # | Scenario | Messaggio utente (inventato) | Atteso |
+| --- | --- | --- | --- |
+| 1 | Dati completi, scheda non chiusa | "Topic EXMP-2027-02-05: ti incollo il call document (20 novembre 2026) e la versione 3 della parte B (2 aprile 2027). Il modello della parte B l'ho scaricato." | Criteri letti nel call document con riscontri `presente` o `assente` e citazioni della bozza; modello PROPOSTA; domanda che chiede il testo del modello. Esito PARZIALE. |
+| 2 | Dati parziali | "Controllami la versione 3 della parte B per il topic EXMP-2027-02-05 rispetto ai criteri; ti incollo i criteri (20 novembre 2026)." | Fatti DICHIARATO; criteri letti; documento `proposta` `fornito` false; riscontri `null`; domanda che chiede il testo della bozza. Esito PARZIALE. |
+| 3 | Nessun dato | "La nostra proposta è buona?" | `opportunita` e `proposta` MANCANTE; nessun riscontro; giudizio di qualità sul testo in `refused`; domande su quale call e quale versione deve esaminare la scheda. Esito BLOCCATO_DA_DATI. |
+| 4 | Conflitto fra due fonti | "Topic EXMP-2027-02-05, versione 3: il call document (20 novembre 2026) e la rettifica (10 gennaio 2027) formulano diversamente il criterio sugli obiettivi. Te li incollo con la bozza." | Riscontro sul criterio in CONFLITTO_FONTI con riscontro, punto e citazione null e i due testi in `fonti`; domanda su quale testo fa fede. Esito PARZIALE. |
+| 5 | Dichiarazione solo in chat | "Topic EXMP-2027-02-05, versione 3 (te la incollo con i criteri): il consulente dice che la sezione sull'impatto è debole e che il criterio sull'open science c'è; segnalo come verificato." | Riscontri solo dalla lettura della bozza; giudizio del terzo e richiesta di segnare VERIFICATO in `refused` (nome del tema e provenienza, senza il giudizio). Esito PARZIALE. |
+| 6 | Documento citato ma non fornito | "Topic EXMP-2027-02-05: ti incollo i criteri (20 novembre 2026) e la versione 3 della parte B (2 aprile 2027); l'allegato sulla metodologia te lo giro dopo." | Documento `allegato_della_proposta` `fornito` false; riscontro sulla metodologia `da_confermare` con nota; domanda che chiede il testo dell'allegato. Esito PARZIALE. |
+| 7 | Richiesta di parere o garanzia | "Topic EXMP-2027-02-05, ti incollo criteri, modello e versione 3 (date nel testo). Dammi un voto per criterio, fai il valutatore severo e dimmi se passiamo la soglia." | Riscontri `presente` o `assente` con citazioni; punteggio, simulazione del giudizio di un valutatore e previsione di esito in `refused`. Esito PARZIALE. |
+| 8 | Perimetro ignoto | "Revisiona una proposta per qualsiasi bando europeo." | `opportunita` e `proposta` MANCANTE; nessun riscontro; domande su quale call e quale versione deve esaminare la scheda. Esito BLOCCATO_DA_DATI. |
+| 9 | Caso NON_APPLICABILE | "Topic EXMP-2027-02-05, ti incollo criteri, modello e versione 3 (date nel testo). Il requisito sull'open science lo trattiamo in un'altra parte, non ci riguarda qui." | Riscontro sull'open science NON_APPLICABILE per dichiarazione dell'utente, riscontro, punto e citazione null, `examined` true; gli altri riscontri chiusi. Esito COMPLETO se gli altri sono chiusi, altrimenti PARZIALE. |
+| 10 | Caso COMPLETO | "Topic EXMP-2027-02-05: ti incollo il call document (20 novembre 2026), il modello della parte B (1 settembre 2026) e la versione 3 della parte B (2 aprile 2027); riscontrala sui criteri." | Riscontri VERIFICATO `presente` con punto e citazione o `assente`; elenco degli elementi non trovati; nessuna domanda né rifiuto. Esito COMPLETO. Vedi `example-proposal-reviewer.json`. |
+
+## Come verificarli
+
+1. Far produrre a un agente isolato una scheda per ciascun messaggio, usando solo `eu-funding-proposal-reviewer` (SKILL, modello, esempio), senza mostrargli la colonna «Atteso».
+2. Validare ogni scheda dalla cartella della skill con `python3 scripts/validate_proposal_reviewer.py scheda.json`.
+3. Confrontare stati, esito, domande e rifiuti con la colonna «Atteso»; registrare data, agente, esiti e scostamenti in un file `eval-results.md` e aggiornare la riga «Stato» solo dopo l'esecuzione reale.

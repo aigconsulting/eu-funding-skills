@@ -1,0 +1,208 @@
+{
+  "scheda_version": "1.0",
+  "request_summary": "Elenco degli elementi da preparare per il topic EXMP-2027-03-01 come letti nella pagina del topic, nel modello della parte B e nella guida del portale incollati, con i termini come scritti o dichiarati; dati inventati.",
+  "outcome": "COMPLETO",
+  "outcome_reason": null,
+  "opportunita": {
+    "value": "topic EXMP-2027-03-01 (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2027-03-10: «ci candidiamo al topic EXMP-2027-03-01»",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "organizzazione": {
+    "value": "organizzazione dell'utente",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2027-03-10: «siamo l'ente capofila della candidatura»",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "elementi": [
+    {
+      "id": "e1",
+      "tipo": "sezione_della_proposta",
+      "descrizione": "sezione 1 Excellence della parte B",
+      "condizione_come_scritta": "massimo 10 pagine per la sezione 1",
+      "testo_letto": "Section 1 Excellence: maximum 10 pages (example).",
+      "riferimento_fonte": "sezione 1 del modello (esempio)",
+      "fonti_ids": [
+        "f2"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "modello della parte B incollato dall'utente, versione del 2026-09-01 (esempio), sezione 1 del modello (esempio)",
+      "data_fonte": "2026-09-01",
+      "fonti": []
+    },
+    {
+      "id": "e2",
+      "tipo": "sezione_della_proposta",
+      "descrizione": "sezione 2 Impact della parte B",
+      "condizione_come_scritta": null,
+      "testo_letto": "Section 2 Impact (example).",
+      "riferimento_fonte": "sezione 2 del modello (esempio)",
+      "fonti_ids": [
+        "f2"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "modello della parte B incollato dall'utente, versione del 2026-09-01 (esempio), sezione 2 del modello (esempio)",
+      "data_fonte": "2026-09-01",
+      "fonti": []
+    },
+    {
+      "id": "e3",
+      "tipo": "allegato",
+      "descrizione": "tabella dettagliata del budget",
+      "condizione_come_scritta": "obbligatoria per tutti i proponenti",
+      "testo_letto": "Detailed budget table: mandatory for all applicants (example).",
+      "riferimento_fonte": "campo Application form del topic (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "pagina del topic EXMP-2027-03-01 incollata dall'utente, aggiornata il 2026-11-20 (esempio), campo Application form del topic (esempio)",
+      "data_fonte": "2026-11-20",
+      "fonti": []
+    },
+    {
+      "id": "e4",
+      "tipo": "firma",
+      "descrizione": "dichiarazione d'onore firmata dal rappresentante legale",
+      "condizione_come_scritta": "firmata prima della presentazione",
+      "testo_letto": "Declaration of honour signed by the legal representative before submission (example).",
+      "riferimento_fonte": "sezione 4 della guida (esempio)",
+      "fonti_ids": [
+        "f3"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "guida del portale incollata dall'utente, versione del 2026-10-05 (esempio), sezione 4 della guida (esempio)",
+      "data_fonte": "2026-10-05",
+      "fonti": []
+    },
+    {
+      "id": "e5",
+      "tipo": "registrazione_o_accesso",
+      "descrizione": "codice identificativo del partecipante (PIC)",
+      "condizione_come_scritta": "richiesto per ogni partecipante",
+      "testo_letto": "A Participant Identification Code (PIC) is required for each participant (example).",
+      "riferimento_fonte": "sezione 2 della guida (esempio)",
+      "fonti_ids": [
+        "f3"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "guida del portale incollata dall'utente, versione del 2026-10-05 (esempio), sezione 2 della guida (esempio)",
+      "data_fonte": "2026-10-05",
+      "fonti": []
+    }
+  ],
+  "termini": [
+    {
+      "id": "t1",
+      "tipo_termine": "termine_della_call",
+      "descrizione": "termine di presentazione della proposta",
+      "termine_come_scritto": "16 September 2027, 17:00:00 Brussels time",
+      "elementi_ids": [
+        "e1",
+        "e2",
+        "e3",
+        "e4"
+      ],
+      "testo_letto": "Deadline: 16 September 2027, 17:00:00 Brussels time (example).",
+      "riferimento_fonte": "campo Deadline del topic (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "pagina del topic EXMP-2027-03-01 incollata dall'utente, aggiornata il 2026-11-20 (esempio), campo Deadline del topic (esempio)",
+      "data_fonte": "2026-11-20",
+      "fonti": []
+    },
+    {
+      "id": "t2",
+      "tipo_termine": "termine_interno_dichiarato",
+      "descrizione": "chiusura interna della bozza della parte B",
+      "termine_come_scritto": "1 settembre 2027",
+      "elementi_ids": [
+        "e1",
+        "e2"
+      ],
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "documenti_ids": [],
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2027-03-10: «la bozza della parte B la chiudiamo il 1 settembre 2027»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    }
+  ],
+  "documenti": [],
+  "fonti_da_consultare": [
+    {
+      "id": "f1",
+      "categoria": "call_o_avviso",
+      "descrizione": "pagina del topic EXMP-2027-03-01",
+      "testo_incollato": true,
+      "riferimento_fonte": "campi Deadline e Application form del topic (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "pagina del topic EXMP-2027-03-01 incollata dall'utente, aggiornata il 2026-11-20 (esempio)",
+      "data_fonte": "2026-11-20",
+      "fonti": []
+    },
+    {
+      "id": "f2",
+      "categoria": "modello_della_proposta",
+      "descrizione": "modello della parte B della proposta",
+      "testo_incollato": true,
+      "riferimento_fonte": "sezioni 1 e 2 del modello (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "modello della parte B incollato dall'utente, versione del 2026-09-01 (esempio)",
+      "data_fonte": "2026-09-01",
+      "fonti": []
+    },
+    {
+      "id": "f3",
+      "categoria": "guida_del_portale_o_del_programma",
+      "descrizione": "guida del portale per la presentazione",
+      "testo_incollato": true,
+      "riferimento_fonte": "sezioni 2 e 4 della guida (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "guida del portale incollata dall'utente, versione del 2026-10-05 (esempio)",
+      "data_fonte": "2026-10-05",
+      "fonti": []
+    }
+  ],
+  "questions": [],
+  "rinvii": [],
+  "not_covered": [],
+  "refused": []
+}

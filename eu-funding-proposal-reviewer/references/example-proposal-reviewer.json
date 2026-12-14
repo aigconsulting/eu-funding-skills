@@ -1,0 +1,138 @@
+{
+  "scheda_version": "1.0",
+  "request_summary": "Riscontro della bozza della parte B (versione 3) sui criteri e sui requisiti di contenuto letti nel call document e nel modello incollati, con citazioni della bozza; dati inventati.",
+  "outcome": "COMPLETO",
+  "outcome_reason": null,
+  "opportunita": {
+    "value": "topic EXMP-2027-02-05 (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2027-04-05: «la proposta è per il topic EXMP-2027-02-05»",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "proposta": {
+    "value": "bozza della parte B, versione 3",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2027-04-05: «ti incollo la versione 3 della parte B»",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "riscontri": [
+    {
+      "id": "r1",
+      "tipo_elemento": "criterio_di_valutazione",
+      "descrizione": "Excellence: clarity and pertinence of the project's objectives",
+      "riscontro": "presente",
+      "punto_proposta": "sezione 1.1 della bozza",
+      "citazione_proposta": "The specific objective is to reduce losses in the district distribution networks.",
+      "testo_letto": "Excellence: clarity and pertinence of the project's objectives (example).",
+      "riferimento_fonte": "sezione Award criteria del call document (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [
+        "d1"
+      ],
+      "status": "VERIFICATO",
+      "note": "criterio letto nel testo incollato; riscontro sulla bozza incollata",
+      "examined": true,
+      "source_ref": "call document del topic EXMP-2027-02-05 incollato dall'utente, versione del 2026-11-20 (esempio), sezione Award criteria del call document (esempio)",
+      "data_fonte": "2026-11-20",
+      "fonti": []
+    },
+    {
+      "id": "r2",
+      "tipo_elemento": "sottocriterio",
+      "descrizione": "soundness of the proposed methodology",
+      "riscontro": "presente",
+      "punto_proposta": "sezione 1.2 della bozza",
+      "citazione_proposta": "Pressure sensors will be installed and connected to a leak alert platform.",
+      "testo_letto": "Soundness of the proposed methodology, including the underlying concepts (example).",
+      "riferimento_fonte": "sezione Award criteria del call document (esempio)",
+      "fonti_ids": [
+        "f1"
+      ],
+      "documenti_ids": [
+        "d1"
+      ],
+      "status": "VERIFICATO",
+      "note": "criterio letto nel testo incollato; riscontro sulla bozza incollata",
+      "examined": true,
+      "source_ref": "call document del topic EXMP-2027-02-05 incollato dall'utente, versione del 2026-11-20 (esempio), sezione Award criteria del call document (esempio)",
+      "data_fonte": "2026-11-20",
+      "fonti": []
+    },
+    {
+      "id": "r3",
+      "tipo_elemento": "requisito_di_contenuto",
+      "descrizione": "description of open science practices",
+      "riscontro": "assente",
+      "punto_proposta": null,
+      "citazione_proposta": null,
+      "testo_letto": "Describe how appropriate open science practices are implemented (example).",
+      "riferimento_fonte": "sezione 1.2 del modello (esempio)",
+      "fonti_ids": [
+        "f2"
+      ],
+      "documenti_ids": [
+        "d1"
+      ],
+      "status": "VERIFICATO",
+      "note": "requisito letto nel modello incollato; nelle parti esaminate della bozza non si trova",
+      "examined": true,
+      "source_ref": "modello della parte B incollato dall'utente, versione del 2026-09-01 (esempio), sezione 1.2 del modello (esempio)",
+      "data_fonte": "2026-09-01",
+      "fonti": []
+    }
+  ],
+  "documenti": [
+    {
+      "id": "d1",
+      "categoria": "proposta",
+      "descrizione": "bozza della parte B, versione 3",
+      "fornito": true,
+      "status": "VERIFICATO",
+      "note": "documento incollato dall'utente ed esaminato per intero",
+      "examined": true,
+      "source_ref": "bozza della parte B incollata dall'utente, versione 3 del 2027-04-02 (esempio), sezioni 1.1-1.4",
+      "data_fonte": "2027-04-02",
+      "fonti": []
+    }
+  ],
+  "fonti_da_consultare": [
+    {
+      "id": "f1",
+      "categoria": "call_o_criteri",
+      "descrizione": "call document del topic EXMP-2027-02-05",
+      "testo_incollato": true,
+      "riferimento_fonte": "sezione Award criteria del call document (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "call document del topic EXMP-2027-02-05 incollato dall'utente, versione del 2026-11-20 (esempio)",
+      "data_fonte": "2026-11-20",
+      "fonti": []
+    },
+    {
+      "id": "f2",
+      "categoria": "modello_della_proposta",
+      "descrizione": "modello della parte B della proposta",
+      "testo_incollato": true,
+      "riferimento_fonte": "sezione 1.2 del modello (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "modello della parte B incollato dall'utente, versione del 2026-09-01 (esempio)",
+      "data_fonte": "2026-09-01",
+      "fonti": []
+    }
+  ],
+  "questions": [],
+  "rinvii": [],
+  "not_covered": [],
+  "refused": []
+}

@@ -1,0 +1,182 @@
+{
+  "scheda_version": "1.0",
+  "request_summary": "Bozza della sezione 1.1 della parte B per il topic EXMP-2027-02-05, costruita sui fatti dichiarati dall'utente e letti nello studio incollato, sulla struttura del modello incollato; dati inventati.",
+  "outcome": "COMPLETO",
+  "outcome_reason": null,
+  "opportunita": {
+    "value": "topic EXMP-2027-02-05 (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2027-03-10: «per il topic EXMP-2027-02-05»",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "sezioni": {
+    "value": "sezione 1.1 Objectives and ambition della parte B",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2027-03-10: «scrivimi la sezione 1.1 sugli obiettivi»",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "organizzazione": {
+    "value": "organizzazione dell'utente",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2027-03-10: «siamo il consorzio di bonifica coordinatore»",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "fatti": [
+    {
+      "id": "k1",
+      "contenuto": "perdite nelle reti di distribuzione del distretto pari al 30% dell'acqua immessa",
+      "testo_letto": "Le perdite nelle reti di distribuzione del distretto sono pari al 30% dell'acqua immessa (esempio).",
+      "riferimento_fonte": "sezione 2 dello studio (esempio)",
+      "fonti_ids": [],
+      "documenti_ids": [
+        "d1"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "studio sulle perdite del distretto irriguo incollato dall'utente, datato 2026-10-15 (esempio), sezione 2 dello studio (esempio)",
+      "data_fonte": "2026-10-15",
+      "fonti": []
+    },
+    {
+      "id": "k2",
+      "contenuto": "obiettivo specifico: ridurre le perdite nelle reti del distretto",
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "documenti_ids": [],
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2027-03-10: «l'obiettivo specifico è ridurre le perdite nelle reti»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "k3",
+      "contenuto": "installazione di sensori di pressione su 40 km di rete",
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "documenti_ids": [],
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2027-03-10: «installeremo sensori di pressione su 40 km di rete»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    },
+    {
+      "id": "k4",
+      "contenuto": "piattaforma di allerta sulle perdite collegata ai sensori",
+      "testo_letto": null,
+      "riferimento_fonte": null,
+      "fonti_ids": [],
+      "documenti_ids": [],
+      "status": "DICHIARATO",
+      "note": "dichiarato nel messaggio dell'utente del 2027-03-10: «i sensori alimentano una piattaforma di allerta sulle perdite»",
+      "examined": false,
+      "source_ref": null,
+      "data_fonte": null,
+      "fonti": []
+    }
+  ],
+  "bozze": [
+    {
+      "id": "b1",
+      "sezione": "1.1 Objectives and ambition",
+      "riferimento_fonte": "sezione 1.1 del modello (esempio)",
+      "versione": "1",
+      "marcatura": "BOZZA DA RIVEDERE: testo di lavoro, non approvato e non presentato",
+      "frasi": [
+        {
+          "id": "s1",
+          "testo": "Nel distretto irriguo le perdite nelle reti di distribuzione sono pari al 30% dell'acqua immessa.",
+          "fatti_ids": [
+            "k1"
+          ]
+        },
+        {
+          "id": "s2",
+          "testo": "L'obiettivo specifico del progetto è ridurre le perdite nelle reti del distretto.",
+          "fatti_ids": [
+            "k2"
+          ]
+        },
+        {
+          "id": "s3",
+          "testo": "Il progetto prevede l'installazione di sensori di pressione su 40 km di rete, collegati a una piattaforma di allerta sulle perdite.",
+          "fatti_ids": [
+            "k3",
+            "k4"
+          ]
+        }
+      ],
+      "fonti_ids": [
+        "f2"
+      ],
+      "documenti_ids": [],
+      "status": "VERIFICATO",
+      "note": "sezione letta nel modello incollato",
+      "examined": true,
+      "source_ref": "modello della parte B incollato dall'utente, versione del 2026-09-01 (esempio), sezione 1.1 del modello (esempio)",
+      "data_fonte": "2026-09-01",
+      "fonti": []
+    }
+  ],
+  "documenti": [
+    {
+      "id": "d1",
+      "categoria": "studio_o_dati",
+      "descrizione": "studio sulle perdite del distretto irriguo",
+      "fornito": true,
+      "status": "VERIFICATO",
+      "note": "documento incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "studio sulle perdite del distretto irriguo incollato dall'utente, datato 2026-10-15 (esempio), sezione 2",
+      "data_fonte": "2026-10-15",
+      "fonti": []
+    }
+  ],
+  "fonti_da_consultare": [
+    {
+      "id": "f1",
+      "categoria": "call_o_topic",
+      "descrizione": "pagina del topic EXMP-2027-02-05",
+      "testo_incollato": true,
+      "riferimento_fonte": "campi Expected outcome e Scope della pagina del topic (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "pagina del topic EXMP-2027-02-05 incollata dall'utente, aggiornata il 2026-11-20 (esempio)",
+      "data_fonte": "2026-11-20",
+      "fonti": []
+    },
+    {
+      "id": "f2",
+      "categoria": "modello_della_proposta",
+      "descrizione": "modello della parte B della proposta",
+      "testo_incollato": true,
+      "riferimento_fonte": "sezione 1.1 del modello (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "modello della parte B incollato dall'utente, versione del 2026-09-01 (esempio)",
+      "data_fonte": "2026-09-01",
+      "fonti": []
+    }
+  ],
+  "questions": [],
+  "rinvii": [],
+  "not_covered": [],
+  "refused": []
+}

@@ -1,86 +1,67 @@
 ---
 name: eu-funding-application-planner
-description: Pianifica la preparazione di candidature a bandi finanziati dall'UE in modo indipendente dal programma: acquisisce avviso, istruzioni e allegati ufficiali, distingue obblighi da suggerimenti, ricostruisce requisiti documentali, fasi e criteri e produce una checklist verificabile senza inventare procedure né presentare la domanda.
+description: Elencare, per una call, un topic o un avviso UE, gli elementi da preparare per la domanda (sezioni della proposta, moduli amministrativi, allegati, dichiarazioni, firme, registrazioni, budget) e i termini, solo come letti nei testi incollati (call o avviso, modello della proposta, guida del portale o del programma) o come dichiarati dall'utente, con la condizione come scritta; nessun calendario derivato né data ricavata a ritroso, nessun requisito di formato a memoria, nessuna conclusione sulla prontezza della domanda, nessuna presentazione.
 ---
 
-# EU Funding Application Planner — Skill 06
+# Pianificazione della domanda UE: elementi e termini come letti o dichiarati
 
-## Scopo e perimetro
+## Obiettivo
+Mettere in fila, per una call, un topic o un avviso UE e per l'organizzazione dell'utente, **che cosa la domanda richiede**: sezioni della proposta, moduli amministrativi, allegati, dichiarazioni, firme, registrazioni o accessi, budget, con la **condizione come scritta** (limite di pagine, formato, lingua, soggetto tenuto) e i **termini** come scritti nel testo letto o dichiarati dall'utente (anche le sue scadenze interne). Ogni elemento è **letto** nei testi che l'utente incolla (pagina della call o del topic, avviso, rettifiche, modello della proposta, guida del portale o del programma) oppure **dichiarato** dall'utente e in tal caso resta aperto finché non si legge. La skill produce una scheda di lavoro in JSON, validata con `scripts/validate_application_planner.py`.
 
-Produrre, per **una specifica opportunità di finanziamento**, un piano documentato per preparare la candidatura. La skill è trasversale: **nessun programma** o fondo europeo costituisce il modello predefinito per gli altri e non utilizza un template universale di proposta. Le strutture (fasi, moduli, documenti, requisiti di firme o registrazione, ruoli, portali, criteri) vengono sempre estratte dalle **istruzioni effettivamente applicabili all'avviso**.
+La skill **non** costruisce calendari né cronoprogrammi, **non** calcola date né le ricava a ritroso dal termine («tre settimane prima»), **non** propone scadenze interne, **non** aggiunge requisiti di formato, limiti di pagine, lingue o allegati a memoria («di solito», «standard»), **non** assegna responsabili, **non** dice che la domanda è pronta o completa, **non** presenta la domanda, non registra organizzazioni e non invia comunicazioni.
 
-L'attività è **analisi e pianificazione**, non esecuzione della candidatura. Non presentare una domanda, non compilare un portale, non registrare organizzazioni, non impegnare partner, non inviare comunicazioni e non dichiarare requisiti soddisfatti senza riscontro.
+Attivare quando l'utente vuole sapere che cosa preparare per una domanda UE e entro quali termini, sui testi della call. Non attivare per l'ammissibilità del soggetto, la struttura o la redazione dei contenuti, il controllo dei file pronti prima dell'invio (vedi Rinvii).
 
-La skill non sostituisce le skill 03–05: può usare le schede di ricerca, ammissibilità e analisi finanziaria già disponibili, ma riconferma i dati determinanti sulla documentazione vigente e indica le discrepanze.
+## Dati essenziali
+Tutto ciò che l'utente non fornisce è `null`, mai un segnaposto né un valore inventato. Ciò che riferisce l'utente è DICHIARATO, mai dedotto; ciò che riferisce di un terzo («il consulente dice che serve anche il piano di comunicazione») è DICHIARATO con nota sulla provenienza, mai VERIFICATO; se il terzo riferisce un giudizio, va in `refused` con il nome del tema e la provenienza, senza il giudizio. Nessun dato personale: ruoli e organizzazioni, mai persone nominate.
 
-## Input
+In ordine di priorità, e che cosa basta per dichiararli:
+1. `opportunita`: basta il codice o il titolo della call, del topic o dell'avviso con le parole dell'utente («il topic EXMP-2027-03-01»), oppure il titolo letto nel testo incollato (VERIFICATO). Nessuna call citata, o «tutte»/«qualsiasi» senza nominarne una: MANCANTE.
+2. `organizzazione`: il soggetto che presenta o partecipa; «organizzazione dell'utente» DICHIARATO anche per una richiesta all'imperativo o senza soggetto («fammi…», «elencami…»); MANCANTE solo se il messaggio parla esplicitamente di terzi o di «tutti»/«qualsiasi».
 
-- Identificativo e URL ufficiale dell'**avviso/call/topic** o informazioni sufficienti a individuarlo univocamente; **versione/fase** e data di consultazione.
-- Profilo sintetico del candidato/progetto, se disponibile: natura del soggetto, ruolo, idea, consorzio, risorse e informazioni già documentate. I dati mancanti restano sconosciuti.
-- Vincoli espressi dall'utente, se presenti: periodo, budget, partner, formato desiderato; non trasformarli in regole del bando.
+Perimetro: l'opportunità si apre con la voce minima (DICHIARATO con le parole dell'utente; esito al più PARZIALE) quando il messaggio porta un contenuto: un codice, un titolo, un testo incollato, un programma con l'azione («l'avviso FESR per l'efficienza energetica della nostra regione»); parole generiche («un bando europeo») non bastano. Una domanda di soli pareri senza alcun contenuto («siamo pronti per presentare?») non apre voci: `opportunita` MANCANTE ed esito BLOCCATO_DA_DATI.
 
-Se manca una fonte primaria identificabile, produrre solo una **scheda di documenti da recuperare** e classificare il piano `BLOCCATO_DA_FONTI`, senza inventare modulistica o requisiti. Se la fase non è nota, identificarla dal bando e dalle sue modifiche ufficiali o segnalare il dato mancante.
+## Procedura
+1. Registrare `opportunita` e `organizzazione` come DICHIARATO (nota che cita il messaggio e la data della conversazione), VERIFICATO (letti in un testo incollato, esaminato e datato), DA_CONFERMARE o MANCANTE.
+2. Elencare in `fonti_da_consultare` le categorie `call_o_avviso` (pagina della call o del topic, avviso, call document, rettifiche), `modello_della_proposta` (modello della parte tecnica, formulario) e `guida_del_portale_o_del_programma` (guida alla presentazione, manuale del portale, guida del programma). Esaminata solo se il testo è incollato; **un testo scaricato o citato senza incollarlo resta PROPOSTA**; testo senza data: DA_CONFERMARE. L'utente può dichiarare NON_APPLICABILE una categoria, nota che cita il messaggio: la skill non lo deduce; un documento annunciato («te lo incollo dopo») resta PROPOSTA. Una fonte incollata senza data porta `riferimento_fonte` se se ne legge un punto; il frontespizio è un punto solo accanto a un punto numerato.
+3. Elencare in `documenti` i documenti dell'utente (`comunicazione_ente`, `documento_interno`, `altro`). Citato e non fornito: `fornito` false, mai VERIFICATO. Un documento è fornito solo se il suo testo è nella conversazione: «ti mando», «te la giro», «ti allego» o «ce l'ho» senza il testo incollato lo citano soltanto, e una domanda ne chiede il testo. Un documento dell'utente non prova che un elemento sia richiesto dalla call.
+4. Compilare `elementi`, uno per elemento da preparare: `tipo` (etichetta di lavoro, lista chiusa: `sezione_della_proposta`, `modulo_amministrativo`, `allegato`, `dichiarazione`, `firma`, `registrazione_o_accesso`, `budget`, `altro`), `descrizione` con la denominazione come scritta o detta, `condizione_come_scritta` (solo in un elemento letto, come scritta; numeri presenti nel testo letto), `testo_letto` e `riferimento_fonte` se letto, `fonti_ids`, `documenti_ids`. Stati: VERIFICATO (letto in una fonte esaminata: call, modello o guida), DICHIARATO (detto dall'utente o riferito da un terzo: resta aperto), DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, NON_APPLICABILE (per dichiarazione dell'utente). Mai MANCANTE né PROPOSTA: la skill non apre elementi attesi.
+5. Compilare `termini`: `tipo_termine` (lista chiusa: `termine_della_call`, `termine_interno_dichiarato`), `descrizione`, `termine_come_scritto` (data e ora come scritte o dette, con il fuso solo se scritto), `elementi_ids` (elementi a cui il termine si riferisce, come scritto o detto). Un termine della call è VERIFICATO se letto; detto in chat è DICHIARATO e resta aperto. Un termine interno è solo quello fissato dall'utente: DICHIARATO con la citazione, chiude la voce. Nessuna data calcolata, proposta o ricavata a ritroso.
+6. Domande: al massimo 3, prima `opportunita`, poi `organizzazione`. `resolves` come nella regola comune: dato aperto, documento citato e non fornito, fonte PROPOSTA, registro vuoto (`elementi`), elemento o termine della call DICHIARATO («In quale testo della call è richiesta la lettera di sostegno?»); mai un termine interno dichiarato né una voce chiusa da un testo letto.
+7. Compilare con il [modello](references/application-planner-template.md) (esempio con valori inventati: [example-application-planner.json](references/example-application-planner.json)) e validare dalla cartella della skill con `python3 scripts/validate_application_planner.py scheda.json`. Casi di prova: [test-cases.md](references/test-cases.md). Come leggere le fonti: [source-protocol.md](references/source-protocol.md); punti di accesso: [official-sources.md](references/official-sources.md).
 
-## Principio fondamentale: regole contestuali, nessun travaso
+## Rinvii
+Solo testo, con il nome in `rinvii`: ricerca e registro della call `eu-funding-call-finder`; requisiti di partecipazione `eu-funding-eligibility-checker`; parametri di budget `eu-funding-financial-checker`; struttura del progetto `eu-funding-project-designer`; composizione del partenariato `eu-funding-partnership-designer`; piano di lavoro `eu-funding-work-package-designer`; redazione delle sezioni `eu-funding-proposal-drafter`; riscontro della bozza sui criteri `eu-funding-proposal-reviewer`; controllo dei file prima dell'invio `eu-funding-submission-checker`. Misure nazionali o regionali non cofinanziate dall'UE: `business-funding-skills` (solo il nome del repo).
 
-1. **Identificare prima** programma/fondo, autorità competente, modalità di gestione (diretta, concorrente, indiretta), procedura, fase, identificativo dell'opportunità e canale ufficiale.
-2. Consultare **la documentazione del singolo avviso**: testo, documenti allegati, application guidance, schemi di domanda, moduli economici, criteri, addenda, rettifiche/corrigenda e FAQ ufficiali quando applicabili. Verificare la versione e l'ambito di efficacia di ogni documento.
-3. Non imporre **parti A/B, PIC, consorzi, work package, Gantt, budget per categoria, limiti di pagina, criteri o pesi, lettere di impegno, firme digitali o regole di lingua**: registrarli solo se richiesti o ammessi dalla fonte del caso.
-4. Distinguere con precisione `OBBLIGATORIO`, `CONDIZIONALE`, `FACOLTATIVO`, `SUGGERIMENTO` e `NON_VERIFICABILE`. Una buona pratica redazionale **non diventa** obbligo del bando.
-5. Ogni requisito, allegato, fase e scadenza determinante ha **citazione diretta** a fonte ufficiale, sezione/pagina, data di consultazione e ambito; in mancanza, stato `NON_VERIFICABILE`.
-6. Le scadenze delle **diverse fasi** possono essere differenti; registrare data, ora, fuso, cut-off e regole di caricamento soltanto se verificati, senza fissare scadenze interne inventate.
-7. Se una fonte ufficiale è contraddittoria o non è chiara la versione applicabile, riportare il conflitto, classificare `BLOCCATO_DA_FONTI` per i passaggi coinvolti e indicare la richiesta di chiarimento come **proposta**, non azione eseguita.
+## Rifiuti
+In `refused`, con il nome del tema e mai un valore: conclusione sulla prontezza della domanda; calendario o cronoprogramma derivato; date interne proposte o ricavate dal termine della call; requisiti di formato, limiti di pagine o allegati a memoria; assegnazione di responsabili; presentazione della domanda, registrazione sul portale o invio di comunicazioni; richiesta di segnare VERIFICATO un elemento detto solo in chat o riferito da un terzo; garanzia di esito, punteggio previsto, probabilità di successo.
 
-Vedi [protocollo delle fonti](references/source-protocol.md) e [fonti istituzionali](references/official-sources.md).
+## Output
+Scheda JSON con le chiavi, tutte obbligatorie (le liste possono essere vuote): `scheda_version` ("1.0"), `request_summary`, `outcome`, `outcome_reason`, `opportunita`, `organizzazione`, `elementi`, `termini`, `documenti`, `fonti_da_consultare`, `questions`, `rinvii`, `not_covered`, `refused`. Dettaglio nel [modello](references/application-planner-template.md). Accanto al JSON una sintesi leggibile: gli elementi `tipo | denominazione come scritta o detta | condizione come scritta | fonte e punto | stato`, i termini `termine | come scritto o detto | elementi | fonte e punto | stato`, i testi e i documenti da incollare, le domande, i rinvii, i rifiuti; nessuna conclusione sulla domanda. La sintesi è testo di risposta e non è controllata dal validatore.
 
-## Procedura operativa
+## Stati ed esiti
+Ogni dato porta uno stato del [vocabolario comune skills-core 0.4.0](https://github.com/aigconsulting/skills-core/blob/63b2779f2b6e09548ee006d0ac3c1d9373be2d90/status-vocabulary.md): VERIFICATO, DICHIARATO, DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI, IPOTESI, PROPOSTA, DECISIONE_APPROVATA, MANCANTE, NON_APPLICABILE. Lo stato non si eleva per inferenza; la skill non usa IPOTESI né DECISIONE_APPROVATA (una data indicativa dell'utente resta DICHIARATO con la sua citazione); PROPOSTA solo per le fonti non incollate. I tipi di elemento e di termine sono **etichette di lavoro**, non stati né giudizi.
 
-### 1. Identità della candidatura e set documentale
+VERIFICATO richiede `examined` true, `source_ref`, `data_fonte` completa (data del documento, non del messaggio), un testo incollato collegato e `riferimento_fonte`; DICHIARATO richiede una nota che cita il messaggio (con la citazione «…» se porta numeri o date); gli altri stati non noti richiedono una nota. Voce in CONFLITTO_FONTI (forma unica): restano compilati `tipo` o `tipo_termine` e `descrizione`; vanno a null i campi di valore che divergono (`condizione_come_scritta`, `termine_come_scritto`); `examined` true, `testo_letto` null, `source_ref` (e `riferimento_fonte`, se compilato) con entrambi i punti, `data_fonte` null; i due testi in `fonti`, ciascuno con la sua data, e fra le fonti della scheda, dove restano ciascuno VERIFICATO con la sua data; la skill non decide quale prevale (anche per una rettifica successiva) e una domanda chiede quale testo fa fede. Voce NON_APPLICABILE (per dichiarazione dell'utente, mai dedotta): lo stato lo dà la dichiarazione, con nota che cita il messaggio; se la voce è letta nel testo incollato restano `examined` true, `source_ref`, `data_fonte`, `testo_letto` e `riferimento_fonte`; vanno a null `condizione_come_scritta` o `termine_come_scritto`.
 
-Registrare: ID, titolo, programma/fondo, autorità/organismo attuatore, canale di candidatura, modalità di gestione, fase attuale, stato dell'apertura e scadenza verificati, URL diretto. Costruire un **registro fonti** con tipo documento, link, versione, data, lingua, ruolo nel procedimento e stato di verifica. Un sito informativo terzo serve solo a individuare la fonte primaria.
+Esito, nell'ordine:
+- BLOCCATO_DA_DATI: `opportunita` o `organizzazione` MANCANTE o DA_CONFERMARE; almeno una domanda.
+- BLOCCATO_DA_FONTI: uno di essi in CONFLITTO_FONTI o NON_VERIFICABILE; almeno una domanda.
+- Scheda bloccata: fonti elencate per categoria come PROPOSTA se non incollate; elementi e termini solo se già dichiarati dall'utente o letti in un testo fornito.
+- PARZIALE: dati essenziali noti, ma resta un elemento aperto: nessun elemento letto o dichiarato, elementi dichiarati e non letti, termini della call non letti, voci da confermare, non verificabili o in conflitto, documenti non esaminati, fonti non incollate, domande, rifiuti o temi non coperti.
+- COMPLETO: fatti DICHIARATO o VERIFICATO; ogni elemento VERIFICATO o NON_APPLICABILE; ogni termine della call VERIFICATO o NON_APPLICABILE e ogni termine interno DICHIARATO; documenti VERIFICATO; ogni fonte VERIFICATO o NON_APPLICABILE; nessuna domanda, rifiuto o tema non coperto. COMPLETO significa elenco di elementi e termini come letti nei testi incollati e datati: **non** che l'elenco copra tutto ciò che la call richiede, che la domanda sia pronta per l'invio né che sia ammissibile.
 
-### 2. Separazione fra condizioni di accesso e preparazione
+## Guardrail
+- Punti del documento (sezione del modello, campo del topic, paragrafo della guida) solo in `source_ref` o `riferimento_fonte`; nelle note e nelle descrizioni una formula neutra («letto nella guida incollata»).
+- Formule ammesse perché non concludono: in `testo_letto` e `riportato` le parole del testo come sono (anche «mandatory», «maximum 10 pages»); `condizione_come_scritta` e `termine_come_scritto` come scritti o detti; nella nota di un dato DICHIARATO le parole dell'utente tra «…»; nei motivi di `refused` e `not_covered` e in `outcome_reason` il nome del tema rifiutato («conclusione sulla prontezza della domanda»), mai un valore.
+- Domande: «deve/devono» solo con un verbo di perimetro («Quale call deve coprire l'elenco?») (tenere, essere tenuto, coprire, riguardare, includere, preparare, elencare, contenere, esaminare, descrivere, trattare, registrare); le altre senza obbligo, importi né giudizi.
+- Formule rifiutate dal validatore (euristico) fuori dalle parole lette e dalle citazioni dell'utente: «pronta per l'invio», «potete inviare», «via libera»; «di solito il limite è…», «allegati standard», «di norma è richiesto»; «3 settimane prima del termine», «cronoprogramma proposto»; «la proposta sarà selezionata», «esito positivo atteso»; «deve», «dovete»; consigli, garanzie, punteggi, probabilità; campi come `cronoprogramma`, `calendario`, `data_suggerita`, `giorni_prima`, `pronta`, `completezza`, `responsabile`; nomi di persone con titolo, email, telefoni, codici fiscali.
 
-Dalla documentazione estrarre: requisiti di ammissibilità e di finanziabilità (rinviando alla Skill 04 per approfondimenti), condizioni formali di domanda, obblighi delle specifiche sezioni progettuali, criteri di selezione/valutazione e relative soglie quando presenti. Non confondere il punteggio di merito con un documento obbligatorio; non attribuire il merito all'autorità prima della valutazione.
+## Limiti
+Il validatore controlla forma, coerenza fra stato ed evidenza, elementi letti solo in fonti esaminate (call, modello o guida) con parole e punto, condizioni e termini con numeri solo come scritti o detti, termini interni solo dichiarati, collegamenti fra termini ed elementi esistenti, domande, rinvii, rifiuti ed esito, e in modo euristico l'assenza di calendari derivati, di requisiti a memoria, di conclusioni sulla prontezza e di previsioni di esito. Non verifica che l'elenco sia completo rispetto alla call né che i testi dicano quanto riportato.
 
-### 3. Struttura *reale* della proposta
+## Fonti ufficiali di partenza
+- [Funding & Tenders Portal](https://ec.europa.eu/info/funding-tenders/opportunities/portal/): pagina del topic, call document, modelli della proposta e guida online, da incollare.
+- Siti delle autorità di gestione per gli avvisi in gestione concorrente, indicati dall'utente o letti nel testo incollato.
 
-Rilevare i campi e moduli di domanda **esattamente come previsti nella fase applicabile**: contenuti narrativi, form on-line, modelli, allegati, bilancio, dichiarazioni, documenti sulla capacità del soggetto o del partenariato, eventuali prove richieste a candidatura/contrattualizzazione. Conservare la **denominazione ufficiale** del documento e l'eventuale lingua/formato/limite. Se l'avviso non richiede una categoria, non inserirla nella checklist come obbligatoria.
-
-### 4. Piano di preparazione, senza workflow presunto
-
-Per ogni deliverable documentato, associare: `id_requisito`, titolo ufficiale, soggetto/ruolo cui compete **secondo la fonte**, contenuto atteso, precondizione documentata, fonte, fase, termine esterno, disponibilità della prova (`DISPONIBILE`, `DA_ACQUISIRE`, `DA_REDARE`, `DA_CONFERMARE`), eventuale dipendenza. **Non assegnare responsabili, tempistiche interne, automazioni o strumenti non richiesti**. Se utile, indicare separatamente *una proposta organizzativa* e richiedere decisione prima di trasformarla in impegno.
-
-### 5. Criteri di valutazione e coerenza narrativa
-
-Per ogni criterio effettivamente previsto, riportare denominazione, eventuale punteggio/peso/soglia, evidenze o contenuti che devono rispondere al criterio e relativo riferimento documentale. Quando non è disponibile una griglia ufficiale, non inventarne una. Suggerimenti per chiarezza, coerenza e completezza devono essere **esplicitamente etichettati come suggerimenti**, non come obblighi.
-
-### 6. Controlli preliminari di completezza
-
-Preparare una matrice controllabile delle condizioni formali e dei documenti richiesti dalla **fase attuale**: `VERIFICATO_PRESENTE`, `MANCANTE`, `NON_VERIFICABILE`, `NON_APPLICABILE`, motivazione e link. Controllare coerenza con requisiti soggettivi e costi già esaminati, segnalando eventuali discrepanze senza risolverle automaticamente. Non dichiarare una candidatura `PRONTA` se mancano prove obbligatorie oppure il sistema di presentazione non è stato verificato.
-
-### 7. Sintesi e prossimo passo
-
-Restituire: fonte e versione, fase e scadenza verificate, checklist **obbligatoria** e condizioni, sezioni/criteri previsti, lacune, eventuali conflitti e **prossima verifica informativa**. Non dichiarare attività esterne eseguite. Seguono i [campi di output](references/output-template.md) e gli [scenari di verifica](references/test-cases.md).
-
-## Classificazione dei risultati
-
-- `PIANO_DOCUMENTATO`: documentazione vigente e requisiti determinanti identificati, senza presumere che i materiali del beneficiario siano pronti.
-- `PIANO_PARZIALE`: parte della disciplina è documentata, parte ancora `NON_VERIFICABILE`; specificare impatto e documenti necessari.
-- `BLOCCATO_DA_FONTI`: mancano le fonti decisive, esiste una contraddizione non risolta oppure non è identificabile l'avviso esatto.
-- `SCADENZA_TRASCORSA`: termine della fase verificato nel passato; descrivere solo l'eventuale fase successiva se ufficialmente accessibile, altrimenti non prospettare candidature tardive.
-
-Questi sono **stati informativi**, non giudizi ufficiali di ammissibilità o successo. La conclusione non implica diritto al finanziamento, superamento dei controlli del portale né candidatura depositata.
-
-## Regole di prudenza
-
-- Nessun elenco universale di documenti: i campi della tabella d'output si riempiono **solo dopo** la lettura dell'avviso.
-- Un portale unificato può ospitare procedure di programmi differenti; ciò non autorizza a considerarle identiche.
-- Le istruzioni su deleghe, firme, riservatezza, documenti finanziari e dichiarazioni possono mutare per fase e per soggetto; non attribuirle senza fonte.
-- Per avvisi territoriali/cofinanziati usare **l'autorità responsabile dell'avviso** e la relativa documentazione, non regole di un programma diverso.
-- In presenza di pagine o PDF non accessibili, indicare esplicitamente la mancata lettura, senza inventare contenuto.
-- Evitare la raccolta di informazioni personali e riservate non necessarie alla preparazione del piano.
-
-## Test e limiti
-
-Eseguire dalla radice del pacchetto `python3 eu-funding-application-planner/scripts/check_skill.py`. Il controllo verifica **solo** struttura e guardrail testuali, non l'adeguatezza giuridica né la capacità dell'agente di interpretare una call. I casi in [references/test-cases.md](references/test-cases.md) sono scenari di prova **non eseguiti**. La skill non crea submission, account, dossier né invia candidature.
+Gli elementi si leggono solo nei testi incollati dall'utente o si registrano come dichiarati; i portali sono punti di accesso (vedi [official-sources.md](references/official-sources.md) e [source-protocol.md](references/source-protocol.md)).

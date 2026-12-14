@@ -1,23 +1,17 @@
-# Fonti di metodo — Skill 11
+# Fonti di metodo per la struttura del progetto
 
-Fonti **di metodo** per la progettazione: non provano che un programma le imponga; le regole e i criteri del singolo call/topic/avviso restano sempre le fonti vincolanti. Verificare l'accessibilità e la versione dei documenti alla data d'uso.
+Fonti **di metodo** per il lessico della struttura (obiettivi, risultati, attività, indicatori, assunzioni): non provano che un programma o una call impongano un componente, un indicatore o un formato. La struttura richiesta si legge solo nel testo della call o del topic e nel modello della proposta che l'utente incolla (categorie `call_o_topic`, `modello_della_proposta`). Nessun contenuto di queste fonti entra nella scheda come voce o come regola.
 
-## Elenco fonti ufficiali (indirizzi verificati alla data di scrittura: 10/11/2026)
+| Fonte di metodo | A che cosa serve | Che cosa non prova |
+| --- | --- | --- |
+| Capacity4dev, Logical Framework Approach: https://capacity4dev.europa.eu/topics/logical-framework-approach_en | lessico di obiettivi, risultati, attività, assunzioni | che una call richieda un quadro logico |
+| Capacity4dev, Results and indicators: https://capacity4dev.europa.eu/resources/results-indicators/indicators_en | lessico di indicatori, baseline, target, fonti di verifica | indicatori, baseline o target del progetto |
+| PM², metodologia di gestione dei progetti della Commissione: https://pm2.europa.eu/pm2-methodologies_en | lessico della gestione del lavoro | che una call richieda PM² |
+| Better Regulation Toolbox: https://commission.europa.eu/law/law-making-process/better-regulation/better-regulation-guidelines-and-toolbox/better-regulation-toolbox_en | lessico della valutazione (rilevanza, efficacia, coerenza) | criteri di valutazione di una call |
 
-- **Capacity4dev — Logical Framework Approach**: https://capacity4dev.europa.eu/topics/logical-framework-approach_en — approccio al quadro logico (obiettivi, risultati, attività, assunzioni, indicatori) sviluppato per l'osservazione della Commissione sulla cooperazione internazionale; lessico riutilizzabile, non obbligatoria per ogni campo.
-- **Capacity4dev — Results & Indicators**: https://capacity4dev.europa.eu/resources/results-indicators/indicators_en — guida sulla costruzione di risultati e indicatori (definizioni, baseline e target, metodi di misurazione).
-- **PM² — metodologie di progetto della Commissione europea**: https://pm2.europa.eu/pm2-methodologies_en — metodologia di gestione progetto, utile per struttura di lavoro e governance; non impostata da tutte le call.
-- **Better Regulation Toolbox**: https://commission.europa.eu/law/law-making-process/better-regulation/better-regulation-guidelines-and-toolbox/better-regulation-toolbox_en — criteri di valutazione ex ante (rilevanza, efficacia, efficienza, coerenza, valore aggiunto europeo); utile per leggere la logica dell'impatto atteso dalle fonti di programma.
-- **Documenti specifici del singolo call/topic/avviso**: formulario, work programme, criteri di valutazione della singola opportunità — da reperire sempre nella versione corrente prima di impostare la struttura del progetto.
+## Come si usano
 
-## Cosa NON provano
-
-- Non provano che ogni programma richieda un quadro logico formale: alcuni avvisi lasciano la struttura libera; per FESR/FSE+ segue la logica della programmazione nazionale o regionale dell'autorità di gestione.
-- Non provano l'applicabilità universale di PM² o del quadro logico: la struttura del progetto segue il formulario dell'opportunità.
-- Non sostituiscono l'atto del bando con le sue regole di ammissibilità e di valutazione.
-
-## Uso consigliato
-
-1. Dato l'avviso, recuperare dal formulario ufficiale la struttura delle sezioni richieste.
-2. Usare le fonti di metodo per costruire la logica d'intervento e gli indicatori, sempre con stato dei dati e fonti.
-3. Se le fonti di metodo suggeriscono una struttura in conflitto con il formulario dell'avviso, la **fonte del bando prevale**: segnaposto o ipotesi esplicite per le divergenze, senza ricavare obblighi da documenti di metodo.
+- Il nome dei componenti della scheda (`obiettivo_generale`, `outcome`, `indicatore`…) è un'etichetta di lavoro: se il modello della proposta incollato usa altri nomi o altri livelli, la voce riporta in `testo_letto` le parole del modello e la descrizione come scritta.
+- Le fonti di metodo non si citano nelle voci: le voci si dichiarano o si leggono.
+- Se il modello della proposta e una fonte di metodo divergono, vale ciò che si legge nel modello incollato; la scheda non segnala la differenza come difetto.
+- Nei programmi in gestione concorrente (FESR, FSE+, Interreg) la struttura segue l'avviso e il formulario dell'autorità di gestione, letti nel testo incollato.

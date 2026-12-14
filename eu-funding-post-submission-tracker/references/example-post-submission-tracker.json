@@ -1,0 +1,169 @@
+{
+  "scheda_version": "1.0",
+  "request_summary": "Registro degli eventi dopo l'invio della proposta AQUA-EX al topic EXMP-2027-03-01, come letti nella ricevuta e nella comunicazione dell'ente incollate, con i termini come scritti; dati inventati.",
+  "outcome": "COMPLETO",
+  "outcome_reason": null,
+  "proposta": {
+    "value": "proposta AQUA-EX (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2028-01-20: «la nostra proposta AQUA-EX»",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "organizzazione": {
+    "value": "organizzazione dell'utente",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2028-01-20: «siamo il coordinatore della proposta»",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "opportunita": {
+    "value": "topic EXMP-2027-03-01 (esempio inventato)",
+    "status": "DICHIARATO",
+    "note": "dichiarato nel messaggio dell'utente del 2028-01-20: «presentata sul topic EXMP-2027-03-01»",
+    "examined": false,
+    "source_ref": null,
+    "data_fonte": null,
+    "fonti": []
+  },
+  "eventi": [
+    {
+      "id": "e1",
+      "tipo_evento": "ricevuta_di_presentazione",
+      "descrizione": "ricevuta di presentazione della proposta",
+      "data_come_scritta": "15 September 2027, 14:32 Brussels time",
+      "testo_letto": "Your proposal has been submitted on 15 September 2027, 14:32 Brussels time (example).",
+      "riferimento_fonte": "riga 1 della ricevuta (esempio)",
+      "fonti_ids": [],
+      "documenti_ids": [
+        "d1"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "ricevuta di presentazione incollata dall'utente, datata 2027-09-15 (esempio), riga 1 della ricevuta (esempio)",
+      "data_fonte": "2027-09-15",
+      "fonti": []
+    },
+    {
+      "id": "e2",
+      "tipo_evento": "esito_comunicato",
+      "descrizione": "la proposta è invitata alla preparazione dell'accordo di sovvenzione, come scritto nella comunicazione",
+      "data_come_scritta": "12 January 2028",
+      "testo_letto": "12 January 2028. We are pleased to inform you that your proposal has been invited to grant agreement preparation (example).",
+      "riferimento_fonte": "primo paragrafo della comunicazione (esempio)",
+      "fonti_ids": [],
+      "documenti_ids": [
+        "d2"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "comunicazione dell'ente incollata dall'utente, datata 2028-01-12 (esempio), primo paragrafo della comunicazione (esempio)",
+      "data_fonte": "2028-01-12",
+      "fonti": []
+    },
+    {
+      "id": "e3",
+      "tipo_evento": "richiesta_di_chiarimenti_o_integrazioni",
+      "descrizione": "richiesta di completare i dati dei partecipanti nell'area del portale",
+      "data_come_scritta": "12 January 2028",
+      "testo_letto": "12 January 2028. Please complete the participant data in the portal (example).",
+      "riferimento_fonte": "secondo paragrafo della comunicazione (esempio)",
+      "fonti_ids": [],
+      "documenti_ids": [
+        "d2"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "comunicazione dell'ente incollata dall'utente, datata 2028-01-12 (esempio), secondo paragrafo della comunicazione (esempio)",
+      "data_fonte": "2028-01-12",
+      "fonti": []
+    }
+  ],
+  "termini": [
+    {
+      "id": "t1",
+      "descrizione": "termine per completare i dati dei partecipanti",
+      "termine_come_scritto": "by 9 February 2028",
+      "eventi_ids": [
+        "e3"
+      ],
+      "testo_letto": "Please complete the participant data in the portal by 9 February 2028 (example).",
+      "riferimento_fonte": "secondo paragrafo della comunicazione (esempio)",
+      "fonti_ids": [],
+      "documenti_ids": [
+        "d2"
+      ],
+      "status": "VERIFICATO",
+      "note": "letto nel testo incollato, come scritto",
+      "examined": true,
+      "source_ref": "comunicazione dell'ente incollata dall'utente, datata 2028-01-12 (esempio), secondo paragrafo della comunicazione (esempio)",
+      "data_fonte": "2028-01-12",
+      "fonti": []
+    }
+  ],
+  "documenti": [
+    {
+      "id": "d1",
+      "categoria": "ricevuta",
+      "descrizione": "ricevuta di presentazione della proposta",
+      "fornito": true,
+      "status": "VERIFICATO",
+      "note": "documento incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "ricevuta di presentazione incollata dall'utente, datata 2027-09-15 (esempio)",
+      "data_fonte": "2027-09-15",
+      "fonti": []
+    },
+    {
+      "id": "d2",
+      "categoria": "comunicazione_ente",
+      "descrizione": "comunicazione dell'ente sull'esito della valutazione",
+      "fornito": true,
+      "status": "VERIFICATO",
+      "note": "documento incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "comunicazione dell'ente incollata dall'utente, datata 2028-01-12 (esempio)",
+      "data_fonte": "2028-01-12",
+      "fonti": []
+    }
+  ],
+  "fonti_da_consultare": [
+    {
+      "id": "f1",
+      "categoria": "call_o_avviso",
+      "descrizione": "pagina del topic EXMP-2027-03-01",
+      "testo_incollato": true,
+      "riferimento_fonte": "campo Planned opening date e Deadline del topic (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato",
+      "examined": true,
+      "source_ref": "pagina del topic EXMP-2027-03-01 incollata dall'utente, aggiornata il 2026-11-20 (esempio)",
+      "data_fonte": "2026-11-20",
+      "fonti": []
+    },
+    {
+      "id": "f2",
+      "categoria": "pagina_o_area_del_portale",
+      "descrizione": "area della proposta nel portale",
+      "testo_incollato": true,
+      "riferimento_fonte": "riga di stato della proposta (esempio)",
+      "status": "VERIFICATO",
+      "note": "testo incollato dall'utente ed esaminato; la schermata non porta una data propria: data di consultazione dichiarata dall'utente",
+      "examined": true,
+      "source_ref": "schermata dell'area della proposta incollata dall'utente, consultata il 2028-01-19 (data di consultazione, esempio)",
+      "data_fonte": "2028-01-19",
+      "fonti": []
+    }
+  ],
+  "questions": [],
+  "rinvii": [],
+  "not_covered": [],
+  "refused": []
+}
