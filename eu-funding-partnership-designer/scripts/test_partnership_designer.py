@@ -163,6 +163,18 @@ class PartnershipDesigner(Base):
         s = base(); s["partner"].append(dict(copy.deepcopy(partner(s)), id="p4"))
         self.assertRejected(s, "un ente, una voce")
 
+    def test_project_title_from_front_page(self):
+        # Seconda prova cieca UE, Tema 9: il titolo nel frontespizio della bozza datata identifica il progetto.
+        s = base()
+        s["progetto"] = {"value": "CIRCULAR-BUILD: materiali circolari per l'edilizia (esempio inventato)",
+                         "status": "VERIFICATO", "note": "titolo letto nel frontespizio della bozza incollata",
+                         "examined": True, "data_fonte": "2027-06-05", "fonti": [],
+                         "source_ref": "bozza della parte A incollata dall'utente, versione del 2027-06-05, frontespizio"}
+        self.assertValid(s)
+        s["progetto"].update(value=None, status="DA_CONFERMARE", data_fonte=None,
+                             note="titolo letto solo nel frontespizio della bozza incollata: da confermare")
+        self.assertRejected(partial(s), "identifica il progetto")
+
     def test_conflict_single_form(self):
         s = base()
         conflict(partner(s), "bozza del 2027-06-05, tabella Participants", "2027-06-05", "DE — beneficiary",

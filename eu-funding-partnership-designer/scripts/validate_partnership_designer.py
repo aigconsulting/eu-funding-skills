@@ -19,6 +19,8 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import validator_common as vc
 
 SELF = "eu-funding-partnership-designer"
+FRONT_RE = re.compile(r"\b(frontespizio|copertina|titolo)\b", re.I)
+FULL_DATE_RE = re.compile(r"\b\d{4}-\d{2}-\d{2}\b")
 FATTI = ("opportunita", "organizzazione", "progetto")
 ESSENZIALI = ("opportunita", "organizzazione")  # in ordine di priorità delle domande (SKILL, «Dati essenziali»)
 TEMI = {"numero_e_composizione", "paesi", "ruoli", "tipo_di_ente", "candidatura_individuale",
@@ -79,9 +81,17 @@ def validate(doc, skills=None):
         return errs
     allowed_rinvii = (vc.EU_SKILLS if skills is None else set(skills)) - {SELF}
     for k in FATTI:
-        if not vc.check_fact(doc[k], k, errs, identity=(k == "opportunita")):
+        if not vc.check_fact(doc[k], k, errs, identity=(k in ("opportunita", "progetto"))):
             return errs
     st = {k: doc[k].get("status") for k in FATTI}
+    # Seconda prova cieca UE, Tema 9: il titolo letto nel frontespizio di una bozza datata identifica il progetto
+    # (VERIFICATO, come `opportunita` dal titolo): una sola forma, non DA_CONFERMARE.
+    pr = doc["progetto"]
+    pr_text = " ".join(t for t in (pr.get("source_ref"), pr.get("note")) if isinstance(t, str))
+    if (pr.get("status") == "DA_CONFERMARE" and pr.get("examined") is True and FRONT_RE.search(pr_text)
+            and (vc.source_date_kind(pr.get("data_fonte")) == "full" or FULL_DATE_RE.search(pr.get("source_ref") or ""))):
+        errs.append("progetto: il titolo letto nel frontespizio di una bozza datata identifica il progetto: VERIFICATO con il "
+                    "titolo come scritto e source_ref al frontespizio, non DA_CONFERMARE")
     by_id = vc.check_fonti_da_consultare(doc["fonti_da_consultare"], FONTI, errs)
     vc.check_documenti(doc["documenti"], DOC_CATEGORIE, errs)
     docs = vc.doc_index(doc["documenti"])

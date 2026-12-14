@@ -98,6 +98,18 @@ class Hierarchy(Base):
     def test_example_passes(self):
         self.assertValid(base())
 
+    def test_period_never_from_document_date(self):
+        # Seconda prova cieca UE, Tema 9: il periodo si legge dove il testo lo dichiara, mai dalla data del documento.
+        s = base()
+        s["periodo"] = {"value": "periodo di programmazione 2021-2027", "status": "VERIFICATO",
+                        "note": "letto nel testo incollato, come scritto", "examined": True, "data_fonte": "2026-01-10",
+                        "source_ref": "programma incollato dall'utente, adottato il 2026-01-10, sezione 1", "fonti": []}
+        self.assertValid(s)
+        s["periodo"]["value"] = "2026-01-10"
+        self.assertRejected(s, "mai dalla data o dalla versione")
+        s["periodo"].update(value="dal 2026", note="ricavato dalla data del documento incollato")
+        self.assertRejected(s, "mai dalla data o dalla versione")
+
     def test_proposta_slots_only_for_method_chain(self):
         s = only_topic(base()); s["livelli"] += [slot("p1", "programma"), slot("p2", "work_programme"), slot("p3", "call")]
         partial(s, "livelli della catena da leggere")

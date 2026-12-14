@@ -66,6 +66,7 @@ def validate(doc, skills=None):
         if not vc.check_fact(doc[k], k, errs, enum=enum, identity=(k == "oggetto")):
             return errs
     st = {k: doc[k].get("status") for k in FATTI}
+    vc.check_period_not_doc_date(doc["periodo"], "periodo", errs)  # Seconda prova cieca UE, Tema 9
     by_id = vc.check_fonti_da_consultare(doc["fonti_da_consultare"], FONTI, errs)
     vc.check_documenti(doc["documenti"], DOC_CATEGORIE, errs)
     docs = vc.doc_index(doc["documenti"])

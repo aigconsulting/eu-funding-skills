@@ -11,7 +11,7 @@ Punti del documento: articolo, paragrafo, sezione, riga, allegato o Annex del te
 | `request_summary` | Sintesi o citazione della richiesta (qui si può citare la domanda dell'utente così com'è) |
 | `outcome`, `outcome_reason` | `COMPLETO`, `PARZIALE`, `BLOCCATO_DA_DATI`, `BLOCCATO_DA_FONTI`; motivo (almeno 15 caratteri) se non COMPLETO, altrimenti `null`; il motivo può nominare i temi rifiutati, mai un valore né una formula con cui la scheda promette, consiglia o giudica |
 | `oggetto` | Dato essenziale: soggetto, processo o nesso su cui l'utente chiede; vedi «Dati essenziali» nella SKILL |
-| `periodo` | Periodo o data di riferimento come detti o letti (MANCANTE se non detto: la scheda resta PARZIALE) |
+| `periodo` | Periodo o data di riferimento come detti o letti; letto solo dove il testo lo dichiara come periodo di applicazione, mai dalla data o dalla versione del documento (MANCANTE se non detto: la scheda resta PARZIALE) |
 | `soggetti`, `nessi` | Registri, vedi sotto |
 | `documenti`, `fonti_da_consultare`, `questions` | Elenchi, vedi sotto |
 | `rinvii`, `not_covered`, `refused` | Elenchi (anche vuoti) |

@@ -84,6 +84,18 @@ class InstitutionalFramework(Base):
     def test_example_passes(self):
         self.assertValid(base())
 
+    def test_period_never_from_document_date(self):
+        # Seconda prova cieca UE, Tema 9: il periodo si legge dove il testo lo dichiara, mai dalla data del documento.
+        s = base()
+        s["periodo"] = {"value": "periodo di programmazione 2021-2027", "status": "VERIFICATO",
+                        "note": "letto nel testo incollato, come scritto", "examined": True, "data_fonte": "2026-01-10",
+                        "source_ref": "programma incollato dall'utente, adottato il 2026-01-10, sezione 1", "fonti": []}
+        self.assertValid(s)
+        s["periodo"]["value"] = "2026-01-10"
+        self.assertRejected(s, "mai dalla data o dalla versione")
+        s["periodo"].update(value="dal 2026", note="ricavato dalla data del documento incollato")
+        self.assertRejected(s, "mai dalla data o dalla versione")
+
     def test_named_subject_stays_open_and_document_request(self):
         s = base(); declared(item(s, "soggetti", "s3"))
         self.assertRejected(s, "COMPLETO incompatibile")

@@ -620,5 +620,12 @@ class PilotSkills(unittest.TestCase):
         vc.check_meta(dict(o, riscontro="dichiarato"), "c", errs, vc.STATUSES, False, value_needs_value=False)
         self.assertFalse(any("dichiarazione di un terzo" in e for e in errs), errs)
 
+    def test_period_not_document_date(self):
+        # Seconda prova cieca UE, Tema 9.
+        f = {"value": "anno 2027 del work programme", "status": "VERIFICATO", "data_fonte": "2026-11-05",
+             "source_ref": "work programme incollato, versione del 2026-11-05, sezione 1", "note": "come scritto"}
+        errs = []; vc.check_period_not_doc_date(f, "periodo", errs); self.assertEqual(errs, [])
+        errs = []; vc.check_period_not_doc_date(dict(f, value="2026-11-05"), "periodo", errs); self.assertTrue(errs)
+
 if __name__ == "__main__":
     unittest.main()

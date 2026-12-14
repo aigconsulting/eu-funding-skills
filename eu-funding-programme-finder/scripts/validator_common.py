@@ -1909,3 +1909,24 @@ def run_cli(argv, name, validate):
         print("ERRORE", e)
     print(f"FAIL ({len(errs)} errori)" if errs else "PASS")
     return 1 if errs else 0
+
+
+# Seconda prova cieca UE, Tema 9: il periodo si legge solo dove il testo lo dichiara come periodo di applicazione
+# (periodo di programmazione, anno del work programme, «in vigore dal…»), mai dalla data o dalla versione del documento.
+DOC_DATE_NOTE_RE = re.compile(r"\b(data|versione|aggiornat\w*|adottat\w*|pubblicat\w*)\s+(del|dello|della|il)\s+documento\b"
+                              r"|\bdalla\s+data\s+del\b", re.I)
+
+
+def check_period_not_doc_date(fact, label, errs):
+    """`fact` è il periodo: se è VERIFICATO non può essere la data del documento incollato (data_fonte o una data
+    AAAA-MM-GG del source_ref) né essere ricavato, per nota, dalla data del documento."""
+    if not isinstance(fact, dict) or fact.get("status") != "VERIFICATO":
+        return
+    val = fact.get("value") if isinstance(fact.get("value"), str) else ""
+    doc_dates = set(re.findall(r"\b\d{4}-\d{2}-\d{2}\b", fact.get("source_ref") or ""))
+    if isinstance(fact.get("data_fonte"), str):
+        doc_dates.add(fact["data_fonte"])
+    if any(d in val for d in doc_dates) or DOC_DATE_NOTE_RE.search(fact.get("note") or ""):
+        errs.append(f"{label}: il periodo si legge solo dove il testo lo dichiara come periodo di applicazione (periodo di "
+                    "programmazione, anno del work programme, «in vigore dal…»), mai dalla data o dalla versione del "
+                    "documento incollato: senza quel passaggio resta MANCANTE (o DICHIARATO con le parole dell'utente)")
