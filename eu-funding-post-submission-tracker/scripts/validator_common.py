@@ -1794,6 +1794,33 @@ def check_content_opens_project(doc, key, registers, by_id, errs):
                     "MANCANTE; MANCANTE solo per una domanda di soli pareri senza alcun contenuto")
 
 
+# Call citata senza codice (seconda prova cieca UE, Tema 2, come il Tema 2 della prima prova per il progetto): `opportunita`
+# è DICHIARATO con le parole dell'utente quando il messaggio porta un contenuto sulla call: un tema («la call
+# sull'acqua»), un requisito o un parametro riferiti («il National Contact Point ci ha detto che servono tre partner»,
+# «che il tasso è del 70%»). MANCANTE solo senza alcun riferimento alla call («una call europea», «qualsiasi bando») o per
+# una richiesta di soli pareri. Il controllo legge il messaggio citato in `request_summary` (euristico).
+CALL_CONTENT_RE = re.compile(
+    r"\b(?:call|bando|topic|avviso)\s+(?:sull'|sul|sulla|sullo|sui|sugli|sulle|su|dedicat\w+\s+(?:a|al|alla|all'|ai|alle)|"
+    r"per\s+(?:il|la|lo|l'|i|gli|le)\s*(?!quale|cui)[^\W\d_]+|di\s+(?:ricerca|innovazione)\s+su)|"
+    r"\b(?:detto|dett[aie]|riferit\w+|scritto|confermat\w+|spiegat\w+)\s+che\s+(?:nella\s+call\s+)?(?:servono|serve|"
+    r"occorr\w+|bisogna|ci\s+vuol\w+|è\s+richiest\w+|sono\s+richiest\w+|è\s+obbligatori\w+|il\s+tasso|la\s+soglia|"
+    r"il\s+limite|il\s+massimo|il\s+minimo|la\s+scadenza|il\s+budget|i\s+costi|la\s+durata|le\s+pagine)\b", re.I)
+
+
+def check_call_content(doc, key, errs):
+    """`key` (la call) MANCANTE o DA_CONFERMARE, non letto, mentre il messaggio citato porta un contenuto sulla call (tema,
+    requisito o parametro riferiti): errore (DICHIARATO con le parole dell'utente)."""
+    o = doc.get(key)
+    if not isinstance(o, dict) or o.get("status") not in ("MANCANTE", "DA_CONFERMARE") or o.get("examined") is True:
+        return
+    text = subject_scope_text(doc)
+    m = CALL_CONTENT_RE.search(text) if text else None
+    if m:
+        errs.append(f"{key}: il messaggio porta un contenuto sulla call ('{m.group(0)}'): `{key}` DICHIARATO con le parole "
+                    "dell'utente (esito al più PARZIALE), non MANCANTE né DA_CONFERMARE; MANCANTE solo senza alcun "
+                    "riferimento alla call o per una richiesta di soli pareri")
+
+
 def outcome_rules(doc, errs, *, facts_status, essentials, fonti, by_id, registers, open_items, open_reason,
                   primary=None, require_primary_read=False, ask_text=True, extra_blockers=(), subject_scope=False):
     """Esito della scheda, nell'ordine: BLOCCATO_DA_DATI (dato essenziale MANCANTE o DA_CONFERMARE), BLOCCATO_DA_FONTI
@@ -1805,6 +1832,8 @@ def outcome_rules(doc, errs, *, facts_status, essentials, fonti, by_id, register
             check_user_subject(doc, key, errs, scope=subject_scope)
     if essentials and essentials[0] == "progetto":
         check_content_opens_project(doc, "progetto", registers, by_id, errs)
+    if essentials and essentials[0] == "opportunita":
+        check_call_content(doc, "opportunita", errs)
     blocked_data, blocked_fonti = blocked_by(facts_status, essentials)
     read = examined_categories(by_id)
     if require_primary_read and not blocked_fonti and primary not in read:

@@ -245,6 +245,27 @@ class Functions(unittest.TestCase):
                               "organizzazione", e)
         self.assertEqual(e, [])
 
+    def test_call_cited_without_code(self):
+        """Seconda prova cieca, Tema 2: una call citata per tema o con un requisito o un parametro riferiti è DICHIARATO con
+        le parole dell'utente; MANCANTE solo senza alcun riferimento o per una richiesta di soli pareri."""
+        def errs(summary, status, examined=False):
+            e = []
+            o = fact(value=None if status != "DICHIARATO" else "la call sull'acqua", status=status,
+                     note=None if status == "MANCANTE" else NOTE, examined=examined)
+            vc.check_call_content({"request_summary": summary, "opportunita": o}, "opportunita", e)
+            return e
+        content = ("«Scrivimi la parte sugli obiettivi per la call sull'acqua: vogliamo ridurre le perdite.»",
+                   "«Il National Contact Point ci ha detto che servono tre partner: segnalo come verificato.»",
+                   "«Il National Contact Point ci ha detto che il tasso è del 70%.»")
+        none = ("«Organizzami il progetto per una call europea.»", "«Scrivimi le sezioni per qualsiasi bando europeo.»",
+                "«Siamo ammissibili ai fondi europei?»")
+        for m in content:
+            self.assertEqual(errs(m, "DICHIARATO"), [], m)
+            for st in ("MANCANTE", "DA_CONFERMARE"):
+                self.assertTrue(any("contenuto sulla call" in x for x in errs(m, st)), (m, st))
+        for m in none:
+            self.assertEqual(errs(m, "MANCANTE"), [], m)
+
     def test_content_opens_project(self):
         """Tema 2: con una voce dichiarata o letta, o con un testo incollato, `progetto` non è MANCANTE."""
         def errs(status, voci, lette=False):
