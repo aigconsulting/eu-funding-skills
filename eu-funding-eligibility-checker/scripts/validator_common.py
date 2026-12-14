@@ -1981,3 +1981,18 @@ def check_links_when_pair_changes(links, items, label, errs, *, da="da_id", a="a
                             f"'{n.get(a)}' in due testi diversi: la coppia cambia fra i due testi, quindi nessun nesso; "
                             f"'{n.get(da)}' in CONFLITTO_FONTI con i due testi")
         seen.setdefault(key, []).append((i, n.get(a), nf))
+
+
+# Seconda prova cieca UE, Tema 12: voce letta in due (o più) fonti concordi.
+def check_concordant_date(items, by_id, label, errs):
+    """Voce VERIFICATO letta in più fonti esaminate e datate che dicono la stessa cosa: `data_fonte` è la più recente di
+    quelle date e `source_ref` nomina i testi; `testo_letto` può unire i passi, `riferimento_fonte` i punti."""
+    for i, it in enumerate(items or [], 1):
+        if not isinstance(it, dict) or it.get("status") != "VERIFICATO":
+            continue
+        dates = sorted(d for d in ((by_id or {}).get(x, {}).get("data_fonte") for x in it.get("fonti_ids") or []
+                                   if isinstance(x, str) and (by_id or {}).get(x, {}).get("examined") is True)
+                       if isinstance(d, str) and source_date_kind(d) == "full")
+        if len(set(dates)) > 1 and it.get("data_fonte") != dates[-1]:
+            errs.append(f"{label} {i}: voce letta in più fonti concordi: data_fonte è la più recente delle loro date "
+                        f"({dates[-1]}), source_ref le nomina tutte")

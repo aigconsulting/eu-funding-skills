@@ -132,6 +132,12 @@ class ProgrammeFinder(Base):
         s = base(); p2 = dict(copy.deepcopy(prog(s)), id="p2"); s["programmi"].append(p2)
         self.assertRejected(s, "stesso nome")
 
+    def test_concordant_sources_take_latest_date(self):
+        # Seconda prova cieca UE, Tema 12: voce letta in due fonti concordi: data_fonte la più recente.
+        s = base(); self.assertEqual(prog(s)["data_fonte"], "2026-12-01")
+        prog(s)["data_fonte"] = "2026-02-20"
+        self.assertRejected(s, "la più recente delle loro date")
+
     def test_conflict_single_form(self):
         s = base()
         conflict(prog(s), "regolamento del 2026-02-20, articolo 3", "2026-02-20",

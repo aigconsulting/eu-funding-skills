@@ -41,7 +41,7 @@ Punti del documento: articolo, paragrafo, sezione, riga, allegato o Annex del te
 `id`, `tipo_termine`, `descrizione`, `termine_come_scritto`, `elementi_ids`, `testo_letto`, `riferimento_fonte`, `fonti_ids`, `documenti_ids`, più i campi di stato e fonte.
 - `tipo_termine` (lista chiusa): `termine_della_call` (letto nel testo incollato: VERIFICATO; detto in chat: DICHIARATO e aperto), `termine_interno_dichiarato` (fissato dall'utente: solo DICHIARATO con la citazione, chiude la voce).
 - `termine_come_scritto`: la data e l'ora come scritte o dette, con il fuso se scritto; numeri presenti nel testo letto o nella citazione. Mai una data calcolata, ricavata a ritroso o proposta dalla skill.
-- `elementi_ids`: id di elementi della scheda a cui il termine si riferisce, come scritto o detto.
+- `elementi_ids`: id di elementi della scheda a cui il termine si riferisce, come scritto o detto: un termine di presentazione della proposta («Deadline») riguarda tutti gli elementi da presentare; un termine legato dal testo a elementi precisi, solo quelli; un termine interno, gli elementi che l'utente nomina (nessuno se non ne nomina).
 
 ## `documenti[]`
 `id`, `categoria` (`comunicazione_ente`, `documento_interno`, `altro`), `descrizione` (del documento, non il contenuto), `fornito`, più i campi di stato e fonte (`status`, `note`, `examined`, `source_ref`, `data_fonte`, `fonti`; una voce di registro non ha `value`). Stati: VERIFICATO, DICHIARATO, MANCANTE, DA_CONFERMARE, NON_VERIFICABILE.

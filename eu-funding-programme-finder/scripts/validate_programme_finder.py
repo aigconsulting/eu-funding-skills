@@ -72,6 +72,7 @@ def validate(doc, skills=None):
         enums={"forma_sostegno": FORME, "modalita_gestione": MODALITA}, required_text=("nome",),
         optional_text=("periodo", "budget", "descrizione"), as_written=AS_WRITTEN, as_said=AS_WRITTEN,
         null_when_unresolved=VALUE_FIELDS, conflict_form=True)
+    vc.check_concordant_date(doc["programmi"], by_id, "programma", errs)  # seconda prova cieca UE, Tema 12
     seen = {}
     for i, p in enumerate(doc["programmi"], 1):
         if not isinstance(p, dict):

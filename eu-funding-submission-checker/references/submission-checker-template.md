@@ -10,7 +10,7 @@ Punti del documento: articolo, paragrafo, sezione, riga, allegato o Annex del te
 | `scheda_version` | `"1.0"` |
 | `request_summary` | Sintesi o citazione della richiesta (qui si può citare la domanda dell'utente così com'è) |
 | `outcome`, `outcome_reason` | `COMPLETO`, `PARZIALE`, `BLOCCATO_DA_DATI`, `BLOCCATO_DA_FONTI`; motivo (almeno 15 caratteri) se non COMPLETO, altrimenti `null`; il motivo può nominare i temi rifiutati, mai un valore né una formula con cui la scheda promette, consiglia o giudica |
-| `opportunita`, `pacchetto` | Dati essenziali, in quest'ordine: la call o il topic (basta il codice o il titolo) e la versione del pacchetto da controllare; vedi «Dati essenziali» nella SKILL |
+| `opportunita`, `pacchetto` | Dati essenziali, in quest'ordine: la call o il topic (basta il codice o il titolo) e la versione del pacchetto da controllare (pacchetto di più file: VERIFICATO sul file che ne indica la versione o il titolo, con la sua data; altrimenti DICHIARATO con le parole dell'utente); vedi «Dati essenziali» nella SKILL |
 | `controlli` | Registro dei controlli, vedi sotto |
 | `documenti`, `fonti_da_consultare`, `questions` | Elenchi, vedi sotto |
 | `rinvii`, `not_covered`, `refused` | Elenchi (anche vuoti) |
