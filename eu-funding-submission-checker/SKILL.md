@@ -19,6 +19,8 @@ In ordine di priorità, e che cosa basta per dichiararli:
 1. `opportunita`: basta il codice o il titolo della call, del topic o dell'avviso con le parole dell'utente, oppure il titolo letto nel testo incollato (VERIFICATO). Nessuna call citata, o «qualsiasi»: MANCANTE.
 2. `pacchetto`: basta la versione del pacchetto come la indica l'utente («la versione finale: parte B, budget, dichiarazione») o come si legge nei file incollati. Due versioni senza dire quale controllare: DA_CONFERMARE. Nessun pacchetto citato: MANCANTE.
 
+«Tutti» e «qualsiasi»: rendono MANCANTE solo il dato a cui la parola si riferisce. `organizzazione` è MANCANTE solo se la parola riguarda il soggetto («per qualsiasi organizzazione», «per tutti i nostri clienti»); se riguarda call, programmi, proposte o progetti («qualsiasi bando», «tutte le proposte») l'organizzazione resta DICHIARATO «organizzazione dell'utente». Questa scheda non ha il campo `organizzazione`: la parola rende MANCANTE solo il dato essenziale a cui si riferisce.
+
 Perimetro: una richiesta di sola conferma senza call né pacchetto («possiamo inviare?») non apre voci: dati essenziali MANCANTE ed esito BLOCCATO_DA_DATI. Senza il testo della call o dell'avviso incollato il registro non si può leggere: BLOCCATO_DA_FONTI con la domanda che chiede il testo.
 
 ## Procedura

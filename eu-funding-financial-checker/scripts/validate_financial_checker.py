@@ -172,7 +172,8 @@ def validate(doc, skills=None):
         errs.append("parametri: la scheda operativa presenta il tasso di finanziamento (letto, detto dall'utente, casella "
                     "PROPOSTA da leggere o NON_APPLICABILE); mancano: " + ", ".join(missing))
     extra = [] if doc["voci"] else ["nessuna voce di budget dichiarata o letta"]
-    blocked = vc.outcome_rules(doc, errs, facts_status=st, essentials=ESSENZIALI, fonti=FONTI, by_id=by_id,
+    blocked = vc.outcome_rules(doc, errs, subject_scope=True,
+                               facts_status=st, essentials=ESSENZIALI, fonti=FONTI, by_id=by_id,
                                registers=("parametri", "voci"), open_items=open_p or open_v,
                                open_reason="parametri detti e non letti, caselle PROPOSTA da leggere, voci o parametri da "
                                            "confermare o in conflitto", extra_blockers=extra)

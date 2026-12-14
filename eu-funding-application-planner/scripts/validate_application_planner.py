@@ -110,7 +110,8 @@ def validate(doc, skills=None):
         errs.append("elementi: un testo della call, del modello o della guida è incollato ed esaminato: la scheda riporta "
                     "almeno un elemento letto (o l'utente dichiara NON_APPLICABILE la fonte)")
     extra = [] if doc["elementi"] else ["nessun elemento letto o dichiarato"]
-    vc.outcome_rules(doc, errs, facts_status=st, essentials=ESSENZIALI, fonti=FONTI, by_id=by_id,
+    vc.outcome_rules(doc, errs, subject_scope=True,
+                     facts_status=st, essentials=ESSENZIALI, fonti=FONTI, by_id=by_id,
                      registers=("elementi", "termini"), open_items=open_e or open_t,
                      open_reason="elementi o termini dichiarati e non letti, da confermare o in conflitto",
                      extra_blockers=extra)

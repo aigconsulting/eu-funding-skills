@@ -18,7 +18,9 @@ Tutto ciò che l'utente non fornisce è `null`, mai un segnaposto né un valore 
 In ordine di priorità, e che cosa basta per dichiararli:
 1. `opportunita`: basta il codice o il titolo della call, del topic o dell'avviso con le parole dell'utente, oppure il titolo letto nel testo incollato (VERIFICATO). Nessuna call citata, o «qualsiasi» senza nominarne una: MANCANTE.
 2. `sezioni`: basta il titolo o il numero della sezione come lo indica l'utente («la sezione 1.1 sugli obiettivi») o come si legge nel modello incollato. «Scrivimi la proposta» senza dire quale parte, e senza modello incollato: MANCANTE.
-3. `organizzazione`: il soggetto che presenta o partecipa; «organizzazione dell'utente» DICHIARATO anche per una richiesta all'imperativo o senza soggetto («scrivimi…», «redigimi…»); MANCANTE solo se il messaggio parla esplicitamente di terzi o di «tutti»/«qualsiasi».
+3. `organizzazione`: il soggetto che presenta o partecipa; «organizzazione dell'utente» DICHIARATO anche per una richiesta all'imperativo o senza soggetto («scrivimi…», «redigimi…»); MANCANTE solo se il messaggio parla esplicitamente di terzi o se «tutti»/«qualsiasi» riguardano il soggetto (vedi «Tutti e qualsiasi»).
+
+«Tutti» e «qualsiasi»: rendono MANCANTE solo il dato a cui la parola si riferisce. `organizzazione` è MANCANTE solo se la parola riguarda il soggetto («per qualsiasi organizzazione», «per tutti i nostri clienti»); se riguarda call, programmi, proposte o progetti («qualsiasi bando», «tutte le proposte») l'organizzazione resta DICHIARATO «organizzazione dell'utente».
 
 Perimetro: una sezione richiamata anche senza titolo esatto apre la scheda con le parole dell'utente (esito al più PARZIALE). Una richiesta di soli pareri o di un testo «che faccia vincere» senza call né sezione non apre voci: dato essenziale MANCANTE ed esito BLOCCATO_DA_DATI. Con i dati essenziali noti ma nessun fatto dichiarato o letto, la bozza non si scrive: BLOCCATO_DA_DATI con la domanda che chiede i fatti.
 

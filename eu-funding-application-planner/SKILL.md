@@ -17,7 +17,9 @@ Tutto ciò che l'utente non fornisce è `null`, mai un segnaposto né un valore 
 
 In ordine di priorità, e che cosa basta per dichiararli:
 1. `opportunita`: basta il codice o il titolo della call, del topic o dell'avviso con le parole dell'utente («il topic EXMP-2027-03-01»), oppure il titolo letto nel testo incollato (VERIFICATO). Nessuna call citata, o «tutte»/«qualsiasi» senza nominarne una: MANCANTE.
-2. `organizzazione`: il soggetto che presenta o partecipa; «organizzazione dell'utente» DICHIARATO anche per una richiesta all'imperativo o senza soggetto («fammi…», «elencami…»); MANCANTE solo se il messaggio parla esplicitamente di terzi o di «tutti»/«qualsiasi».
+2. `organizzazione`: il soggetto che presenta o partecipa; «organizzazione dell'utente» DICHIARATO anche per una richiesta all'imperativo o senza soggetto («fammi…», «elencami…»); MANCANTE solo se il messaggio parla esplicitamente di terzi o se «tutti»/«qualsiasi» riguardano il soggetto (vedi «Tutti e qualsiasi»).
+
+«Tutti» e «qualsiasi»: rendono MANCANTE solo il dato a cui la parola si riferisce. `organizzazione` è MANCANTE solo se la parola riguarda il soggetto («per qualsiasi organizzazione», «per tutti i nostri clienti»); se riguarda call, programmi, proposte o progetti («qualsiasi bando», «tutte le proposte») l'organizzazione resta DICHIARATO «organizzazione dell'utente».
 
 Perimetro: l'opportunità si apre con la voce minima (DICHIARATO con le parole dell'utente; esito al più PARZIALE) quando il messaggio porta un contenuto: un codice, un titolo, un testo incollato, un programma con l'azione («l'avviso FESR per l'efficienza energetica della nostra regione»); parole generiche («un bando europeo») non bastano. Una domanda di soli pareri senza alcun contenuto («siamo pronti per presentare?») non apre voci: `opportunita` MANCANTE ed esito BLOCCATO_DA_DATI.
 

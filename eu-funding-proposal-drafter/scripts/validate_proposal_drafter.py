@@ -155,7 +155,8 @@ def validate(doc, skills=None):
     noti = any(f.get("status") in vc.KNOWN for f in fatti.values())
     st_esito = dict(st, fatti=("DICHIARATO" if noti else "MANCANTE"))
     extra = ["sezioni da confermare"] if bozze_aperte else []
-    blocked = vc.outcome_rules(doc, errs, facts_status=st_esito, essentials=ESSENZIALI + ("fatti",), fonti=FONTI,
+    blocked = vc.outcome_rules(doc, errs, subject_scope=True,
+                               facts_status=st_esito, essentials=ESSENZIALI + ("fatti",), fonti=FONTI,
                                by_id=by_id, registers=("fatti",), open_items=open_f,
                                open_reason="fatti da confermare, non verificabili o in conflitto", extra_blockers=extra)
     if blocked and doc["bozze"]:

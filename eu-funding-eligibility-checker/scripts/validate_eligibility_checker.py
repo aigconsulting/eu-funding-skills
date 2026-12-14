@@ -142,7 +142,8 @@ def validate(doc, skills=None):
                 errs.append(f"requisito {i}: ogni requisito che si applica ha almeno una riga in prove (dichiarata, letta "
                             "in un documento fornito o casella PROPOSTA da fornire)")
     extra = [] if doc["requisiti"] else ["matrice vuota (nessun requisito letto nei testi della call)"]
-    vc.outcome_rules(doc, errs, facts_status=st, essentials=ESSENZIALI, fonti=FONTI, by_id=by_id,
+    vc.outcome_rules(doc, errs, subject_scope=True,
+                     facts_status=st, essentials=ESSENZIALI, fonti=FONTI, by_id=by_id,
                      registers=("requisiti", "prove"), open_items=open_r or open_p,
                      open_reason="requisiti da confermare o in conflitto, prove dichiarate, da fornire o non lette",
                      extra_blockers=extra)

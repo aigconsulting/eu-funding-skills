@@ -97,7 +97,8 @@ def validate(doc, skills=None):
         errs.append("programmi: un testo è incollato ed esaminato: il registro riporta almeno il programma letto (o l'utente "
                     "dichiara NON_APPLICABILE la fonte)")
     extra = [] if doc["programmi"] else ["registro dei programmi vuoto (nessun programma nominato o letto)"]
-    vc.outcome_rules(doc, errs, facts_status=st, essentials=ESSENZIALI, fonti=FONTI, by_id=by_id,
+    vc.outcome_rules(doc, errs, subject_scope=True,
+                     facts_status=st, essentials=ESSENZIALI, fonti=FONTI, by_id=by_id,
                      registers=("programmi",), open_items=open_p,
                      open_reason="programmi nominati e non letti, da confermare o in conflitto", extra_blockers=extra)
     return errs

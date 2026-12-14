@@ -1704,6 +1704,11 @@ def check_person_titles(path, s):
 # («fammi…», «dimmi…», «calcolami…», «controllami…») o senza soggetto espresso, vale come richiesta dell'utente per la
 # propria organizzazione: il soggetto è «organizzazione dell'utente», DICHIARATO. Resta MANCANTE solo se il messaggio
 # parla esplicitamente di terzi o di «tutti»/«qualsiasi». Il controllo legge `request_summary` (euristico).
+# Seconda prova cieca UE, Tema 1 (`scope=True`, skill strutturate): «tutti»/«qualsiasi» rendono MANCANTE solo il dato a
+# cui la parola si riferisce. `organizzazione` è MANCANTE solo se la parola riguarda il soggetto («per qualsiasi
+# organizzazione», «per tutti i nostri clienti») o se il messaggio parla di terzi («per conto di», «per un cliente»); se
+# riguarda call, programmi, proposte o progetti («qualsiasi bando», «tutte le proposte») l'organizzazione resta DICHIARATO
+# «organizzazione dell'utente». Il controllo è deterministico nei due sensi.
 SUBJECT_KEYS = ("organizzazione", "beneficiario")
 USER_REQUEST_RE = re.compile(
     r"\b(?:fam|dim|dam|calcola|controlla|scrivi|elenca|prepara|compila|verifica|mostra|indica|metti|segna|spiega|"
@@ -1715,16 +1720,50 @@ THIRD_SUBJECT_RE = re.compile(
     r"\b(?:tutt[iaeo]|qualsiasi|qualunque|ogni)\b|\bper\s+conto\s+(?:di|del|della|dell')|"
     r"\b(?:per|di|del|della)\s+(?:(?:un|una|un'|il|la|lo|i|le|gli|nostr\w+|vostr\w+)\s*)*(?:client\w+|altr\w+\s+(?:ent\w+|"
     r"organizzazion\w+|impres\w+|beneficiar\w+|soggett\w+))\b", re.I)
+# Parole che nominano il soggetto della richiesta (non le call, i programmi, le proposte o i progetti), dopo «per»
+# («per qualsiasi organizzazione», «per tutti i nostri clienti»).
+SUBJECT_NOUN = (r"(?:organizzazion\w+|ent[ei]|impres[ae]|aziend[ae]|client[ei]|soggett[oi]|"
+                r"associazion[ei]|cooperativ[ae]|universit[àa]|amministrazion[ei]|comun[ei]|richiedent[ei]|proponent[ei])")
+SUBJECT_SCOPE_RE = re.compile(
+    r"\b(?:per|a\s+nome\s+di)\s+(?:tutt[iaeo]|qualsiasi|qualunque|ogni)\s+(?:(?:i|le|gli|la|il|lo|l'|un|una|nostr\w+|vostr\w+|mie[i]?|"
+    r"altr\w+)\s*)*" + SUBJECT_NOUN + r"\b|\bper\s+conto\s+(?:di|del|della|dell')|"
+    r"\b(?:per|di|del|della)\s+(?:(?:un|una|un'|il|la|lo|i|le|gli|nostr\w+|vostr\w+)\s*)*(?:client\w+|altr\w+\s+(?:ent\w+|"
+    r"organizzazion\w+|impres\w+|beneficiar\w+|soggett\w+))\b", re.I)
 
 
-def check_user_subject(doc, key, errs):
+def subject_scope_text(doc):
+    """Testo del messaggio su cui si decide il soggetto: la citazione «…» in `request_summary`, altrimenti la sintesi."""
+    rs = doc.get("request_summary")
+    if not isinstance(rs, str):
+        return None
+    return " ".join(QUOTE_RE.findall(rs)) or rs
+
+
+def check_user_subject(doc, key, errs, scope=False):
     """Soggetto MANCANTE per una richiesta rivolta alla skill (il messaggio citato tra «…» in `request_summary`, oppure
     una sintesi in prima persona o all'imperativo) che non parla di terzi né di «tutti»/«qualsiasi»: errore (il soggetto è
-    «organizzazione dell'utente»)."""
+    «organizzazione dell'utente»). Con `scope` (seconda prova cieca, Tema 1) «tutti»/«qualsiasi» contano solo se
+    riguardano il soggetto: MANCANTE con la parola riferita a call, programmi, proposte o progetti è un errore, e
+    DICHIARATO con la parola riferita al soggetto («per qualsiasi organizzazione», «per tutti i nostri clienti») o con un
+    terzo («per conto di») è un errore."""
     o, rs = doc.get(key), doc.get("request_summary")
-    if not isinstance(o, dict) or o.get("status") != "MANCANTE" or not isinstance(rs, str):
+    if not isinstance(o, dict) or not isinstance(rs, str):
         return
-    quoted = " ".join(QUOTE_RE.findall(rs))  # messaggio citato tra «…»: vale com'è, anche senza prima persona
+    text = subject_scope_text(doc)
+    quoted = " ".join(QUOTE_RE.findall(rs))
+    if scope:
+        subject = SUBJECT_SCOPE_RE.search(text)
+        if o.get("status") == "MANCANTE" and (quoted or USER_REQUEST_RE.search(rs)) and not subject:
+            errs.append(f"{key}: «tutti»/«qualsiasi» rendono MANCANTE solo il dato a cui si riferiscono: qui la richiesta "
+                        "rivolta alla skill non parla di terzi e la parola (se c'è) riguarda call, programmi, proposte o "
+                        "progetti, non il soggetto: «organizzazione dell'utente» DICHIARATO con nota che cita il "
+                        "messaggio, non MANCANTE")
+        elif o.get("status") == "DICHIARATO" and subject:
+            errs.append(f"{key}: il messaggio riferisce «tutti»/«qualsiasi» al soggetto o parla di terzi "
+                        f"('{subject.group(0)}'): `{key}` MANCANTE, non DICHIARATO")
+        return
+    if o.get("status") != "MANCANTE":
+        return
     if (quoted or USER_REQUEST_RE.search(rs)) and not THIRD_SUBJECT_RE.search(quoted or rs):
         errs.append(f"{key}: richiesta rivolta alla skill (anche all'imperativo, «fammi…», «dimmi…», o senza soggetto) che "
                     "non parla di terzi né di «tutti»/«qualsiasi»: vale per l'organizzazione dell'utente («organizzazione dell'utente» DICHIARATO "
@@ -1756,14 +1795,14 @@ def check_content_opens_project(doc, key, registers, by_id, errs):
 
 
 def outcome_rules(doc, errs, *, facts_status, essentials, fonti, by_id, registers, open_items, open_reason,
-                  primary=None, require_primary_read=False, ask_text=True, extra_blockers=()):
+                  primary=None, require_primary_read=False, ask_text=True, extra_blockers=(), subject_scope=False):
     """Esito della scheda, nell'ordine: BLOCCATO_DA_DATI (dato essenziale MANCANTE o DA_CONFERMARE), BLOCCATO_DA_FONTI
     (dato essenziale in CONFLITTO_FONTI o NON_VERIFICABILE oppure, con `require_primary_read`, testo della fonte `primary`
     non incollato), poi PARZIALE o COMPLETO. Con i dati essenziali noti e nessun testo da leggere incollato (`ask_text`),
     una domanda ne chiede il testo. Restituisce True se la scheda è bloccata."""
     for key in essentials:
         if key in SUBJECT_KEYS:
-            check_user_subject(doc, key, errs)
+            check_user_subject(doc, key, errs, scope=subject_scope)
     if essentials and essentials[0] == "progetto":
         check_content_opens_project(doc, "progetto", registers, by_id, errs)
     blocked_data, blocked_fonti = blocked_by(facts_status, essentials)

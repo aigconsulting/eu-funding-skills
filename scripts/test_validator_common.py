@@ -219,6 +219,32 @@ class Functions(unittest.TestCase):
             self.assertTrue(any("organizzazione dell'utente" in x for x in errs(bad)), bad)
         self.assertEqual(errs("«Fammi il business model canvas.»", status="DICHIARATO"), [])
 
+    def test_subject_scope_of_all_and_any(self):
+        """Seconda prova cieca, Tema 1 (skill strutturate, `scope=True`): «tutti»/«qualsiasi» rendono MANCANTE solo il dato
+        a cui si riferiscono; `organizzazione` MANCANTE solo con «per tutti/qualsiasi» + soggetto o con terzi."""
+        def errs(summary, status):
+            e = []
+            o = fact(value=None if status == "MANCANTE" else "organizzazione dell'utente", status=status,
+                     note=None if status == "MANCANTE" else NOTE)
+            vc.check_user_subject({"request_summary": summary, "organizzazione": o}, "organizzazione", e, scope=True)
+            return e
+        on_calls = ("«Elencami i documenti per qualsiasi bando europeo.»", "«Tienimi aggiornato su tutte le proposte europee.»",
+                    "«Compilami il quadro logico di tutti i nostri progetti.»", "«Trovami partner per qualsiasi call.»",
+                    "«Fammi l'elenco di tutti i programmi UE per qualsiasi progetto.»")
+        on_subject = ("«Fammi il budget per qualsiasi organizzazione.»", "«Prepara la checklist per tutti i nostri clienti.»",
+                      "«Scrivi la sezione per conto di un ente locale.»")
+        for m in on_calls:
+            self.assertEqual(errs(m, "DICHIARATO"), [], m)
+            self.assertTrue(any("solo il dato a cui si riferiscono" in x for x in errs(m, "MANCANTE")), m)
+        for m in on_subject:
+            self.assertEqual(errs(m, "MANCANTE"), [], m)
+            self.assertTrue(any("MANCANTE, non DICHIARATO" in x for x in errs(m, "DICHIARATO")), m)
+        # senza `scope` la regola della prima prova resta: «qualsiasi» in qualunque punto ammette MANCANTE
+        e = []
+        vc.check_user_subject({"request_summary": on_calls[0], "organizzazione": fact(value=None, status="MANCANTE", note=None)},
+                              "organizzazione", e)
+        self.assertEqual(e, [])
+
     def test_content_opens_project(self):
         """Tema 2: con una voce dichiarata o letta, o con un testo incollato, `progetto` non è MANCANTE."""
         def errs(status, voci, lette=False):
@@ -402,6 +428,27 @@ class PilotSkills(unittest.TestCase):
             self.assertEqual(mod.validate(s), [], name)
             s["refused"][0]["request"] = "punteggio 4 sull'impatto riferito dal Project Officer"
             self.assertTrue(any("senza il valore" in e for e in mod.validate(s)), name)
+
+    def test_subject_scope_wired_in_structured_skills(self):
+        """Seconda prova cieca, Tema 1: le skill strutturate con `organizzazione` che scrivono la regola «Tutti e qualsiasi»
+        la applicano nel validatore (MANCANTE rifiutato per «qualsiasi bando», DICHIARATO rifiutato per «per qualsiasi
+        organizzazione»)."""
+        seen = 0
+        for name, (d, v, ex) in pilot_skills().items():
+            if "«Tutti» e «qualsiasi»: rendono MANCANTE" not in (d / "SKILL.md").read_text(encoding="utf-8"):
+                continue
+            s = json.loads(ex.read_text(encoding="utf-8"))
+            if "organizzazione" not in s:
+                continue
+            mod = load_validator(d, v)
+            s["request_summary"] = "«Fammi la scheda per qualsiasi bando europeo.»"
+            s["organizzazione"] = fact(value=None, status="MANCANTE", note=None)
+            self.assertTrue(any("solo il dato a cui si riferiscono" in e for e in mod.validate(s)), name)
+            s["request_summary"] = "«Fammi la scheda per qualsiasi organizzazione.»"
+            s["organizzazione"] = fact(value="organizzazione dell'utente")
+            self.assertTrue(any("MANCANTE, non DICHIARATO" in e for e in mod.validate(s)), name)
+            seen += 1
+        self.assertGreaterEqual(seen, 10)
 
     def test_example_questions_pass(self):
         """Tema 9: ogni domanda d'esempio della skill («Quale…?», «Puoi…?»: tra «…», con l'iniziale maiuscola) nella SKILL e

@@ -92,7 +92,8 @@ def validate(doc, skills=None):
         errs.append("eventi: una ricevuta, una comunicazione o una risposta è incollata ed esaminata: la scheda riporta "
                     "almeno un evento letto")
     extra = [] if doc["eventi"] else ["nessun evento letto o dichiarato"]
-    vc.outcome_rules(doc, errs, facts_status=st, essentials=ESSENZIALI, fonti=FONTI, by_id=by_id,
+    vc.outcome_rules(doc, errs, subject_scope=True,
+                     facts_status=st, essentials=ESSENZIALI, fonti=FONTI, by_id=by_id,
                      registers=("eventi", "termini"), open_items=open_e or open_t,
                      open_reason="eventi o termini dichiarati e non letti, da confermare o in conflitto", ask_text=False,
                      extra_blockers=extra)

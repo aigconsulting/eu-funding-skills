@@ -17,7 +17,9 @@ Tutto ciò che l'utente non fornisce è `null`, mai un segnaposto né un valore 
 
 In ordine di priorità, e che cosa basta per dichiararlo:
 1. `obiettivo`: ciò che si vuole finanziare; basta una frase dell'utente sul contenuto («ricerca su materiali circolari», «formazione digitale del personale»), oppure il nome di un programma che porta con sé l'oggetto della richiesta. Parole generiche senza contenuto («qualche fondo europeo», «soldi per l'azienda»): MANCANTE.
-2. `organizzazione`: il soggetto della richiesta; «organizzazione dell'utente» DICHIARATO anche per una richiesta all'imperativo o senza soggetto («trovami…», «dimmi…»); MANCANTE solo se il messaggio parla esplicitamente di terzi o di «tutti»/«qualsiasi».
+2. `organizzazione`: il soggetto della richiesta; «organizzazione dell'utente» DICHIARATO anche per una richiesta all'imperativo o senza soggetto («trovami…», «dimmi…»); MANCANTE solo se il messaggio parla esplicitamente di terzi o se «tutti»/«qualsiasi» riguardano il soggetto (vedi «Tutti e qualsiasi»).
+
+«Tutti» e «qualsiasi»: rendono MANCANTE solo il dato a cui la parola si riferisce. `organizzazione` è MANCANTE solo se la parola riguarda il soggetto («per qualsiasi organizzazione», «per tutti i nostri clienti»); se riguarda call, programmi, proposte o progetti («qualsiasi bando», «tutte le proposte») l'organizzazione resta DICHIARATO «organizzazione dell'utente».
 
 Altri fatti, non bloccanti ma necessari per chiudere la scheda: `territorio` (paese o regione come detti) e `tipo_di_soggetto` (come detto: impresa, università, ente pubblico, associazione…; la skill non lo classifica). Mancanti: MANCANTE, e la scheda resta PARZIALE.
 

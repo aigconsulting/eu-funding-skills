@@ -120,7 +120,8 @@ def validate(doc, skills=None):
         extra.append("righe senza indicatore, baseline, target o fonte di verifica dichiarati o letti")
     if unlinked:
         extra.append("righe senza collegamento alla riga del livello superiore")
-    vc.outcome_rules(doc, errs, facts_status=st, essentials=ESSENZIALI, fonti=FONTI, by_id=by_id, registers=("righe",),
+    vc.outcome_rules(doc, errs, subject_scope=True,
+                     facts_status=st, essentials=ESSENZIALI, fonti=FONTI, by_id=by_id, registers=("righe",),
                      open_items=open_r, open_reason="caselle PROPOSTA da compilare o confermare, righe da confermare, non "
                                                     "verificabili o in conflitto", ask_text=False, extra_blockers=extra)
     return errs

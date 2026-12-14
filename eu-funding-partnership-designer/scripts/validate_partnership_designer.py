@@ -144,7 +144,8 @@ def validate(doc, skills=None):
                     "la fonte")
     extra = [] if any(isinstance(p, dict) and p.get("status") != "PROPOSTA" for p in doc["partner"]) else \
         ["nessun partner dichiarato o letto"]
-    vc.outcome_rules(doc, errs, facts_status=st, essentials=ESSENZIALI, fonti=FONTI, by_id=by_id,
+    vc.outcome_rules(doc, errs, subject_scope=True,
+                     facts_status=st, essentials=ESSENZIALI, fonti=FONTI, by_id=by_id,
                      registers=("requisiti_consorzio", "partner"), open_items=open_r or open_p,
                      open_reason="requisiti da confermare o in conflitto, partner dichiarati e non letti, casella del "
                                  "coordinatore da indicare", extra_blockers=extra)

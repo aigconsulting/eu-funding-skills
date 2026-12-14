@@ -102,7 +102,8 @@ def validate(doc, skills=None):
     extra = []
     if incompleti:
         extra.append("indicatori senza unità, baseline, target, periodo o metodo dichiarati o letti")
-    vc.outcome_rules(doc, errs, facts_status=st, essentials=ESSENZIALI, fonti=FONTI, by_id=by_id, registers=("voci",),
+    vc.outcome_rules(doc, errs, subject_scope=True,
+                     facts_status=st, essentials=ESSENZIALI, fonti=FONTI, by_id=by_id, registers=("voci",),
                      open_items=open_v, open_reason="caselle PROPOSTA da compilare o confermare, voci da confermare, non "
                                                     "verificabili o in conflitto", ask_text=False, extra_blockers=extra)
     return errs

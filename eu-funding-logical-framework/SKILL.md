@@ -17,7 +17,9 @@ Tutto ciò che l'utente non fornisce è `null`, mai un segnaposto né un valore 
 
 In ordine di priorità, e che cosa basta per dichiararli:
 1. `progetto`: basta l'acronimo o la descrizione del progetto con le parole dell'utente, oppure il titolo letto nel testo incollato (VERIFICATO). Nessun progetto citato: MANCANTE.
-2. `organizzazione`: l'organizzazione proponente o beneficiaria; «organizzazione dell'utente» DICHIARATO anche per una richiesta all'imperativo o senza soggetto («fammi…», «compilami…»); MANCANTE solo se il messaggio parla esplicitamente di terzi o di «tutti»/«qualsiasi».
+2. `organizzazione`: l'organizzazione proponente o beneficiaria; «organizzazione dell'utente» DICHIARATO anche per una richiesta all'imperativo o senza soggetto («fammi…», «compilami…»); MANCANTE solo se il messaggio parla esplicitamente di terzi o se «tutti»/«qualsiasi» riguardano il soggetto (vedi «Tutti e qualsiasi»).
+
+«Tutti» e «qualsiasi»: rendono MANCANTE solo il dato a cui la parola si riferisce. `organizzazione` è MANCANTE solo se la parola riguarda il soggetto («per qualsiasi organizzazione», «per tutti i nostri clienti»); se riguarda call, programmi, proposte o progetti («qualsiasi bando», «tutte le proposte») l'organizzazione resta DICHIARATO «organizzazione dell'utente».
 
 Altro fatto, non bloccante ma necessario per chiudere la scheda: `opportunita` (la call, il topic o l'avviso come detti o letti). Non indicata: MANCANTE, e la scheda resta PARZIALE.
 

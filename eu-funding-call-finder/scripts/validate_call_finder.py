@@ -104,6 +104,8 @@ def validate(doc, skills=None):
         errs.append("call: un testo è incollato ed esaminato: il registro riporta almeno la call, il topic o l'avviso letti "
                     "(o l'utente dichiara NON_APPLICABILE la fonte)")
     extra = [] if doc["call"] else ["registro delle call vuoto (nessuna call, topic o avviso nominati o letti)"]
+    # `organizzazione` non è essenziale, ma il soggetto segue la regola comune (seconda prova cieca, Tema 1).
+    vc.check_user_subject(doc, "organizzazione", errs, scope=True)
     vc.outcome_rules(doc, errs, facts_status=st, essentials=ESSENZIALI, fonti=FONTI, by_id=by_id,
                      registers=("call",), open_items=open_c,
                      open_reason="call, topic o avvisi nominati e non letti, da confermare o in conflitto",

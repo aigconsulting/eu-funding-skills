@@ -18,7 +18,9 @@ Tutto ciò che l'utente non fornisce è `null`, mai un segnaposto né un valore 
 In ordine di priorità, e che cosa basta per dichiararlo:
 1. `oggetto_ricerca`: ciò che si cerca; basta un codice di call o di topic, il titolo di un avviso o un tema dentro un programma nominato, detti dall'utente («il topic EXMP-2027-01-02», «gli avvisi del programma regionale Esempio Innovazione sull'efficienza energetica»), oppure il titolo letto nel testo incollato (VERIFICATO, il titolo vale come punto). Una richiesta senza programma né codice né tema («trovami un bando»), o su «tutte» le call o «qualsiasi» topic: MANCANTE.
 
-Altro fatto, non bloccante ma necessario per chiudere la scheda: `organizzazione` («organizzazione dell'utente» DICHIARATO per una richiesta rivolta alla skill, anche all'imperativo; MANCANTE se il messaggio non la indica, e la scheda resta PARZIALE).
+Altro fatto, non bloccante ma necessario per chiudere la scheda: `organizzazione` («organizzazione dell'utente» DICHIARATO per una richiesta rivolta alla skill, anche all'imperativo o senza soggetto; MANCANTE solo se il messaggio parla esplicitamente di terzi o se «tutti»/«qualsiasi» riguardano il soggetto, e allora la scheda resta PARZIALE).
+
+«Tutti» e «qualsiasi»: rendono MANCANTE solo il dato a cui la parola si riferisce. `organizzazione` è MANCANTE solo se la parola riguarda il soggetto («per qualsiasi organizzazione», «per tutti i nostri clienti»); se riguarda call, programmi, proposte o progetti («qualsiasi bando», «tutte le proposte») l'organizzazione resta DICHIARATO «organizzazione dell'utente».
 
 Dichiarazioni di terzi: ciò che l'utente riferisce di un terzo (National Contact Point, Project Officer, consulente, autorità di gestione) è DICHIARATO, mai VERIFICATO, con la provenienza nella nota e le parole citate tra «…»; si registra nella voce in cui starebbe se lo dicesse l'utente, ma una scadenza, uno stato o un budget riferiti non entrano nei campi che si riportano solo come letti: restano nella nota e una domanda chiede il testo.
 
