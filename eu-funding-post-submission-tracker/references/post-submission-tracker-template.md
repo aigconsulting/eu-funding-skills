@@ -34,7 +34,7 @@ Punti del documento: articolo, paragrafo, sezione, riga, allegato o Annex del te
 - `tipo_evento` (etichetta di lavoro, lista chiusa): `ricevuta_di_presentazione`, `comunicazione_dell_ente`, `richiesta_di_chiarimenti_o_integrazioni`, `esito_comunicato`, `invito_alla_preparazione_dell_accordo`, `risposta_dell_organizzazione`, `altro`. `descrizione`: l'evento come scritto o detto (l'etichetta di stato del portale com'è).
 - `data_come_scritta`: la data dell'atto o del messaggio come scritta o detta, altrimenti `null`; in un evento letto i numeri compaiono in `testo_letto`, in un evento dichiarato nella citazione «…» dell'utente.
 - Evento letto (VERIFICATO): `documenti_ids` o `fonti_ids` con un testo incollato ed esaminato, `testo_letto`, `riferimento_fonte`. Evento dichiarato dall'utente («ci hanno scritto il 15 gennaio»): DICHIARATO con la citazione, resta aperto finché non si legge.
-- Stati: VERIFICATO, DICHIARATO (aperto), DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI (`data_come_scritta` a `null` se diverge), NON_APPLICABILE (per dichiarazione dell'utente). Mai MANCANTE né PROPOSTA: la skill non apre eventi attesi.
+- Stati: VERIFICATO, DICHIARATO (aperto), DA_CONFERMARE, NON_VERIFICABILE, CONFLITTO_FONTI (`data_come_scritta` a `null` se diverge), NON_APPLICABILE (per dichiarazione dell'utente). Mai MANCANTE né PROPOSTA: la skill non apre eventi attesi. Le parole che motivano il NON_APPLICABILE di un termine («li abbiamo già completati») stanno nella nota del termine, non in un evento dichiarato separato.
 
 ## `termini[]`
 `id`, `descrizione`, `termine_come_scritto`, `eventi_ids`, `testo_letto`, `riferimento_fonte`, `fonti_ids`, `documenti_ids`, più i campi di stato e fonte.

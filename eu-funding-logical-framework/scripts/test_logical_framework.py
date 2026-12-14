@@ -113,8 +113,14 @@ class LogicalFramework(Base):
 
     def test_not_applicable_level(self):
         s = base(); r = riga(s, "r4")
-        r.update(status="NON_APPLICABILE", note="l'utente dichiara nel messaggio: «il modello non chiede le attività nella matrice»")
+        r.update(status="NON_APPLICABILE", note="l'utente dichiara nel messaggio: «il modello non chiede le attività nella matrice»",
+                 descrizione="attività")
         self.assertValid(s)
+        # Seconda prova cieca UE, Tema 11: descrizione = parole dell'utente o nome del livello, mai una descrizione aggiunta.
+        r["descrizione"] = "le attività"
+        self.assertValid(s)
+        r["descrizione"] = "attività del progetto"
+        self.assertRejected(s, "mai una descrizione aggiunta")
 
     def test_missing_project_blocks(self):
         s = base(); s["righe"] = []; s["documenti"] = []

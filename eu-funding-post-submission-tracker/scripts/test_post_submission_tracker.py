@@ -113,6 +113,11 @@ class PostSubmissionTracker(Base):
         t.update(status="NON_APPLICABILE", termine_come_scritto=None,
                  note="l'utente dichiara nel messaggio: «i dati dei partecipanti li abbiamo già completati»")
         self.assertValid(s)
+        # Seconda prova cieca UE, Tema 11: il motivo del NON_APPLICABILE non apre un evento separato.
+        u = copy.deepcopy(s); e = declared_event("e4", "li abbiamo già completati", None)
+        e["tipo_evento"] = "risposta_dell_organizzazione"; u["eventi"].append(e)
+        partial(u, "risposta detta in chat e non letta")
+        self.assertRejected(u, "non aprono un evento dichiarato separato")
         t["examined"] = False
         self.assertRejected(s, "examined")
 

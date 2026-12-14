@@ -13,10 +13,18 @@ determinato dalle regole e, in modo euristico, l'assenza di giudizi sulla logica
 causali dati per dimostrati, di indicatori, baseline o target proposti e di promesse. NON giudica la matrice e NON verifica
 che i testi dicano quanto riportato.
 """
-import pathlib, re, sys
+import pathlib, re, sys, unicodedata
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import validator_common as vc
+
+
+def fold(t):
+    """Testo senza accenti, minuscolo, spazi ridotti (confronto della descrizione di una riga NON_APPLICABILE)."""
+    if not isinstance(t, str):
+        return ""
+    t = unicodedata.normalize("NFKD", t)
+    return " ".join("".join(c for c in t if not unicodedata.combining(c)).casefold().split())
 
 SELF = "eu-funding-logical-framework"
 FATTI = ("progetto", "organizzazione", "opportunita")
@@ -99,6 +107,16 @@ def validate(doc, skills=None):
         null_when_unresolved=CONTENT, null_when_not_applicable=CONTENT[1:], closed=CLOSED, proposta=CONTENT, conflict_form=True)
     vc.check_proposta_slots(doc["righe"], errs, label="riga", field="livello", mandatory=LIVELLI)
     unlinked = check_levels(doc["righe"], righe, errs)
+    # Seconda prova cieca UE, Tema 11: una riga NON_APPLICABILE non letta porta come descrizione le parole dell'utente
+    # (citate nella nota) o il nome del livello, mai una descrizione inventata («attività del progetto»).
+    for i, r in enumerate(doc["righe"], 1):
+        if not isinstance(r, dict) or r.get("status") != "NON_APPLICABILE" or r.get("examined") is True:
+            continue
+        d = fold(r.get("descrizione"))
+        said = [fold(q.strip("«»")) for q in vc.QUOTE_RE.findall(r.get("note") or "")]
+        if d and d != fold(str(r.get("livello")).replace("_", " ")) and not any(d in q for q in said):
+            errs.append(f"riga {i}: riga NON_APPLICABILE non letta: descrizione con le parole dell'utente citate nella nota o "
+                        "con il nome del livello, mai una descrizione aggiunta")
     incomplete = [r["id"] for r in doc["righe"] if isinstance(r, dict) and r.get("status") in vc.KNOWN
                   and r.get("livello") != "attivita" and any(r.get(c) is None for c in CELLE) and isinstance(r.get("id"), str)]
     targets = {k: s for k, s in targets.items() if s != "PROPOSTA"}
