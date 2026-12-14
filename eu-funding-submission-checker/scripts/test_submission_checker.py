@@ -81,6 +81,20 @@ class SubmissionChecker(Base):
         c["note"] = "l'utente dice che è firmata"
         self.assertRejected(s, "nota con la citazione")
 
+    def test_third_party_finding_keeps_read_requirement(self):
+        # Seconda prova cieca UE, Tema 8: il riscontro riferito da un terzo è `dichiarato` e aperto; il requisito letto
+        # nel testo incollato e datato resta VERIFICATO.
+        s = base(); c = ctrl(s, "c3")
+        c.update(riscontro="dichiarato", documenti_ids=[], evidenza=None,
+                 note=f"{NOTE}: il coordinatore, secondo l'utente, ci ha detto che «la dichiarazione d'onore è firmata»")
+        s["documenti"] = [d for d in s["documenti"] if d["id"] != "d3"]
+        partial(s, "firma della dichiarazione riferita da un terzo e non letta")
+        s["questions"] = [{"id": "q1", "text": "Può incollare la dichiarazione d'onore firmata?", "resolves": "c3"}]
+        self.assertEqual(c["status"], "VERIFICATO")
+        self.assertValid(s)
+        c.update(riscontro="riscontrato", evidenza="firmata secondo il coordinatore")
+        self.assertRejected(s, "solo sui file del pacchetto incollati ed esaminati")
+
     def test_deadline_without_comparison(self):
         s = base(); c = ctrl(s, "c4"); c.update(riscontro="riscontrato", evidenza="siete in anticipo")
         self.assertRejected(s, "un termine si riporta come scritto")

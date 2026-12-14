@@ -626,7 +626,11 @@ def check_meta(o, label, errs, allowed, has_value, *, value_needs_value=True, id
     if st == "VERIFICATO" and not ex:
         errs.append(f"{label}: VERIFICATO richiede una fonte esaminata (examined true, source_ref, data_fonte); "
                     "una dichiarazione in chat non è mai VERIFICATO")
-    if st == "VERIFICATO" and any(isinstance(o.get(k), str) and THIRD_PARTY_RE.search(o[k]) for k in ("note", "source_ref")):
+    # Seconda prova cieca UE, Tema 8: in un controllo con riscontro `dichiarato` (submission-checker) la provenienza nella
+    # nota riguarda il riscontro riferito, non la lettura del requisito: lo stato resta quello della lettura.
+    third_on_check = o.get("riscontro") == "dichiarato"
+    if st == "VERIFICATO" and not third_on_check and any(
+            isinstance(o.get(k), str) and THIRD_PARTY_RE.search(o[k]) for k in ("note", "source_ref")):
         errs.append(f"{label}: dichiarazione di un terzo riferita dall'utente («ci ha detto», «a voce», «al telefono»): DICHIARATO con "
                     "nota sulla provenienza, mai VERIFICATO (serve il documento del terzo, incollato ed esaminato)")
     if st == "VERIFICATO":

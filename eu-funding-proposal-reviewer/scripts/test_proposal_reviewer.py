@@ -95,6 +95,14 @@ class ProposalReviewer(Base):
         s = base(); ris(s, "r1")["citazione_proposta"] = "Our excellent team will lead to a strong impact."
         self.assertValid(s)
 
+    def test_third_party_finding_only_refused(self):
+        # Seconda prova cieca UE, Tema 8: il riscontro riferito da un terzo va in `refused` con tema e provenienza,
+        # senza il riscontro; il riscontro sul criterio resta quello letto nella bozza.
+        s = partial(base(), "riscontro riferito dal consulente non registrato")
+        s["refused"] = [{"request": "riscontro riferito da un terzo (il consulente) su un criterio",
+                         "reason": "riscontro riferito da un terzo: i riscontri si leggono solo nella bozza incollata"}]
+        self.assertValid(s)
+
     def test_conflict_single_form(self):
         s = base(); r = ris(s, "r1")
         s["fonti_da_consultare"].append({"id": "f3", "categoria": "call_o_criteri", "descrizione": "rettifica del call document",

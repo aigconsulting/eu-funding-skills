@@ -608,5 +608,17 @@ class PilotSkills(unittest.TestCase):
                 self.assertIn("PASS", r.stdout)
 
 
+    def test_third_party_note_on_declared_finding(self):
+        # Seconda prova cieca UE, Tema 8: la provenienza di un riscontro `dichiarato` non declassa il requisito letto.
+        o = {"value": None, "status": "VERIFICATO", "examined": True, "data_fonte": "2026-11-20",
+             "source_ref": "guida incollata dall'utente, aggiornata il 2026-11-20",
+             "note": "il coordinatore ci ha detto che «la dichiarazione è firmata»", "fonti": []}
+        errs = []
+        vc.check_meta(o, "c", errs, vc.STATUSES, False, value_needs_value=False)
+        self.assertTrue(any("dichiarazione di un terzo" in e for e in errs), errs)
+        errs = []
+        vc.check_meta(dict(o, riscontro="dichiarato"), "c", errs, vc.STATUSES, False, value_needs_value=False)
+        self.assertFalse(any("dichiarazione di un terzo" in e for e in errs), errs)
+
 if __name__ == "__main__":
     unittest.main()
