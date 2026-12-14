@@ -106,7 +106,7 @@ def validate(doc, skills=None):
     targets.update({x: "DA_CONFERMARE" for x in incomplete + unlinked})
     targets.update(st)
     vc.register_targets(doc, targets)
-    vc.check_questions(doc["questions"], targets, list(ESSENZIALI), errs, doc=doc, sections=("righe",))
+    vc.check_questions(doc["questions"], targets, list(ESSENZIALI), errs, doc=doc, sections=("righe",), slots=True)
     vc.check_aux(doc, allowed_rinvii, SELF, errs, external=vc.EXTERNAL_REPOS)
 
     blocked_data, blocked_fonti = vc.blocked_by(st, ESSENZIALI)

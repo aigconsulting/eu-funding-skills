@@ -266,6 +266,26 @@ class Functions(unittest.TestCase):
         for m in none:
             self.assertEqual(errs(m, "MANCANTE"), [], m)
 
+    def test_questions_on_proposta_slots(self):
+        """Seconda prova cieca, Tema 4: con `slots` una domanda chiede il contenuto di una casella PROPOSTA (id) o i
+        partner/le righe di un registro che ha solo caselle PROPOSTA; senza `slots`, e su una voce chiusa, no."""
+        slot = {"id": "p1", "status": "PROPOSTA"}
+        doc = {"partner": [slot], "fonti_da_consultare": [], "documenti": [], "outcome_reason": None}
+        def errs(res, slots=True, partner=None):
+            d = dict(doc, partner=partner if partner is not None else [slot])
+            targets = {it["id"]: it["status"] for it in d["partner"]}
+            e = []
+            vc.check_questions([{"id": "q1", "text": "Quali enti partecipano al consorzio?", "resolves": res}], targets, [], e,
+                               doc=d, sections=("partner",), slots=slots)
+            return e
+        self.assertEqual(errs("p1"), [])
+        self.assertEqual(errs("partner"), [])
+        self.assertTrue(errs("p1", slots=False))
+        self.assertTrue(errs("partner", slots=False))
+        closed = [slot, {"id": "p2", "status": "VERIFICATO"}]
+        self.assertTrue(errs("partner", partner=closed))  # registro con una voce letta: non più «vuoto»
+        self.assertTrue(errs("p2", partner=closed))
+
     def test_content_opens_project(self):
         """Tema 2: con una voce dichiarata o letta, o con un testo incollato, `progetto` non è MANCANTE."""
         def errs(status, voci, lette=False):

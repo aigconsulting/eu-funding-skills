@@ -107,7 +107,7 @@ def validate(doc, skills=None):
     targets.update(t_n)
     targets.update(st)
     vc.register_targets(doc, targets)
-    vc.check_questions(doc["questions"], targets, list(ESSENZIALI), errs, doc=doc, sections=("livelli",))
+    vc.check_questions(doc["questions"], targets, list(ESSENZIALI), errs, doc=doc, sections=("livelli",), slots=True)
     vc.check_aux(doc, allowed_rinvii, SELF, errs, external=vc.EXTERNAL_REPOS)
 
     blocked_data, blocked_fonti = vc.blocked_by(st, ESSENZIALI)

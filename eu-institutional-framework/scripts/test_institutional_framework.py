@@ -144,8 +144,12 @@ class InstitutionalFramework(Base):
         self.assertRejected(t, "PROPOSTA è una casella vuota")
         t = copy.deepcopy(s); t["nessi"][-1]["a_id"] = "s2"
         self.assertRejected(t, "una sola per coppia")
-        t = copy.deepcopy(s); t["questions"] = [{"id": "q1", "text": "Quale nesso lega le due strutture?", "resolves": "n3"}]
-        self.assertRejected(t, "resolves 'n3' ha stato PROPOSTA")
+        # seconda prova cieca, Tema 4: una domanda chiede il testo di una casella PROPOSTA (con il suo id)
+        t = copy.deepcopy(s); t["questions"] = [{"id": "q1", "text": "Può incollare il testo che lega le due strutture?",
+                                                 "resolves": "n3"}]
+        self.assertValid(t)
+        t["questions"][0]["resolves"] = "n1"
+        self.assertRejected(t, "resolves 'n1' ha stato VERIFICATO")
 
     def test_declared_link_needs_relation(self):
         s = base(); declared(item(s, "nessi", "n2"), relazione=None); partial(s)

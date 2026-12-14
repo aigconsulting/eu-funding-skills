@@ -847,18 +847,32 @@ DOC_REQUEST_RE = re.compile(r"\b(incoll\w+|testo|copia|estratt[oi]|allegar\w*|do
 SECTION = "SEZIONE_VUOTA"  # pseudo-stato interno: sezione o registro vuoto su cui si chiede il dato
 
 
-def check_questions(qs, targets, essentials, errs, doc=None, sections=(), closed=()):
+SLOT = "CASELLA_PROPOSTA"  # pseudo-stato interno: casella PROPOSTA di cui si chiede il contenuto (con `slots`)
+
+
+def check_questions(qs, targets, essentials, errs, doc=None, sections=(), closed=(), slots=False):
     """targets: {nome del fatto o id della voce: stato}; essentials: dati essenziali IN ORDINE DI PRIORITÀ.
     Una domanda per dato aperto (un solo punto interrogativo); `resolves` un dato MANCANTE, DA_CONFERMARE, NON_VERIFICABILE
     o CONFLITTO_FONTI, oppure l'id di un documento citato e non fornito o di una fonte PROPOSTA (richiesta di incollarli);
     oppure il nome di una sezione VUOTA fra `sections`; oppure l'id di una voce DICHIARATO priva di riscontro testuale (non
     in `closed`) se la domanda ne chiede il documento o il testo; mai una voce nota né un id inesistente; al massimo 3;
-    almeno min(3, essenziali aperti); prima le domande sugli essenziali aperti."""
+    almeno min(3, essenziali aperti); prima le domande sugli essenziali aperti.
+    Con `slots` (seconda prova cieca UE, Tema 4, skill con caselle PROPOSTA nei registri) `resolves` può essere anche l'id
+    di una casella PROPOSTA (la domanda ne chiede il contenuto o il testo) e il nome di un registro che contiene solo
+    caselle PROPOSTA («partner» con la sola casella del coordinatore, «righe» con le sole caselle dei livelli)."""
     targets = dict(targets)
     for rid in requestable_ids(doc):
         targets[rid] = REQUEST
+    if slots:
+        for k, v in list(targets.items()):
+            if v == "PROPOSTA":
+                targets[k] = SLOT
     for name in sections:
-        if isinstance(doc, dict) and doc.get(name) == [] and name not in targets:
+        if not isinstance(doc, dict) or name in targets or not isinstance(doc.get(name), list):
+            continue
+        items = doc[name]
+        only_slots = slots and items and all(isinstance(x, dict) and x.get("status") == "PROPOSTA" for x in items)
+        if items == [] or only_slots:
             targets[name] = SECTION
     facts = set(doc) if isinstance(doc, dict) else set()
     if not isinstance(qs, list):
@@ -886,10 +900,10 @@ def check_questions(qs, targets, essentials, errs, doc=None, sections=(), closed
         doc_request = (res in targets and targets[res] == "DICHIARATO" and res not in facts and res not in closed
                        and isinstance(q.get("text"), str) and DOC_REQUEST_RE.search(q["text"]) is not None)
         if res not in targets:
-            askable = sorted(k for k, v in targets.items() if (v in ASKABLE or v in (REQUEST, SECTION)) and isinstance(k, str))
+            askable = sorted(k for k, v in targets.items() if (v in ASKABLE or v in (REQUEST, SECTION, SLOT)) and isinstance(k, str))
             errs.append(f"{lab}: resolves deve essere il nome di un fatto, di una sezione vuota o l'id di una voce della scheda: "
                         f"'{res}' non lo è (dati aperti ammessi: {', '.join(askable) or 'nessuno'})")
-        elif targets[res] not in (REQUEST, SECTION) and targets[res] not in ASKABLE and not doc_request:
+        elif targets[res] not in (REQUEST, SECTION, SLOT) and targets[res] not in ASKABLE and not doc_request:
             errs.append(f"{lab}: resolves '{res}' ha stato {targets[res]}: la domanda riguarda un dato MANCANTE, DA_CONFERMARE, "
                         "NON_VERIFICABILE o CONFLITTO_FONTI, un documento citato e non fornito, una fonte PROPOSTA, una sezione "
                         "vuota o (chiedendone il documento) una voce DICHIARATO senza riscontro testuale")
