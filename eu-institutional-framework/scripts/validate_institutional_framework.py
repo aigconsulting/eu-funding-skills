@@ -79,7 +79,7 @@ def validate(doc, skills=None):
     open_s, targets, soggetti = vc.check_register(
         doc["soggetti"], errs, label="soggetto", keys=SOG_KEYS, by_id=by_id, docs=docs, enums={"tipo": TIPI},
         required_text=("nome", "descrizione"), as_written=("descrizione",), as_said=("descrizione",),
-        null_when_unresolved=("tipo", "descrizione"))
+        null_when_unresolved=("tipo", "descrizione"), conflict_form=True)
     for i, s in enumerate(doc["soggetti"], 1):
         rx = TIPO_TEXT.get(s.get("tipo")) if isinstance(s, dict) else None
         if not rx or s.get("status") == "CONFLITTO_FONTI":
@@ -94,7 +94,7 @@ def validate(doc, skills=None):
     open_n, t_n, nessi = vc.check_register(
         doc["nessi"], errs, label="nesso", keys=NESSO_KEYS, by_id=by_id, docs=docs, enums={"relazione": RELAZIONI},
         required_text=(), optional_text=("descrizione",), as_written=("descrizione",), as_said=("descrizione",),
-        null_when_unresolved=NESSO_CONTENT, proposta=NESSO_CONTENT)
+        null_when_unresolved=NESSO_CONTENT, proposta=NESSO_CONTENT, conflict_form=True)
     for i, n in enumerate(doc["nessi"], 1):
         if not isinstance(n, dict):
             continue
@@ -109,6 +109,7 @@ def validate(doc, skills=None):
     # Seconda prova cieca, Tema 5: il registro non ha soggetti né nessi obbligatori, quindi nessuna casella PROPOSTA
     # (regola deterministica: un nesso che manca si chiede con una domanda sul testo).
     vc.check_proposta_slots(doc["nessi"], errs, label="nesso", field="relazione")
+    vc.check_links_when_pair_changes(doc["nessi"], soggetti, "nesso", errs, kind="tipo")  # seconda prova cieca UE, Tema 10
     dup = set(soggetti) & set(nessi)
     if dup:
         errs.append("id ripetuti fra soggetti e nessi: " + ", ".join(sorted(dup)))

@@ -101,7 +101,7 @@ def validate(doc, skills=None):
         doc["requisiti_consorzio"], errs, label="requisito", keys=REQ_KEYS, by_id=by_id, docs=docs,
         enums={"tema": TEMI}, required_text=("descrizione",), optional_text=("condizione_come_scritta",),
         as_written=("condizione_come_scritta", "descrizione"), null_when_unresolved=("condizione_come_scritta",),
-        allowed=REQ_STATUSES, read_only=True)
+        allowed=REQ_STATUSES, read_only=True, conflict_form=True)
     for i, r in enumerate(doc["requisiti_consorzio"], 1):
         if not isinstance(r, dict):
             continue
@@ -118,7 +118,7 @@ def validate(doc, skills=None):
         enums={"ruolo": RUOLI, "tipo_ente": TIPI_ENTE}, required_text=("denominazione",),
         optional_text=("paese", "apporto"), as_written=("denominazione", "paese", "apporto"),
         as_said=("denominazione", "paese", "apporto"), null_when_unresolved=PARTNER_VALUES,
-        proposta=("denominazione", "paese", "tipo_ente", "apporto"))
+        proposta=("denominazione", "paese", "tipo_ente", "apporto"), conflict_form=True)
     vc.check_proposta_slots(doc["partner"], errs, label="partner", field="ruolo", mandatory=("coordinatore",))
     targets.update({k: v for k, v in t_p.items() if v != "PROPOSTA"})
     seen = {}

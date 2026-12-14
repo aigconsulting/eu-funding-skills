@@ -71,7 +71,7 @@ def validate(doc, skills=None):
         doc["programmi"], errs, label="programma", keys=PROG_KEYS, by_id=by_id, docs=docs,
         enums={"forma_sostegno": FORME, "modalita_gestione": MODALITA}, required_text=("nome",),
         optional_text=("periodo", "budget", "descrizione"), as_written=AS_WRITTEN, as_said=AS_WRITTEN,
-        null_when_unresolved=VALUE_FIELDS)
+        null_when_unresolved=VALUE_FIELDS, conflict_form=True)
     seen = {}
     for i, p in enumerate(doc["programmi"], 1):
         if not isinstance(p, dict):

@@ -84,7 +84,7 @@ def validate(doc, skills=None):
         doc["requisiti"], errs, label="requisito", keys=REQ_KEYS, by_id=by_id, docs=docs,
         enums={"dimensione": DIMENSIONI}, required_text=("descrizione",), optional_text=("applica_a", "condizione_come_scritta"),
         as_written=("applica_a", "condizione_come_scritta", "descrizione"), null_when_unresolved=("condizione_come_scritta",),
-        allowed=REQ_STATUSES, read_only=True)
+        allowed=REQ_STATUSES, read_only=True, conflict_form=True)
     for i, r in enumerate(doc["requisiti"], 1):
         if isinstance(r, dict) and r.get("examined") is True and r.get("status") != "CONFLITTO_FONTI" and not any(
                 by_id.get(x, {}).get("examined") is True for x in r.get("fonti_ids") or [] if isinstance(x, str)):
@@ -98,7 +98,7 @@ def validate(doc, skills=None):
     open_p, t_p, prove = vc.check_register(
         doc["prove"], errs, label="prova", keys=PROVA_KEYS, by_id=by_id, docs=docs, required_text=("descrizione",),
         as_written=("descrizione",), as_said=("descrizione",), null_when_unresolved=("descrizione",),
-        proposta=("descrizione",))
+        proposta=("descrizione",), conflict_form=True)
     targets.update({k: v for k, v in t_p.items() if v != "PROPOSTA"})
     by_req = {}
     for i, p in enumerate(doc["prove"], 1):

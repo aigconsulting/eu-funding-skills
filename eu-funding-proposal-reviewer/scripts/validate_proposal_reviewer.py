@@ -71,7 +71,7 @@ def validate(doc, skills=None):
         doc["riscontri"], errs, label="riscontro", keys=RIS_KEYS, by_id=by_id, docs=docs,
         enums={"tipo_elemento": TIPI, "riscontro": RISCONTRI}, required_text=("descrizione",),
         optional_text=("punto_proposta", "citazione_proposta"), as_written=("descrizione",),
-        null_when_unresolved=VALUE_FIELDS, read_only=True, closed=("VERIFICATO", "NON_APPLICABILE"))
+        null_when_unresolved=VALUE_FIELDS, read_only=True, closed=("VERIFICATO", "NON_APPLICABILE"), conflict_form=True)
     da_chiedere = []
     for i, r in enumerate(doc["riscontri"], 1):
         if not isinstance(r, dict):

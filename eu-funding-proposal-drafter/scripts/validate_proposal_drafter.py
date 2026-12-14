@@ -135,7 +135,7 @@ def validate(doc, skills=None):
     open_f, targets, fatti = vc.check_register(
         doc["fatti"], errs, label="fatto", keys=FATTO_KEYS, by_id=by_id, docs=docs, required_text=("contenuto",),
         as_written=("contenuto",), as_said=("contenuto",), null_when_unresolved=("contenuto",),
-        closed=("VERIFICATO", "DICHIARATO", "NON_APPLICABILE"))
+        closed=("VERIFICATO", "DICHIARATO", "NON_APPLICABILE"), conflict_form=True)
     for x in fatti:
         if x in FATTI:
             errs.append(f"fatti: id '{x}' riservato ai fatti di primo livello")

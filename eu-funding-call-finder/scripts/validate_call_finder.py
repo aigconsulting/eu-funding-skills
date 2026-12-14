@@ -81,7 +81,7 @@ def validate(doc, skills=None):
         doc["call"], errs, label="call", keys=CALL_KEYS, by_id=by_id, docs=docs,
         enums={"livello": LIVELLI, "tipo_di_invito": INVITI}, required_text=(),
         optional_text=IDENTITY + ("tipo_di_azione",) + READ_ONLY + ("descrizione",), as_written=AS_WRITTEN,
-        as_said=AS_SAID, null_when_unresolved=VALUE_FIELDS, read_only_fields=READ_ONLY)
+        as_said=AS_SAID, null_when_unresolved=VALUE_FIELDS, read_only_fields=READ_ONLY, conflict_form=True)
     vc.check_title_or_code(doc["call"], "call", errs)
     for i, c in enumerate(doc["call"], 1):
         rx = INVITO_TEXT.get(c.get("tipo_di_invito")) if isinstance(c, dict) else None

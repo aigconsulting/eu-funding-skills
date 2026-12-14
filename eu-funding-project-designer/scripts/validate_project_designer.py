@@ -72,7 +72,7 @@ def validate(doc, skills=None):
     open_v, targets, voci = vc.check_register(
         doc["voci"], errs, label="voce", keys=VOCE_KEYS, by_id=by_id, docs=docs, enums={"componente": set(COMPONENTI)},
         required_text=("descrizione",), optional_text=IND_FIELDS, as_written=CONTENT, as_said=CONTENT,
-        null_when_unresolved=CONTENT, null_when_not_applicable=IND_FIELDS, closed=CLOSED, proposta=CONTENT)
+        null_when_unresolved=CONTENT, null_when_not_applicable=IND_FIELDS, closed=CLOSED, proposta=CONTENT, conflict_form=True)
     vc.check_proposta_slots(doc["voci"], errs, label="voce", field="componente", mandatory=STRUTTURA)
     vc.check_links(doc["voci"], voci, "voce", errs)
     incompleti = []

@@ -134,7 +134,8 @@ class ProgrammeFinder(Base):
 
     def test_conflict_single_form(self):
         s = base()
-        conflict(prog(s), "regolamento del 2026-02-20, articolo 3", "2026-02-20", "periodo 2028-2034",
+        conflict(prog(s), "regolamento del 2026-02-20, articolo 3", "2026-02-20",
+                 "periodo 2028-2034; dotazione indicativa del programma: 120 milioni di euro",
                  "pagina ufficiale del 2026-12-01, sezione Periodo", "2026-12-01", "periodo 2028-2033",
                  nulls=("periodo",))
         partial(s, "periodo in conflitto fra due testi")

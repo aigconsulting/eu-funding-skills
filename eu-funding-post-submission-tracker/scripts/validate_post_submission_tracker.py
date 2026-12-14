@@ -66,13 +66,13 @@ def validate(doc, skills=None):
         doc["eventi"], errs, label="evento", keys=EV_KEYS, by_id=by_id, docs=docs, enums={"tipo_evento": TIPI},
         required_text=("descrizione",), optional_text=("data_come_scritta",),
         as_written=("descrizione", "data_come_scritta"), as_said=("descrizione", "data_come_scritta"),
-        null_when_unresolved=("data_come_scritta",), closed=("VERIFICATO", "NON_APPLICABILE"))
+        null_when_unresolved=("data_come_scritta",), closed=("VERIFICATO", "NON_APPLICABILE"), conflict_form=True)
     # Termini: come scritti nel testo letto o come detti; mai calcolati, mai convertiti.
     open_t, t_t, _ = vc.check_register(
         doc["termini"], errs, label="termine", keys=TERM_KEYS, by_id=by_id, docs=docs, required_text=("descrizione",),
         optional_text=("termine_come_scritto",), as_written=("descrizione", "termine_come_scritto"),
         as_said=("descrizione", "termine_come_scritto"), null_when_unresolved=("termine_come_scritto",),
-        closed=("VERIFICATO", "NON_APPLICABILE"))
+        closed=("VERIFICATO", "NON_APPLICABILE"), conflict_form=True)
     for i, t in enumerate(doc["termini"], 1):
         if not isinstance(t, dict):
             continue

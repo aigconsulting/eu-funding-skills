@@ -183,6 +183,8 @@ class InstitutionalFramework(Base):
                  "organigramma del 2027-07-01, riga AEE", "2027-07-01", "DG di riferimento: Altra", nulls=("descrizione",))
         partial(s, "soggetto in conflitto fra due organigrammi")
         s["questions"] = [{"id": "q1", "text": "Quale dei due organigrammi fa fede?", "resolves": "s3"}]
+        self.assertRejected(s, "elencano entrambi i testi")  # seconda prova cieca UE, Tema 10
+        item(s, "soggetti", "s3")["fonti_ids"] = ["f2", "f3"]
         self.assertValid(s)
         item(s, "soggetti", "s3")["nome"] = None
         self.assertRejected(s, "restano compilati i campi che identificano la voce")

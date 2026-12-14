@@ -168,12 +168,33 @@ class Hierarchy(Base):
         self.assertRejected(s, "non ammesso")
 
     def test_conflict_single_form(self):
+        # Stessa coppia nei due testi, relazione detta in modo diverso: il nesso resta, in CONFLITTO_FONTI.
         s = base()
-        conflict(item(s, "nessi", "n3"), "work programme del 2026-11-05, sezione 3", "2026-11-05", "topic nella call EXMP-2027-01",
-                 "work programme modificato del 2027-02-20, sezione 3", "2027-02-20", "topic nella call EXMP-2027-02",
+        conflict(item(s, "nessi", "n3"), "pagina del topic del 2026-12-01, campo Call", "2026-12-01",
+                 "Topic EXMP-2027-01-02, call EXMP-2027-01",
+                 "work programme del 2026-11-05, sezione 3", "2026-11-05", "la call EXMP-2027-01 comprende il topic EXMP-2027-01-02",
+                 nulls=("relazione", "descrizione"))
+        item(s, "nessi", "n3")["fonti_ids"] = ["f2", "f3"]
+        partial(s, "nesso in conflitto fra due testi")
+        s["questions"] = [{"id": "q1", "text": "Quale testo fa fede per il nesso fra topic e call?", "resolves": "n3"}]
+        self.assertValid(s)
+
+    def test_no_link_when_pair_changes(self):
+        # Seconda prova cieca UE, Tema 10: due testi mettono il topic in due call diverse: nessun nesso topic → call;
+        # il topic in CONFLITTO_FONTI con i due testi, le due call VERIFICATO ciascuna nel suo testo.
+        s = base()
+        s["livelli"].append(dict(copy.deepcopy(item(s, "livelli", "l3")), id="l5", codice="EXMP-2027-02",
+                                 testo_letto="La call EXMP-2027-02 comprende il topic EXMP-2027-01-02.", fonti_ids=["f2"]))
+        s["nessi"].append(dict(copy.deepcopy(item(s, "nessi", "n3")), id="n4", a_id="l5", fonti_ids=["f2"],
+                               testo_letto="La call EXMP-2027-02 comprende il topic EXMP-2027-01-02."))
+        self.assertRejected(s, "la coppia cambia fra i due testi")
+        s["nessi"] = [n for n in s["nessi"] if n["id"] not in ("n3", "n4")]
+        conflict(item(s, "livelli", "l4"), "pagina del topic del 2026-12-01", "2026-12-01", "Call: EXMP-2027-01",
+                 "work programme del 2026-11-05, sezione 3", "2026-11-05", "la call EXMP-2027-02 comprende il topic",
                  nulls=("descrizione",))
-        partial(s, "nesso in conflitto fra due versioni")
-        s["questions"] = [{"id": "q1", "text": "Quale versione del work programme fa fede?", "resolves": "n3"}]
+        item(s, "livelli", "l4")["fonti_ids"] = ["f2", "f3"]
+        partial(s, "topic collocato in due call diverse")
+        s["questions"] = [{"id": "q1", "text": "Quale testo fa fede per la call del topic?", "resolves": "l4"}]
         self.assertValid(s)
 
     def test_missing_entry_point_blocks_without_slots(self):

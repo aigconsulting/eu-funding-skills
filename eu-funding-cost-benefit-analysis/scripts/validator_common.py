@@ -1405,7 +1405,8 @@ def check_unresolved_item(it, lab, errs, value_fields=(), na_fields=None):
 
 def check_register(items, errs, *, label, keys, by_id, docs, enums=None, required_text=("descrizione",),
                    optional_text=(), as_written=(), null_when_unresolved=(), null_when_not_applicable=None, read_only_fields=(),
-                   allowed=None, read_only=False, closed=("VERIFICATO", "NON_APPLICABILE"), proposta=None, as_said=()):
+                   allowed=None, read_only=False, closed=("VERIFICATO", "NON_APPLICABILE"), proposta=None, as_said=(),
+                   conflict_form=False):
     """Registro di voci LETTE in un testo incollato ed esaminato, con parole (`testo_letto`) e punto (`riferimento_fonte`),
     o DICHIARATE dall'utente (aperte, salvo `closed`); mai MANCANTE (la skill non apre voci attese).
     `enums`: {campo: valori ammessi} (etichette di lavoro, `None` ammesso se il campo è nell'insieme);
@@ -1419,7 +1420,8 @@ def check_register(items, errs, *, label, keys, by_id, docs, enums=None, require
     `proposta`: campi di contenuto della voce; se indicato, la voce può essere una casella PROPOSTA della skill (struttura
     senza contenuto: quei campi null, vedi `check_proposta_slot`), che resta aperta;
     `as_said`: campi riportati COME DETTI (in una voce non letta i loro numeri compaiono nella citazione «…» dell'utente,
-    vedi `check_as_said`). Restituisce (aperte, {id: stato}, {id: voce})."""
+    vedi `check_as_said`); `conflict_form`: forma unica di CONFLITTO_FONTI delle strutture (seconda prova cieca UE, Tema 10:
+    `check_conflict_sources`). Restituisce (aperte, {id: stato}, {id: voce})."""
     allowed = set(READ_ITEM_STATUSES if allowed is None else allowed)
     if proposta is not None:
         allowed.add("PROPOSTA")
@@ -1474,6 +1476,9 @@ def check_register(items, errs, *, label, keys, by_id, docs, enums=None, require
             targets.setdefault(it["id"], st)
             index.setdefault(it["id"], it)
     unique_ids(items, label, errs)
+    if conflict_form:
+        check_conflict_sources(items, by_id, docs, label, errs,
+                               as_written=[f for f in as_written if f in null_when_unresolved])
     return open_items, targets, index
 
 
@@ -1930,3 +1935,49 @@ def check_period_not_doc_date(fact, label, errs):
         errs.append(f"{label}: il periodo si legge solo dove il testo lo dichiara come periodo di applicazione (periodo di "
                     "programmazione, anno del work programme, «in vigore dal…»), mai dalla data o dalla versione del "
                     "documento incollato: senza quel passaggio resta MANCANTE (o DICHIARATO con le parole dell'utente)")
+
+
+# Seconda prova cieca UE, Tema 10: forma unica di CONFLITTO_FONTI nelle strutture.
+def check_conflict_sources(items, by_id, docs, label, errs, *, as_written=()):
+    """Voce di registro in CONFLITTO_FONTI: `fonti_ids` e `documenti_ids` elencano ENTRAMBI i testi in conflitto (almeno
+    due id esaminati); i campi di valore che non divergono (`as_written`: i campi di valore riportati come scritti) restano
+    nei loro campi, con i numeri che compaiono in ciò che i testi riportano (`fonti[].riportato`: il passo letto in ciascun
+    testo, non solo le parole che divergono), mai in testo_letto."""
+    for i, it in enumerate(items or [], 1):
+        if not isinstance(it, dict) or it.get("status") != "CONFLITTO_FONTI":
+            continue
+        lab = f"{label} {i}"
+        ids = [x for x in (it.get("fonti_ids") or []) if isinstance(x, str) and (by_id or {}).get(x, {}).get("examined") is True]
+        ids += [x for x in (it.get("documenti_ids") or []) if isinstance(x, str) and (docs or {}).get(x, {}).get("examined") is True]
+        if "fonti_ids" in it and len(set(ids)) < 2:
+            errs.append(f"{lab}: CONFLITTO_FONTI: fonti_ids (o documenti_ids) elencano entrambi i testi in conflitto, "
+                        "ciascuno esaminato; i due testi restano VERIFICATO fra le fonti o i documenti con la loro data")
+        riportato = " ".join(f.get("riportato") for f in it.get("fonti") or []
+                             if isinstance(f, dict) and isinstance(f.get("riportato"), str))
+        for field in as_written:
+            v = it.get(field)
+            if not isinstance(v, str):
+                continue
+            nums = set(re.findall(r"\d+(?:[.,]\d+)*", v)) - set(re.findall(r"\d+(?:[.,]\d+)*", riportato))
+            if nums:
+                errs.append(f"{lab}: CONFLITTO_FONTI: {field} non diverge e resta nel suo campo, ma i suoi numeri "
+                            f"({', '.join(sorted(nums))}) devono comparire in ciò che i testi riportano (fonti[].riportato)")
+
+
+def check_links_when_pair_changes(links, items, label, errs, *, da="da_id", a="a_id", kind=None):
+    """Un nesso si registra solo quando la coppia è la stessa nei due testi. Se un testo collega A a B e l'altro A a C, A va
+    in CONFLITTO_FONTI con i due testi, B e C restano VERIFICATO ciascuno nel suo testo, nessun nesso A→B né A→C.
+    `kind`: campo delle voci (livello, tipo) che B e C devono condividere perché si tratti della stessa coppia."""
+    seen = {}
+    for i, n in enumerate(links or [], 1):
+        if not isinstance(n, dict) or n.get("status") not in ("VERIFICATO", "DA_CONFERMARE") or n.get("relazione") is None:
+            continue
+        key = (n.get(da), n.get("relazione"))
+        nf = frozenset(x for x in n.get("fonti_ids") or [] if isinstance(x, str))
+        for j, other_a, of in seen.get(key, []):
+            same_kind = kind is None or ((items or {}).get(other_a, {}).get(kind) == (items or {}).get(n.get(a), {}).get(kind))
+            if other_a != n.get(a) and same_kind and nf and of and not (nf & of):
+                errs.append(f"{label} {i}: '{n.get(da)}' è collegato con la stessa relazione a '{other_a}' (nesso {j}) e a "
+                            f"'{n.get(a)}' in due testi diversi: la coppia cambia fra i due testi, quindi nessun nesso; "
+                            f"'{n.get(da)}' in CONFLITTO_FONTI con i due testi")
+        seen.setdefault(key, []).append((i, n.get(a), nf))

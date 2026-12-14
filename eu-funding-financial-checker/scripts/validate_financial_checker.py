@@ -97,7 +97,7 @@ def validate(doc, skills=None):
     open_p, targets, parametri = vc.check_register(
         doc["parametri"], errs, label="parametro", keys=PARAM_KEYS, by_id=by_id, docs=docs, enums={"tipo": PARAMETRI},
         required_text=("valore",), as_written=("valore",), as_said=("valore",),
-        null_when_unresolved=("valore", "numero", "unita"), proposta=("valore", "numero", "unita"))
+        null_when_unresolved=("valore", "numero", "unita"), proposta=("valore", "numero", "unita"), conflict_form=True)
     check_values(doc["parametri"], UNITA_PARAM, "parametro", "valore", errs)
     seen = {}
     for i, p in enumerate(doc["parametri"], 1):
@@ -119,7 +119,7 @@ def validate(doc, skills=None):
     open_v, t_v, voci = vc.check_register(
         doc["voci"], errs, label="voce", keys=VOCE_KEYS, by_id=by_id, docs=docs, enums={"categoria": CATEGORIE},
         optional_text=VOCE_CONTENT[1:], as_written=VOCE_CONTENT, as_said=VOCE_CONTENT,
-        null_when_unresolved=("importo", "numero", "unita"), closed=VOCI_CLOSED)
+        null_when_unresolved=("importo", "numero", "unita"), closed=VOCI_CLOSED, conflict_form=True)
     check_values(doc["voci"], UNITA_VOCE, "voce", "importo", errs)
     for i, v in enumerate(doc["voci"], 1):
         if isinstance(v, dict) and v.get("examined") is True and v.get("status") != "CONFLITTO_FONTI" and not any(

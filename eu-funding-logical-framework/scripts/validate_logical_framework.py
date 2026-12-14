@@ -96,7 +96,7 @@ def validate(doc, skills=None):
     open_r, targets, righe = vc.check_register(
         doc["righe"], errs, label="riga", keys=RIGA_KEYS, by_id=by_id, docs=docs, enums={"livello": set(LIVELLI)},
         required_text=("descrizione",), optional_text=CONTENT[1:], as_written=CONTENT, as_said=CONTENT,
-        null_when_unresolved=CONTENT, null_when_not_applicable=CONTENT[1:], closed=CLOSED, proposta=CONTENT)
+        null_when_unresolved=CONTENT, null_when_not_applicable=CONTENT[1:], closed=CLOSED, proposta=CONTENT, conflict_form=True)
     vc.check_proposta_slots(doc["righe"], errs, label="riga", field="livello", mandatory=LIVELLI)
     unlinked = check_levels(doc["righe"], righe, errs)
     incomplete = [r["id"] for r in doc["righe"] if isinstance(r, dict) and r.get("status") in vc.KNOWN

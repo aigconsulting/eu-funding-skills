@@ -172,6 +172,8 @@ class FinancialChecker(Base):
                  nulls=("valore", "numero", "unita"))
         partial(s, "tasso in conflitto fra due testi")
         s["questions"] = [{"id": "q1", "text": "Quale testo fa fede per il tasso di finanziamento?", "resolves": "p1"}]
+        self.assertRejected(s, "elencano entrambi i testi")  # seconda prova cieca UE, Tema 10
+        par(s)["fonti_ids"] = ["f1", "f2"]
         self.assertValid(s)
         t = copy.deepcopy(s); t["aritmetica"] = [ari(base(), "a1"), ari(base(), "a3")]
         self.assertRejected(t, "solo valori DICHIARATO o VERIFICATO")
