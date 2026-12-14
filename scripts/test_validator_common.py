@@ -373,6 +373,22 @@ class Functions(unittest.TestCase):
         self.assertTrue(any("solo se il registro non ha voci" in m for m in run([it("a"), it("b", "PROPOSTA")], mandatory=M,
                                                                                  only_if_empty=True)))
 
+    def test_proposta_slots_required_when_operative(self):
+        """Seconda prova cieca, Tema 5: con `required` ogni tipo obbligatorio senza voci ha la sua casella PROPOSTA
+        (regola deterministica); mai altrove."""
+        def errs(items, required=True):
+            e = []
+            vc.check_proposta_slots(items, e, label="livello", field="livello", mandatory=("programma", "call"),
+                                    required=required)
+            return e
+        read = {"id": "l1", "livello": "topic", "status": "VERIFICATO"}
+        slot = lambda i, lv: {"id": i, "livello": lv, "status": "PROPOSTA"}
+        self.assertEqual(errs([read, slot("p1", "programma"), slot("p2", "call")]), [])
+        self.assertTrue(any("manca per call" in x for x in errs([read, slot("p1", "programma")])))
+        self.assertEqual(errs([read, slot("p1", "programma")], required=False), [])
+        self.assertTrue(any("solo per un tipo obbligatorio" in x
+                            for x in errs([read, slot("p1", "programma"), slot("p2", "call"), slot("p3", "topic")])))
+
     def test_document_sent_but_not_pasted(self):
         """Tema 8: «ti mando» senza testo incollato non è un documento fornito."""
         d = {"id": "e1", "categoria": "altro", "descrizione": "fattura delle attrezzature", "fornito": True,

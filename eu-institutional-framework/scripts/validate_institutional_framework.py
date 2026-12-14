@@ -7,8 +7,8 @@ Controlla struttura, stati del vocabolario skills-core 0.4.0, coerenza fra stato
 (oggetto della richiesta: soggetto, processo o nesso istituzionale) e il periodo di riferimento come dichiarati o letti,
 il registro dei soggetti (istituzioni, organi, direzioni generali, agenzie, autorità) SOLO come letti nei testi incollati
 ed esaminati (atto istitutivo o di delega, pagina istituzionale o organigramma, atto del programma) o come nominati
-dall'utente (aperti finché non si leggono), i nessi fra soggetti come letti o dichiarati oppure come caselle PROPOSTA
-della skill (struttura di metodo: quali nessi leggere, senza contenuto), documenti, fonti da consultare per categoria,
+dall'utente (aperti finché non si leggono), i nessi fra soggetti come letti o dichiarati (nessuna casella PROPOSTA:
+il registro non ha voci obbligatorie), documenti, fonti da consultare per categoria,
 domande, rinvii e rifiuti, l'esito determinato dalle regole e, in modo euristico, l'assenza di competenze, mandati,
 basi giuridiche e importi di bilancio scritti a memoria. NON valuta il quadro istituzionale e NON verifica che i testi
 dicano quanto riportato.
@@ -67,12 +67,11 @@ def validate(doc, skills=None):
         doc["soggetti"], errs, label="soggetto", keys=SOG_KEYS, by_id=by_id, docs=docs, enums={"tipo": TIPI},
         required_text=("nome", "descrizione"), as_written=("descrizione",), as_said=("descrizione",),
         null_when_unresolved=("tipo", "descrizione"))
-    # Nessi: letti, dichiarati o caselle PROPOSTA (struttura di metodo: il nesso da leggere, senza contenuto).
+    # Nessi: letti o dichiarati (nessuna casella PROPOSTA).
     open_n, t_n, nessi = vc.check_register(
         doc["nessi"], errs, label="nesso", keys=NESSO_KEYS, by_id=by_id, docs=docs, enums={"relazione": RELAZIONI},
         required_text=(), optional_text=("descrizione",), as_written=("descrizione",), as_said=("descrizione",),
         null_when_unresolved=NESSO_CONTENT, proposta=NESSO_CONTENT)
-    pairs = {}
     for i, n in enumerate(doc["nessi"], 1):
         if not isinstance(n, dict):
             continue
@@ -84,13 +83,9 @@ def validate(doc, skills=None):
             errs.append(f"{lab}: un nesso collega due soggetti diversi")
         if n.get("status") in vc.KNOWN and n.get("relazione") is None:
             errs.append(f"{lab}: un nesso letto o dichiarato riporta la relazione (come scritta o detta)")
-        pairs.setdefault(frozenset((n.get("da_id"), n.get("a_id"))), []).append(n.get("status"))
-    for i, n in enumerate(doc["nessi"], 1):
-        if isinstance(n, dict) and n.get("status") == "PROPOSTA":
-            sts = pairs.get(frozenset((n.get("da_id"), n.get("a_id"))), [])
-            if any(s != "PROPOSTA" for s in sts) or sts.count("PROPOSTA") > 1:
-                errs.append(f"nesso {i}: casella PROPOSTA solo per una coppia di soggetti senza un nesso letto o dichiarato, "
-                            "una sola per coppia")
+    # Seconda prova cieca, Tema 5: il registro non ha soggetti né nessi obbligatori, quindi nessuna casella PROPOSTA
+    # (regola deterministica: un nesso che manca si chiede con una domanda sul testo).
+    vc.check_proposta_slots(doc["nessi"], errs, label="nesso", field="relazione")
     dup = set(soggetti) & set(nessi)
     if dup:
         errs.append("id ripetuti fra soggetti e nessi: " + ", ".join(sorted(dup)))
@@ -98,7 +93,7 @@ def validate(doc, skills=None):
     targets.update(t_n)
     targets.update(st)
     vc.register_targets(doc, targets)
-    vc.check_questions(doc["questions"], targets, list(ESSENZIALI), errs, doc=doc, sections=("soggetti",), slots=True)
+    vc.check_questions(doc["questions"], targets, list(ESSENZIALI), errs, doc=doc, sections=("soggetti",))
     vc.check_aux(doc, allowed_rinvii, SELF, errs, external=vc.EXTERNAL_REPOS)
 
     blocked_data, blocked_fonti = vc.blocked_by(st, ESSENZIALI)
@@ -108,8 +103,8 @@ def validate(doc, skills=None):
     extra = [] if doc["soggetti"] else ["nessun soggetto letto o nominato"]
     vc.outcome_rules(doc, errs, facts_status=st, essentials=ESSENZIALI, fonti=FONTI, by_id=by_id,
                      registers=("soggetti", "nessi"), open_items=open_s or open_n,
-                     open_reason="soggetti nominati e non letti, nessi da confermare, in conflitto o caselle PROPOSTA da "
-                                 "leggere", extra_blockers=extra)
+                     open_reason="soggetti nominati e non letti, nessi da confermare o in conflitto",
+                     extra_blockers=extra)
     return errs
 
 

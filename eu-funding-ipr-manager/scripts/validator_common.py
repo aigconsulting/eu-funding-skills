@@ -1537,14 +1537,22 @@ def check_proposta_slot(it, lab, errs, fields):
         errs.append(f"{lab}: PROPOSTA è una casella della skill: examined false, nessuna fonte o documento collegato")
 
 
-def check_proposta_slots(items, errs, *, label, field, mandatory=(), only_if_empty=False):
+def check_proposta_slots(items, errs, *, label, field, mandatory=(), only_if_empty=False, required=False):
     """Regola deterministica delle caselle PROPOSTA facoltative (prima prova cieca UE, Tema 6): una casella PROPOSTA si
     apre solo per un tipo obbligatorio (`mandatory`, valori di `field`) che non ha alcuna voce (dichiarata, letta o
     NON_APPLICABILE), una sola per tipo, mai altrove. Con `mandatory` vuoto il registro non ha caselle PROPOSTA.
     `only_if_empty`: le caselle si aprono solo se il registro non ha alcuna voce dichiarata o letta, e allora una per
-    ciascun tipo di `mandatory` (tutte o nessuna)."""
+    ciascun tipo di `mandatory` (tutte o nessuna).
+    `required` (seconda prova cieca UE, Tema 5: regola deterministica nella scheda operativa): ogni tipo di `mandatory`
+    senza alcuna voce ha la sua casella PROPOSTA (né facoltativa né lasciata alla scelta della skill), mai altrove."""
     rows = [it for it in items if isinstance(it, dict)]
     slots = [(i, it) for i, it in enumerate(items, 1) if isinstance(it, dict) and it.get("status") == "PROPOSTA"]
+    if required and mandatory:
+        present = {it.get(field) for it in rows}
+        missing = [m for m in mandatory if m not in present]
+        if missing:
+            errs.append(f"{label}: nella scheda operativa ogni tipo obbligatorio senza voci ha la sua casella PROPOSTA "
+                        f"(regola deterministica, non facoltativa): manca per {', '.join(missing)}")
     if not slots:
         return
     if not mandatory:

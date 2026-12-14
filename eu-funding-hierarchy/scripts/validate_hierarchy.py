@@ -76,7 +76,9 @@ def validate(doc, skills=None):
         null_when_unresolved=("descrizione",), proposta=LIV_CONTENT)
     vc.check_title_or_code(doc["livelli"], "livello", errs, title="denominazione")
     mod = doc["modalita_gestione"].get("value") if st["modalita_gestione"] in vc.KNOWN else None
-    vc.check_proposta_slots(doc["livelli"], errs, label="livello", field="livello", mandatory=CATENE.get(mod, ()))
+    operative = not any(vc.blocked_by(st, ESSENZIALI))  # seconda prova cieca, Tema 5: caselle deterministiche
+    vc.check_proposta_slots(doc["livelli"], errs, label="livello", field="livello", mandatory=CATENE.get(mod, ()),
+                            required=operative)
 
     open_n, t_n, nessi = vc.check_register(
         doc["nessi"], errs, label="nesso", keys=NESSO_KEYS, by_id=by_id, docs=docs, enums={"relazione": RELAZIONI},

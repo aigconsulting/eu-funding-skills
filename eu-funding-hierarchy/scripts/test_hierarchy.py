@@ -114,6 +114,9 @@ class Hierarchy(Base):
         self.assertRejected(t, "casella PROPOSTA solo per un tipo obbligatorio")
         t = copy.deepcopy(s); t["livelli"][1]["codice"] = "EXMP-2027"
         self.assertRejected(t, "PROPOSTA è una casella vuota")
+        # seconda prova cieca, Tema 5: nella scheda operativa la casella di un livello della catena senza voci non è facoltativa
+        t = copy.deepcopy(s); t["livelli"] = [x for x in t["livelli"] if x.get("id") != "p3"]
+        self.assertRejected(t, "manca per call")
 
     def test_level_needs_name_or_code_and_numbers_as_read(self):
         s = base(); item(s, "livelli", "l3")["codice"] = None
@@ -175,7 +178,8 @@ class Hierarchy(Base):
 
     def test_no_text_asks_for_it(self):
         s = unpasted(base()); s["nessi"] = []
-        s["livelli"] = [declared(item(base(), "livelli", "l4"), note=NOTE + ": «il topic EXMP-2027-01-02 sui materiali circolari»")]
+        s["livelli"] = [declared(item(base(), "livelli", "l4"), note=NOTE + ": «il topic EXMP-2027-01-02 sui materiali circolari»"),
+                        slot("p1", "programma"), slot("p2", "work_programme"), slot("p3", "call")]
         partial(s, "nessun testo incollato")
         s["questions"] = [{"id": "q1", "text": "Può incollare la pagina del topic?", "resolves": "f3"}]
         self.assertValid(s)
