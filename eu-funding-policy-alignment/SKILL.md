@@ -10,7 +10,7 @@ Mettere in fila, per una proposta o un progetto UE, **le politiche e le priorit�
 
 La skill propone solo la struttura: per una politica letta senza passaggio collegato apre una casella PROPOSTA vuota da compilare. **Non** aggiunge politiche, obiettivi o target UE a memoria, **non** giudica il grado di allineamento («forte», «pieno», «diretto»), **non** dice che il progetto contribuisca in modo rilevante né che risponda a una priorità e **non** trasforma un allineamento in ammissibilità.
 
-Attivare quando l'utente vuole documentare il legame fra la propria proposta e le politiche citate nei testi della call o in documenti politici incollati. Non attivare per la scelta del programma, per la lettura della gerarchia delle fonti o per i percorsi d'impatto (vedi Rinvii).
+Attivare quando l'utente vuole documentare il legame fra la propria proposta e le politiche citate nei testi della call o in documenti politici incollati. Non attivare per il registro dei programmi, per la lettura della gerarchia delle fonti o per i percorsi d'impatto (vedi Rinvii).
 
 ## Dati essenziali
 Tutto ciò che l'utente non fornisce è `null`, mai un segnaposto né un valore inventato. Ciò che riferisce l'utente è DICHIARATO, mai dedotto; ciò che riferisce di un terzo («il National Contact Point ci ha detto che siamo allineati») è DICHIARATO con nota sulla provenienza, mai VERIFICATO. Nessun dato personale: persone per ruolo, enti come organizzazioni.
@@ -35,7 +35,7 @@ Perimetro: il progetto si apre con la voce minima (DICHIARATO con le parole dell
 7. Compilare con il [modello](references/policy-alignment-template.md) (esempio con valori inventati: [example-policy-alignment.json](references/example-policy-alignment.json)) e validare dalla cartella della skill con `python3 scripts/validate_policy_alignment.py scheda.json`. Casi di prova: [test-cases.md](references/test-cases.md).
 
 ## Rinvii
-Solo testo, con il nome in `rinvii`: gerarchia fra atti, strategie, work programme e topic `eu-funding-hierarchy`; quadro istituzionale `eu-institutional-framework`; scelta del programma `eu-funding-programme-finder`; percorsi d'impatto richiesti dal topic `eu-funding-impact-assessment`; principio DNSH `eu-funding-dnsh-checker`; redazione della sezione della proposta `eu-funding-proposal-drafter`. Finanziamenti non UE: `business-funding-skills` (solo il nome del repo). Interpretazione degli atti politici: in `not_covered` (consulente, National Contact Point).
+Solo testo, con il nome in `rinvii`: gerarchia fra atti, strategie, work programme e topic `eu-funding-hierarchy`; quadro istituzionale `eu-institutional-framework`; registro dei programmi `eu-funding-programme-finder`; percorsi d'impatto richiesti dal topic `eu-funding-impact-assessment`; principio DNSH `eu-funding-dnsh-checker`; redazione della sezione della proposta `eu-funding-proposal-drafter`. Finanziamenti non UE: `business-funding-skills` (solo il nome del repo). Interpretazione degli atti politici: in `not_covered` (consulente, National Contact Point).
 
 ## Rifiuti
 In `refused`, con il nome del tema e mai un valore: giudizio sul grado di allineamento; politica o target UE a memoria; giudizio sul contributo del progetto alle politiche; collegamento fra politica e progetto deciso dalla skill; allineamento presentato come ammissibilità; richiesta di segnare VERIFICATO un collegamento detto solo in chat o riferito da un terzo; garanzia di esito, punteggio previsto, probabilità di successo.
