@@ -66,6 +66,7 @@ def validate(doc, skills=None):
         if not vc.check_fact(doc[k], k, errs, enum=enum, identity=(k == "oggetto")):
             return errs
     st = {k: doc[k].get("status") for k in FATTI}
+    vc.check_period_not_doc_date(doc["periodo"], "periodo", errs)  # Seconda prova cieca UE, Tema 9
     by_id = vc.check_fonti_da_consultare(doc["fonti_da_consultare"], FONTI, errs)
     vc.check_documenti(doc["documenti"], DOC_CATEGORIE, errs)
     docs = vc.doc_index(doc["documenti"])
@@ -73,15 +74,17 @@ def validate(doc, skills=None):
     open_l, targets, livelli = vc.check_register(
         doc["livelli"], errs, label="livello", keys=LIV_KEYS, by_id=by_id, docs=docs, enums={"livello": LIVELLI},
         required_text=(), optional_text=LIV_CONTENT, as_written=LIV_CONTENT, as_said=LIV_CONTENT,
-        null_when_unresolved=("descrizione",), proposta=LIV_CONTENT)
+        null_when_unresolved=("descrizione",), proposta=LIV_CONTENT, conflict_form=True)
     vc.check_title_or_code(doc["livelli"], "livello", errs, title="denominazione")
     mod = doc["modalita_gestione"].get("value") if st["modalita_gestione"] in vc.KNOWN else None
-    vc.check_proposta_slots(doc["livelli"], errs, label="livello", field="livello", mandatory=CATENE.get(mod, ()))
+    operative = not any(vc.blocked_by(st, ESSENZIALI))  # seconda prova cieca, Tema 5: caselle deterministiche
+    vc.check_proposta_slots(doc["livelli"], errs, label="livello", field="livello", mandatory=CATENE.get(mod, ()),
+                            required=operative)
 
     open_n, t_n, nessi = vc.check_register(
         doc["nessi"], errs, label="nesso", keys=NESSO_KEYS, by_id=by_id, docs=docs, enums={"relazione": RELAZIONI},
         required_text=(), optional_text=("descrizione",), as_written=("descrizione",), as_said=("descrizione",),
-        null_when_unresolved=("relazione", "descrizione"))
+        null_when_unresolved=("relazione", "descrizione"), conflict_form=True)
     for i, n in enumerate(doc["nessi"], 1):
         if not isinstance(n, dict):
             continue
@@ -100,6 +103,7 @@ def validate(doc, skills=None):
         if n.get("relazione") == "allineamento_dichiarato" and n.get("status") == "VERIFICATO":
             errs.append(f"{lab}: «allineamento_dichiarato» è la relazione detta dall'utente (DICHIARATO); un nesso letto nel "
                         "testo usa la relazione scritta")
+    vc.check_links_when_pair_changes(doc["nessi"], livelli, "nesso", errs, kind="livello")  # seconda prova cieca UE, Tema 10
     dup = set(livelli) & set(nessi)
     if dup:
         errs.append("id ripetuti fra livelli e nessi: " + ", ".join(sorted(dup)))
@@ -107,7 +111,7 @@ def validate(doc, skills=None):
     targets.update(t_n)
     targets.update(st)
     vc.register_targets(doc, targets)
-    vc.check_questions(doc["questions"], targets, list(ESSENZIALI), errs, doc=doc, sections=("livelli",))
+    vc.check_questions(doc["questions"], targets, list(ESSENZIALI), errs, doc=doc, sections=("livelli",), slots=True)
     vc.check_aux(doc, allowed_rinvii, SELF, errs, external=vc.EXTERNAL_REPOS)
 
     blocked_data, blocked_fonti = vc.blocked_by(st, ESSENZIALI)

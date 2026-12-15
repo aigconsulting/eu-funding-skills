@@ -101,17 +101,26 @@ class LogicalFramework(Base):
                  testo_letto=None, data_fonte=None, documenti_ids=["d1", "d2"],
                  source_ref="bozza del 2027-03-01, tabella 1.4; studio del 2026-10-15, sezione 2",
                  fonti=[{"source_ref": "bozza del 2027-03-01, tabella 1.4", "examined": True, "data_fonte": "2027-03-01",
-                         "riportato": "Baseline: 4,1 million m3 (2026)"},
+                         "riportato": "Baseline: 4,1 million m3 (2026) | Target: 3,6 million m3 (2031)"},
                         {"source_ref": "studio del 2026-10-15, sezione 2", "examined": True, "data_fonte": "2026-10-15",
                          "riportato": "prelievo di 4,4 milioni di metri cubi"}])
         partial(s, "baseline in conflitto fra bozza e studio")
         s["questions"] = [{"id": "q1", "text": "Quale testo fa fede per la baseline del prelievo?", "resolves": "r1"}]
         self.assertValid(s)
+        # Seconda prova cieca UE, Tema 10: le celle che non divergono restano, con i numeri in ciò che i testi riportano.
+        r["fonti"][0]["riportato"] = "Baseline: 4,1 million m3 (2026)"
+        self.assertRejected(s, "devono comparire in ciò che i testi riportano")
 
     def test_not_applicable_level(self):
         s = base(); r = riga(s, "r4")
-        r.update(status="NON_APPLICABILE", note="l'utente dichiara nel messaggio: «il modello non chiede le attività nella matrice»")
+        r.update(status="NON_APPLICABILE", note="l'utente dichiara nel messaggio: «il modello non chiede le attività nella matrice»",
+                 descrizione="attività")
         self.assertValid(s)
+        # Seconda prova cieca UE, Tema 11: descrizione = parole dell'utente o nome del livello, mai una descrizione aggiunta.
+        r["descrizione"] = "le attività"
+        self.assertValid(s)
+        r["descrizione"] = "attività del progetto"
+        self.assertRejected(s, "mai una descrizione aggiunta")
 
     def test_missing_project_blocks(self):
         s = base(); s["righe"] = []; s["documenti"] = []

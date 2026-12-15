@@ -71,7 +71,8 @@ def validate(doc, skills=None):
         doc["programmi"], errs, label="programma", keys=PROG_KEYS, by_id=by_id, docs=docs,
         enums={"forma_sostegno": FORME, "modalita_gestione": MODALITA}, required_text=("nome",),
         optional_text=("periodo", "budget", "descrizione"), as_written=AS_WRITTEN, as_said=AS_WRITTEN,
-        null_when_unresolved=VALUE_FIELDS)
+        null_when_unresolved=VALUE_FIELDS, conflict_form=True)
+    vc.check_concordant_date(doc["programmi"], by_id, "programma", errs)  # seconda prova cieca UE, Tema 12
     seen = {}
     for i, p in enumerate(doc["programmi"], 1):
         if not isinstance(p, dict):
@@ -97,7 +98,8 @@ def validate(doc, skills=None):
         errs.append("programmi: un testo è incollato ed esaminato: il registro riporta almeno il programma letto (o l'utente "
                     "dichiara NON_APPLICABILE la fonte)")
     extra = [] if doc["programmi"] else ["registro dei programmi vuoto (nessun programma nominato o letto)"]
-    vc.outcome_rules(doc, errs, facts_status=st, essentials=ESSENZIALI, fonti=FONTI, by_id=by_id,
+    vc.outcome_rules(doc, errs, subject_scope=True,
+                     facts_status=st, essentials=ESSENZIALI, fonti=FONTI, by_id=by_id,
                      registers=("programmi",), open_items=open_p,
                      open_reason="programmi nominati e non letti, da confermare o in conflitto", extra_blockers=extra)
     return errs

@@ -38,6 +38,12 @@ LENIENT = IDENTITY + ("tipo_di_azione",) + READ_ONLY
 EXTRA_KEY_PARTS = ("coerenz", "pertinenz", "shortlist", "adatt", "compatibil", "priorita_approfond", "motivo_scelta",
                    "esito", "monitor", "giorni", "stato_verificat", "stato_attual")
 EXTRA_MERIT = vc.CHOICE_CLAIM + vc.CALL_STATUS_CLAIM + vc.TIME_FORECAST + vc.PROMISE
+# `tipo_di_invito` come scritto (seconda prova cieca, Tema 7): parole che lo dicono nel testo letto o nella citazione
+# dell'utente (euristico); mai dedotto dal nome o dal tipo di azione.
+INVITO_TEXT = {"invito_a_presentare_proposte": r"\bcalls?\s+for\s+proposals?\b|\binvit\w+\s+a\s+presentare\b",
+               "appalto": r"\btender\w*|\bprocurement\b|\bappalt\w+|\bgara\b",
+               "premio": r"\bprizes?\b|\bpremi[oa]?\b",
+               "strumento_finanziario": r"\bfinancial\s+instruments?\b|\bstrument\w+\s+finanziari\w*"}
 
 
 def lenient(path):
@@ -75,8 +81,19 @@ def validate(doc, skills=None):
         doc["call"], errs, label="call", keys=CALL_KEYS, by_id=by_id, docs=docs,
         enums={"livello": LIVELLI, "tipo_di_invito": INVITI}, required_text=(),
         optional_text=IDENTITY + ("tipo_di_azione",) + READ_ONLY + ("descrizione",), as_written=AS_WRITTEN,
-        as_said=AS_SAID, null_when_unresolved=VALUE_FIELDS, read_only_fields=READ_ONLY)
+        as_said=AS_SAID, null_when_unresolved=VALUE_FIELDS, read_only_fields=READ_ONLY, conflict_form=True)
+    vc.check_concordant_date(doc["call"], by_id, "call", errs)  # seconda prova cieca UE, Tema 12
     vc.check_title_or_code(doc["call"], "call", errs)
+    for i, c in enumerate(doc["call"], 1):
+        rx = INVITO_TEXT.get(c.get("tipo_di_invito")) if isinstance(c, dict) else None
+        if not rx or c.get("status") == "CONFLITTO_FONTI":
+            continue
+        said = " ".join(vc.QUOTE_RE.findall(c.get("note") or "")) if c.get("examined") is not True else ""
+        text = (c.get("testo_letto") or "") + " " + said
+        if not vc.re.search(rx, text, vc.re.I):
+            errs.append(f"call {i}: tipo_di_invito '{c['tipo_di_invito']}' non scritto nel testo letto né detto dall'utente "
+                        "(«Call for proposals», «invito a presentare proposte»…): come scritto, altrimenti null; mai dedotto "
+                        "dal nome o dal tipo di azione")
     seen = {}
     for i, c in enumerate(doc["call"], 1):
         if not isinstance(c, dict):
@@ -104,6 +121,8 @@ def validate(doc, skills=None):
         errs.append("call: un testo è incollato ed esaminato: il registro riporta almeno la call, il topic o l'avviso letti "
                     "(o l'utente dichiara NON_APPLICABILE la fonte)")
     extra = [] if doc["call"] else ["registro delle call vuoto (nessuna call, topic o avviso nominati o letti)"]
+    # `organizzazione` non è essenziale, ma il soggetto segue la regola comune (seconda prova cieca, Tema 1).
+    vc.check_user_subject(doc, "organizzazione", errs, scope=True)
     vc.outcome_rules(doc, errs, facts_status=st, essentials=ESSENZIALI, fonti=FONTI, by_id=by_id,
                      registers=("call",), open_items=open_c,
                      open_reason="call, topic o avvisi nominati e non letti, da confermare o in conflitto",

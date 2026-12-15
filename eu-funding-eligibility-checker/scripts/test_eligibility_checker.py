@@ -163,6 +163,8 @@ class EligibilityChecker(Base):
                   note="testo incollato dall'utente ed esaminato")
         partial(s, "requisito in conflitto fra allegati e rettifica")
         s["questions"] = [{"id": "q1", "text": "Quale testo fa fede per lo stabilimento dei partecipanti?", "resolves": "r1"}]
+        self.assertRejected(s, "elencano entrambi i testi")  # seconda prova cieca UE, Tema 10
+        req(s)["fonti_ids"] = sorted(set(req(s)["fonti_ids"]) | {"f4"})
         self.assertValid(s)
 
     def test_missing_opportunity_blocks(self):

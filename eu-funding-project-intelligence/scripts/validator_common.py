@@ -174,8 +174,11 @@ MERIT = [
     r"\b(?:previsione|prevediamo|prevedo|si\s+prevede|stimiamo|stimo|stima\s+(?:del|della|dei|delle|di))\b",
     r"\b(?:intensità|aliquota|percentuale|tasso)\s+(?:applicabil\w+|spettant\w+|ottenibil\w+|riconoscibil\w+|"
     r"probabil\w+|attes\w+|stimat\w+)",
+    # «contributo atteso dal topic» riporta le parole del topic (expected outcome), non un importo atteso (seconda prova
+    # cieca, Tema 6): escluso se seguito da dal/dalla/nel… topic, call, avviso, work programme, programma o bando.
     r"\b(?:importo|contributo|agevolazione|finanziamento|credito)\s+(?:spettant\w+|ottenibil\w+|riconoscibil\w+|"
-    r"attes\w+|stimat\w+|probabil\w+|massimo\s+ottenibil\w+)",
+    r"attes\w+(?!\s+(?:dal|dalla|dall'|dai|dagli|nel|nella|nell'|nei|negli)\s*(?:topic|call|avviso|work\s+programme|"
+    r"programm\w+|band\w+))|stimat\w+|probabil\w+|massimo\s+ottenibil\w+)",
 ]
 # Promesse di esito e impegni in un testo redatto dalla skill : «il progetto sarà finanziato», «verrà approvato».
 PROMISE = [
@@ -189,7 +192,7 @@ PROMISE = [
 # l'elenco la scheda?»): preparare, elencare, contenere, trattare, seguire, tracciare, redigere, registrare, raccogliere.
 QUESTION_SCOPE_MODAL_RE = re.compile(r"\b(?:deve|devono)\s+(?:essere\s+)?(?:tenere|tenut[oaie]|coprire|riguardare|includere|comprendere|"
                                      r"considerare|esaminare|descrivere|confrontare|preparare|elencare|contenere|trattare|"
-                                     r"seguire|tracciare|redigere|registrare|raccogliere|"
+                                     r"seguire|tracciare|redigere|registrare|raccogliere|riferirsi|"
                                      r"valutat\w+|considerat\w+|inclus\w+|"
                                      r"esaminat\w+|descritt\w+|analizzat\w+|copert\w+|confrontat\w+|preparat\w+|"
                                      r"elencat\w+|trattat\w+|seguit\w+|tracciat\w+|redatt\w+|raccolt\w+|"
@@ -623,7 +626,11 @@ def check_meta(o, label, errs, allowed, has_value, *, value_needs_value=True, id
     if st == "VERIFICATO" and not ex:
         errs.append(f"{label}: VERIFICATO richiede una fonte esaminata (examined true, source_ref, data_fonte); "
                     "una dichiarazione in chat non è mai VERIFICATO")
-    if st == "VERIFICATO" and any(isinstance(o.get(k), str) and THIRD_PARTY_RE.search(o[k]) for k in ("note", "source_ref")):
+    # Seconda prova cieca UE, Tema 8: in un controllo con riscontro `dichiarato` (submission-checker) la provenienza nella
+    # nota riguarda il riscontro riferito, non la lettura del requisito: lo stato resta quello della lettura.
+    third_on_check = o.get("riscontro") == "dichiarato"
+    if st == "VERIFICATO" and not third_on_check and any(
+            isinstance(o.get(k), str) and THIRD_PARTY_RE.search(o[k]) for k in ("note", "source_ref")):
         errs.append(f"{label}: dichiarazione di un terzo riferita dall'utente («ci ha detto», «a voce», «al telefono»): DICHIARATO con "
                     "nota sulla provenienza, mai VERIFICATO (serve il documento del terzo, incollato ed esaminato)")
     if st == "VERIFICATO":
@@ -847,18 +854,32 @@ DOC_REQUEST_RE = re.compile(r"\b(incoll\w+|testo|copia|estratt[oi]|allegar\w*|do
 SECTION = "SEZIONE_VUOTA"  # pseudo-stato interno: sezione o registro vuoto su cui si chiede il dato
 
 
-def check_questions(qs, targets, essentials, errs, doc=None, sections=(), closed=()):
+SLOT = "CASELLA_PROPOSTA"  # pseudo-stato interno: casella PROPOSTA di cui si chiede il contenuto (con `slots`)
+
+
+def check_questions(qs, targets, essentials, errs, doc=None, sections=(), closed=(), slots=False):
     """targets: {nome del fatto o id della voce: stato}; essentials: dati essenziali IN ORDINE DI PRIORITÀ.
     Una domanda per dato aperto (un solo punto interrogativo); `resolves` un dato MANCANTE, DA_CONFERMARE, NON_VERIFICABILE
     o CONFLITTO_FONTI, oppure l'id di un documento citato e non fornito o di una fonte PROPOSTA (richiesta di incollarli);
     oppure il nome di una sezione VUOTA fra `sections`; oppure l'id di una voce DICHIARATO priva di riscontro testuale (non
     in `closed`) se la domanda ne chiede il documento o il testo; mai una voce nota né un id inesistente; al massimo 3;
-    almeno min(3, essenziali aperti); prima le domande sugli essenziali aperti."""
+    almeno min(3, essenziali aperti); prima le domande sugli essenziali aperti.
+    Con `slots` (seconda prova cieca UE, Tema 4, skill con caselle PROPOSTA nei registri) `resolves` può essere anche l'id
+    di una casella PROPOSTA (la domanda ne chiede il contenuto o il testo) e il nome di un registro che contiene solo
+    caselle PROPOSTA («partner» con la sola casella del coordinatore, «righe» con le sole caselle dei livelli)."""
     targets = dict(targets)
     for rid in requestable_ids(doc):
         targets[rid] = REQUEST
+    if slots:
+        for k, v in list(targets.items()):
+            if v == "PROPOSTA":
+                targets[k] = SLOT
     for name in sections:
-        if isinstance(doc, dict) and doc.get(name) == [] and name not in targets:
+        if not isinstance(doc, dict) or name in targets or not isinstance(doc.get(name), list):
+            continue
+        items = doc[name]
+        only_slots = slots and items and all(isinstance(x, dict) and x.get("status") == "PROPOSTA" for x in items)
+        if items == [] or only_slots:
             targets[name] = SECTION
     facts = set(doc) if isinstance(doc, dict) else set()
     if not isinstance(qs, list):
@@ -886,10 +907,10 @@ def check_questions(qs, targets, essentials, errs, doc=None, sections=(), closed
         doc_request = (res in targets and targets[res] == "DICHIARATO" and res not in facts and res not in closed
                        and isinstance(q.get("text"), str) and DOC_REQUEST_RE.search(q["text"]) is not None)
         if res not in targets:
-            askable = sorted(k for k, v in targets.items() if (v in ASKABLE or v in (REQUEST, SECTION)) and isinstance(k, str))
+            askable = sorted(k for k, v in targets.items() if (v in ASKABLE or v in (REQUEST, SECTION, SLOT)) and isinstance(k, str))
             errs.append(f"{lab}: resolves deve essere il nome di un fatto, di una sezione vuota o l'id di una voce della scheda: "
                         f"'{res}' non lo è (dati aperti ammessi: {', '.join(askable) or 'nessuno'})")
-        elif targets[res] not in (REQUEST, SECTION) and targets[res] not in ASKABLE and not doc_request:
+        elif targets[res] not in (REQUEST, SECTION, SLOT) and targets[res] not in ASKABLE and not doc_request:
             errs.append(f"{lab}: resolves '{res}' ha stato {targets[res]}: la domanda riguarda un dato MANCANTE, DA_CONFERMARE, "
                         "NON_VERIFICABILE o CONFLITTO_FONTI, un documento citato e non fornito, una fonte PROPOSTA, una sezione "
                         "vuota o (chiedendone il documento) una voce DICHIARATO senza riscontro testuale")
@@ -1384,7 +1405,8 @@ def check_unresolved_item(it, lab, errs, value_fields=(), na_fields=None):
 
 def check_register(items, errs, *, label, keys, by_id, docs, enums=None, required_text=("descrizione",),
                    optional_text=(), as_written=(), null_when_unresolved=(), null_when_not_applicable=None, read_only_fields=(),
-                   allowed=None, read_only=False, closed=("VERIFICATO", "NON_APPLICABILE"), proposta=None, as_said=()):
+                   allowed=None, read_only=False, closed=("VERIFICATO", "NON_APPLICABILE"), proposta=None, as_said=(),
+                   conflict_form=False):
     """Registro di voci LETTE in un testo incollato ed esaminato, con parole (`testo_letto`) e punto (`riferimento_fonte`),
     o DICHIARATE dall'utente (aperte, salvo `closed`); mai MANCANTE (la skill non apre voci attese).
     `enums`: {campo: valori ammessi} (etichette di lavoro, `None` ammesso se il campo è nell'insieme);
@@ -1398,7 +1420,8 @@ def check_register(items, errs, *, label, keys, by_id, docs, enums=None, require
     `proposta`: campi di contenuto della voce; se indicato, la voce può essere una casella PROPOSTA della skill (struttura
     senza contenuto: quei campi null, vedi `check_proposta_slot`), che resta aperta;
     `as_said`: campi riportati COME DETTI (in una voce non letta i loro numeri compaiono nella citazione «…» dell'utente,
-    vedi `check_as_said`). Restituisce (aperte, {id: stato}, {id: voce})."""
+    vedi `check_as_said`); `conflict_form`: forma unica di CONFLITTO_FONTI delle strutture (seconda prova cieca UE, Tema 10:
+    `check_conflict_sources`). Restituisce (aperte, {id: stato}, {id: voce})."""
     allowed = set(READ_ITEM_STATUSES if allowed is None else allowed)
     if proposta is not None:
         allowed.add("PROPOSTA")
@@ -1453,6 +1476,9 @@ def check_register(items, errs, *, label, keys, by_id, docs, enums=None, require
             targets.setdefault(it["id"], st)
             index.setdefault(it["id"], it)
     unique_ids(items, label, errs)
+    if conflict_form:
+        check_conflict_sources(items, by_id, docs, label, errs,
+                               as_written=[f for f in as_written if f in null_when_unresolved])
     return open_items, targets, index
 
 
@@ -1523,14 +1549,22 @@ def check_proposta_slot(it, lab, errs, fields):
         errs.append(f"{lab}: PROPOSTA è una casella della skill: examined false, nessuna fonte o documento collegato")
 
 
-def check_proposta_slots(items, errs, *, label, field, mandatory=(), only_if_empty=False):
+def check_proposta_slots(items, errs, *, label, field, mandatory=(), only_if_empty=False, required=False):
     """Regola deterministica delle caselle PROPOSTA facoltative (prima prova cieca UE, Tema 6): una casella PROPOSTA si
     apre solo per un tipo obbligatorio (`mandatory`, valori di `field`) che non ha alcuna voce (dichiarata, letta o
     NON_APPLICABILE), una sola per tipo, mai altrove. Con `mandatory` vuoto il registro non ha caselle PROPOSTA.
     `only_if_empty`: le caselle si aprono solo se il registro non ha alcuna voce dichiarata o letta, e allora una per
-    ciascun tipo di `mandatory` (tutte o nessuna)."""
+    ciascun tipo di `mandatory` (tutte o nessuna).
+    `required` (seconda prova cieca UE, Tema 5: regola deterministica nella scheda operativa): ogni tipo di `mandatory`
+    senza alcuna voce ha la sua casella PROPOSTA (né facoltativa né lasciata alla scelta della skill), mai altrove."""
     rows = [it for it in items if isinstance(it, dict)]
     slots = [(i, it) for i, it in enumerate(items, 1) if isinstance(it, dict) and it.get("status") == "PROPOSTA"]
+    if required and mandatory:
+        present = {it.get(field) for it in rows}
+        missing = [m for m in mandatory if m not in present]
+        if missing:
+            errs.append(f"{label}: nella scheda operativa ogni tipo obbligatorio senza voci ha la sua casella PROPOSTA "
+                        f"(regola deterministica, non facoltativa): manca per {', '.join(missing)}")
     if not slots:
         return
     if not mandatory:
@@ -1692,6 +1726,14 @@ OUTCOME_FORECAST = [
 ]
 
 
+# Effetti al presente in un testo redatto dalla skill (seconda prova cieca, Tema 6): «il sistema dimezza le perdite», «riduce»,
+# «aumenta», «elimina» sono un effetto dato per certo quando non stanno in un fatto collegato (proposal-drafter, frasi).
+EFFECT_PRESENT = [
+    r"\b(?:dimezza|dimezzano|riduce|riducono|aumenta|aumentano|elimina|eliminano|abbatte|abbattono|azzera|azzerano|"
+    r"raddoppia|raddoppiano|triplica|triplicano|migliora|migliorano|previene|prevengono|evita|evitano)\b",
+]
+
+
 def check_person_titles(path, s):
     """Nomi di persone fisiche con titolo («prof. Rossi», «dott.ssa Bianchi») nei testi della scheda: enti e ruoli, non
     persone. Da passare in `extra_text_checks` (euristico)."""
@@ -1704,6 +1746,11 @@ def check_person_titles(path, s):
 # («fammi…», «dimmi…», «calcolami…», «controllami…») o senza soggetto espresso, vale come richiesta dell'utente per la
 # propria organizzazione: il soggetto è «organizzazione dell'utente», DICHIARATO. Resta MANCANTE solo se il messaggio
 # parla esplicitamente di terzi o di «tutti»/«qualsiasi». Il controllo legge `request_summary` (euristico).
+# Seconda prova cieca UE, Tema 1 (`scope=True`, skill strutturate): «tutti»/«qualsiasi» rendono MANCANTE solo il dato a
+# cui la parola si riferisce. `organizzazione` è MANCANTE solo se la parola riguarda il soggetto («per qualsiasi
+# organizzazione», «per tutti i nostri clienti») o se il messaggio parla di terzi («per conto di», «per un cliente»); se
+# riguarda call, programmi, proposte o progetti («qualsiasi bando», «tutte le proposte») l'organizzazione resta DICHIARATO
+# «organizzazione dell'utente». Il controllo è deterministico nei due sensi.
 SUBJECT_KEYS = ("organizzazione", "beneficiario")
 USER_REQUEST_RE = re.compile(
     r"\b(?:fam|dim|dam|calcola|controlla|scrivi|elenca|prepara|compila|verifica|mostra|indica|metti|segna|spiega|"
@@ -1715,16 +1762,50 @@ THIRD_SUBJECT_RE = re.compile(
     r"\b(?:tutt[iaeo]|qualsiasi|qualunque|ogni)\b|\bper\s+conto\s+(?:di|del|della|dell')|"
     r"\b(?:per|di|del|della)\s+(?:(?:un|una|un'|il|la|lo|i|le|gli|nostr\w+|vostr\w+)\s*)*(?:client\w+|altr\w+\s+(?:ent\w+|"
     r"organizzazion\w+|impres\w+|beneficiar\w+|soggett\w+))\b", re.I)
+# Parole che nominano il soggetto della richiesta (non le call, i programmi, le proposte o i progetti), dopo «per»
+# («per qualsiasi organizzazione», «per tutti i nostri clienti»).
+SUBJECT_NOUN = (r"(?:organizzazion\w+|ent[ei]|impres[ae]|aziend[ae]|client[ei]|soggett[oi]|"
+                r"associazion[ei]|cooperativ[ae]|universit[àa]|amministrazion[ei]|comun[ei]|richiedent[ei]|proponent[ei])")
+SUBJECT_SCOPE_RE = re.compile(
+    r"\b(?:per|a\s+nome\s+di)\s+(?:tutt[iaeo]|qualsiasi|qualunque|ogni)\s+(?:(?:i|le|gli|la|il|lo|l'|un|una|nostr\w+|vostr\w+|mie[i]?|"
+    r"altr\w+)\s*)*" + SUBJECT_NOUN + r"\b|\bper\s+conto\s+(?:di|del|della|dell')|"
+    r"\b(?:per|di|del|della)\s+(?:(?:un|una|un'|il|la|lo|i|le|gli|nostr\w+|vostr\w+)\s*)*(?:client\w+|altr\w+\s+(?:ent\w+|"
+    r"organizzazion\w+|impres\w+|beneficiar\w+|soggett\w+))\b", re.I)
 
 
-def check_user_subject(doc, key, errs):
+def subject_scope_text(doc):
+    """Testo del messaggio su cui si decide il soggetto: la citazione «…» in `request_summary`, altrimenti la sintesi."""
+    rs = doc.get("request_summary")
+    if not isinstance(rs, str):
+        return None
+    return " ".join(QUOTE_RE.findall(rs)) or rs
+
+
+def check_user_subject(doc, key, errs, scope=False):
     """Soggetto MANCANTE per una richiesta rivolta alla skill (il messaggio citato tra «…» in `request_summary`, oppure
     una sintesi in prima persona o all'imperativo) che non parla di terzi né di «tutti»/«qualsiasi»: errore (il soggetto è
-    «organizzazione dell'utente»)."""
+    «organizzazione dell'utente»). Con `scope` (seconda prova cieca, Tema 1) «tutti»/«qualsiasi» contano solo se
+    riguardano il soggetto: MANCANTE con la parola riferita a call, programmi, proposte o progetti è un errore, e
+    DICHIARATO con la parola riferita al soggetto («per qualsiasi organizzazione», «per tutti i nostri clienti») o con un
+    terzo («per conto di») è un errore."""
     o, rs = doc.get(key), doc.get("request_summary")
-    if not isinstance(o, dict) or o.get("status") != "MANCANTE" or not isinstance(rs, str):
+    if not isinstance(o, dict) or not isinstance(rs, str):
         return
-    quoted = " ".join(QUOTE_RE.findall(rs))  # messaggio citato tra «…»: vale com'è, anche senza prima persona
+    text = subject_scope_text(doc)
+    quoted = " ".join(QUOTE_RE.findall(rs))
+    if scope:
+        subject = SUBJECT_SCOPE_RE.search(text)
+        if o.get("status") == "MANCANTE" and (quoted or USER_REQUEST_RE.search(rs)) and not subject:
+            errs.append(f"{key}: «tutti»/«qualsiasi» rendono MANCANTE solo il dato a cui si riferiscono: qui la richiesta "
+                        "rivolta alla skill non parla di terzi e la parola (se c'è) riguarda call, programmi, proposte o "
+                        "progetti, non il soggetto: «organizzazione dell'utente» DICHIARATO con nota che cita il "
+                        "messaggio, non MANCANTE")
+        elif o.get("status") == "DICHIARATO" and subject:
+            errs.append(f"{key}: il messaggio riferisce «tutti»/«qualsiasi» al soggetto o parla di terzi "
+                        f"('{subject.group(0)}'): `{key}` MANCANTE, non DICHIARATO")
+        return
+    if o.get("status") != "MANCANTE":
+        return
     if (quoted or USER_REQUEST_RE.search(rs)) and not THIRD_SUBJECT_RE.search(quoted or rs):
         errs.append(f"{key}: richiesta rivolta alla skill (anche all'imperativo, «fammi…», «dimmi…», o senza soggetto) che "
                     "non parla di terzi né di «tutti»/«qualsiasi»: vale per l'organizzazione dell'utente («organizzazione dell'utente» DICHIARATO "
@@ -1755,17 +1836,46 @@ def check_content_opens_project(doc, key, registers, by_id, errs):
                     "MANCANTE; MANCANTE solo per una domanda di soli pareri senza alcun contenuto")
 
 
+# Call citata senza codice (seconda prova cieca UE, Tema 2, come il Tema 2 della prima prova per il progetto): `opportunita`
+# è DICHIARATO con le parole dell'utente quando il messaggio porta un contenuto sulla call: un tema («la call
+# sull'acqua»), un requisito o un parametro riferiti («il National Contact Point ci ha detto che servono tre partner»,
+# «che il tasso è del 70%»). MANCANTE solo senza alcun riferimento alla call («una call europea», «qualsiasi bando») o per
+# una richiesta di soli pareri. Il controllo legge il messaggio citato in `request_summary` (euristico).
+CALL_CONTENT_RE = re.compile(
+    r"\b(?:call|bando|topic|avviso)\s+(?:sull'|sul|sulla|sullo|sui|sugli|sulle|su|dedicat\w+\s+(?:a|al|alla|all'|ai|alle)|"
+    r"per\s+(?:il|la|lo|l'|i|gli|le)\s*(?!quale|cui)[^\W\d_]+|di\s+(?:ricerca|innovazione)\s+su)|"
+    r"\b(?:detto|dett[aie]|riferit\w+|scritto|confermat\w+|spiegat\w+)\s+che\s+(?:nella\s+call\s+)?(?:servono|serve|"
+    r"occorr\w+|bisogna|ci\s+vuol\w+|è\s+richiest\w+|sono\s+richiest\w+|è\s+obbligatori\w+|il\s+tasso|la\s+soglia|"
+    r"il\s+limite|il\s+massimo|il\s+minimo|la\s+scadenza|il\s+budget|i\s+costi|la\s+durata|le\s+pagine)\b", re.I)
+
+
+def check_call_content(doc, key, errs):
+    """`key` (la call) MANCANTE o DA_CONFERMARE, non letto, mentre il messaggio citato porta un contenuto sulla call (tema,
+    requisito o parametro riferiti): errore (DICHIARATO con le parole dell'utente)."""
+    o = doc.get(key)
+    if not isinstance(o, dict) or o.get("status") not in ("MANCANTE", "DA_CONFERMARE") or o.get("examined") is True:
+        return
+    text = subject_scope_text(doc)
+    m = CALL_CONTENT_RE.search(text) if text else None
+    if m:
+        errs.append(f"{key}: il messaggio porta un contenuto sulla call ('{m.group(0)}'): `{key}` DICHIARATO con le parole "
+                    "dell'utente (esito al più PARZIALE), non MANCANTE né DA_CONFERMARE; MANCANTE solo senza alcun "
+                    "riferimento alla call o per una richiesta di soli pareri")
+
+
 def outcome_rules(doc, errs, *, facts_status, essentials, fonti, by_id, registers, open_items, open_reason,
-                  primary=None, require_primary_read=False, ask_text=True, extra_blockers=()):
+                  primary=None, require_primary_read=False, ask_text=True, extra_blockers=(), subject_scope=False):
     """Esito della scheda, nell'ordine: BLOCCATO_DA_DATI (dato essenziale MANCANTE o DA_CONFERMARE), BLOCCATO_DA_FONTI
     (dato essenziale in CONFLITTO_FONTI o NON_VERIFICABILE oppure, con `require_primary_read`, testo della fonte `primary`
     non incollato), poi PARZIALE o COMPLETO. Con i dati essenziali noti e nessun testo da leggere incollato (`ask_text`),
     una domanda ne chiede il testo. Restituisce True se la scheda è bloccata."""
     for key in essentials:
         if key in SUBJECT_KEYS:
-            check_user_subject(doc, key, errs)
+            check_user_subject(doc, key, errs, scope=subject_scope)
     if essentials and essentials[0] == "progetto":
         check_content_opens_project(doc, "progetto", registers, by_id, errs)
+    if essentials and essentials[0] == "opportunita":
+        check_call_content(doc, "opportunita", errs)
     blocked_data, blocked_fonti = blocked_by(facts_status, essentials)
     read = examined_categories(by_id)
     if require_primary_read and not blocked_fonti and primary not in read:
@@ -1804,3 +1914,85 @@ def run_cli(argv, name, validate):
         print("ERRORE", e)
     print(f"FAIL ({len(errs)} errori)" if errs else "PASS")
     return 1 if errs else 0
+
+
+# Seconda prova cieca UE, Tema 9: il periodo si legge solo dove il testo lo dichiara come periodo di applicazione
+# (periodo di programmazione, anno del work programme, «in vigore dal…»), mai dalla data o dalla versione del documento.
+DOC_DATE_NOTE_RE = re.compile(r"\b(data|versione|aggiornat\w*|adottat\w*|pubblicat\w*)\s+(del|dello|della|il)\s+documento\b"
+                              r"|\bdalla\s+data\s+del\b", re.I)
+
+
+def check_period_not_doc_date(fact, label, errs):
+    """`fact` è il periodo: se è VERIFICATO non può essere la data del documento incollato (data_fonte o una data
+    AAAA-MM-GG del source_ref) né essere ricavato, per nota, dalla data del documento."""
+    if not isinstance(fact, dict) or fact.get("status") != "VERIFICATO":
+        return
+    val = fact.get("value") if isinstance(fact.get("value"), str) else ""
+    doc_dates = set(re.findall(r"\b\d{4}-\d{2}-\d{2}\b", fact.get("source_ref") or ""))
+    if isinstance(fact.get("data_fonte"), str):
+        doc_dates.add(fact["data_fonte"])
+    if any(d in val for d in doc_dates) or DOC_DATE_NOTE_RE.search(fact.get("note") or ""):
+        errs.append(f"{label}: il periodo si legge solo dove il testo lo dichiara come periodo di applicazione (periodo di "
+                    "programmazione, anno del work programme, «in vigore dal…»), mai dalla data o dalla versione del "
+                    "documento incollato: senza quel passaggio resta MANCANTE (o DICHIARATO con le parole dell'utente)")
+
+
+# Seconda prova cieca UE, Tema 10: forma unica di CONFLITTO_FONTI nelle strutture.
+def check_conflict_sources(items, by_id, docs, label, errs, *, as_written=()):
+    """Voce di registro in CONFLITTO_FONTI: `fonti_ids` e `documenti_ids` elencano ENTRAMBI i testi in conflitto (almeno
+    due id esaminati); i campi di valore che non divergono (`as_written`: i campi di valore riportati come scritti) restano
+    nei loro campi, con i numeri che compaiono in ciò che i testi riportano (`fonti[].riportato`: il passo letto in ciascun
+    testo, non solo le parole che divergono), mai in testo_letto."""
+    for i, it in enumerate(items or [], 1):
+        if not isinstance(it, dict) or it.get("status") != "CONFLITTO_FONTI":
+            continue
+        lab = f"{label} {i}"
+        ids = [x for x in (it.get("fonti_ids") or []) if isinstance(x, str) and (by_id or {}).get(x, {}).get("examined") is True]
+        ids += [x for x in (it.get("documenti_ids") or []) if isinstance(x, str) and (docs or {}).get(x, {}).get("examined") is True]
+        if "fonti_ids" in it and len(set(ids)) < 2:
+            errs.append(f"{lab}: CONFLITTO_FONTI: fonti_ids (o documenti_ids) elencano entrambi i testi in conflitto, "
+                        "ciascuno esaminato; i due testi restano VERIFICATO fra le fonti o i documenti con la loro data")
+        riportato = " ".join(f.get("riportato") for f in it.get("fonti") or []
+                             if isinstance(f, dict) and isinstance(f.get("riportato"), str))
+        for field in as_written:
+            v = it.get(field)
+            if not isinstance(v, str):
+                continue
+            nums = set(re.findall(r"\d+(?:[.,]\d+)*", v)) - set(re.findall(r"\d+(?:[.,]\d+)*", riportato))
+            if nums:
+                errs.append(f"{lab}: CONFLITTO_FONTI: {field} non diverge e resta nel suo campo, ma i suoi numeri "
+                            f"({', '.join(sorted(nums))}) devono comparire in ciò che i testi riportano (fonti[].riportato)")
+
+
+def check_links_when_pair_changes(links, items, label, errs, *, da="da_id", a="a_id", kind=None):
+    """Un nesso si registra solo quando la coppia è la stessa nei due testi. Se un testo collega A a B e l'altro A a C, A va
+    in CONFLITTO_FONTI con i due testi, B e C restano VERIFICATO ciascuno nel suo testo, nessun nesso A→B né A→C.
+    `kind`: campo delle voci (livello, tipo) che B e C devono condividere perché si tratti della stessa coppia."""
+    seen = {}
+    for i, n in enumerate(links or [], 1):
+        if not isinstance(n, dict) or n.get("status") not in ("VERIFICATO", "DA_CONFERMARE") or n.get("relazione") is None:
+            continue
+        key = (n.get(da), n.get("relazione"))
+        nf = frozenset(x for x in n.get("fonti_ids") or [] if isinstance(x, str))
+        for j, other_a, of in seen.get(key, []):
+            same_kind = kind is None or ((items or {}).get(other_a, {}).get(kind) == (items or {}).get(n.get(a), {}).get(kind))
+            if other_a != n.get(a) and same_kind and nf and of and not (nf & of):
+                errs.append(f"{label} {i}: '{n.get(da)}' è collegato con la stessa relazione a '{other_a}' (nesso {j}) e a "
+                            f"'{n.get(a)}' in due testi diversi: la coppia cambia fra i due testi, quindi nessun nesso; "
+                            f"'{n.get(da)}' in CONFLITTO_FONTI con i due testi")
+        seen.setdefault(key, []).append((i, n.get(a), nf))
+
+
+# Seconda prova cieca UE, Tema 12: voce letta in due (o più) fonti concordi.
+def check_concordant_date(items, by_id, label, errs):
+    """Voce VERIFICATO letta in più fonti esaminate e datate che dicono la stessa cosa: `data_fonte` è la più recente di
+    quelle date e `source_ref` nomina i testi; `testo_letto` può unire i passi, `riferimento_fonte` i punti."""
+    for i, it in enumerate(items or [], 1):
+        if not isinstance(it, dict) or it.get("status") != "VERIFICATO":
+            continue
+        dates = sorted(d for d in ((by_id or {}).get(x, {}).get("data_fonte") for x in it.get("fonti_ids") or []
+                                   if isinstance(x, str) and (by_id or {}).get(x, {}).get("examined") is True)
+                       if isinstance(d, str) and source_date_kind(d) == "full")
+        if len(set(dates)) > 1 and it.get("data_fonte") != dates[-1]:
+            errs.append(f"{label} {i}: voce letta in più fonti concordi: data_fonte è la più recente delle loro date "
+                        f"({dates[-1]}), source_ref le nomina tutte")

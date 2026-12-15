@@ -70,7 +70,7 @@ def validate(doc, skills=None):
         enums={"tipo_controllo": TIPI, "riscontro": RISCONTRI}, required_text=("descrizione",),
         optional_text=("condizione_come_scritta", "evidenza"), as_written=("condizione_come_scritta",),
         null_when_unresolved=("condizione_come_scritta", "riscontro", "evidenza"),
-        null_when_not_applicable=("riscontro", "evidenza"), read_only=True, closed=("VERIFICATO", "NON_APPLICABILE"))
+        null_when_not_applicable=("riscontro", "evidenza"), read_only=True, closed=("VERIFICATO", "NON_APPLICABILE"), conflict_form=True)
     da_chiedere = []
     for i, c in enumerate(doc["controlli"], 1):
         if not isinstance(c, dict):

@@ -68,7 +68,7 @@ def validate(doc, skills=None):
         required_text=("descrizione",), optional_text=("condizione_come_scritta",),
         as_written=("descrizione", "condizione_come_scritta"), as_said=("descrizione",),
         null_when_unresolved=("condizione_come_scritta",), read_only_fields=("condizione_come_scritta",),
-        closed=("VERIFICATO", "NON_APPLICABILE"))
+        closed=("VERIFICATO", "NON_APPLICABILE"), conflict_form=True)
     for i, e in enumerate(doc["elementi"], 1):
         if isinstance(e, dict) and e.get("examined") is True and e.get("status") != "CONFLITTO_FONTI" and not any(
                 by_id.get(x, {}).get("examined") is True for x in e.get("fonti_ids") or [] if isinstance(x, str)):
@@ -80,7 +80,7 @@ def validate(doc, skills=None):
         doc["termini"], errs, label="termine", keys=TERM_KEYS, by_id=by_id, docs=docs, enums={"tipo_termine": TIPI_TERMINE},
         required_text=("descrizione",), optional_text=("termine_come_scritto",),
         as_written=("descrizione", "termine_come_scritto"), as_said=("descrizione", "termine_come_scritto"),
-        null_when_unresolved=("termine_come_scritto",), closed=("VERIFICATO", "NON_APPLICABILE"))
+        null_when_unresolved=("termine_come_scritto",), closed=("VERIFICATO", "NON_APPLICABILE"), conflict_form=True)
     for i, t in enumerate(doc["termini"], 1):
         if not isinstance(t, dict):
             continue
@@ -110,7 +110,8 @@ def validate(doc, skills=None):
         errs.append("elementi: un testo della call, del modello o della guida è incollato ed esaminato: la scheda riporta "
                     "almeno un elemento letto (o l'utente dichiara NON_APPLICABILE la fonte)")
     extra = [] if doc["elementi"] else ["nessun elemento letto o dichiarato"]
-    vc.outcome_rules(doc, errs, facts_status=st, essentials=ESSENZIALI, fonti=FONTI, by_id=by_id,
+    vc.outcome_rules(doc, errs, subject_scope=True,
+                     facts_status=st, essentials=ESSENZIALI, fonti=FONTI, by_id=by_id,
                      registers=("elementi", "termini"), open_items=open_e or open_t,
                      open_reason="elementi o termini dichiarati e non letti, da confermare o in conflitto",
                      extra_blockers=extra)

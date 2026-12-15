@@ -32,7 +32,7 @@ BOZZA_STATUSES = {"VERIFICATO", "DICHIARATO", "DA_CONFERMARE"}
 LINKABLE_FACTS = ("opportunita", "organizzazione")  # fatti di primo livello a cui una frase può rinviare (per nome)
 COMMITMENT_RE = re.compile(r"\bimpegn\w*|\bsi\s+obblig\w+|\bassum\w+\s+(?:l'|gli\s+)?obblig\w+|\bgarantir\w*\b|\bassicur\w+",
                            re.I)
-EFFECT_RES = [re.compile(rx, re.I) for rx in vc.CAUSAL_CLAIM]
+EFFECT_RES = [re.compile(rx, re.I) for rx in vc.CAUSAL_CLAIM + vc.EFFECT_PRESENT]  # anche al presente (Tema 6)
 SENT_RE = [r"\b(?:ho|abbiamo|è\s+stat[ao]|sono\s+stat[ie]|viene|verrà)\s+(?:già\s+)?(?:inviat\w+|trasmess\w+|presentat\w+|"
            r"caricat\w+|protocollat\w+)\b"]
 EXTRA_KEY_PARTS = ("qualita", "punteggio_previsto", "valutazione_bozza", "invio", "pront")
@@ -109,8 +109,9 @@ def check_bozze(doc, linkable, by_id, docs, errs):
                 errs.append(f"{fl}: impegno, obbligo o garanzia nel testo senza un fatto collegato che lo dichiari: nessun "
                             "impegno inventato")
             if effect(testo) and not any(isinstance(s, str) and effect(s) for s in sources):
-                errs.append(f"{fl}: effetto futuro o nesso dato per dimostrato («porterà», «ridurrà», «dimostra che») senza "
-                            "un fatto collegato che lo dichiari: la bozza descrive ciò che il progetto prevede o mira a fare")
+                errs.append(f"{fl}: effetto futuro o presente o nesso dato per dimostrato («porterà», «ridurrà», «dimezza», "
+                            "«dimostra che») senza un fatto collegato che lo dichiari: la bozza descrive ciò che il "
+                            "progetto prevede o mira a fare")
     vc.unique_ids(doc["bozze"], "bozze", errs)
     return aperte
 
@@ -134,7 +135,7 @@ def validate(doc, skills=None):
     open_f, targets, fatti = vc.check_register(
         doc["fatti"], errs, label="fatto", keys=FATTO_KEYS, by_id=by_id, docs=docs, required_text=("contenuto",),
         as_written=("contenuto",), as_said=("contenuto",), null_when_unresolved=("contenuto",),
-        closed=("VERIFICATO", "DICHIARATO", "NON_APPLICABILE"))
+        closed=("VERIFICATO", "DICHIARATO", "NON_APPLICABILE"), conflict_form=True)
     for x in fatti:
         if x in FATTI:
             errs.append(f"fatti: id '{x}' riservato ai fatti di primo livello")
@@ -155,7 +156,8 @@ def validate(doc, skills=None):
     noti = any(f.get("status") in vc.KNOWN for f in fatti.values())
     st_esito = dict(st, fatti=("DICHIARATO" if noti else "MANCANTE"))
     extra = ["sezioni da confermare"] if bozze_aperte else []
-    blocked = vc.outcome_rules(doc, errs, facts_status=st_esito, essentials=ESSENZIALI + ("fatti",), fonti=FONTI,
+    blocked = vc.outcome_rules(doc, errs, subject_scope=True,
+                               facts_status=st_esito, essentials=ESSENZIALI + ("fatti",), fonti=FONTI,
                                by_id=by_id, registers=("fatti",), open_items=open_f,
                                open_reason="fatti da confermare, non verificabili o in conflitto", extra_blockers=extra)
     if blocked and doc["bozze"]:

@@ -98,6 +98,18 @@ class Hierarchy(Base):
     def test_example_passes(self):
         self.assertValid(base())
 
+    def test_period_never_from_document_date(self):
+        # Seconda prova cieca UE, Tema 9: il periodo si legge dove il testo lo dichiara, mai dalla data del documento.
+        s = base()
+        s["periodo"] = {"value": "periodo di programmazione 2021-2027", "status": "VERIFICATO",
+                        "note": "letto nel testo incollato, come scritto", "examined": True, "data_fonte": "2026-01-10",
+                        "source_ref": "programma incollato dall'utente, adottato il 2026-01-10, sezione 1", "fonti": []}
+        self.assertValid(s)
+        s["periodo"]["value"] = "2026-01-10"
+        self.assertRejected(s, "mai dalla data o dalla versione")
+        s["periodo"].update(value="dal 2026", note="ricavato dalla data del documento incollato")
+        self.assertRejected(s, "mai dalla data o dalla versione")
+
     def test_proposta_slots_only_for_method_chain(self):
         s = only_topic(base()); s["livelli"] += [slot("p1", "programma"), slot("p2", "work_programme"), slot("p3", "call")]
         partial(s, "livelli della catena da leggere")
@@ -114,6 +126,9 @@ class Hierarchy(Base):
         self.assertRejected(t, "casella PROPOSTA solo per un tipo obbligatorio")
         t = copy.deepcopy(s); t["livelli"][1]["codice"] = "EXMP-2027"
         self.assertRejected(t, "PROPOSTA è una casella vuota")
+        # seconda prova cieca, Tema 5: nella scheda operativa la casella di un livello della catena senza voci non è facoltativa
+        t = copy.deepcopy(s); t["livelli"] = [x for x in t["livelli"] if x.get("id") != "p3"]
+        self.assertRejected(t, "manca per call")
 
     def test_level_needs_name_or_code_and_numbers_as_read(self):
         s = base(); item(s, "livelli", "l3")["codice"] = None
@@ -153,12 +168,33 @@ class Hierarchy(Base):
         self.assertRejected(s, "non ammesso")
 
     def test_conflict_single_form(self):
+        # Stessa coppia nei due testi, relazione detta in modo diverso: il nesso resta, in CONFLITTO_FONTI.
         s = base()
-        conflict(item(s, "nessi", "n3"), "work programme del 2026-11-05, sezione 3", "2026-11-05", "topic nella call EXMP-2027-01",
-                 "work programme modificato del 2027-02-20, sezione 3", "2027-02-20", "topic nella call EXMP-2027-02",
+        conflict(item(s, "nessi", "n3"), "pagina del topic del 2026-12-01, campo Call", "2026-12-01",
+                 "Topic EXMP-2027-01-02, call EXMP-2027-01",
+                 "work programme del 2026-11-05, sezione 3", "2026-11-05", "la call EXMP-2027-01 comprende il topic EXMP-2027-01-02",
+                 nulls=("relazione", "descrizione"))
+        item(s, "nessi", "n3")["fonti_ids"] = ["f2", "f3"]
+        partial(s, "nesso in conflitto fra due testi")
+        s["questions"] = [{"id": "q1", "text": "Quale testo fa fede per il nesso fra topic e call?", "resolves": "n3"}]
+        self.assertValid(s)
+
+    def test_no_link_when_pair_changes(self):
+        # Seconda prova cieca UE, Tema 10: due testi mettono il topic in due call diverse: nessun nesso topic → call;
+        # il topic in CONFLITTO_FONTI con i due testi, le due call VERIFICATO ciascuna nel suo testo.
+        s = base()
+        s["livelli"].append(dict(copy.deepcopy(item(s, "livelli", "l3")), id="l5", codice="EXMP-2027-02",
+                                 testo_letto="La call EXMP-2027-02 comprende il topic EXMP-2027-01-02.", fonti_ids=["f2"]))
+        s["nessi"].append(dict(copy.deepcopy(item(s, "nessi", "n3")), id="n4", a_id="l5", fonti_ids=["f2"],
+                               testo_letto="La call EXMP-2027-02 comprende il topic EXMP-2027-01-02."))
+        self.assertRejected(s, "la coppia cambia fra i due testi")
+        s["nessi"] = [n for n in s["nessi"] if n["id"] not in ("n3", "n4")]
+        conflict(item(s, "livelli", "l4"), "pagina del topic del 2026-12-01", "2026-12-01", "Call: EXMP-2027-01",
+                 "work programme del 2026-11-05, sezione 3", "2026-11-05", "la call EXMP-2027-02 comprende il topic",
                  nulls=("descrizione",))
-        partial(s, "nesso in conflitto fra due versioni")
-        s["questions"] = [{"id": "q1", "text": "Quale versione del work programme fa fede?", "resolves": "n3"}]
+        item(s, "livelli", "l4")["fonti_ids"] = ["f2", "f3"]
+        partial(s, "topic collocato in due call diverse")
+        s["questions"] = [{"id": "q1", "text": "Quale testo fa fede per la call del topic?", "resolves": "l4"}]
         self.assertValid(s)
 
     def test_missing_entry_point_blocks_without_slots(self):
@@ -175,7 +211,8 @@ class Hierarchy(Base):
 
     def test_no_text_asks_for_it(self):
         s = unpasted(base()); s["nessi"] = []
-        s["livelli"] = [declared(item(base(), "livelli", "l4"), note=NOTE + ": «il topic EXMP-2027-01-02 sui materiali circolari»")]
+        s["livelli"] = [declared(item(base(), "livelli", "l4"), note=NOTE + ": «il topic EXMP-2027-01-02 sui materiali circolari»"),
+                        slot("p1", "programma"), slot("p2", "work_programme"), slot("p3", "call")]
         partial(s, "nessun testo incollato")
         s["questions"] = [{"id": "q1", "text": "Può incollare la pagina del topic?", "resolves": "f3"}]
         self.assertValid(s)

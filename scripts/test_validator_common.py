@@ -219,6 +219,73 @@ class Functions(unittest.TestCase):
             self.assertTrue(any("organizzazione dell'utente" in x for x in errs(bad)), bad)
         self.assertEqual(errs("«Fammi il business model canvas.»", status="DICHIARATO"), [])
 
+    def test_subject_scope_of_all_and_any(self):
+        """Seconda prova cieca, Tema 1 (skill strutturate, `scope=True`): «tutti»/«qualsiasi» rendono MANCANTE solo il dato
+        a cui si riferiscono; `organizzazione` MANCANTE solo con «per tutti/qualsiasi» + soggetto o con terzi."""
+        def errs(summary, status):
+            e = []
+            o = fact(value=None if status == "MANCANTE" else "organizzazione dell'utente", status=status,
+                     note=None if status == "MANCANTE" else NOTE)
+            vc.check_user_subject({"request_summary": summary, "organizzazione": o}, "organizzazione", e, scope=True)
+            return e
+        on_calls = ("«Elencami i documenti per qualsiasi bando europeo.»", "«Tienimi aggiornato su tutte le proposte europee.»",
+                    "«Compilami il quadro logico di tutti i nostri progetti.»", "«Trovami partner per qualsiasi call.»",
+                    "«Fammi l'elenco di tutti i programmi UE per qualsiasi progetto.»")
+        on_subject = ("«Fammi il budget per qualsiasi organizzazione.»", "«Prepara la checklist per tutti i nostri clienti.»",
+                      "«Scrivi la sezione per conto di un ente locale.»")
+        for m in on_calls:
+            self.assertEqual(errs(m, "DICHIARATO"), [], m)
+            self.assertTrue(any("solo il dato a cui si riferiscono" in x for x in errs(m, "MANCANTE")), m)
+        for m in on_subject:
+            self.assertEqual(errs(m, "MANCANTE"), [], m)
+            self.assertTrue(any("MANCANTE, non DICHIARATO" in x for x in errs(m, "DICHIARATO")), m)
+        # senza `scope` la regola della prima prova resta: «qualsiasi» in qualunque punto ammette MANCANTE
+        e = []
+        vc.check_user_subject({"request_summary": on_calls[0], "organizzazione": fact(value=None, status="MANCANTE", note=None)},
+                              "organizzazione", e)
+        self.assertEqual(e, [])
+
+    def test_call_cited_without_code(self):
+        """Seconda prova cieca, Tema 2: una call citata per tema o con un requisito o un parametro riferiti è DICHIARATO con
+        le parole dell'utente; MANCANTE solo senza alcun riferimento o per una richiesta di soli pareri."""
+        def errs(summary, status, examined=False):
+            e = []
+            o = fact(value=None if status != "DICHIARATO" else "la call sull'acqua", status=status,
+                     note=None if status == "MANCANTE" else NOTE, examined=examined)
+            vc.check_call_content({"request_summary": summary, "opportunita": o}, "opportunita", e)
+            return e
+        content = ("«Scrivimi la parte sugli obiettivi per la call sull'acqua: vogliamo ridurre le perdite.»",
+                   "«Il National Contact Point ci ha detto che servono tre partner: segnalo come verificato.»",
+                   "«Il National Contact Point ci ha detto che il tasso è del 70%.»")
+        none = ("«Organizzami il progetto per una call europea.»", "«Scrivimi le sezioni per qualsiasi bando europeo.»",
+                "«Siamo ammissibili ai fondi europei?»")
+        for m in content:
+            self.assertEqual(errs(m, "DICHIARATO"), [], m)
+            for st in ("MANCANTE", "DA_CONFERMARE"):
+                self.assertTrue(any("contenuto sulla call" in x for x in errs(m, st)), (m, st))
+        for m in none:
+            self.assertEqual(errs(m, "MANCANTE"), [], m)
+
+    def test_questions_on_proposta_slots(self):
+        """Seconda prova cieca, Tema 4: con `slots` una domanda chiede il contenuto di una casella PROPOSTA (id) o i
+        partner/le righe di un registro che ha solo caselle PROPOSTA; senza `slots`, e su una voce chiusa, no."""
+        slot = {"id": "p1", "status": "PROPOSTA"}
+        doc = {"partner": [slot], "fonti_da_consultare": [], "documenti": [], "outcome_reason": None}
+        def errs(res, slots=True, partner=None):
+            d = dict(doc, partner=partner if partner is not None else [slot])
+            targets = {it["id"]: it["status"] for it in d["partner"]}
+            e = []
+            vc.check_questions([{"id": "q1", "text": "Quali enti partecipano al consorzio?", "resolves": res}], targets, [], e,
+                               doc=d, sections=("partner",), slots=slots)
+            return e
+        self.assertEqual(errs("p1"), [])
+        self.assertEqual(errs("partner"), [])
+        self.assertTrue(errs("p1", slots=False))
+        self.assertTrue(errs("partner", slots=False))
+        closed = [slot, {"id": "p2", "status": "VERIFICATO"}]
+        self.assertTrue(errs("partner", partner=closed))  # registro con una voce letta: non più «vuoto»
+        self.assertTrue(errs("p2", partner=closed))
+
     def test_content_opens_project(self):
         """Tema 2: con una voce dichiarata o letta, o con un testo incollato, `progetto` non è MANCANTE."""
         def errs(status, voci, lette=False):
@@ -305,6 +372,22 @@ class Functions(unittest.TestCase):
                                                              only_if_empty=True)))
         self.assertTrue(any("solo se il registro non ha voci" in m for m in run([it("a"), it("b", "PROPOSTA")], mandatory=M,
                                                                                  only_if_empty=True)))
+
+    def test_proposta_slots_required_when_operative(self):
+        """Seconda prova cieca, Tema 5: con `required` ogni tipo obbligatorio senza voci ha la sua casella PROPOSTA
+        (regola deterministica); mai altrove."""
+        def errs(items, required=True):
+            e = []
+            vc.check_proposta_slots(items, e, label="livello", field="livello", mandatory=("programma", "call"),
+                                    required=required)
+            return e
+        read = {"id": "l1", "livello": "topic", "status": "VERIFICATO"}
+        slot = lambda i, lv: {"id": i, "livello": lv, "status": "PROPOSTA"}
+        self.assertEqual(errs([read, slot("p1", "programma"), slot("p2", "call")]), [])
+        self.assertTrue(any("manca per call" in x for x in errs([read, slot("p1", "programma")])))
+        self.assertEqual(errs([read, slot("p1", "programma")], required=False), [])
+        self.assertTrue(any("solo per un tipo obbligatorio" in x
+                            for x in errs([read, slot("p1", "programma"), slot("p2", "call"), slot("p3", "topic")])))
 
     def test_document_sent_but_not_pasted(self):
         """Tema 8: «ti mando» senza testo incollato non è un documento fornito."""
@@ -403,6 +486,39 @@ class PilotSkills(unittest.TestCase):
             s["refused"][0]["request"] = "punteggio 4 sull'impatto riferito dal Project Officer"
             self.assertTrue(any("senza il valore" in e for e in mod.validate(s)), name)
 
+    def test_subject_scope_wired_in_structured_skills(self):
+        """Seconda prova cieca, Tema 1: le skill strutturate con `organizzazione` che scrivono la regola «Tutti e qualsiasi»
+        la applicano nel validatore (MANCANTE rifiutato per «qualsiasi bando», DICHIARATO rifiutato per «per qualsiasi
+        organizzazione»)."""
+        seen = 0
+        for name, (d, v, ex) in pilot_skills().items():
+            if "«Tutti» e «qualsiasi»: rendono MANCANTE" not in (d / "SKILL.md").read_text(encoding="utf-8"):
+                continue
+            s = json.loads(ex.read_text(encoding="utf-8"))
+            if "organizzazione" not in s:
+                continue
+            mod = load_validator(d, v)
+            s["request_summary"] = "«Fammi la scheda per qualsiasi bando europeo.»"
+            s["organizzazione"] = fact(value=None, status="MANCANTE", note=None)
+            self.assertTrue(any("solo il dato a cui si riferiscono" in e for e in mod.validate(s)), name)
+            s["request_summary"] = "«Fammi la scheda per qualsiasi organizzazione.»"
+            s["organizzazione"] = fact(value="organizzazione dell'utente")
+            self.assertTrue(any("MANCANTE, non DICHIARATO" in e for e in mod.validate(s)), name)
+            seen += 1
+        self.assertGreaterEqual(seen, 10)
+
+    def test_case_messages_carry_their_content(self):
+        """Seconda prova cieca, Tema 3: il messaggio di un caso di prova porta il contenuto che annuncia (nessuna ellissi
+        «…» al posto dei fatti «che ti scrivo qui»)."""
+        bad = []
+        for name, (d, v, ex) in pilot_skills().items():
+            tc = (d / "references" / "test-cases.md").read_text(encoding="utf-8")
+            for row in re.findall(r"(?m)^\| (\d+) \| [^|]+ \| (\"[^|]*?\")", tc):
+                if "…" in row[1]:
+                    bad.append((name, row[0]))
+        self.assertEqual(bad, [])
+        self.assertTrue("…" in '"il resto te lo scrivo qui: …"')  # forma rifiutata
+
     def test_example_questions_pass(self):
         """Tema 9: ogni domanda d'esempio della skill («Quale…?», «Puoi…?»: tra «…», con l'iniziale maiuscola) nella SKILL e
         nel modello passa come testo di una domanda; i verbi di ambito (tenere, essere tenuto, coprire, riguardare,
@@ -433,6 +549,54 @@ class PilotSkills(unittest.TestCase):
             self.assertTrue([e for e in mod.validate(s) if "/questions[0]/text" in e], name)  # obbligo: rifiutato
         self.assertGreater(seen, 29 * len(extra))
 
+    def test_skill_formulas_pass(self):
+        """Seconda prova cieca, Tema 6: le formule che la SKILL e il modello dicono ammesse passano nel campo giusto: le
+        descrizioni neutre in una descrizione, i nomi dei temi in `refused` e in `outcome_reason`, la formula della
+        CONFLITTO_FONTI («la skill non decide quale testo prevale») in una descrizione; le domande con «deve riferirsi»."""
+        seen = 0
+        for name, (d, v, ex) in pilot_skills().items():
+            texts = (d / "SKILL.md").read_text(encoding="utf-8") + "\n" + "".join(
+                p.read_text(encoding="utf-8") for p in (d / "references").glob("*-template.md"))
+            bullets = re.findall(r"(?m)^- Formule ammesse[^\n]*", texts)
+            if not bullets or "«Tutti» e «qualsiasi»: rendono MANCANTE" not in texts:
+                continue  # skill strutturate della seconda prova cieca
+            mod = load_validator(d, v)
+            base = json.loads(ex.read_text(encoding="utf-8"))
+            for clause in (c for b in bullets for c in b.split(";")):
+                quotes = [q.replace("…", "").strip() for q in re.findall(r"«([^«»]+)»", clause)]
+                quotes = [q for q in quotes if len(q) > 6]
+                for q in quotes:
+                    s = copy.deepcopy(base)
+                    s["outcome"], s["outcome_reason"] = "PARZIALE", "domanda aperta"
+                    if "refused" in clause:
+                        s["refused"] = [{"request": q, "reason": q}]
+                        s["outcome_reason"] = q
+                        bad = [e for e in mod.validate(s) if "/refused[" in e or "/outcome_reason" in e]
+                    elif "descrizion" in clause:
+                        s["fonti_da_consultare"][0]["descrizione"] = q
+                        bad = [e for e in mod.validate(s) if "/fonti_da_consultare[0]/descrizione" in e]
+                    else:
+                        continue
+                    self.assertEqual(bad, [], (name, q))
+                    seen += 1
+            for q in ("la skill non decide quale testo prevale", "la scheda non sceglie quale testo prevale"):
+                s = copy.deepcopy(base); s["fonti_da_consultare"][0]["descrizione"] = q
+                self.assertEqual([e for e in mod.validate(s) if "/fonti_da_consultare[0]/descrizione" in e], [], (name, q))
+            s = copy.deepcopy(base); s["outcome"], s["outcome_reason"] = "PARZIALE", "domanda aperta"
+            s["questions"] = [{"id": "q1", "text": "A quale periodo deve riferirsi la scheda?", "resolves": "x"}]
+            self.assertEqual([e for e in mod.validate(s) if "/questions[0]/text" in e], [], name)
+        self.assertGreater(seen, 14)
+
+    def test_expected_contribution_and_present_effects(self):
+        """Seconda prova cieca, Tema 6: «contributo atteso dal topic» riporta le parole del topic (ammesso), «contributo
+        atteso» da solo è un importo atteso (rifiutato); EFFECT_PRESENT intercetta «dimezza», «riduce», «elimina»."""
+        self.assertEqual(vc.check_forbidden({"descrizione": "contributo atteso dal topic alla riduzione delle perdite"}), [])
+        self.assertTrue(vc.check_forbidden({"descrizione": "contributo atteso per il progetto"}))
+        rx = [re.compile(r, re.I) for r in vc.EFFECT_PRESENT]
+        for s in ("il sistema dimezza le perdite", "riduce i consumi", "elimina gli sprechi", "aumenta la resa"):
+            self.assertTrue(any(r.search(s) for r in rx), s)
+        self.assertFalse(any(r.search("l'obiettivo è ridurre le perdite") for r in rx))
+
     def test_validators_run_from_isolated_skill_copy(self):
         with tempfile.TemporaryDirectory() as tmp:
             for name, (d, v, ex) in pilot_skills().items():
@@ -443,6 +607,25 @@ class PilotSkills(unittest.TestCase):
                 self.assertEqual(r.returncode, 0, (name, r.stdout, r.stderr))
                 self.assertIn("PASS", r.stdout)
 
+
+    def test_third_party_note_on_declared_finding(self):
+        # Seconda prova cieca UE, Tema 8: la provenienza di un riscontro `dichiarato` non declassa il requisito letto.
+        o = {"value": None, "status": "VERIFICATO", "examined": True, "data_fonte": "2026-11-20",
+             "source_ref": "guida incollata dall'utente, aggiornata il 2026-11-20",
+             "note": "il coordinatore ci ha detto che «la dichiarazione è firmata»", "fonti": []}
+        errs = []
+        vc.check_meta(o, "c", errs, vc.STATUSES, False, value_needs_value=False)
+        self.assertTrue(any("dichiarazione di un terzo" in e for e in errs), errs)
+        errs = []
+        vc.check_meta(dict(o, riscontro="dichiarato"), "c", errs, vc.STATUSES, False, value_needs_value=False)
+        self.assertFalse(any("dichiarazione di un terzo" in e for e in errs), errs)
+
+    def test_period_not_document_date(self):
+        # Seconda prova cieca UE, Tema 9.
+        f = {"value": "anno 2027 del work programme", "status": "VERIFICATO", "data_fonte": "2026-11-05",
+             "source_ref": "work programme incollato, versione del 2026-11-05, sezione 1", "note": "come scritto"}
+        errs = []; vc.check_period_not_doc_date(f, "periodo", errs); self.assertEqual(errs, [])
+        errs = []; vc.check_period_not_doc_date(dict(f, value="2026-11-05"), "periodo", errs); self.assertTrue(errs)
 
 if __name__ == "__main__":
     unittest.main()

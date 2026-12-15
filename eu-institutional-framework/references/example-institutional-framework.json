@@ -27,7 +27,7 @@
       "nome": "Commissione europea",
       "tipo": "istituzione",
       "descrizione": "istituzione indicata come attuatrice del programma, come scritto nel regolamento",
-      "testo_letto": "Il programma è attuato dalla Commissione, che può affidarne parti a un'agenzia esecutiva.",
+      "testo_letto": "Il programma è attuato dalla Commissione, istituzione dell'Unione, che può affidarne parti a un'agenzia esecutiva.",
       "riferimento_fonte": "articolo 12 del regolamento (esempio)",
       "fonti_ids": [
         "f3"

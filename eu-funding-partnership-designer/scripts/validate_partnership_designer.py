@@ -19,6 +19,8 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import validator_common as vc
 
 SELF = "eu-funding-partnership-designer"
+FRONT_RE = re.compile(r"\b(frontespizio|copertina|titolo)\b", re.I)
+FULL_DATE_RE = re.compile(r"\b\d{4}-\d{2}-\d{2}\b")
 FATTI = ("opportunita", "organizzazione", "progetto")
 ESSENZIALI = ("opportunita", "organizzazione")  # in ordine di priorità delle domande (SKILL, «Dati essenziali»)
 TEMI = {"numero_e_composizione", "paesi", "ruoli", "tipo_di_ente", "candidatura_individuale",
@@ -79,9 +81,17 @@ def validate(doc, skills=None):
         return errs
     allowed_rinvii = (vc.EU_SKILLS if skills is None else set(skills)) - {SELF}
     for k in FATTI:
-        if not vc.check_fact(doc[k], k, errs, identity=(k == "opportunita")):
+        if not vc.check_fact(doc[k], k, errs, identity=(k in ("opportunita", "progetto"))):
             return errs
     st = {k: doc[k].get("status") for k in FATTI}
+    # Seconda prova cieca UE, Tema 9: il titolo letto nel frontespizio di una bozza datata identifica il progetto
+    # (VERIFICATO, come `opportunita` dal titolo): una sola forma, non DA_CONFERMARE.
+    pr = doc["progetto"]
+    pr_text = " ".join(t for t in (pr.get("source_ref"), pr.get("note")) if isinstance(t, str))
+    if (pr.get("status") == "DA_CONFERMARE" and pr.get("examined") is True and FRONT_RE.search(pr_text)
+            and (vc.source_date_kind(pr.get("data_fonte")) == "full" or FULL_DATE_RE.search(pr.get("source_ref") or ""))):
+        errs.append("progetto: il titolo letto nel frontespizio di una bozza datata identifica il progetto: VERIFICATO con il "
+                    "titolo come scritto e source_ref al frontespizio, non DA_CONFERMARE")
     by_id = vc.check_fonti_da_consultare(doc["fonti_da_consultare"], FONTI, errs)
     vc.check_documenti(doc["documenti"], DOC_CATEGORIE, errs)
     docs = vc.doc_index(doc["documenti"])
@@ -91,7 +101,7 @@ def validate(doc, skills=None):
         doc["requisiti_consorzio"], errs, label="requisito", keys=REQ_KEYS, by_id=by_id, docs=docs,
         enums={"tema": TEMI}, required_text=("descrizione",), optional_text=("condizione_come_scritta",),
         as_written=("condizione_come_scritta", "descrizione"), null_when_unresolved=("condizione_come_scritta",),
-        allowed=REQ_STATUSES, read_only=True)
+        allowed=REQ_STATUSES, read_only=True, conflict_form=True)
     for i, r in enumerate(doc["requisiti_consorzio"], 1):
         if not isinstance(r, dict):
             continue
@@ -108,7 +118,7 @@ def validate(doc, skills=None):
         enums={"ruolo": RUOLI, "tipo_ente": TIPI_ENTE}, required_text=("denominazione",),
         optional_text=("paese", "apporto"), as_written=("denominazione", "paese", "apporto"),
         as_said=("denominazione", "paese", "apporto"), null_when_unresolved=PARTNER_VALUES,
-        proposta=("denominazione", "paese", "tipo_ente", "apporto"))
+        proposta=("denominazione", "paese", "tipo_ente", "apporto"), conflict_form=True)
     vc.check_proposta_slots(doc["partner"], errs, label="partner", field="ruolo", mandatory=("coordinatore",))
     targets.update({k: v for k, v in t_p.items() if v != "PROPOSTA"})
     seen = {}
@@ -134,7 +144,8 @@ def validate(doc, skills=None):
 
     targets.update(st)
     vc.register_targets(doc, targets)
-    vc.check_questions(doc["questions"], targets, list(ESSENZIALI), errs, doc=doc, sections=("requisiti_consorzio", "partner"))
+    vc.check_questions(doc["questions"], targets, list(ESSENZIALI), errs, doc=doc, sections=("requisiti_consorzio", "partner"),
+                       slots=True)
     vc.check_aux(doc, allowed_rinvii, SELF, errs, external=vc.EXTERNAL_REPOS)
 
     blocked_data, blocked_fonti = vc.blocked_by(st, ESSENZIALI)
@@ -144,7 +155,8 @@ def validate(doc, skills=None):
                     "la fonte")
     extra = [] if any(isinstance(p, dict) and p.get("status") != "PROPOSTA" for p in doc["partner"]) else \
         ["nessun partner dichiarato o letto"]
-    vc.outcome_rules(doc, errs, facts_status=st, essentials=ESSENZIALI, fonti=FONTI, by_id=by_id,
+    vc.outcome_rules(doc, errs, subject_scope=True,
+                     facts_status=st, essentials=ESSENZIALI, fonti=FONTI, by_id=by_id,
                      registers=("requisiti_consorzio", "partner"), open_items=open_r or open_p,
                      open_reason="requisiti da confermare o in conflitto, partner dichiarati e non letti, casella del "
                                  "coordinatore da indicare", extra_blockers=extra)

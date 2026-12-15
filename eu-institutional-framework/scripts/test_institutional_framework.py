@@ -84,6 +84,18 @@ class InstitutionalFramework(Base):
     def test_example_passes(self):
         self.assertValid(base())
 
+    def test_period_never_from_document_date(self):
+        # Seconda prova cieca UE, Tema 9: il periodo si legge dove il testo lo dichiara, mai dalla data del documento.
+        s = base()
+        s["periodo"] = {"value": "periodo di programmazione 2021-2027", "status": "VERIFICATO",
+                        "note": "letto nel testo incollato, come scritto", "examined": True, "data_fonte": "2026-01-10",
+                        "source_ref": "programma incollato dall'utente, adottato il 2026-01-10, sezione 1", "fonti": []}
+        self.assertValid(s)
+        s["periodo"]["value"] = "2026-01-10"
+        self.assertRejected(s, "mai dalla data o dalla versione")
+        s["periodo"].update(value="dal 2026", note="ricavato dalla data del documento incollato")
+        self.assertRejected(s, "mai dalla data o dalla versione")
+
     def test_named_subject_stays_open_and_document_request(self):
         s = base(); declared(item(s, "soggetti", "s3"))
         self.assertRejected(s, "COMPLETO incompatibile")
@@ -130,22 +142,36 @@ class InstitutionalFramework(Base):
         s = base(); item(s, "nessi", "n1")["a_id"] = "s1"
         self.assertRejected(s, "due soggetti diversi")
 
-    def test_proposta_link_is_empty_method_slot(self):
+    def test_no_proposta_link_slots(self):
+        """Seconda prova cieca, Tema 5: il registro non ha nessi obbligatori, quindi nessuna casella PROPOSTA (regola
+        deterministica); il nesso che manca si chiede con una domanda sul testo."""
         s = base()
         slot = {"id": "n3", "da_id": "s1", "a_id": "s3", "relazione": None, "descrizione": None, "testo_letto": None,
                 "riferimento_fonte": None, "fonti_ids": [], "documenti_ids": [], "status": "PROPOSTA",
                 "note": "casella proposta dalla skill: nesso da leggere fra i due soggetti", "examined": False,
                 "source_ref": None, "data_fonte": None, "fonti": []}
         s["nessi"].append(slot)
-        self.assertRejected(s, "COMPLETO incompatibile")
         partial(s, "nesso da leggere")
+        self.assertRejected(s, "non apre caselle PROPOSTA")
+        s["nessi"].pop(); s["outcome"], s["outcome_reason"] = "COMPLETO", None
         self.assertValid(s)
-        t = copy.deepcopy(s); t["nessi"][-1]["relazione"] = "dipende_da"
-        self.assertRejected(t, "PROPOSTA è una casella vuota")
-        t = copy.deepcopy(s); t["nessi"][-1]["a_id"] = "s2"
-        self.assertRejected(t, "una sola per coppia")
-        t = copy.deepcopy(s); t["questions"] = [{"id": "q1", "text": "Quale nesso lega le due strutture?", "resolves": "n3"}]
-        self.assertRejected(t, "resolves 'n3' ha stato PROPOSTA")
+
+    def test_negated_decide_allowed(self):
+        """Seconda prova cieca, Tema 6: la negazione esplicita della formula della SKILL («la skill non decide quale testo
+        prevale») è ammessa; «decide» come affermazione della skill no."""
+        s = base(); s["nessi"][0]["note"] = "letto nel testo incollato; la skill non decide quale testo prevale"
+        self.assertValid(s)
+        s["nessi"][0]["note"] = "la direzione generale decide sul programma"
+        self.assertRejected(s, "formula di conclusione")
+
+    def test_type_as_qualified_in_text(self):
+        """Seconda prova cieca, Tema 7: `tipo` come qualificato nel nome come scritto, nel testo letto o dall'utente; la
+        Commissione letta in un testo che non la qualifica ha `tipo` null."""
+        s = base(); c = item(s, "soggetti", "s1")
+        c["testo_letto"] = "Il programma è attuato dalla Commissione, che può affidarne parti a un'agenzia esecutiva."
+        self.assertRejected(s, "tipo 'istituzione' non qualificato")
+        c["tipo"] = None
+        self.assertValid(s)
 
     def test_declared_link_needs_relation(self):
         s = base(); declared(item(s, "nessi", "n2"), relazione=None); partial(s)
@@ -157,6 +183,8 @@ class InstitutionalFramework(Base):
                  "organigramma del 2027-07-01, riga AEE", "2027-07-01", "DG di riferimento: Altra", nulls=("descrizione",))
         partial(s, "soggetto in conflitto fra due organigrammi")
         s["questions"] = [{"id": "q1", "text": "Quale dei due organigrammi fa fede?", "resolves": "s3"}]
+        self.assertRejected(s, "elencano entrambi i testi")  # seconda prova cieca UE, Tema 10
+        item(s, "soggetti", "s3")["fonti_ids"] = ["f2", "f3"]
         self.assertValid(s)
         item(s, "soggetti", "s3")["nome"] = None
         self.assertRejected(s, "restano compilati i campi che identificano la voce")

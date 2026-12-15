@@ -66,13 +66,13 @@ def validate(doc, skills=None):
         doc["eventi"], errs, label="evento", keys=EV_KEYS, by_id=by_id, docs=docs, enums={"tipo_evento": TIPI},
         required_text=("descrizione",), optional_text=("data_come_scritta",),
         as_written=("descrizione", "data_come_scritta"), as_said=("descrizione", "data_come_scritta"),
-        null_when_unresolved=("data_come_scritta",), closed=("VERIFICATO", "NON_APPLICABILE"))
+        null_when_unresolved=("data_come_scritta",), closed=("VERIFICATO", "NON_APPLICABILE"), conflict_form=True)
     # Termini: come scritti nel testo letto o come detti; mai calcolati, mai convertiti.
     open_t, t_t, _ = vc.check_register(
         doc["termini"], errs, label="termine", keys=TERM_KEYS, by_id=by_id, docs=docs, required_text=("descrizione",),
         optional_text=("termine_come_scritto",), as_written=("descrizione", "termine_come_scritto"),
         as_said=("descrizione", "termine_come_scritto"), null_when_unresolved=("termine_come_scritto",),
-        closed=("VERIFICATO", "NON_APPLICABILE"))
+        closed=("VERIFICATO", "NON_APPLICABILE"), conflict_form=True)
     for i, t in enumerate(doc["termini"], 1):
         if not isinstance(t, dict):
             continue
@@ -80,6 +80,19 @@ def validate(doc, skills=None):
         if t.get("status") in vc.KNOWN and vc.is_placeholder(t.get("termine_come_scritto")):
             errs.append(f"termine {i}: termine_come_scritto reale richiesto (il termine come scritto o detto, anche relativo: "
                         "«entro 10 giorni dal ricevimento»)")
+    # Seconda prova cieca UE, Tema 11: le parole con cui l'utente motiva un NON_APPLICABILE («li abbiamo già completati»)
+    # stanno nella nota di quella voce e non aprono un evento dichiarato separato.
+    na_quotes = [q.strip("«»").strip().casefold() for t in doc["termini"] if isinstance(t, dict)
+                 and t.get("status") == "NON_APPLICABILE" for q in vc.QUOTE_RE.findall(t.get("note") or "")]
+    for i, e in enumerate(doc["eventi"], 1):
+        if not isinstance(e, dict) or e.get("status") != "DICHIARATO":
+            continue
+        for q in vc.QUOTE_RE.findall(e.get("note") or ""):
+            q = q.strip("«»").strip().casefold()
+            if q and any(q in n or n in q for n in na_quotes):
+                errs.append(f"evento {i}: le parole citate motivano il NON_APPLICABILE di un termine: restano nella nota di "
+                            "quel termine e non aprono un evento dichiarato separato")
+                break
     targets.update(t_t)
     targets.update(st)
     vc.register_targets(doc, targets)
@@ -92,7 +105,8 @@ def validate(doc, skills=None):
         errs.append("eventi: una ricevuta, una comunicazione o una risposta è incollata ed esaminata: la scheda riporta "
                     "almeno un evento letto")
     extra = [] if doc["eventi"] else ["nessun evento letto o dichiarato"]
-    vc.outcome_rules(doc, errs, facts_status=st, essentials=ESSENZIALI, fonti=FONTI, by_id=by_id,
+    vc.outcome_rules(doc, errs, subject_scope=True,
+                     facts_status=st, essentials=ESSENZIALI, fonti=FONTI, by_id=by_id,
                      registers=("eventi", "termini"), open_items=open_e or open_t,
                      open_reason="eventi o termini dichiarati e non letti, da confermare o in conflitto", ask_text=False,
                      extra_blockers=extra)

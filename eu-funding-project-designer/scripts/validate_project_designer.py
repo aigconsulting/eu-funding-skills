@@ -72,7 +72,7 @@ def validate(doc, skills=None):
     open_v, targets, voci = vc.check_register(
         doc["voci"], errs, label="voce", keys=VOCE_KEYS, by_id=by_id, docs=docs, enums={"componente": set(COMPONENTI)},
         required_text=("descrizione",), optional_text=IND_FIELDS, as_written=CONTENT, as_said=CONTENT,
-        null_when_unresolved=CONTENT, null_when_not_applicable=IND_FIELDS, closed=CLOSED, proposta=CONTENT)
+        null_when_unresolved=CONTENT, null_when_not_applicable=IND_FIELDS, closed=CLOSED, proposta=CONTENT, conflict_form=True)
     vc.check_proposta_slots(doc["voci"], errs, label="voce", field="componente", mandatory=STRUTTURA)
     vc.check_links(doc["voci"], voci, "voce", errs)
     incompleti = []
@@ -90,7 +90,7 @@ def validate(doc, skills=None):
     targets.update({x: "DA_CONFERMARE" for x in incompleti})
     targets.update(st)
     vc.register_targets(doc, targets)
-    vc.check_questions(doc["questions"], targets, list(ESSENZIALI), errs, doc=doc, sections=("voci",))
+    vc.check_questions(doc["questions"], targets, list(ESSENZIALI), errs, doc=doc, sections=("voci",), slots=True)
     vc.check_aux(doc, allowed_rinvii, SELF, errs, external=vc.EXTERNAL_REPOS)
 
     blocked_data, blocked_fonti = vc.blocked_by(st, ESSENZIALI)
@@ -102,7 +102,8 @@ def validate(doc, skills=None):
     extra = []
     if incompleti:
         extra.append("indicatori senza unità, baseline, target, periodo o metodo dichiarati o letti")
-    vc.outcome_rules(doc, errs, facts_status=st, essentials=ESSENZIALI, fonti=FONTI, by_id=by_id, registers=("voci",),
+    vc.outcome_rules(doc, errs, subject_scope=True,
+                     facts_status=st, essentials=ESSENZIALI, fonti=FONTI, by_id=by_id, registers=("voci",),
                      open_items=open_v, open_reason="caselle PROPOSTA da compilare o confermare, voci da confermare, non "
                                                     "verificabili o in conflitto", ask_text=False, extra_blockers=extra)
     return errs

@@ -87,6 +87,18 @@ class ProposalDrafter(Base):
         frase(s, "s2")["testo"] = "Il progetto ridurrà le perdite nelle reti del distretto."
         self.assertValid(s)
 
+    def test_present_effect_needs_linked_fact(self):
+        """Seconda prova cieca, Tema 6: un effetto al presente («dimezza», «riduce», «aumenta», «elimina») nel testo è
+        ammesso solo se sta nel fatto collegato (per esempio la dichiarazione del partner riferita dall'utente)."""
+        for verb in ("dimezza", "riduce", "elimina", "aumenta"):
+            s = base(); frase(s, "s2")["testo"] = f"Il sistema {verb} le perdite nelle reti del distretto."
+            self.assertRejected(s, "effetto futuro o presente")
+        s = base(); f = fatto(s, "k2")
+        f.update(contenuto="il sistema dimezza le perdite, secondo il partner",
+                 note=f"{NOTE}: «il partner dice che il sistema dimezza le perdite»")
+        frase(s, "s2")["testo"] = "Secondo il partner, il sistema dimezza le perdite nelle reti del distretto."
+        self.assertValid(s)
+
     def test_no_promises_quality_readiness_or_sending(self):
         for text in ("La proposta sarà finanziata.", "Testo eccellente e convincente.",
                      "La proposta passerà la valutazione.", "La bozza è pronta per l'invio.",

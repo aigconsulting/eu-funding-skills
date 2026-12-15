@@ -118,6 +118,15 @@ class CallFinder(Base):
         s = base(); topic(s)["livello"] = "bando"
         self.assertRejected(s, "non ammesso")
 
+    def test_call_type_as_written(self):
+        """Seconda prova cieca, Tema 7: `tipo_di_invito` solo se il testo letto (o l'utente) lo scrive; altrimenti null."""
+        s = base()
+        self.assertValid(s)
+        c = item(s, "call", "c2"); c["tipo_di_invito"] = "invito_a_presentare_proposte"
+        self.assertRejected(s, "tipo_di_invito 'invito_a_presentare_proposte' non scritto")
+        c["testo_letto"] = "Call for proposals. " + c["testo_letto"]
+        self.assertValid(s)
+
     def test_needs_code_or_title(self):
         s = base(); topic(s)["codice"] = None; topic(s)["titolo"] = None
         self.assertRejected(s, "titolo o codice reale richiesto")
@@ -133,12 +142,19 @@ class CallFinder(Base):
 
     def test_corrigendum_is_conflict_single_form(self):
         s = base()
-        conflict(topic(s), "pagina del topic del 2026-12-01, campo Deadline", "2026-12-01", "Deadline: 14 April 2027",
+        conflict(topic(s), "pagina del topic del 2026-12-01, campo Deadline", "2026-12-01",
+                 "Opening: 15 December 2026; Deadline: 14 April 2027; Topic budget: EUR 12 000 000",
                  "rettifica del 2026-12-10, paragrafo 1", "2026-12-10", "Deadline extended to 28 April 2027",
                  nulls=("scadenza",))
         partial(s, "scadenza in conflitto fra pagina e rettifica")
         s["questions"] = [{"id": "q1", "text": "Quale testo fa fede per la scadenza del topic?", "resolves": "c2"}]
+        # Seconda prova cieca UE, Tema 10: fonti_ids con entrambi i testi; i valori che non divergono restano nei loro
+        # campi, con i numeri in ciò che i testi riportano.
+        self.assertRejected(s, "elencano entrambi i testi")
+        topic(s)["fonti_ids"] = ["f1", "f3"]
         self.assertValid(s)
+        t = copy.deepcopy(s); topic(t)["budget"] = "EUR 13 500 000 (topic budget, come scritto)"
+        self.assertRejected(t, "devono comparire in ciò che i testi riportano")
         t = copy.deepcopy(s); t["call"].append(dict(copy.deepcopy(item(base(), "call", "c2")), id="c3"))
         self.assertRejected(t, "una call, una voce")
 

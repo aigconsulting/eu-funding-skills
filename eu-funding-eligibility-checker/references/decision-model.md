@@ -23,7 +23,7 @@ Una scheda riguarda una tupla: opportunità (call, topic o avviso), organizzazio
 ## Regole di compilazione
 
 1. Ogni requisito porta il punto del testo incollato che lo dice; un requisito non letto non si scrive.
-2. Ogni requisito che si applica ha almeno una riga di prova; se l'utente non ha detto né fornito nulla, la riga è una casella PROPOSTA (prova da fornire).
+2. Nella scheda operativa ogni requisito che si applica (anche in CONFLITTO_FONTI) ha almeno una riga di prova; se l'utente non ha detto né fornito nulla, la riga è una casella PROPOSTA (prova da fornire). Nella scheda bloccata (BLOCCATO_DA_DATI o BLOCCATO_DA_FONTI) nessuna casella PROPOSTA: un requisito già letto può restare senza prova.
 3. Un requisito NON_APPLICABILE lo è solo per dichiarazione dell'utente, con le sue parole nella nota; non ha prove.
 4. Una prova dichiarata resta aperta finché il documento non è incollato; un documento citato e non fornito non chiude la prova.
 5. Due testi della call che dicono cose diverse: requisito in CONFLITTO_FONTI e domanda su quale testo fa fede; due documenti dell'utente che dicono cose diverse: prova in CONFLITTO_FONTI e domanda.
