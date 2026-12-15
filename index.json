@@ -173,7 +173,7 @@
     },
     {
       "name": "eu-funding-evaluator-simulator",
-      "version": "584d7a091f26",
+      "version": "2394230f6fa0",
       "files": [
         "SKILL.md",
         "references/eval-results.md",
@@ -361,7 +361,7 @@
     },
     {
       "name": "eu-funding-policy-alignment",
-      "version": "c6c92d3ef0d0",
+      "version": "b48da111f0fa",
       "files": [
         "SKILL.md",
         "references/eval-results.md",
@@ -442,7 +442,7 @@
     },
     {
       "name": "eu-funding-project-intelligence",
-      "version": "df68b750c848",
+      "version": "676c734fcbd9",
       "files": [
         "SKILL.md",
         "references/eval-results.md",
@@ -568,7 +568,7 @@
     },
     {
       "name": "eu-funding-state-aid-checker",
-      "version": "15b872c00d57",
+      "version": "ad172c461d7f",
       "files": [
         "SKILL.md",
         "references/eval-results.md",
@@ -615,7 +615,7 @@
     },
     {
       "name": "eu-funding-synergy-designer",
-      "version": "41d78f1215bc",
+      "version": "a09c85f53edd",
       "files": [
         "SKILL.md",
         "references/eval-results.md",
