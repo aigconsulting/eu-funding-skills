@@ -1,6 +1,6 @@
 # Punti di accesso alle fonti
 
-Questo elenco contiene punti di accesso, **non** prove dell'esistenza di un programma per un periodo, della sua dotazione o dell'apertura di una call: i programmi si leggono solo nei testi che l'utente incolla, con la data del documento. Un indirizzo citato senza il testo incollato resta una fonte PROPOSTA della scheda (categorie `atto_del_programma`, `work_programme_o_documento_di_attuazione`, `pagina_ufficiale`).
+Questo elenco contiene i punti di accesso della ricerca, **non** prove dell'esistenza di un programma per un periodo, della sua dotazione o dell'apertura di una call: i programmi si leggono nei testi che l'utente incolla o nelle pagine e negli atti che la skill apre con lo strumento di lettura web, con la data del documento o di consultazione. Un indirizzo citato o trovato senza aprirne e leggerne il testo resta una fonte PROPOSTA della scheda (categorie `atto_del_programma`, `work_programme_o_documento_di_attuazione`, `pagina_ufficiale`).
 
 | Scopo | Punto di accesso |
 | --- | --- |

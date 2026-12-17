@@ -1,6 +1,6 @@
 # Punti di accesso alle fonti
 
-Questo elenco contiene punti di accesso, **non** elenchi di call aperte né prove dello stato, della scadenza o del budget di una call: le voci si leggono solo nei testi che l'utente incolla, con la data del documento. Un indirizzo citato senza il testo incollato resta una fonte PROPOSTA della scheda (categorie `pagina_del_topic_o_avviso`, `call_document_o_work_programme`, `rettifiche_e_faq`).
+Questo elenco contiene i punti di accesso della ricerca, **non** elenchi di call aperte né prove dello stato, della scadenza o del budget di una call: le voci si leggono nei testi che l'utente incolla o nelle pagine che la skill apre con lo strumento di lettura web, con la data del documento o di consultazione. Un indirizzo citato o trovato senza aprirne e leggerne la pagina resta una fonte PROPOSTA della scheda (categorie `pagina_del_topic_o_avviso`, `call_document_o_work_programme`, `rettifiche_e_faq`).
 
 | Scopo | Punto di accesso |
 | --- | --- |
@@ -13,7 +13,7 @@ Questo elenco contiene punti di accesso, **non** elenchi di call aperte né prov
 
 Il portale della Commissione non contiene tutti gli avvisi: gli avvisi dei programmi nazionali e regionali si leggono sul sito dell'autorità che li pubblica.
 
-## Quale testo incollare
+## Quale testo leggere o incollare
 
 1. Pagina del topic o dell'avviso, con i campi di stato, apertura, scadenza, budget e procedura (`pagina_del_topic_o_avviso`).
 2. Call document, work programme o sua parte, bando con allegati (`call_document_o_work_programme`).

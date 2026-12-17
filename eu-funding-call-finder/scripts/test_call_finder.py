@@ -194,5 +194,19 @@ class CallFinder(Base):
         self.assertValid(s)
 
 
+    def test_page_opened_with_reading_tool_counts_as_read(self):
+        s = base()
+        f = item(s, "fonti_da_consultare", "f1")
+        url = "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/exmp-2027-01-02"
+        f.update(source_ref=url + ", campi General information e Topic budget", data_fonte="2026-12-17",
+                 note="pagina aperta con lo strumento di lettura web; data di consultazione")
+        for c in s["call"]:
+            if "f1" in c["fonti_ids"]:
+                c["source_ref"] = f["source_ref"]
+        self.assertValid(s)
+        # Una pagina trovata ma non aperta resta PROPOSTA e non regge una voce letta.
+        unpasted(s, keep_na=True)
+        self.assertTrue(vv.validate(s))
+
 if __name__ == "__main__":
     unittest.main()

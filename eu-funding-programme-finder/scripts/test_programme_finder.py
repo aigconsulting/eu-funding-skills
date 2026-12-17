@@ -169,5 +169,12 @@ class ProgrammeFinder(Base):
         self.assertRejected(s, "almeno il programma letto")
 
 
+    def test_page_opened_with_reading_tool_counts_as_read(self):
+        s = base()
+        f = item(s, "fonti_da_consultare", "f3")
+        f.update(source_ref="https://commission.europa.eu/funding-tenders/find-funding/eu-funding-programmes_en, " + f["source_ref"],
+                 note="pagina aperta con lo strumento di lettura web; data di consultazione")
+        self.assertValid(s)
+
 if __name__ == "__main__":
     unittest.main()
