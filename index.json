@@ -49,7 +49,7 @@
     },
     {
       "name": "eu-funding-call-finder",
-      "version": "d10a2398dc5f",
+      "version": "f4d35e863e51",
       "files": [
         "SKILL.md",
         "references/call-finder-template.md",
@@ -408,7 +408,7 @@
     },
     {
       "name": "eu-funding-programme-finder",
-      "version": "cc4707246ed4",
+      "version": "de7932ef5c28",
       "files": [
         "SKILL.md",
         "references/eval-results.md",
