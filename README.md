@@ -24,7 +24,7 @@ Raccolta autonoma di skill per orientarsi nei finanziamenti dell'Unione europea,
 
 Le fasi rappresentano un **percorso analitico e documentale**, non un flusso eseguito automaticamente. Il passaggio alla convenzione e alla gestione post-concessione presuppone gli atti effettivamente intervenuti; selezione, firma, erogazione e saldo sono eventi distinti. Ogni skill resta utilizzabile autonomamente quando dispone delle fonti e degli input necessari.
 
-Il catalogo comprende **43 skill: 18 del ciclo principale e 25 specialistiche**, organizzate in sei aree. Le skill specialistiche non costituiscono passaggi obbligatori: si utilizzano secondo il progetto, la call e le evidenze disponibili.
+Il catalogo comprende **44 skill: 18 del ciclo principale e 26 specialistiche**, organizzate in sei aree. Le skill specialistiche non costituiscono passaggi obbligatori: si utilizzano secondo il progetto, la call e le evidenze disponibili.
 
 ### Ciclo principale (18)
 
@@ -47,11 +47,12 @@ Il catalogo comprende **43 skill: 18 del ciclo principale e 25 specialistiche**,
 17. [`eu-funding-reporting-manager`](eu-funding-reporting-manager/SKILL.md) — Registro di periodi, contenuti richiesti e costi per fase (letto, dichiarato, rendicontato, accettato) con aritmetica sui soli valori dichiarati; non decide l'ammissibilità né scrive il report. Validatore formale della scheda.
 18. [`eu-funding-closure-manager`](eu-funding-closure-manager/SKILL.md) — Registro degli obblighi di chiusura e successivi letti nel GA, con periodi solo se scritti; non calcola saldo né date. Validatore formale della scheda.
 
-### Skill specialistiche (25)
+### Skill specialistiche (26)
 
 #### Intelligence e orientamento (3)
 
 - [`eu-funding-project-intelligence`](eu-funding-project-intelligence/SKILL.md) — Registro dei progetti UE già finanziati come incollati dall'utente (schede CORDIS, KEEP, banche dati dei programmi) o dichiarati, con identificativo, programma, periodo, contributo e partecipanti come scritti, fonte e data; nessun progetto o importo a memoria, nessun benchmark, media o confronto di qualità. Validatore formale della scheda.
+- [`eu-funding-similar-projects-finder`](eu-funding-similar-projects-finder/SKILL.md) — Ricerca dei progetti già finanziati vicini al progetto dell'utente nelle banche dati ufficiali (CORDIS, Kohesio, OpenCoesione, KEEP), registrati solo dopo averne letto la scheda, con fondo e campi come scritti e una vicinanza motivata (vicino, parziale, diverso) con lo spunto che offre; i progetti diversi restano come spunti per aggiornare l'idea o per un altro progetto. Nessun progetto o importo a memoria, nessuna previsione di finanziamento né graduatoria. Validatore formale della scheda.
 - [`eu-funding-policy-alignment`](eu-funding-policy-alignment/SKILL.md) — Registro delle politiche e priorità UE citate nella call, nel work programme o nei documenti politici incollati, con il passaggio del progetto che l'utente o la proposta vi collegano; nessuna politica o target UE a memoria, nessun giudizio sul grado di allineamento. Validatore formale della scheda.
 - [`eu-funding-synergy-designer`](eu-funding-synergy-designer/SKILL.md) — Registro degli altri finanziamenti e delle voci di costo con importi e periodi come dichiarati o letti, e regole su doppio finanziamento e cumulo lette nel GA e negli atti incollati; aritmetica solo su importi indicati, nessuna conclusione sul doppio finanziamento né combinazione raccomandata. Validatore formale della scheda.
 
@@ -187,7 +188,7 @@ Le sigle di stato seguono progressivamente il [vocabolario comune](https://githu
 
 ## Versioni
 
-- Catalogo: 43 skill; le 26 aggiunte sono bozze operative, non validazioni agentiche.
+- Catalogo: 44 skill; le 26 aggiunte sono bozze operative, non validazioni agentiche.
 - Ultima versione storica documentata del pacchetto: **v0.11**, 10 novembre 2026. Il catalogo corrente usa versioni per skill in `index.json`.
 - v0.11 aggiunge la skill `.claude/skills/install` (`/install`, `@install`), il catalogo HTTP `index.json` per installare le skill in OpenCode da URL e le istruzioni di installazione per Claude Code, OpenCode e gli altri client Agent Skills. Se modifichi i file di una skill, rigenera `index.json` con la nuova versione.
 

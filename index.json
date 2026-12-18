@@ -442,7 +442,7 @@
     },
     {
       "name": "eu-funding-project-intelligence",
-      "version": "676c734fcbd9",
+      "version": "c0c3670404a3",
       "files": [
         "SKILL.md",
         "references/eval-results.md",
@@ -548,6 +548,21 @@
         "scripts/check_skill.py",
         "scripts/test_risk_manager.py",
         "scripts/validate_risk_manager.py",
+        "scripts/validator_common.py"
+      ]
+    },
+    {
+      "name": "eu-funding-similar-projects-finder",
+      "version": "93dfe6fc2a98",
+      "files": [
+        "SKILL.md",
+        "references/example-similar-projects-finder.json",
+        "references/official-sources.md",
+        "references/similar-projects-finder-template.md",
+        "references/test-cases.md",
+        "scripts/check_skill.py",
+        "scripts/test_similar_projects_finder.py",
+        "scripts/validate_similar_projects_finder.py",
         "scripts/validator_common.py"
       ]
     },

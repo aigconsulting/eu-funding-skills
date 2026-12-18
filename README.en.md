@@ -10,7 +10,7 @@ This repository is an independent collection of skills for navigating European U
 
 [Open the vector diagram](assets/eu-funding-lifecycle.svg)
 
-The catalog contains **43 skills: 18 core lifecycle skills and 25 specialist skills**, organized in six areas. Specialist methods are optional and should be selected according to the project, call and available evidence.
+The catalog contains **44 skills: 18 core lifecycle skills and 26 specialist skills**, organized in six areas. Specialist methods are optional and should be selected according to the project, call and available evidence.
 
 ### Core lifecycle (18)
 
@@ -33,11 +33,12 @@ The catalog contains **43 skills: 18 core lifecycle skills and 25 specialist ski
 17. [`eu-funding-reporting-manager`](eu-funding-reporting-manager/SKILL.md) — Register of periods, required contents and costs by stage (read, declared, reported, accepted) with arithmetic on declared values only; it does not decide eligibility or write the report. Formal sheet validator.
 18. [`eu-funding-closure-manager`](eu-funding-closure-manager/SKILL.md) — Register of closure and continuing obligations read in the GA, with periods only where written; no balance or date computation. Formal sheet validator.
 
-### Specialist skills (25)
+### Specialist skills (26)
 
 #### Intelligence and orientation (3)
 
 - [`eu-funding-project-intelligence`](eu-funding-project-intelligence/SKILL.md) — Register of already funded EU projects as pasted by the user (CORDIS, KEEP or programme database sheets) or declared, with identifier, programme, period, contribution and participants as written, source and date; no project or amount from memory, no benchmark, average or quality comparison. Formal validator of the sheet.
+- [`eu-funding-similar-projects-finder`](eu-funding-similar-projects-finder/SKILL.md) — Search for already funded projects close to the user's project in official databases (CORDIS, Kohesio, OpenCoesione, KEEP), recorded only after reading their sheet, with fund and fields as written and a reasoned closeness (close, partial, different) with the idea it offers; different projects stay as ideas for updating the project or for another one. No project or amount from memory, no funding forecast or ranking. Formal sheet validator.
 - [`eu-funding-policy-alignment`](eu-funding-policy-alignment/SKILL.md) — Register of the EU policies and priorities cited in the pasted call, work programme or policy documents, with the project passage that the user or the proposal links to each; no EU policy or target from memory, no judgement on the degree of alignment. Formal validator of the sheet.
 - [`eu-funding-synergy-designer`](eu-funding-synergy-designer/SKILL.md) — Register of other funding and cost items with amounts and periods as declared or read, and rules on double funding and cumulation read in the pasted GA and grant decisions; arithmetic only on stated amounts, no conclusion on double funding and no recommended combination. Formal sheet validator.
 
@@ -173,6 +174,6 @@ Status labels progressively follow the [shared vocabulary](https://github.com/ai
 
 ## Versions
 
-- Catalog: 43 skills; the 26 additions are operational drafts, not validated agent runs.
+- Catalog: 44 skills; the 26 additions are operational drafts, not validated agent runs.
 - Last documented historical package release: **v0.11**, 10 November 2026. Current per-skill versions are in `index.json`.
 - v0.11 adds the `.claude/skills/install` skill (`/install`, `@install`), the HTTP catalog `index.json` to install the skills in OpenCode from a URL, and installation instructions for Claude Code, OpenCode and other Agent Skills clients. If you modify a skill's files, regenerate `index.json` with the new version.
