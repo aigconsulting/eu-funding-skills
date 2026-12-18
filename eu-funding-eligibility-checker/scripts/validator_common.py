@@ -1348,7 +1348,7 @@ EU_SKILLS = frozenset({
     "eu-funding-procurement-checker", "eu-funding-programme-finder", "eu-funding-project-designer",
     "eu-funding-project-intelligence", "eu-funding-project-manager", "eu-funding-proposal-drafter",
     "eu-funding-proposal-reviewer", "eu-funding-replication-scaling", "eu-funding-reporting-manager",
-    "eu-funding-risk-manager", "eu-funding-stakeholder-analysis", "eu-funding-state-aid-checker",
+    "eu-funding-risk-manager", "eu-funding-similar-projects-finder", "eu-funding-stakeholder-analysis", "eu-funding-state-aid-checker",
     "eu-funding-submission-checker", "eu-funding-sustainability-planner", "eu-funding-synergy-designer",
     "eu-funding-theory-of-change", "eu-funding-work-package-designer", "eu-institutional-framework",
 })
