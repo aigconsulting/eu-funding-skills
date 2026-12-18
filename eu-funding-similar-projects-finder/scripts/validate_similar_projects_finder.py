@@ -90,8 +90,12 @@ def validate(doc, skills=None):
     vc.check_documenti(doc["documenti"], DOC_CATEGORIE, errs)
     docs = vc.doc_index(doc["documenti"])
 
-    if len(doc["progetti"]) > 12:
-        errs.append("progetti: al massimo 12")
+    groups = {}
+    for p in doc["progetti"]:
+        if isinstance(p, dict):
+            groups[p.get("vicinanza")] = groups.get(p.get("vicinanza"), 0) + 1
+    if any(n > 6 for n in groups.values()):
+        errs.append("progetti: al massimo 6 per gruppo di vicinanza, perché nessun gruppo resti nascosto")
     open_p, targets, _ = vc.check_register(
         doc["progetti"], errs, label="progetto", keys=PROJ_KEYS, by_id=by_id, docs=docs,
         enums={"banca_dati": BANCHE | {None}, "vicinanza": set(GIUDIZI) | {None}}, required_text=("titolo",),

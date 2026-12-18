@@ -553,7 +553,7 @@
     },
     {
       "name": "eu-funding-similar-projects-finder",
-      "version": "93dfe6fc2a98",
+      "version": "e29694b2f809",
       "files": [
         "SKILL.md",
         "references/example-similar-projects-finder.json",

@@ -12,7 +12,7 @@ Numeri: in un progetto letto (`examined` true) i numeri di identificativo, perio
 | `request_summary` | Sintesi o citazione della richiesta |
 | `outcome`, `outcome_reason` | `COMPLETO`, `PARZIALE`, `BLOCCATO_DA_DATI`, `BLOCCATO_DA_FONTI`; motivo (almeno 15 caratteri) se non COMPLETO, altrimenti `null` |
 | `progetto_utente`, `organizzazione` | Fatti essenziali, in quest'ordine di priorità; vedi «Dati essenziali» nella SKILL |
-| `progetti` | Registro, vedi sotto (al massimo 12) |
+| `progetti` | Registro, vedi sotto (al massimo 6 per gruppo di vicinanza, 24 in tutto) |
 | `documenti`, `fonti_da_consultare`, `questions` | Elenchi, vedi sotto |
 | `rinvii`, `not_covered`, `refused` | Elenchi (anche vuoti); `not_covered` e `refused` con `topic` e `reason` |
 

@@ -78,9 +78,9 @@ class SimilarProjects(Base):
             s = base(); item(s, "pr1")["spunto"] = text
             self.assertRejected(s, "non prevede finanziamenti")
 
-    def test_at_most_twelve_projects(self):
-        s = base(); s["progetti"] = [copy.deepcopy(s["progetti"][0]) for _ in range(13)]
-        self.assertRejected(s, "al massimo 12")
+    def test_at_most_six_per_group(self):
+        s = base(); s["progetti"] = [copy.deepcopy(s["progetti"][0]) for _ in range(7)] + [s["progetti"][1]]
+        self.assertRejected(s, "al massimo 6 per gruppo")
 
 
 if __name__ == "__main__":
